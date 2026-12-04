@@ -1,5 +1,57 @@
 import type { Config } from 'tailwindcss'
 
+/*
+  The rebuild's tokens (SPEC RB-02), all under an `rb` prefix so they cannot be
+  mistaken for, or collide with, the current system's: `bg-rb-surface`,
+  `text-rb-fg-2`, `border-rb-line`, `text-rb-h2`, `max-w-rb-container`. The
+  values live in globals.css as `--rb-*` so they switch with the theme.
+
+  Plain `var()` colours take no opacity modifier (`bg-rb-accent/50` will not
+  generate). The design's few translucent strokes use `color-mix()` in CSS.
+*/
+const RB_COLORS = [
+  'bg',
+  'surface',
+  'fg',
+  'fg-2',
+  'muted',
+  'line',
+  'line-2',
+  'accent',
+  'accent-2',
+  'accent-soft',
+  'peri',
+  'peri-300',
+  'pink',
+  'pink-ink',
+  'pink-soft',
+  'sky',
+  'cyan',
+  'ink',
+  'ink-2',
+  'ink-3',
+  'ink-line',
+  'ok',
+  'warn',
+  'eyebrow',
+  'step-off',
+  'btn',
+  'btn-hover',
+  'on-btn',
+] as const
+
+/* Sizes from the reference stylesheet, which the 1440px values in Appendix E are computed from. */
+const RB_HEADING = { fontWeight: '400', letterSpacing: '-0.03em' }
+const RB_FONT_SIZE = {
+  'rb-h1': ['clamp(2.6rem, 1rem + 4.4vw, 4.9rem)', { ...RB_HEADING, lineHeight: '1.06' }],
+  'rb-h1-inner': ['clamp(2.4rem, 1rem + 3.5vw, 4.1rem)', { ...RB_HEADING, lineHeight: '1.06' }],
+  'rb-h2': ['clamp(2rem, 1.1rem + 2.4vw, 3.15rem)', { ...RB_HEADING, lineHeight: '1.12' }],
+  'rb-h3': ['clamp(1.25rem, 1rem + .6vw, 1.55rem)', { ...RB_HEADING, letterSpacing: '-0.02em', lineHeight: '1.25' }],
+  'rb-h4': ['1.05rem', { fontWeight: '500', letterSpacing: '-0.01em', lineHeight: '1.12' }],
+  'rb-lead': ['clamp(1.05rem, .95rem + .35vw, 1.22rem)', { lineHeight: '1.6' }],
+  'rb-eyebrow': ['11.5px', { fontWeight: '500', letterSpacing: '.16em' }],
+} satisfies Record<string, [string, Record<string, string>]>
+
 const config: Config = {
   darkMode: ['class'],
   content: [
@@ -59,6 +111,17 @@ const config: Config = {
       */
       spacing: {
         section: '6.25rem',
+        'rb-section': 'var(--rb-section)',
+        'rb-nav': 'var(--rb-nav-h)',
+      },
+      maxWidth: {
+        'rb-container': 'var(--rb-container)',
+        'rb-header': 'var(--rb-header-container)',
+      },
+      fontFamily: {
+        'rb-mono': 'var(--rb-mono)',
+        // Self-hosted by next/font; the brand assets page loads it (rebuild-fonts.ts).
+        'rb-dm-mono': ['var(--rb-font-dm-mono)', 'var(--rb-mono)'],
       },
       /*
         The design's background grid, as CSS rather than a 173 KB exported SVG.
@@ -73,6 +136,8 @@ const config: Config = {
         as a deliberate loss rather than an oversight.
       */
       backgroundImage: {
+        'rb-grad': 'var(--rb-grad)',
+        'rb-grad-line': 'var(--rb-grad-line)',
         'grid-lines':
           'repeating-linear-gradient(to right, rgb(66 70 81 / 0.23) 0 1.2px, transparent 1.2px 66px), repeating-linear-gradient(to bottom, rgb(66 70 81 / 0.23) 0 1.2px, transparent 1.2px 66px)',
         /*
@@ -121,6 +186,7 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        rb: Object.fromEntries(RB_COLORS.map((name) => [name, `var(--rb-${name})`])),
         // Literal palette ladders
         neutral: {
           100: 'var(--color-neutral-100)',
@@ -238,6 +304,7 @@ const config: Config = {
         ring: 'var(--ring)',
       },
       fontSize: {
+        ...RB_FONT_SIZE,
         h1: ['var(--font-size-h1)', { lineHeight: 'var(--line-height-h1)', letterSpacing: 'var(--tracking-tight)' }],
         h2: ['var(--font-size-h2)', { lineHeight: 'var(--line-height-h2)', letterSpacing: 'var(--tracking-tight)' }],
         h3: ['var(--font-size-h3)', { lineHeight: 'var(--line-height-h3)', letterSpacing: 'var(--tracking-tight)' }],

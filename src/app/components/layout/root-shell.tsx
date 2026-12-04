@@ -15,7 +15,12 @@ import { ScrollToTop } from './scroll-to-top'
 import { siteUrl } from '@/app/lib/site'
 import { socialMetadata } from '@/app/lib/social-metadata'
 
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600', '700', '900'] })
+/*
+  The variable font: one file for every weight. The rebuild uses 200 to 700
+  (SPEC RB-02) and the current pages 400 to 900; listed as static weights that
+  would be eight files to preload rather than one.
+*/
+const montserrat = Montserrat({ subsets: ['latin'] })
 
 /**
  * Shared by the three root layouts so they cannot drift.

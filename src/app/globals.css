@@ -607,3 +607,108 @@ html:lang(ko) footer p:lang(ko) {
 html:lang(ko) main .uppercase {
   text-transform: none;
 }
+
+/*
+  Rebuild design tokens (SPEC RB-02, Appendix E).
+
+  A separate `--rb-*` layer rather than new values for the tokens above,
+  because the two systems ship side by side until launch: pages that have not
+  been ported keep the current palette untouched, and ported pages use only
+  these. At RB-29 every page is a rebuild page and the legacy layer can go.
+
+  Values are the reference's COMPUTED values, not its `:root` block. The
+  reference declares one palette on `:root` and then overrides surface, text
+  and rules for every page body in light mode (r22.css, inner.css), so its
+  `:root` is a set of values no page renders. Appendix E records the overrides,
+  and so does this.
+
+  The light dark-band ink differs between the home page family (index, dSPOT,
+  dPERPS, burn) and the inner pages; `.rb-inner` on a page root selects the
+  latter. Dark mode uses one ink everywhere.
+
+  Contrast is asserted in `rebuild-tokens.stories.tsx`, including the two pairs
+  the reference ships below AA.
+*/
+@layer base {
+  :root {
+    --rb-bg: #f6f6f6;
+    --rb-surface: #fbfbf9;
+    --rb-fg: #1d1f24;
+    --rb-fg-2: #4a4f5a;
+    --rb-muted: #5f6470;
+    --rb-line: #e7e7ea;
+    --rb-line-2: #d4d5da;
+    --rb-accent: #3346f2;
+    --rb-accent-2: #5c6ff4;
+    --rb-accent-soft: #ebedfc;
+    --rb-peri: #7a89e9;
+    --rb-peri-300: #95a1ed;
+    --rb-pink: #dc8ae0;
+    --rb-pink-ink: #a153a6;
+    --rb-pink-soft: #f8edf9;
+    --rb-sky: #80c6eb;
+    --rb-cyan: #23beca;
+    --rb-ink: #121214;
+    --rb-ink-2: #1e1e20;
+    --rb-ink-3: #29292b;
+    --rb-ink-line: #414142;
+    --rb-ok: #1f9d6b;
+    --rb-warn: #c2410c;
+
+    /* Section eyebrows and upcoming step numbers (design-system.md). Hero
+       eyebrows and current steps use --rb-accent; dPERPS uses --rb-pink-ink. */
+    --rb-eyebrow: #33333a;
+    --rb-step-off: #6b6f7a;
+
+    /* Primary button in page content: periwinkle in both themes ("Decisions
+       2 Dec"). The header's button is a different element: --rb-fg fill,
+       --rb-bg label. */
+    --rb-btn: #5161dc;
+    --rb-btn-hover: #3346f2;
+    --rb-on-btn: #ffffff;
+
+    --rb-grad: linear-gradient(120deg, #da88de 0%, #5e75e8 48%, #80c6eb 100%);
+    --rb-grad-line: linear-gradient(90deg, #da88de, #5e75e8, #80c6eb);
+
+    --rb-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    --rb-container: 1240px;
+    --rb-header-container: 1374px;
+    --rb-nav-h: 64px;
+    --rb-section: clamp(64px, 8vw, 120px);
+  }
+
+  :root:not(.dark) .rb-inner {
+    --rb-ink: #1c1e24;
+    --rb-ink-2: #24272e;
+    --rb-ink-3: #2f323b;
+    --rb-ink-line: #3a3e49;
+  }
+
+  :root.dark {
+    --rb-bg: #111114;
+    --rb-surface: #18181d;
+    --rb-fg: #ececf1;
+    --rb-fg-2: #c8c8d2;
+    --rb-muted: #a2a2ad;
+    --rb-line: #2a2a31;
+    --rb-line-2: #3a3a44;
+    --rb-accent: #8e9bff;
+    --rb-accent-2: #a9b3ff;
+    --rb-accent-soft: #1e2244;
+    --rb-peri: #9aa6f0;
+    --rb-peri-300: #aab4f2;
+    --rb-pink: #e39ae6;
+    --rb-pink-ink: #e3a2e7;
+    --rb-pink-soft: #2a1b2d;
+    --rb-ink: #09090b;
+    --rb-ink-2: #17171b;
+    --rb-ink-3: #222228;
+    --rb-ink-line: #2c2c34;
+    --rb-ok: #4fd39b;
+    --rb-warn: #ff9466;
+    --rb-eyebrow: #ffffff;
+    --rb-step-off: #8a8a96;
+    --rb-btn-hover: #6f7ff0;
+  }
+}
