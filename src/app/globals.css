@@ -712,3 +712,45 @@ html:lang(ko) main .uppercase {
     --rb-btn-hover: #6f7ff0;
   }
 }
+
+/*
+  Japanese and Korean line breaking for rebuilt pages (SPEC RB-21, from the
+  reference's r25ja.css and r25ko.css).
+
+  `.rb` marks rebuilt markup: a page root, the header, the footer. Scoped so the
+  pages not yet ported keep their current wrapping, which these rules would
+  change: under `keep-all` Japanese only breaks where the copy says it may, and
+  only the rebuild's messages carry those hints (`<wbr>`, from
+  src/i18n/rebuild/linebreak.ts). At launch the class can move to <body>.
+
+  `overflow-wrap: anywhere` is the safety net for a string with no hint that
+  is still wider than its box, so it wraps rather than scrolling sideways.
+*/
+@layer base {
+  html:lang(ja) .rb {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  html:lang(ja) .rb :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  html:lang(ja) .rb :is(p, li, dd, figcaption) {
+    text-wrap: pretty;
+  }
+  /* Uppercase eyebrows mean nothing in Japanese and break Latin product names. */
+  html:lang(ja) .rb,
+  html:lang(ja) .rb *,
+  html:lang(ja) .rb *::before,
+  html:lang(ja) .rb *::after {
+    text-transform: none !important;
+  }
+
+  html:lang(ko) .rb {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  html:lang(ko) .rb :is(h4, .lbl, .who) {
+    text-wrap: balance;
+  }
+}

@@ -15,7 +15,8 @@ import {
   type SourceFile,
   type TagSpec,
 } from './compile'
-import { linkHref, richTags, richTagsFromSpecs } from './rich'
+import { breakJapanese, type LineBreakRules } from './linebreak'
+import { linkHref, richTags, richTagsFromSpecs, textTags } from './rich'
 import { localesFor } from '@/i18n/availability'
 import { splitLocale } from '@/i18n/locales'
 
@@ -30,7 +31,10 @@ const sources: Record<string, SourceFile> = Object.fromEntries(
     .map((f) => [f, read(join(sourceDir, f))])
 )
 const keys: Record<string, Record<string, string>> = read(join(dir, 'keys.json'))
-const compiled = compile(sources, keys)
+const rules: LineBreakRules = read(join(dir, 'linebreaks.json'))
+const compiled = compile(sources, keys, {
+  ja: (m, ns, hash, segment) => breakJapanese(m, ns, hash, segment.where, rules),
+})
 
 /** The copy as a reader sees it: no tags, entities decoded, whitespace collapsed. */
 const visible = (html: string) =>
@@ -171,6 +175,23 @@ describe('richTags', () => {
     expect(html('en', '<span data-staking="total">1.1B</span> staked')).toBe(
       '<p><span data-staking="total">1.1B</span> staked</p>'
     )
+  })
+
+  it('gives plain text for every message, with no markup or break hints', () => {
+    const bad: string[] = []
+    for (const locale of LOCALES) {
+      for (const [file, source] of Object.entries(sources)) {
+        const ns = namespaceFor(file)
+        for (const [hash, segment] of Object.entries(source.segments)) {
+          const key = keys[ns]?.[hash] ?? `_${hash}`
+          const m = compiled.messages[locale][ns][key]
+          const text = createTranslator({ locale, messages: { m } }).markup('m', textTags(locale, ns, key))
+          if (text.replace(/\s+/g, '') !== visible(segment[locale]).replace(/\s+/g, ''))
+            bad.push(`${locale} ${ns}.${key}`)
+        }
+      }
+    }
+    expect(bad).toEqual([])
   })
 
   it('finds the specs for a real catalog message', () => {
