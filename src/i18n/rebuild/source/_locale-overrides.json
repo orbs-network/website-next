@@ -1,0 +1,63 @@
+{
+ "_about": "Locale-specific text the reference build applies AFTER the string catalogs. The reference HTML in reference-site/ko/ and reference-site/jp/ already contains these; the catalogs do not. Apply them in the port.",
+ "ja": {
+  "footer_socials": {
+   "https://twitter.com/orbs_network": "https://x.com/JapanOrbs",
+   "https://t.me/OrbsNetwork": "https://t.me/orbsjpannouncements"
+  },
+  "number_formats": {
+   "staked ORBS figure (live and fallback)": "N億, rounded to 0.1B precision: 1.2B becomes 12億 (staking-live.js fmt())",
+   "dollar figures like $14B+": "140億ドル以上 (value x 10, then 億ドル以上)"
+  },
+  "text": [
+   {
+    "page": "dperps",
+    "element": "h4 with the i-layers icon",
+    "from": "ポジション",
+    "to": "ポジション管理"
+   },
+   {
+    "page": "all",
+    "element": "h3",
+    "from": "DEXs",
+    "to": "DEX"
+   }
+  ],
+  "line_breaks": "Japanese pages insert <wbr> at phrase boundaries inside text nodes (after particles or 2+ kana runs before kanji, also across inline tags) so words never split. See SPEC.md RB-21."
+ },
+ "ko": {
+  "text": [
+   {
+    "page": "index (hero exchange) and dperps (hero exchange)",
+    "element": "positions table header cell",
+    "from": "시장가",
+    "to": "거래쌍"
+   },
+   {
+    "page": "agentic",
+    "element": ".ag-file tab label",
+    "from": "terminal",
+    "to": "터미널"
+   },
+   {
+    "page": "agentic",
+    "element": ".ag-file tab label",
+    "from": "prompt",
+    "to": "프롬프트"
+   },
+   {
+    "page": "agentic",
+    "element": "span.who",
+    "from": "Orbs Agentic tool",
+    "to": "Orbs Agentic 도구"
+   }
+  ],
+  "line_breaks": "Korean uses word-break: keep-all; h4, .lbl and .who use text-wrap: balance."
+ },
+ "all_locales": {
+  "product_mark_in_eyebrow": "Product hero labels render as [ <svg mark> NAME ]: the mark sits inside the brackets before the product name (dSPOT, dPERPS, Execution Services, Agentic).",
+  "internal_links": "Links between rebuilt pages stay in the reader's locale (/ko/..., /jp/...).",
+  "external_links": "External links open in a new tab with rel=noopener and show the small arrow.",
+  "current_page": "The header marks the current page (aria-current=page)."
+ }
+}

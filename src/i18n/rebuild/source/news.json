@@ -1,0 +1,178 @@
+{
+ "segments": {
+  "246c69b904": {
+   "en": "Orbs in the news | Orbs",
+   "ko": "언론 속 Orbs | Orbs",
+   "ja": "Orbsのメディア掲載 | Orbs",
+   "where": "title"
+  },
+  "23e08376dd": {
+   "en": "Articles and publications featuring Orbs: interviews, opinion pieces and announcements.",
+   "ko": "Orbs를 다룬 기사와 발행물: 인터뷰, 기고문, 발표 소식을 확인하세요.",
+   "ja": "Orbsが取り上げられた記事や掲載情報：インタビュー、オピニオン記事、発表など。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "현재 위치",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "e3719a3665": {
+   "en": "[ Media ]",
+   "ko": "[ 미디어 ]",
+   "ja": "[ メディア掲載 ]",
+   "where": "span"
+  },
+  "6960bc85ec": {
+   "en": "Orbs in the news",
+   "ko": "언론 속 Orbs",
+   "ja": "Orbsのメディア掲載",
+   "where": "h1"
+  },
+  "9059209107": {
+   "en": "The latest articles and publications featuring Orbs. For company news and product updates, see the <a class=\"link-arrow\" href=\"https://www.orbs.com/blog/\">Newsroom</a>",
+   "ko": "Orbs를 다룬 최신 기사와 발행물입니다. 회사 소식과 제품 업데이트는 <a class=\"link-arrow\" href=\"https://www.orbs.com/blog/\">뉴스룸</a>에서 확인하세요",
+   "ja": "Orbsが取り上げられた最新の記事や掲載情報です。会社のニュースやプロダクトの最新情報は<a class=\"link-arrow\" href=\"https://www.orbs.com/blog/\">ニュースルーム</a>をご覧ください。",
+   "where": "p"
+  },
+  "d83623a2ea": {
+   "en": "Orbs Joins Japan's Blockchain Collaborative Consortium (BCCC)",
+   "ko": "오브스, 일본 블록체인 협력 컨소시엄(BCCC) 가입",
+   "ja": "Orbs Joins Japan's Blockchain Collaborative Consortium (BCCC)",
+   "where": "span"
+  },
+  "dc12945c2c": {
+   "en": "Nov 18, 2026 &#8599;",
+   "ko": "2026년 11월 18일 &#8599;",
+   "ja": "2026年11月18日 &#8599;",
+   "where": "span"
+  },
+  "d6d1ebd1b4": {
+   "en": "Orbs Joins Japan's Blockchain Consortium to Expand Industry Ties",
+   "ko": "오브스, 일본 블록체인 컨소시엄 가입으로 업계 협력 확대",
+   "ja": "Orbs Joins Japan's Blockchain Consortium to Expand Industry Ties",
+   "where": "span"
+  },
+  "a296b6b78e": {
+   "en": "Traders are pricing Anthropic 40% higher ahead of IPO",
+   "ko": "트레이더들, IPO 앞둔 앤트로픽의 가치를 40% 더 높게 평가",
+   "ja": "Traders are pricing Anthropic 40% higher ahead of IPO",
+   "where": "span"
+  },
+  "d9df2ec973": {
+   "en": "Nov 16, 2026 &#8599;",
+   "ko": "2026년 11월 16일 &#8599;",
+   "ja": "2026年11月16日 &#8599;",
+   "where": "span"
+  },
+  "74a68f4940": {
+   "en": "Institutional DeFi Set to Move at the Speed of Its Compliance Stack",
+   "ko": "기관 DeFi의 발전 속도를 좌우하는 컴플라이언스 체계",
+   "ja": "Institutional DeFi Set to Move at the Speed of Its Compliance Stack",
+   "where": "span"
+  },
+  "2c4ad78449": {
+   "en": "Nov 5, 2026 &#8599;",
+   "ko": "2026년 11월 5일 &#8599;",
+   "ja": "2026年11月5日 &#8599;",
+   "where": "span"
+  },
+  "3f595ee229": {
+   "en": "Financial services' next shake up may come from an unlikely place",
+   "ko": "금융 서비스의 다음 변화는 예상치 못한 곳에서 시작될 수 있다",
+   "ja": "Financial services' next shake up may come from an unlikely place",
+   "where": "span"
+  },
+  "fe03661115": {
+   "en": "Why Netanyahu's Crypto Sanctions Proposal Harms Israeli Web3 Ecosystem",
+   "ko": "네타냐후의 암호화폐 제재 제안이 이스라엘 Web3 생태계에 해로운 이유",
+   "ja": "Why Netanyahu's Crypto Sanctions Proposal Harms Israeli Web3 Ecosystem",
+   "where": "span"
+  },
+  "6ccbe109a9": {
+   "en": "Nov 2, 2026 &#8599;",
+   "ko": "2026년 11월 2일 &#8599;",
+   "ja": "2026年11月2日 &#8599;",
+   "where": "span"
+  },
+  "d4c0e352de": {
+   "en": "Quantum Safe Blockchain Design Could Cut Fees and Network Bloat",
+   "ko": "양자 내성 블록체인 설계, 수수료와 네트워크 비대화 줄일 수 있다",
+   "ja": "Quantum Safe Blockchain Design Could Cut Fees and Network Bloat",
+   "where": "span"
+  },
+  "16adffe320": {
+   "en": "Oct 20, 2026 &#8599;",
+   "ko": "2026년 10월 20일 &#8599;",
+   "ja": "2026年10月20日 &#8599;",
+   "where": "span"
+  },
+  "3f99e3b27c": {
+   "en": "Why DeFi Trading Is Starting to Look More Like Traditional Finance",
+   "ko": "DeFi 거래가 전통 금융과 점점 닮아가는 이유",
+   "ja": "Why DeFi Trading Is Starting to Look More Like Traditional Finance",
+   "where": "span"
+  },
+  "6937bd49d2": {
+   "en": "Oct 15, 2026 &#8599;",
+   "ko": "2026년 10월 15일 &#8599;",
+   "ja": "2026年10月15日 &#8599;",
+   "where": "span"
+  },
+  "e134f5aec7": {
+   "en": "5 DeFi Projects Tackling The Hidden Costs Of Onchain Trading",
+   "ko": "온체인 거래의 숨겨진 비용 해결에 나선 DeFi 프로젝트 5선",
+   "ja": "5 DeFi Projects Tackling The Hidden Costs Of Onchain Trading",
+   "where": "span"
+  },
+  "55d84e6d11": {
+   "en": "From the Inside Out: What Eight Years of DeFi Business Development Taught Me About Building Infrastructure That Lasts",
+   "ko": "현장에서 얻은 통찰: DeFi 사업 개발 8년이 알려준 지속 가능한 인프라 구축의 교훈",
+   "ja": "From the Inside Out: What Eight Years of DeFi Business Development Taught Me About Building Infrastructure That Lasts",
+   "where": "span"
+  },
+  "e90fd764c0": {
+   "en": "Oct 8, 2026 &#8599;",
+   "ko": "2026년 10월 8일 &#8599;",
+   "ja": "2026年10月8日 &#8599;",
+   "where": "span"
+  },
+  "418851e83a": {
+   "en": "Orbs Appoints Ran Hammer CEO to Lead Its Next Stage of Growth",
+   "ko": "오브스, 다음 성장 단계를 이끌 CEO로 란 해머 선임",
+   "ja": "Orbs Appoints Ran Hammer CEO to Lead Its Next Stage of Growth",
+   "where": "span"
+  },
+  "55a5516ab4": {
+   "en": "Sep 10, 2026 &#8599;",
+   "ko": "2026년 9월 10일 &#8599;",
+   "ja": "2026年9月10日 &#8599;",
+   "where": "span"
+  },
+  "aefa73681d": {
+   "en": "Showing the latest 12",
+   "ko": "최근 12건 표시",
+   "ja": "最新12件を表示中",
+   "where": "span"
+  },
+  "c6c89a32ea": {
+   "en": "Older coverage",
+   "ko": "이전 보도",
+   "ja": "過去の掲載記事",
+   "where": "a"
+  },
+  "793787901b": {
+   "en": "<b>Press and media requests.</b> Logos and colours are on the brand assets page; for interviews and comment, contact the team.",
+   "ko": "<b>언론 및 미디어 문의.</b> 로고와 색상은 브랜드 자료 페이지에서 확인할 수 있으며, 인터뷰와 코멘트 요청은 팀에 문의하세요.",
+   "ja": "<b>プレス・メディア関係者の方へ</b> ロゴとカラーはブランドアセットページに掲載しています。インタビューやコメントのご依頼は、チームまでお問い合わせください。",
+   "where": "p"
+  }
+ }
+}

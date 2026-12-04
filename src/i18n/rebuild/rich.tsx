@@ -1,0 +1,91 @@
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+import { OrbsMark } from '@/components/icons'
+import { docsUrl, PORTAL_URL } from '@/app/lib/site'
+import { localePath, type Locale } from '@/i18n/locales'
+import type { LinkTarget, TagSpec, TagSpecs } from './compile'
+import tagsJson from './tags.json'
+
+/**
+ * Rich-text renderers for the rebuild's messages.
+ *
+ * `compile.ts` turns every attributed element in the copy into a numbered tag
+ * (`<t0>`) and records its attributes in `tags.json`. This builds the matching
+ * renderer map for `t.rich`, so no catalog string ever reaches
+ * `dangerouslySetInnerHTML` (SPEC RB-20): the only elements that can render are
+ * the ones handled here.
+ *
+ * Server-side only by intent: `tags.json` is not something to ship to the
+ * browser. Client widgets receive already-rendered nodes or plain strings.
+ */
+
+type Renderer = (chunks: ReactNode) => ReactNode
+
+const SPECS = tagsJson as Record<Locale, TagSpecs>
+
+const PLAIN: Record<string, Renderer> = {
+  b: (c) => <b>{c}</b>,
+  em: (c) => <em>{c}</em>,
+  span: (c) => <span>{c}</span>,
+  br: () => <br />,
+  wbr: () => <wbr />,
+}
+
+const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
+
+export function linkHref(locale: Locale, to: LinkTarget): string {
+  if ('route' in to) {
+    const [path, hash] = to.route.split('#')
+    return localePath(locale, path) + (hash ? `#${hash}` : '')
+  }
+  if ('docs' in to) return docsUrl(to.docs)
+  if ('portal' in to) return PORTAL_URL
+  return to.href
+}
+
+/** Renders one attributed element around its chunks. */
+function renderSpec(locale: Locale, spec: TagSpec, chunks: ReactNode): ReactNode {
+  switch (spec.kind) {
+    case 'link': {
+      const href = linkHref(locale, spec.to)
+      if ('route' in spec.to) {
+        return (
+          <Link href={href} className={spec.className}>
+            {chunks}
+          </Link>
+        )
+      }
+      return (
+        <a href={href} className={spec.className} {...EXTERNAL}>
+          {chunks}
+        </a>
+      )
+    }
+    case 'el': {
+      const El = spec.el
+      return (
+        <El className={spec.className} role={spec.role} aria-label={spec.ariaLabel} aria-hidden={spec.ariaHidden}>
+          {chunks}
+        </El>
+      )
+    }
+    // The fallback figure stays in the markup; the live value replaces it
+    // client-side without a layout shift (SPEC RB-22).
+    case 'staking':
+      return <span data-staking="total">{chunks}</span>
+    case 'img':
+      if (spec.src === 'assets/orbs-mark.svg') return <OrbsMark aria-hidden="true" />
+      throw new Error(`No renderer for image ${spec.src} in the rebuild copy`)
+  }
+}
+
+export function richTagsFromSpecs(locale: Locale, specs: Record<string, TagSpec>): Record<string, Renderer> {
+  const map: Record<string, Renderer> = { ...PLAIN }
+  for (const [name, spec] of Object.entries(specs)) map[name] = (chunks) => renderSpec(locale, spec, chunks)
+  return map
+}
+
+/** Renderer map for one message: pass it as the second argument to `t.rich`. */
+export function richTags(locale: Locale, page: string, key: string): Record<string, Renderer> {
+  return richTagsFromSpecs(locale, SPECS[locale][page]?.[key] ?? {})
+}

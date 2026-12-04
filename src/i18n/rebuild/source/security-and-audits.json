@@ -1,0 +1,340 @@
+{
+ "segments": {
+  "5b2d2c5ec4": {
+   "en": "Security and audits | Orbs",
+   "ko": "보안·감사 | Orbs",
+   "ja": "セキュリティと監査 | Orbs",
+   "where": "title"
+  },
+  "81e15d7564": {
+   "en": "Published smart contract audits for dSPOT and earlier spot contracts, how signed orders constrain execution, how the Orbs L3 network is secured, and where to read the source code.",
+   "ko": "dSPOT 및 이전 현물 컨트랙트의 공개 스마트 컨트랙트 감사 보고서, 서명된 주문이 실행을 제한하는 방식, Orbs L3 네트워크의 보안 방식, 소스 코드 확인 방법을 안내합니다.",
+   "ja": "dSPOTおよび旧世代の現物コントラクトのスマートコントラクト監査レポート、署名済み注文による執行の制約、Orbs L3ネットワークの保護の仕組み、ソースコードの参照先をまとめています。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "e8c3c67e1c": {
+   "en": "[ Security and audits ]",
+   "ko": "[ 보안·감사 ]",
+   "ja": "[ セキュリティと監査 ]",
+   "where": "span"
+  },
+  "9a0e1741db": {
+   "en": "Institutional adoption depends on understanding how assets are authorized, how orders are constrained and which components have been reviewed. Orbs combines decentralized infrastructure with product specific execution controls, published smart contract audits and source code to support that due diligence.",
+   "ko": "기관 도입을 위해서는 자산이 어떻게 승인되는지, 주문이 어떻게 제한되는지, 어떤 구성 요소가 검토되었는지 이해하는 것이 중요합니다. Orbs는 탈중앙화 인프라에 제품별 실행 통제, 공개된 스마트 컨트랙트 감사 보고서와 소스 코드를 결합해 이러한 실사를 지원합니다.",
+   "ja": "機関投資家による導入には、資産がどのように承認され、注文がどのように制約され、どのコンポーネントがレビューされているかを理解することが欠かせません。Orbsは分散型インフラに加え、プロダクトごとの執行制御、公開済みのスマートコントラクト監査、ソースコードを提供し、そのデューデリジェンスを支援します。",
+   "where": "p"
+  },
+  "34156ca66c": {
+   "en": "Each audit applies to the code and version described in its report.",
+   "ko": "각 감사는 해당 보고서에 명시된 코드와 버전에만 적용됩니다.",
+   "ja": "各監査は、そのレポートに記載されたコードとバージョンを対象としています。",
+   "where": "p"
+  },
+  "7e439c353e": {
+   "en": "On this page",
+   "ko": "이 페이지의 내용",
+   "ja": "このページの内容",
+   "where": "attr:aria-label"
+  },
+  "cbdc8626a8": {
+   "en": "dSPOT smart contract audits",
+   "ko": "dSPOT 스마트 컨트랙트 감사",
+   "ja": "dSPOTスマートコントラクト監査",
+   "where": "a"
+  },
+  "877817723e": {
+   "en": "Earlier spot contract audits",
+   "ko": "이전 현물 컨트랙트 감사",
+   "ja": "旧世代の現物コントラクト監査",
+   "where": "a"
+  },
+  "e54ff4b7b9": {
+   "en": "Source code and technical documentation",
+   "ko": "소스 코드 및 기술 문서",
+   "ja": "ソースコードと技術ドキュメント",
+   "where": "a"
+  },
+  "677625daea": {
+   "en": "[ Execution controls ]",
+   "ko": "[ 실행 통제 ]",
+   "ja": "[ 執行制御 ]",
+   "where": "span"
+  },
+  "8f2404c8de": {
+   "en": "Order authorization and execution",
+   "ko": "주문 승인과 실행",
+   "ja": "注文の承認と執行",
+   "where": "h2"
+  },
+  "51b1907f17": {
+   "en": "With dSPOT, trading teams define execution permissions through signed orders. Price limits, slippage settings and expiry constrain how an order can be filled, while funds remain in the wallet until execution. This separates order authorization from asset movement.",
+   "ko": "dSPOT에서는 거래 팀이 서명된 주문을 통해 실행 권한을 정의합니다. 가격 제한, 슬리피지 설정, 만료 시점이 주문의 체결 방식을 제한하며, 자금은 실행 시점까지 지갑에 남아 있습니다. 이를 통해 주문 승인과 자산 이동이 분리됩니다.",
+   "ja": "dSPOTでは、トレーディングチームが署名済み注文によって執行の権限を定義します。指値、スリッページ設定、有効期限が注文の約定条件を制約し、資金は執行まで自身のウォレットにとどまります。これにより、注文の承認と資産の移動が分離されます。",
+   "where": "p"
+  },
+  "707a85a258": {
+   "en": "Price limit",
+   "ko": "가격 제한",
+   "ja": "指値",
+   "where": "dt"
+  },
+  "de5697de42": {
+   "en": "Fills only at the signed price or better",
+   "ko": "서명된 가격 또는 그보다 유리한 가격에서만 체결",
+   "ja": "署名した価格かそれより有利な価格でのみ約定",
+   "where": "dd"
+  },
+  "98bc091b28": {
+   "en": "Slippage",
+   "ko": "슬리피지",
+   "ja": "スリッページ",
+   "where": "dt"
+  },
+  "090dbeb5cc": {
+   "en": "Bounded by the order settings",
+   "ko": "주문 설정 범위 내로 제한",
+   "ja": "注文設定の範囲内に制限",
+   "where": "dd"
+  },
+  "ba8f571e0f": {
+   "en": "Expiry",
+   "ko": "만료",
+   "ja": "有効期限",
+   "where": "dt"
+  },
+  "38037ed761": {
+   "en": "Nothing fills after the deadline",
+   "ko": "기한 이후에는 체결되지 않음",
+   "ja": "期限後は一切約定しない",
+   "where": "dd"
+  },
+  "86b0138744": {
+   "en": "Funds",
+   "ko": "자금",
+   "ja": "資金",
+   "where": "dt"
+  },
+  "62c83a0182": {
+   "en": "Stay in the wallet until execution",
+   "ko": "실행 시점까지 지갑에 보관",
+   "ja": "執行までウォレット内にとどまる",
+   "where": "dd"
+  },
+  "7c9969de91": {
+   "en": "dPERPS uses a different collateral and settlement model.",
+   "ko": "dPERPS는 별도의 담보 및 정산 모델을 사용합니다.",
+   "ja": "dPERPSは異なる担保・決済モデルを採用しています。",
+   "where": "p"
+  },
+  "05ad9c1542": {
+   "en": "[ Orbs L3 ]",
+   "ko": "[ Orbs L3 ]",
+   "ja": "[ Orbs L3 ]",
+   "where": "span"
+  },
+  "d30fbc1b3b": {
+   "en": "Network security",
+   "ko": "네트워크 보안",
+   "ja": "ネットワークセキュリティ",
+   "where": "h2"
+  },
+  "bc471be21f": {
+   "en": "Independent validators, known as Guardians, operate Orbs L3. The network uses Proof of Stake, with ORBS holders delegating stake to Guardians. <span data-staking=\"total\">1.1B</span> ORBS is staked in the network, supporting the infrastructure that runs Orbs services.",
+   "ko": "가디언이라고 불리는 독립 검증인이 Orbs L3를 운영합니다. 네트워크는 지분증명 방식을 사용하며, ORBS 보유자가 가디언에게 스테이크를 위임합니다. 네트워크에는 <span data-staking=\"total\">1.1B</span> ORBS가 스테이킹되어 있으며, Orbs 서비스를 구동하는 인프라를 뒷받침합니다.",
+   "ja": "Orbs L3は、ガーディアンと呼ばれる独立したバリデーターが運用しています。ネットワークはProof of Stakeを採用し、ORBS保有者がガーディアンにステークを委任します。ネットワークには<span data-staking=\"total\">11億</span>ORBSがステークされており、Orbsのサービスを動かすインフラを支えています。",
+   "where": "p"
+  },
+  "f72c15594f": {
+   "en": "ORBS staked",
+   "ko": "스테이킹된 ORBS",
+   "ja": "ステーク済みORBS",
+   "where": "span"
+  },
+  "54c2236f64": {
+   "en": "Elected Guardians on Ethereum",
+   "ko": "이더리움에서 선출된 가디언",
+   "ja": "Ethereum上の選出済みガーディアン",
+   "where": "span"
+  },
+  "21980ee359": {
+   "en": "How Proof of Stake works",
+   "ko": "지분증명의 작동 방식",
+   "ja": "Proof of Stakeの仕組み",
+   "where": "a"
+  },
+  "c5308e6694": {
+   "en": "Network status",
+   "ko": "네트워크 상태",
+   "ja": "ネットワークステータス",
+   "where": "a"
+  },
+  "9566d69561": {
+   "en": "AstraSec has audited the dSPOT contracts. The initial and updated reports are below, with the scope and findings documented in each report.",
+   "ko": "AstraSec이 dSPOT 컨트랙트를 감사했습니다. 최초 감사 보고서와 업데이트 보고서는 아래와 같으며, 감사 범위와 결과는 각 보고서에 기재되어 있습니다.",
+   "ja": "AstraSecがdSPOTコントラクトを監査しました。初回および更新版のレポートを以下に掲載しています。対象範囲と指摘事項は各レポートに記載されています。",
+   "where": "p"
+  },
+  "d853f71c61": {
+   "en": "AstraSec &middot; Initial audit",
+   "ko": "AstraSec &middot; 최초 감사",
+   "ja": "AstraSec &middot; 初回監査",
+   "where": "span"
+  },
+  "872f0b20e4": {
+   "en": "dSPOT contracts: AstraSec initial audit",
+   "ko": "dSPOT 컨트랙트: AstraSec 최초 감사",
+   "ja": "dSPOTコントラクト：AstraSec初回監査",
+   "where": "h3"
+  },
+  "9e47e4ecd5": {
+   "en": "orbs-network/spot / Audit-AstraSec.pdf",
+   "ko": "orbs-network/spot / Audit-AstraSec.pdf",
+   "ja": "orbs-network/spot / Audit-AstraSec.pdf",
+   "where": "span"
+  },
+  "993d1929ec": {
+   "en": "Read the report",
+   "ko": "보고서 읽기",
+   "ja": "レポートを読む",
+   "where": "span"
+  },
+  "73c3abcdb7": {
+   "en": "AstraSec &middot; Updated audit",
+   "ko": "AstraSec &middot; 업데이트 감사",
+   "ja": "AstraSec &middot; 更新版監査",
+   "where": "span"
+  },
+  "13b98804c9": {
+   "en": "dSPOT contracts: AstraSec updated audit",
+   "ko": "dSPOT 컨트랙트: AstraSec 업데이트 감사",
+   "ja": "dSPOTコントラクト：AstraSec更新版監査",
+   "where": "h3"
+  },
+  "b8ecd1ca84": {
+   "en": "orbs-network/spot / Audit2-AstraSec.pdf",
+   "ko": "orbs-network/spot / Audit2-AstraSec.pdf",
+   "ja": "orbs-network/spot / Audit2-AstraSec.pdf",
+   "where": "span"
+  },
+  "6fb153b992": {
+   "en": "[ Earlier spot contracts ]",
+   "ko": "[ 이전 현물 컨트랙트 ]",
+   "ja": "[ 旧世代の現物コントラクト ]",
+   "where": "span"
+  },
+  "37f4bdf11e": {
+   "en": "Reports on the earlier generation of Orbs spot contracts.",
+   "ko": "이전 세대 Orbs 현물 컨트랙트에 대한 감사 보고서입니다.",
+   "ja": "旧世代のOrbs現物コントラクトに関するレポートです。",
+   "where": "p"
+  },
+  "2c456f4cc2": {
+   "en": "PeckShield report",
+   "ko": "PeckShield 보고서",
+   "ja": "PeckShieldレポート",
+   "where": "h3"
+  },
+  "86a5e9e8c9": {
+   "en": "orbs-network/twap / Audit-Report-PeckShield.pdf",
+   "ko": "orbs-network/twap / Audit-Report-PeckShield.pdf",
+   "ja": "orbs-network/twap / Audit-Report-PeckShield.pdf",
+   "where": "span"
+  },
+  "4f8b4b16ae": {
+   "en": "RD Auditors report",
+   "ko": "RD Auditors 보고서",
+   "ja": "RD Auditorsレポート",
+   "where": "h3"
+  },
+  "09d1d7527b": {
+   "en": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
+   "ko": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
+   "ja": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
+   "where": "span"
+  },
+  "cde6569124": {
+   "en": "[ Source code ]",
+   "ko": "[ 소스 코드 ]",
+   "ja": "[ ソースコード ]",
+   "where": "span"
+  },
+  "aa6b5ba2da": {
+   "en": "dSPOT contracts and documentation",
+   "ko": "dSPOT 컨트랙트 및 문서",
+   "ja": "dSPOTコントラクトとドキュメント",
+   "where": "h3"
+  },
+  "742504e0e7": {
+   "en": "Contracts, audit reports and integration docs.",
+   "ko": "컨트랙트, 감사 보고서, 연동 문서.",
+   "ja": "コントラクト、監査レポート、統合ドキュメント。",
+   "where": "span"
+  },
+  "901fbb09ae": {
+   "en": "Orbs network repositories",
+   "ko": "Orbs 네트워크 저장소",
+   "ja": "Orbsネットワークのリポジトリ",
+   "where": "h3"
+  },
+  "f9630cc81e": {
+   "en": "Node, protocol and tooling repositories.",
+   "ko": "노드, 프로토콜, 도구 저장소.",
+   "ja": "ノード、プロトコル、ツールのリポジトリ。",
+   "where": "span"
+  },
+  "1b5a571459": {
+   "en": "Staking",
+   "ko": "스테이킹",
+   "ja": "ステーキング",
+   "where": "span"
+  },
+  "6133591a70": {
+   "en": "Proof of Stake contracts",
+   "ko": "지분증명 컨트랙트",
+   "ja": "Proof of Stakeコントラクト",
+   "where": "h3"
+  },
+  "12c92a58d4": {
+   "en": "Staking, delegation, election and rewards contracts.",
+   "ko": "스테이킹, 위임, 선출, 보상 컨트랙트.",
+   "ja": "ステーキング、委任、選挙、報酬のコントラクト。",
+   "where": "span"
+  },
+  "f828d94b40": {
+   "en": "Running due diligence?",
+   "ko": "실사를 진행 중이신가요?",
+   "ja": "デューデリジェンスを実施中ですか？",
+   "where": "h2"
+  },
+  "a9e9dd867f": {
+   "en": "The team can walk through the reports, the contracts and how execution is constrained for your setup.",
+   "ko": "보고서와 컨트랙트, 그리고 귀사 환경에서 실행이 어떻게 제한되는지 팀이 직접 안내해 드립니다.",
+   "ja": "レポートやコントラクト、そしてお客様の構成で執行がどのように制約されるかを、チームがご説明します。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  },
+  "d4a74b503a": {
+   "en": "Read the docs",
+   "ko": "개발 문서 읽기",
+   "ja": "ドキュメントを読む",
+   "where": "a"
+  }
+ }
+}

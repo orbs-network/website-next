@@ -1,0 +1,604 @@
+{
+ "segments": {
+  "e8fb485d75": {
+   "en": "Proof of Stake and staking | Orbs",
+   "ko": "지분증명과 스테이킹 | Orbs",
+   "ja": "Proof of Stakeとステーキング | Orbs",
+   "where": "title"
+  },
+  "2ed3955e5e": {
+   "en": "How the Orbs network is secured: Guardians run validator nodes, ORBS holders delegate stake to them, and staking runs on Ethereum and Polygon. Roles, rewards, committees and how to stake.",
+   "ko": "Orbs 네트워크의 보안 구조: 가디언이 검증자 노드를 운영하고, ORBS 보유자가 지분을 위임하며, 스테이킹은 Ethereum과 Polygon에서 이루어집니다. 역할, 보상, 위원회, 스테이킹 방법을 안내합니다.",
+   "ja": "Orbsネットワークを守る仕組み：ガーディアンがバリデーターノードを運用し、ORBS保有者がガーディアンにステークを委任します。ステーキングはEthereumとPolygonで稼働。役割、報酬、委員会、ステーキング方法を解説します。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "98f530eb70": {
+   "en": "[ Network &middot; Staking ]",
+   "ko": "[ 네트워크 &middot; 스테이킹 ]",
+   "ja": "[ ネットワーク &middot; ステーキング ]",
+   "where": "span"
+  },
+  "e725b422e3": {
+   "en": "Orbs is secured by Proof of Stake. Guardians run the validator nodes, ORBS holders delegate stake to the Guardians they trust, and both earn staking rewards. Staking runs on Ethereum and Polygon.",
+   "ko": "Orbs는 지분증명(PoS)으로 보안을 유지합니다. 가디언이 검증자 노드를 운영하고, ORBS 보유자는 신뢰하는 가디언에게 지분을 위임하며, 양쪽 모두 스테이킹 보상을 받습니다. 스테이킹은 Ethereum과 Polygon에서 이루어집니다.",
+   "ja": "OrbsはProof of Stakeによって保護されています。ガーディアンがバリデーターノードを運用し、ORBS保有者は信頼するガーディアンにステークを委任し、双方がステーキング報酬を得ます。ステーキングはEthereumとPolygonで稼働しています。",
+   "where": "p"
+  },
+  "78f79d0abd": {
+   "en": "Stake your ORBS",
+   "ko": "ORBS 스테이킹하기",
+   "ja": "ORBSをステーキング",
+   "where": "a"
+  },
+  "d5ffaa47b2": {
+   "en": "Become a Guardian",
+   "ko": "가디언 되기",
+   "ja": "ガーディアンになる",
+   "where": "a"
+  },
+  "fe7d61f9f6": {
+   "en": "Elected committee",
+   "ko": "선출 위원회",
+   "ja": "選出委員会",
+   "where": "span"
+  },
+  "65c821a596": {
+   "en": "Live",
+   "ko": "운영 중",
+   "ja": "稼働中",
+   "where": "span"
+  },
+  "b694d3d562": {
+   "en": "22 elected Guardians around the Orbs L3 network, each backed by Delegators",
+   "ko": "Orbs L3 네트워크를 둘러싼 선출된 가디언 22명과 각 가디언을 뒷받침하는 델리게이터",
+   "ja": "Orbs L3ネットワークを取り囲む22の選出ガーディアン。それぞれをデリゲーターが支えています",
+   "where": "attr:aria-label"
+  },
+  "f72c15594f": {
+   "en": "ORBS staked",
+   "ko": "스테이킹된 ORBS",
+   "ja": "ステーク済みORBS",
+   "where": "div"
+  },
+  "54c2236f64": {
+   "en": "Elected Guardians on Ethereum",
+   "ko": "Ethereum의 선출된 가디언",
+   "ja": "Ethereum上の選出ガーディアン",
+   "where": "div"
+  },
+  "3e1ecfafd0": {
+   "en": "2 chains",
+   "ko": "2개 체인",
+   "ja": "2チェーン",
+   "where": "span"
+  },
+  "0553c9c05d": {
+   "en": "Stake on Ethereum or Polygon",
+   "ko": "Ethereum 또는 Polygon에서 스테이킹",
+   "ja": "EthereumまたはPolygonでステーク",
+   "where": "div"
+  },
+  "176e595a08": {
+   "en": "14 days",
+   "ko": "14일",
+   "ja": "14日間",
+   "where": "span"
+  },
+  "903160e5bb": {
+   "en": "Unstaking cooldown",
+   "ko": "언스테이킹 대기 기간",
+   "ja": "アンステーキングのクールダウン",
+   "where": "div"
+  },
+  "7ee7583954": {
+   "en": "Max annual reward for Delegators",
+   "ko": "델리게이터 연간 최대 보상",
+   "ja": "デリゲーターの年間最大報酬",
+   "where": "div"
+  },
+  "1eea4b4b5e": {
+   "en": "Mainnet since",
+   "ko": "메인넷 운영 시작",
+   "ja": "メインネット稼働開始",
+   "where": "div"
+  },
+  "c9c034a228": {
+   "en": "[ Roles ]",
+   "ko": "[ 역할 ]",
+   "ja": "[ 役割 ]",
+   "where": "span"
+  },
+  "92be01a70a": {
+   "en": "Two ways to take part",
+   "ko": "두 가지 참여 방법",
+   "ja": "2つの参加方法",
+   "where": "h2"
+  },
+  "462dce0f3e": {
+   "en": "Guardians operate the network. Delegators back them with stake. Rewards flow to both.",
+   "ko": "가디언은 네트워크를 운영합니다. 델리게이터는 지분으로 가디언을 뒷받침합니다. 보상은 양쪽 모두에게 돌아갑니다.",
+   "ja": "ガーディアンはネットワークを運用し、デリゲーターはステークでガーディアンを支えます。報酬は双方に分配されます。",
+   "where": "p"
+  },
+  "7010cf41c5": {
+   "en": "[ Guardians ]",
+   "ko": "[ 가디언 ]",
+   "ja": "[ ガーディアン ]",
+   "where": "span"
+  },
+  "4a00341056": {
+   "en": "Run the network",
+   "ko": "네트워크 운영",
+   "ja": "ネットワークを運用する",
+   "where": "h3"
+  },
+  "4c847e89d7": {
+   "en": "Guardians represent the Orbs community. They run validator nodes, keep the network secure and invest time in its long term success.",
+   "ko": "가디언은 Orbs 커뮤니티를 대표합니다. 검증자 노드를 운영해 네트워크 보안을 유지하고, 네트워크의 장기적인 성공에 시간을 투자합니다.",
+   "ja": "ガーディアンはOrbsコミュニティの代表です。バリデーターノードを運用し、ネットワークの安全を守り、その長期的な成功のために時間を投じています。",
+   "where": "p"
+  },
+  "b5c713504b": {
+   "en": "Requirements and rewards",
+   "ko": "요건과 보상",
+   "ja": "要件と報酬",
+   "where": "summary"
+  },
+  "631a4c02b8": {
+   "en": "What Guardians do",
+   "ko": "가디언의 역할",
+   "ja": "ガーディアンの役割",
+   "where": "h5"
+  },
+  "c2e20c8ac1": {
+   "en": "Operate validator nodes and run the applications subscribed to the network.",
+   "ko": "검증자 노드를 운영하고 네트워크를 구독한 애플리케이션을 실행합니다.",
+   "ja": "バリデーターノードを運用し、ネットワークに登録されたアプリケーションを実行します。",
+   "where": "li"
+  },
+  "5e3e252837": {
+   "en": "Set how staking rewards are split with their Delegators.",
+   "ko": "델리게이터와의 스테이킹 보상 배분 비율을 정합니다.",
+   "ja": "ステーキング報酬をデリゲーターとどう分配するかを設定します。",
+   "where": "li"
+  },
+  "ec2bc3cc5c": {
+   "en": "Optionally join the Certified Committee and run virtual chains that need certified Guardians.",
+   "ko": "선택적으로 인증 위원회에 참여해 인증된 가디언이 필요한 가상 체인을 운영합니다.",
+   "ja": "任意で認定委員会（Certified Committee）に参加し、認定ガーディアンを必要とする仮想チェーンを運用します。",
+   "where": "li"
+  },
+  "14109c7c65": {
+   "en": "Hold a self stake of at least 3% of their total delegated stake.",
+   "ko": "총 위임 지분의 최소 3%를 직접 스테이킹합니다.",
+   "ja": "委任されたステーク総額の3%以上のセルフステークを保有します。",
+   "where": "li"
+  },
+  "b59772432e": {
+   "en": "What Guardians earn",
+   "ko": "가디언의 보상",
+   "ja": "ガーディアンが得るもの",
+   "where": "h5"
+  },
+  "8df08cbf8b": {
+   "en": "Staking rewards of at least 3.33% a year on their delegated stake.",
+   "ko": "위임 지분에 대해 연 최소 3.33%의 스테이킹 보상.",
+   "ja": "委任されたステークに対し、年3.33%以上のステーキング報酬。",
+   "where": "li"
+  },
+  "5f3196aac3": {
+   "en": "Fees paid directly by applications running virtual chains.",
+   "ko": "가상 체인을 운영하는 애플리케이션이 직접 지급하는 수수료.",
+   "ja": "仮想チェーンを運用するアプリケーションから直接支払われる手数料。",
+   "where": "li"
+  },
+  "e9f0ec6e44": {
+   "en": "A bootstrap fund in DAI for Certified Committee members.",
+   "ko": "인증 위원회 구성원에게 DAI로 지급되는 부트스트랩 지원금.",
+   "ja": "認定委員会メンバー向けのDAI建てブートストラップ基金。",
+   "where": "li"
+  },
+  "8eb1b17a36": {
+   "en": "[ Delegators ]",
+   "ko": "[ 델리게이터 ]",
+   "ja": "[ デリゲーター ]",
+   "where": "span"
+  },
+  "a16b8de6b0": {
+   "en": "Back a Guardian",
+   "ko": "가디언 지원",
+   "ja": "ガーディアンを支える",
+   "where": "h3"
+  },
+  "c0c754d1c7": {
+   "en": "Delegators are ORBS holders who assign their stake, and the voting weight that comes with it, to a Guardian.",
+   "ko": "델리게이터는 자신의 지분과 그에 따른 의결권 가중치를 가디언에게 위임하는 ORBS 보유자입니다.",
+   "ja": "デリゲーターとは、自らのステークと、それに伴う投票の重みをガーディアンに委ねるORBS保有者です。",
+   "where": "p"
+  },
+  "6ab78784ac": {
+   "en": "How delegating works",
+   "ko": "위임 방법",
+   "ja": "委任の仕組み",
+   "where": "h5"
+  },
+  "a1731a1181": {
+   "en": "Stake ORBS with the <a class=\"link-arrow\" href=\"https://www.orbs.com/tetra-orbs-staking-wallet-tutorial/\">Tetra staking wallet</a>.",
+   "ko": "<a class=\"link-arrow\" href=\"https://www.orbs.com/tetra-orbs-staking-wallet-tutorial/\">Tetra 스테이킹 지갑</a>으로 ORBS를 스테이킹합니다.",
+   "ja": "<a class=\"link-arrow\" href=\"https://www.orbs.com/tetra-orbs-staking-wallet-tutorial/\">Tetraステーキングウォレット</a>でORBSをステークします。",
+   "where": "li"
+  },
+  "7f51ee396b": {
+   "en": "Choose a <a class=\"link-arrow\" href=\"https://staking.orbs.network/?p=/guardians\">Guardian</a> to delegate to, and switch later without unstaking.",
+   "ko": "위임할 <a class=\"link-arrow\" href=\"https://staking.orbs.network/?p=/guardians\">가디언</a>을 선택하고, 이후 언스테이킹 없이 위임 대상을 바꿀 수 있습니다.",
+   "ja": "委任先の<a class=\"link-arrow\" href=\"https://staking.orbs.network/?p=/guardians\">ガーディアン</a>を選びます。後からアンステーキングせずに変更できます。",
+   "where": "li"
+  },
+  "1a627b8407": {
+   "en": "Stake on Ethereum or Polygon, or both. Rewards and cooldown are the same on each.",
+   "ko": "Ethereum, Polygon 또는 양쪽 모두에서 스테이킹할 수 있습니다. 보상과 대기 기간은 두 체인에서 동일합니다.",
+   "ja": "Ethereum、Polygon、またはその両方でステークできます。報酬とクールダウンはどちらも同じです。",
+   "where": "li"
+  },
+  "b44cc1a985": {
+   "en": "Unstaked tokens stay locked for 14 days.",
+   "ko": "언스테이킹한 토큰은 14일간 잠금 상태로 유지됩니다.",
+   "ja": "アンステーキングしたトークンは14日間ロックされます。",
+   "where": "li"
+  },
+  "489d6667c1": {
+   "en": "What Delegators earn",
+   "ko": "델리게이터의 보상",
+   "ja": "デリゲーターが得るもの",
+   "where": "h5"
+  },
+  "7a6248b0ee": {
+   "en": "Up to 6.66% a year on staked ORBS, depending on the split their Guardian sets.",
+   "ko": "가디언이 정한 배분 비율에 따라 스테이킹한 ORBS의 연 최대 6.66%.",
+   "ja": "ステークしたORBSに対し年最大6.66%。委任先のガーディアンが設定する分配比率によって異なります。",
+   "where": "li"
+  },
+  "784158a2c1": {
+   "en": "Rewards only accrue when delegating to an active Guardian in the elected committee, so choose carefully.",
+   "ko": "선출 위원회에 속한 활성 가디언에게 위임한 경우에만 보상이 쌓이므로 신중히 선택하세요.",
+   "ja": "報酬は、選出委員会に属するアクティブなガーディアンに委任している場合にのみ発生します。委任先は慎重に選んでください。",
+   "where": "li"
+  },
+  "341ffaf00f": {
+   "en": "[ Rewards ]",
+   "ko": "[ 보상 ]",
+   "ja": "[ 報酬 ]",
+   "where": "span"
+  },
+  "0f3bad77d1": {
+   "en": "How staking rewards are split",
+   "ko": "스테이킹 보상 배분 방식",
+   "ja": "ステーキング報酬の分配方法",
+   "where": "h2"
+  },
+  "e5280adfce": {
+   "en": "Each year, rewards equal to 10% of total delegated stake go to the elected Guardians and their Delegators. The protocol guarantees Guardians a third. By default the other two thirds go to Delegators, and each Guardian can change that split.",
+   "ko": "매년 총 위임 지분의 10%에 해당하는 보상이 선출된 가디언과 그 델리게이터에게 돌아갑니다. 프로토콜은 가디언에게 3분의 1을 보장합니다. 기본 설정에서는 나머지 3분의 2가 델리게이터에게 배분되며, 각 가디언은 이 비율을 변경할 수 있습니다.",
+   "ja": "毎年、委任されたステーク総額の10%に相当する報酬が、選出されたガーディアンとそのデリゲーターに分配されます。プロトコルはガーディアンに3分の1を保証します。残りの3分の2はデフォルトでデリゲーターに分配され、各ガーディアンはこの比率を変更できます。",
+   "where": "p"
+  },
+  "3434c6c7ed": {
+   "en": "Annual staking rewards equal 10% of total delegated stake. One third, 3.33% a year, is guaranteed to Guardians. By default two thirds, up to 6.66% a year, go to Delegators. Each Guardian can change the split.",
+   "ko": "연간 스테이킹 보상은 총 위임 지분의 10%입니다. 3분의 1인 연 3.33%는 가디언에게 보장됩니다. 기본 설정에서는 3분의 2인 연 최대 6.66%가 델리게이터에게 배분됩니다. 각 가디언은 배분 비율을 변경할 수 있습니다.",
+   "ja": "年間のステーキング報酬は委任されたステーク総額の10%です。3分の1（年3.33%）はガーディアンに保証されています。デフォルトでは3分の2（年最大6.66%）がデリゲーターに分配されます。各ガーディアンは分配比率を変更できます。",
+   "where": "attr:aria-label"
+  },
+  "2f09ab0079": {
+   "en": "of total delegated stake,<br>paid out each year",
+   "ko": "총 위임 지분 대비,<br>매년 지급",
+   "ja": "委任ステーク総額に対し、<br>毎年支払い",
+   "where": "span"
+  },
+  "cd48285ee5": {
+   "en": "Guardians",
+   "ko": "가디언",
+   "ja": "ガーディアン",
+   "where": "b"
+  },
+  "b16d58a8fa": {
+   "en": "3.33% a year, guaranteed by the protocol",
+   "ko": "연 3.33%, 프로토콜이 보장",
+   "ja": "年3.33%、プロトコルが保証",
+   "where": "span"
+  },
+  "117bd9722d": {
+   "en": "Delegators",
+   "ko": "델리게이터",
+   "ja": "デリゲーター",
+   "where": "b"
+  },
+  "71012d7cea": {
+   "en": "Up to 6.66% a year, the default split",
+   "ko": "연 최대 6.66%, 기본 배분 비율",
+   "ja": "年最大6.66%、デフォルトの分配比率",
+   "where": "span"
+  },
+  "b7404a7b3a": {
+   "en": "Each Guardian sets its own split with its Delegators.",
+   "ko": "각 가디언은 델리게이터와의 배분 비율을 직접 정합니다.",
+   "ja": "各ガーディアンが、デリゲーターとの分配比率を独自に設定します。",
+   "where": "p"
+  },
+  "5d79cefef1": {
+   "en": "Rewards are distributed by the protocol continuously, to Guardians and Delegators directly.",
+   "ko": "보상은 프로토콜이 가디언과 델리게이터에게 지속적으로 직접 배분합니다.",
+   "ja": "報酬はプロトコルによって、ガーディアンとデリゲーターに直接、継続的に分配されます。",
+   "where": "li"
+  },
+  "c1feead59a": {
+   "en": "Claim any time from the staking interface. A claim is an onchain transaction, so time it with gas prices.",
+   "ko": "스테이킹 인터페이스에서 언제든 청구할 수 있습니다. 청구는 온체인 트랜잭션이므로 가스 가격을 고려해 시점을 정하세요.",
+   "ja": "ステーキング画面からいつでも請求できます。請求はオンチェーントランザクションなので、ガス代を見てタイミングを選びましょう。",
+   "where": "li"
+  },
+  "6f66cbae6f": {
+   "en": "Only the top 22 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
+   "ko": "선출된 상위 22개 가디언과 그 델리게이터만 보상, 수수료, 부트스트랩 지원금을 받을 수 있습니다.",
+   "ja": "報酬、手数料、ブートストラップ基金の対象となるのは、上位22の選出ガーディアンとそのデリゲーターのみです。",
+   "where": "li"
+  },
+  "f11ecccfe2": {
+   "en": "[ How it works ]",
+   "ko": "[ 작동 방식 ]",
+   "ja": "[ 仕組み ]",
+   "where": "span"
+  },
+  "d8d7aa0d6d": {
+   "en": "How Orbs Proof of Stake works",
+   "ko": "Orbs 지분증명의 작동 방식",
+   "ja": "Orbs Proof of Stakeの仕組み",
+   "where": "h2"
+  },
+  "655a6de34a": {
+   "en": "Guardians run the validator nodes",
+   "ko": "가디언이 검증자 노드를 운영",
+   "ja": "ガーディアンがバリデーターノードを運用",
+   "where": "h3"
+  },
+  "b20715ef31": {
+   "en": "Since Orbs V2, Guardians and validators are one role. The people with the most at stake operate the nodes that apps rely on.",
+   "ko": "Orbs V2부터 가디언과 검증자는 하나의 역할로 통합되었습니다. 가장 많은 지분을 건 참여자가 애플리케이션이 의존하는 노드를 운영합니다.",
+   "ja": "Orbs V2以降、ガーディアンとバリデーターは1つの役割に統合されています。最も多くをステークしている参加者が、アプリが依存するノードを運用します。",
+   "where": "p"
+  },
+  "649cbaf700": {
+   "en": "Delegated stake adds security",
+   "ko": "위임 지분으로 보안 강화",
+   "ja": "委任されたステークがセキュリティを強化",
+   "where": "h3"
+  },
+  "8f6f52d1fc": {
+   "en": "Every block a Guardian signs is backed by its own stake plus its Delegators' stake. Attacking the network would take more stake than the Guardians and their Delegators hold together.",
+   "ko": "가디언이 서명하는 모든 블록은 자체 지분과 델리게이터의 지분이 함께 뒷받침합니다. 네트워크를 공격하려면 가디언과 델리게이터가 보유한 지분을 합친 것보다 많은 지분이 필요합니다.",
+   "ja": "ガーディアンが署名するすべてのブロックは、自身のステークとデリゲーターのステークによって裏付けられています。ネットワークを攻撃するには、ガーディアンとそのデリゲーターが保有するステークの合計を上回るステークが必要になります。",
+   "where": "p"
+  },
+  "87fc677b12": {
+   "en": "Guardians set the reward split",
+   "ko": "가디언이 보상 배분 비율을 결정",
+   "ja": "ガーディアンが報酬の分配比率を設定",
+   "where": "h3"
+  },
+  "c96934b49c": {
+   "en": "Each Guardian decides how rewards are shared with its Delegators, above a minimum the protocol keeps for Guardians. The protocol then pays both directly.",
+   "ko": "각 가디언은 프로토콜이 가디언에게 보장하는 최소 비율 이상에서 델리게이터와의 보상 배분 방식을 정합니다. 이후 프로토콜이 양쪽에 직접 지급합니다.",
+   "ja": "各ガーディアンは、プロトコルがガーディアンのために確保する最低ラインを上回る範囲で、デリゲーターとの報酬の分け方を決めます。その後、プロトコルが双方に直接支払います。",
+   "where": "p"
+  },
+  "5c75e7578b": {
+   "en": "Staking on Ethereum and Polygon",
+   "ko": "Ethereum과 Polygon에서 스테이킹",
+   "ja": "EthereumとPolygonでのステーキング",
+   "where": "h3"
+  },
+  "4b4f3370be": {
+   "en": "The staking, election and reward contracts run on Ethereum and, since V3, on Polygon, outside the Orbs network, so Guardians never process their own election.",
+   "ko": "스테이킹, 선출, 보상 컨트랙트는 Orbs 네트워크 외부인 Ethereum과, V3부터는 Polygon에서 실행됩니다. 따라서 가디언이 자신의 선출 과정을 직접 처리하지 않습니다.",
+   "ja": "ステーキング、選挙、報酬のコントラクトは、Orbsネットワークの外にあるEthereum上（V3以降はPolygon上でも）で稼働します。そのため、ガーディアンが自らの選挙を処理することはありません。",
+   "where": "p"
+  },
+  "f41a8883d0": {
+   "en": "Two election committees",
+   "ko": "두 개의 선출 위원회",
+   "ja": "2つの選挙委員会",
+   "where": "h3"
+  },
+  "aa440dba26": {
+   "en": "The General committee is the top 22 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
+   "ko": "일반 위원회는 위임 지분 기준 상위 22개 가디언으로 구성됩니다. 인증 위원회는 규제 요건이 있는 애플리케이션을 위해 신원 확인 절차를 추가합니다.",
+   "ja": "一般委員会（General committee）は、委任ステーク量の上位22のガーディアンで構成されます。認定委員会（Certified committee）は本人確認を加えたもので、規制要件のあるアプリ向けです。",
+   "where": "p"
+  },
+  "78216d2387": {
+   "en": "Lighter validator nodes",
+   "ko": "더 가벼워진 검증자 노드",
+   "ja": "より軽量なバリデーターノード",
+   "where": "h3"
+  },
+  "570751187c": {
+   "en": "V2.5 cut the cost of running a node with elastic cloud resources, shared block storage, a light Ethereum client and automated setup.",
+   "ko": "V2.5는 탄력적 클라우드 자원, 공유 블록 스토리지, 경량 Ethereum 클라이언트, 자동화된 설치로 노드 운영 비용을 낮췄습니다.",
+   "ja": "V2.5では、弾力的なクラウドリソース、共有ブロックストレージ、軽量Ethereumクライアント、自動セットアップにより、ノード運用コストを削減しました。",
+   "where": "p"
+  },
+  "dc7147b74d": {
+   "en": "[ History ]",
+   "ko": "[ 연혁 ]",
+   "ja": "[ 歴史 ]",
+   "where": "span"
+  },
+  "2633a05e8f": {
+   "en": "From mainnet to multi-chain staking",
+   "ko": "메인넷부터 멀티체인 스테이킹까지",
+   "ja": "メインネットからマルチチェーン・ステーキングへ",
+   "where": "h2"
+  },
+  "b6ef136b4b": {
+   "en": "Orbs V3: Multi-chain Staking",
+   "ko": "Orbs V3: 멀티체인 스테이킹",
+   "ja": "Orbs V3：マルチチェーン・ステーキング",
+   "where": "a"
+  },
+  "3615704163": {
+   "en": "V2.5 documentation",
+   "ko": "V2.5 문서",
+   "ja": "V2.5ドキュメント",
+   "where": "a"
+  },
+  "bc9c83c150": {
+   "en": "Staking docs",
+   "ko": "스테이킹 문서",
+   "ja": "ステーキングのドキュメント",
+   "where": "a"
+  },
+  "e70d9a4186": {
+   "en": "Mainnet launch",
+   "ko": "메인넷 출시",
+   "ja": "メインネットのローンチ",
+   "where": "h4"
+  },
+  "1043bbf6f6": {
+   "en": "Mainnet went live in March 2019. Year 0 focused on a secure, stable network. ORBS staking, delegation and voting already ran on Ethereum contracts.",
+   "ko": "메인넷은 2019년 3월에 출시되었습니다. Year 0에는 안전하고 안정적인 네트워크에 집중했습니다. ORBS 스테이킹, 위임, 투표는 이미 Ethereum 컨트랙트에서 작동했습니다.",
+   "ja": "2019年3月にメインネットが稼働しました。初年度（Year 0）は安全で安定したネットワークの構築に注力。ORBSのステーキング、委任、投票はすでにEthereumのコントラクト上で稼働していました。",
+   "where": "p"
+  },
+  "f1e88b7e25": {
+   "en": "The Age of Guardians",
+   "ko": "가디언의 시대",
+   "ja": "ガーディアンの時代（The Age of ガーディアン）",
+   "where": "h4"
+  },
+  "23710a30cf": {
+   "en": "Validators and Guardians became one role, and the election logic moved fully onto Ethereum.",
+   "ko": "검증자와 가디언이 하나의 역할로 통합되었고, 선출 로직이 완전히 Ethereum으로 이전되었습니다.",
+   "ja": "バリデーターとガーディアンが1つの役割になり、選挙ロジックは完全にEthereum上へ移行しました。",
+   "where": "p"
+  },
+  "34a7c8d680": {
+   "en": "Rewards and node costs",
+   "ko": "보상과 노드 비용",
+   "ja": "報酬とノードコスト",
+   "where": "h4"
+  },
+  "c84257e562": {
+   "en": "Automated reward splits set by Guardians, continuous distribution, and much cheaper validator nodes.",
+   "ko": "가디언이 설정하는 자동화된 보상 배분, 지속적인 배분, 훨씬 저렴해진 검증자 노드.",
+   "ja": "ガーディアンが設定する報酬分配の自動化、継続的な分配、そして大幅に低コスト化したバリデーターノード。",
+   "where": "p"
+  },
+  "285236971b": {
+   "en": "Multi-chain Staking",
+   "ko": "멀티체인 스테이킹",
+   "ja": "マルチチェーン・ステーキング",
+   "where": "h4"
+  },
+  "a6ecdeb84f": {
+   "en": "The PoS contracts were deployed to Polygon. Stake on Ethereum, Polygon or both.",
+   "ko": "PoS 컨트랙트가 Polygon에 배포되었습니다. Ethereum, Polygon 또는 양쪽 모두에서 스테이킹할 수 있습니다.",
+   "ja": "PoSコントラクトがPolygonにデプロイされました。Ethereum、Polygon、またはその両方でステークできます。",
+   "where": "p"
+  },
+  "33ba5412e8": {
+   "en": "DAO",
+   "ko": "DAO",
+   "ja": "DAO",
+   "where": "span"
+  },
+  "bf1565f873": {
+   "en": "The Orbs DAO",
+   "ko": "Orbs DAO",
+   "ja": "Orbs DAO",
+   "where": "h4"
+  },
+  "017c9a5fe0": {
+   "en": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <a href=\"https://www.orbs.com/governance-blog/\">Governance</a>",
+   "ko": "2026년 OIP-9로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <a href=\"https://www.orbs.com/governance-blog/\">거버넌스</a>",
+   "ja": "2026年、OIP-9によりOrbs DAOが設立されました。現在はステークされたORBSが提案に投票します。<a href=\"https://www.orbs.com/governance-blog/\">ガバナンス</a>",
+   "where": "p"
+  },
+  "8dfd273794": {
+   "en": "[ Staking tools ]",
+   "ko": "[ 스테이킹 도구 ]",
+   "ja": "[ ステーキングツール ]",
+   "where": "span"
+  },
+  "b0055a6590": {
+   "en": "Everything you need to stake",
+   "ko": "스테이킹에 필요한 모든 것",
+   "ja": "ステーキングに必要なものすべて",
+   "where": "h2"
+  },
+  "50fda86937": {
+   "en": "Staking app",
+   "ko": "스테이킹 앱",
+   "ja": "ステーキングアプリ",
+   "where": "h3"
+  },
+  "94b8c215a5": {
+   "en": "Stake, delegate, switch Guardians and claim rewards.",
+   "ko": "스테이킹, 위임, 가디언 변경, 보상 청구.",
+   "ja": "ステーク、委任、ガーディアンの変更、報酬の請求。",
+   "where": "p"
+  },
+  "5b27cf76df": {
+   "en": "Guardian portal",
+   "ko": "가디언 포털",
+   "ja": "ガーディアンポータル",
+   "where": "h3"
+  },
+  "347461240b": {
+   "en": "Register a Guardian and manage your validator node and reward split.",
+   "ko": "가디언을 등록하고 검증자 노드와 보상 배분 비율을 관리합니다.",
+   "ja": "ガーディアンを登録し、バリデーターノードと報酬の分配比率を管理します。",
+   "where": "p"
+  },
+  "32767bc87c": {
+   "en": "Contracts",
+   "ko": "컨트랙트",
+   "ja": "コントラクト",
+   "where": "span"
+  },
+  "26ed96a08c": {
+   "en": "PoS contracts",
+   "ko": "PoS 컨트랙트",
+   "ja": "PoSコントラクト",
+   "where": "h3"
+  },
+  "23999fcb7e": {
+   "en": "Staking, delegation, committee and rewards contracts on Ethereum and Polygon.",
+   "ko": "Ethereum과 Polygon의 스테이킹, 위임, 위원회, 보상 컨트랙트.",
+   "ja": "EthereumとPolygon上のステーキング、委任、委員会、報酬のコントラクト。",
+   "where": "p"
+  },
+  "eba367b8cf": {
+   "en": "Put your ORBS to work",
+   "ko": "ORBS를 활용하세요",
+   "ja": "ORBSを活用しよう",
+   "where": "h2"
+  },
+  "a8a3ca50bf": {
+   "en": "Stake with a Guardian on Ethereum or Polygon, or run a node yourself.",
+   "ko": "Ethereum 또는 Polygon에서 가디언과 함께 스테이킹하거나, 직접 노드를 운영하세요.",
+   "ja": "EthereumまたはPolygonでガーディアンにステークするか、自らノードを運用しましょう。",
+   "where": "p"
+  }
+ }
+}

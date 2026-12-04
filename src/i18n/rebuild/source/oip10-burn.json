@@ -1,0 +1,16 @@
+{
+ "segments": {
+  "2c4a60b12d": {
+   "en": "ORBS burn tracker | Orbs",
+   "ko": "ORBS 소각 트래커 | Orbs",
+   "ja": "ORBSバーントラッカー | Orbs",
+   "where": "title"
+  },
+  "518a5d2dfd": {
+   "en": "A public record of the OIP-10 weekly ORBS burn, read live from Ethereum.",
+   "ko": "OIP-10에 따른 주간 ORBS 소각 내역을 Ethereum에서 실시간으로 읽어 공개하는 기록입니다.",
+   "ja": "OIP-10に基づく毎週のORBSバーンの公開記録です。Ethereumからリアルタイムで読み取っています。",
+   "where": "desc"
+  }
+ }
+}

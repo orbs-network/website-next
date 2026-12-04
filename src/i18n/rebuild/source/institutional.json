@@ -1,0 +1,682 @@
+{
+ "segments": {
+  "85aed3755d": {
+   "en": "Orbs Institutional: onchain execution for trading desks and platforms | Orbs",
+   "ko": "Orbs Institutional: 트레이딩 데스크와 플랫폼을 위한 온체인 실행 | Orbs",
+   "ja": "Orbs Institutional：トレーディングデスクとプラットフォームのためのオンチェーン執行 | Orbs",
+   "where": "title"
+  },
+  "fddc65cfdf": {
+   "en": "Institutional grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop loss and take profit, signed from your own custody stack. API access or white label.",
+   "ko": "온체인 실행을 위한 기관급 스왑 인프라: 통합 유동성, 지정가, TWAP, 손절·익절 주문을 기존 수탁 체계에서 직접 서명합니다. API 접근 또는 화이트라벨 방식으로 제공합니다.",
+   "ja": "オンチェーン執行のための機関投資家グレードのスワップインフラ。集約された流動性、指値、TWAP、損切り・利確注文を、自社のカストディ環境から署名。API連携またはホワイトラベルで提供します。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "현재 위치",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "6e5a2a5522": {
+   "en": "[ Orbs Institutional ]",
+   "ko": "[ Orbs Institutional ]",
+   "ja": "[ Orbs Institutional ]",
+   "where": "span"
+  },
+  "08b4abfcb8": {
+   "en": "<span class=\"r16b-nw\">Institutional-grade</span> swap infrastructure for onchain execution",
+   "ko": "온체인 실행을 위한 <span class=\"r16b-nw\">기관급</span> 스왑 인프라",
+   "ja": "オンチェーン執行のための<span class=\"r16b-nw\">機関投資家グレード</span>のスワップインフラ",
+   "where": "h1"
+  },
+  "e8cf25d67d": {
+   "en": "The execution layer behind leading decentralized trading venues, now available to trading desks, wallets, custodians and institutional platforms.",
+   "ko": "주요 탈중앙화 거래 플랫폼을 뒷받침하는 실행 레이어를 이제 트레이딩 데스크, 지갑, 수탁사, 기관용 플랫폼에서도 활용할 수 있습니다.",
+   "ja": "主要な分散型取引所を支える執行レイヤーを、トレーディングデスク、ウォレット、カストディアン、機関投資家向けプラットフォームにも提供します。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  },
+  "0c77991f08": {
+   "en": "View on GitHub",
+   "ko": "GitHub에서 보기",
+   "ja": "GitHubで見る",
+   "where": "a"
+  },
+  "a2b4c578bd": {
+   "en": "Example execution flow for an institutional TWAP order. Step 1, your stack: the order is placed and checked against your policy. Step 2, your custody: your custody provider signs it. Step 3, Orbs L3: each slice executes onchain at or above the signed minimum, and funds stay in your wallet until each fill. Example values",
+   "ko": "기관용 TWAP 주문의 실행 흐름 예시입니다. 1단계, 고객사 시스템: 주문이 생성되고 내부 정책에 따라 검증됩니다. 2단계, 고객사 수탁: 수탁 서비스 제공업체가 주문에 서명합니다. 3단계, Orbs L3: 각 분할 주문이 서명된 최소 금액 이상으로 온체인에서 실행되며, 자금은 각 체결 시점까지 지갑에 남아 있습니다. 예시 값",
+   "ja": "機関投資家によるTWAP注文の執行フロー例。ステップ1、自社システム：注文が作成され、自社ポリシーに照らしてチェックされます。ステップ2、自社カストディ：カストディプロバイダーが署名します。ステップ3、Orbs L3：各スライスが署名済み最低額以上でオンチェーン執行され、資金は各約定まで自社ウォレットに残ります。表示値は例です",
+   "where": "attr:aria-label"
+  },
+  "08886b9c9d": {
+   "en": "Execution flow",
+   "ko": "실행 흐름",
+   "ja": "執行フロー",
+   "where": "span"
+  },
+  "6f0d65a7ac": {
+   "en": "Example TWAP order, example values",
+   "ko": "TWAP 주문 예시, 예시 값",
+   "ja": "TWAP注文の例（表示値は例です）",
+   "where": "span"
+  },
+  "1d75774c0f": {
+   "en": "Order",
+   "ko": "주문",
+   "ja": "注文",
+   "where": "span"
+  },
+  "bcb2a0c9f2": {
+   "en": "Sell 250 ETH for USDC",
+   "ko": "250 ETH를 USDC로 매도",
+   "ja": "250 ETHを売却してUSDCに",
+   "where": "b"
+  },
+  "3deb745651": {
+   "en": "Type",
+   "ko": "유형",
+   "ja": "種類",
+   "where": "span"
+  },
+  "385c391e5b": {
+   "en": "TWAP over 6 hours",
+   "ko": "6시간에 걸친 TWAP",
+   "ja": "6時間のTWAP",
+   "where": "b"
+  },
+  "707a85a258": {
+   "en": "Price limit",
+   "ko": "가격 한도",
+   "ja": "価格制限",
+   "where": "span"
+  },
+  "1c350ce7d9": {
+   "en": "Signed minimum per slice",
+   "ko": "서명으로 확정한 분할 주문별 최소 수령액",
+   "ja": "スライスごとの署名済み最低額",
+   "where": "b"
+  },
+  "7b46ef715a": {
+   "en": "Your stack",
+   "ko": "고객사 시스템",
+   "ja": "自社システム",
+   "where": "span"
+  },
+  "bb5d68da36": {
+   "en": "Order placed",
+   "ko": "주문 생성",
+   "ja": "注文作成",
+   "where": "h4"
+  },
+  "6ceef654c1": {
+   "en": "Your trading desk or OMS creates the order and checks it against your own policy.",
+   "ko": "트레이딩 데스크 또는 OMS가 주문을 생성하고 내부 정책에 따라 검증합니다.",
+   "ja": "自社のトレーディングデスクまたはOMSが注文を作成し、自社ポリシーに照らしてチェックします。",
+   "where": "p"
+  },
+  "e9b450d14b": {
+   "en": "Done",
+   "ko": "완료",
+   "ja": "完了",
+   "where": "span"
+  },
+  "4796083312": {
+   "en": "Your custody",
+   "ko": "고객사 수탁",
+   "ja": "自社カストディ",
+   "where": "span"
+  },
+  "f93a418cf9": {
+   "en": "Order signed",
+   "ko": "주문 서명",
+   "ja": "注文署名",
+   "where": "h4"
+  },
+  "ed73d1a1ea": {
+   "en": "Your custody provider signs it as EIP-712 typed data, under your existing approvals.",
+   "ko": "수탁 서비스 제공업체가 기존 승인 절차에 따라 EIP-712 타입 데이터로 서명합니다.",
+   "ja": "既存の承認フローのもとで、カストディプロバイダーがEIP-712型付きデータとして署名します。",
+   "where": "p"
+  },
+  "77ab0dfb3c": {
+   "en": "Orbs L3, onchain",
+   "ko": "Orbs L3, 온체인",
+   "ja": "Orbs L3、オンチェーン",
+   "where": "span"
+  },
+  "67c2697a87": {
+   "en": "Executed onchain",
+   "ko": "온체인 실행",
+   "ja": "オンチェーン執行",
+   "where": "h4"
+  },
+  "97db21917e": {
+   "en": "Each slice fills onchain at or above the signed minimum. Funds stay in your wallet until each fill.",
+   "ko": "각 분할 주문은 서명된 최소 금액 이상으로 온체인에서 체결됩니다. 자금은 각 체결 시점까지 지갑에 남아 있습니다.",
+   "ja": "各スライスは署名済み最低額以上でオンチェーン約定します。資金は各約定まで自社ウォレットに残ります。",
+   "where": "p"
+  },
+  "1d3411a7c6": {
+   "en": "Executing",
+   "ko": "실행 중",
+   "ja": "執行中",
+   "where": "span"
+  },
+  "3533b5abe2": {
+   "en": "Slices filled, 24 in total",
+   "ko": "체결된 분할 주문, 총 24건",
+   "ja": "約定済みスライス（全24件）",
+   "where": "span"
+  },
+  "257ea29fbe": {
+   "en": "5 of 24",
+   "ko": "24건 중 5건",
+   "ja": "5 / 24",
+   "where": "b"
+  },
+  "257b9a942d": {
+   "en": "Settlement onchain. Custody unchanged.",
+   "ko": "정산은 온체인에서. 수탁 구조는 그대로.",
+   "ja": "決済はオンチェーン。カストディは変わりません。",
+   "where": "div"
+  },
+  "09d9a88409": {
+   "en": "$14B+ processed. Spot products live since 2023. 30+ venues across Orbs products.",
+   "ko": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼.",
+   "ja": "累計処理額140億ドル以上。現物プロダクトは2023年から稼働。Orbsの全プロダクトで30以上の取引所に導入。",
+   "where": "p"
+  },
+  "7a4af5f1b5": {
+   "en": "Cumulative volume",
+   "ko": "누적 거래량",
+   "ja": "累計取引量",
+   "where": "div"
+  },
+  "630365b51a": {
+   "en": "Any EVM chain",
+   "ko": "모든 EVM 체인",
+   "ja": "あらゆるEVMチェーンに対応",
+   "where": "span"
+  },
+  "373aaafd68": {
+   "en": "Chains live",
+   "ko": "지원 중인 체인",
+   "ja": "稼働チェーン数",
+   "where": "div"
+  },
+  "2cf9f036e3": {
+   "en": "Venue integrations across Orbs products",
+   "ko": "Orbs 제품 전반의 거래 플랫폼 연동",
+   "ja": "Orbs全プロダクトでの取引所導入数",
+   "where": "div"
+  },
+  "1956b0ef0c": {
+   "en": "[ Proof of work ]",
+   "ko": "[ 구축 실적 ]",
+   "ja": "[ 実績 ]",
+   "where": "span"
+  },
+  "cd1885bcd7": {
+   "en": "Forged in DeFi. Packaged for institutions",
+   "ko": "DeFi에서 검증하고, 기관에 맞게 설계했습니다",
+   "ja": "DeFiで鍛えられ、機関投資家向けに",
+   "where": "h2"
+  },
+  "f6228ffbf7": {
+   "en": "Since 2017, Orbs has been building onchain infrastructure and has become the standard powering spot swap execution products across decentralized trading venues.",
+   "ko": "Orbs는 2017년부터 온체인 인프라를 구축해 왔으며, 탈중앙화 거래 플랫폼의 현물 스왑 실행 제품을 뒷받침하는 표준으로 자리 잡았습니다.",
+   "ja": "Orbsは2017年からオンチェーンインフラを構築しており、分散型取引所における現物スワップ執行プロダクトを支える標準となっています。",
+   "where": "p"
+  },
+  "11987239f8": {
+   "en": "[ Track record ]",
+   "ko": "[ 운영 실적 ]",
+   "ja": "[ トラックレコード ]",
+   "where": "span"
+  },
+  "370f3aba26": {
+   "en": "Proven onchain",
+   "ko": "온체인에서 검증된 성능",
+   "ja": "オンチェーンで実証済み",
+   "where": "h3"
+  },
+  "e505f105f1": {
+   "en": "Execution infrastructure, packaged for institutional workflows.",
+   "ko": "기관의 업무 흐름에 맞춘 실행 인프라입니다.",
+   "ja": "執行インフラを、機関投資家のワークフローに合わせてパッケージ化。",
+   "where": "p"
+  },
+  "c58a391953": {
+   "en": "Integrated by leading venues, including",
+   "ko": "다음과 같은 주요 거래 플랫폼이 연동하고 있습니다",
+   "ja": "主要な取引所が導入（一部）",
+   "where": "div"
+  },
+  "952bc9ea3e": {
+   "en": "[ Products ]",
+   "ko": "[ 제품 ]",
+   "ja": "[ プロダクト ]",
+   "where": "span"
+  },
+  "40be607282": {
+   "en": "Best price. Better execution. One stack.",
+   "ko": "최적의 가격. 더 나은 체결. 하나의 스택.",
+   "ja": "最良価格。優れた執行。ひとつのスタックで。",
+   "where": "h2"
+  },
+  "d11df51759": {
+   "en": "Aggregated liquidity for the best price, plus the order types trading teams expect, delivered onchain through dSPOT.",
+   "ko": "최적의 가격을 위한 통합 유동성과 트레이딩 팀이 기대하는 주문 유형을 dSPOT을 통해 온체인에서 제공합니다.",
+   "ja": "最良価格を実現する集約された流動性と、トレーディングチームが求める注文タイプを、dSPOTを通じてオンチェーンで提供します。",
+   "where": "p"
+  },
+  "86b48940b8": {
+   "en": "1 of 4",
+   "ko": "4개 중 1",
+   "ja": "1 / 4",
+   "where": "text"
+  },
+  "9b90b5ab1b": {
+   "en": "2 of 4",
+   "ko": "4개 중 2",
+   "ja": "2 / 4",
+   "where": "text"
+  },
+  "9df1f815cc": {
+   "en": "3 of 4",
+   "ko": "4개 중 3",
+   "ja": "3 / 4",
+   "where": "text"
+  },
+  "f757f2dd9b": {
+   "en": "4 of 4",
+   "ko": "4개 중 4",
+   "ja": "4 / 4",
+   "where": "text"
+  },
+  "3a6c687fe9": {
+   "en": "Splits large orders over time to reduce price impact.",
+   "ko": "대규모 주문을 시간에 따라 분할해 가격 영향을 줄입니다.",
+   "ja": "大口注文を時間をかけて分割し、価格インパクトを抑えます。",
+   "where": "p"
+  },
+  "b10fa585d3": {
+   "en": "TARGET 4,000",
+   "ko": "목표가 4,000",
+   "ja": "目標 4,000",
+   "where": "text"
+  },
+  "9ec9d7464a": {
+   "en": "FILLED",
+   "ko": "체결",
+   "ja": "約定",
+   "where": "text"
+  },
+  "f7b37d0289": {
+   "en": "Limit orders",
+   "ko": "지정가 주문",
+   "ja": "指値注文",
+   "where": "span"
+  },
+  "1d7ec3b906": {
+   "en": "Executes only at the target price or better. No manual monitoring.",
+   "ko": "목표 가격 또는 그보다 유리한 가격에서만 실행합니다. 수동 모니터링이 필요 없습니다.",
+   "ja": "目標価格またはそれより有利な価格でのみ執行します。手動での監視は不要です。",
+   "where": "p"
+  },
+  "cb7e8ead66": {
+   "en": "TAKE PROFIT 4,400",
+   "ko": "익절 4,400",
+   "ja": "テイクプロフィット 4,400",
+   "where": "text"
+  },
+  "226ab60725": {
+   "en": "STOP LOSS 2,900",
+   "ko": "손절 2,900",
+   "ja": "ストップロス 2,900",
+   "where": "text"
+  },
+  "4a04f797eb": {
+   "en": "Stop loss and take profit",
+   "ko": "손절·익절",
+   "ja": "損切り・利確注文",
+   "where": "span"
+  },
+  "5b9fcedfdb": {
+   "en": "Automated position protection with onchain triggers.",
+   "ko": "온체인 트리거로 포지션 보호를 자동화합니다.",
+   "ja": "オンチェーンのトリガーによる、ポジションの自動保護。",
+   "where": "p"
+  },
+  "613b61b035": {
+   "en": "SOLVER QUOTE",
+   "ko": "솔버 견적",
+   "ja": "ソルバー見積もり",
+   "where": "text"
+  },
+  "68f9b1830e": {
+   "en": "Best price swaps",
+   "ko": "최적 가격 스왑",
+   "ja": "最良価格スワップ",
+   "where": "span"
+  },
+  "9ae6b4a8be": {
+   "en": "Competing quotes from solvers and market makers for the best onchain price.",
+   "ko": "솔버와 마켓 메이커의 경쟁 견적으로 최적의 온체인 가격을 제공합니다.",
+   "ja": "ソルバーやマーケットメイカーが競って見積もりを提示し、オンチェーンで最良の価格を実現します。",
+   "where": "p"
+  },
+  "1ed77590e0": {
+   "en": "[ Self custody, always ]",
+   "ko": "[ 언제나 직접 관리하는 자산 ]",
+   "ja": "[ 常にセルフカストディ ]",
+   "where": "span"
+  },
+  "d64d903ca1": {
+   "en": "Built for the institutional stack",
+   "ko": "기관용 시스템에 맞춘 설계",
+   "ja": "機関投資家のスタックのために設計",
+   "where": "h2"
+  },
+  "ef8721e90e": {
+   "en": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
+   "ko": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다. dPERPS는 자기수탁형 스마트 컨트랙트 거래 모델을 사용하고 관련 컨트랙트가 담보를 처리합니다. 자금 흐름은 제품마다 다릅니다.",
+   "ja": "dSPOTの注文は自社ウォレットから署名され、資金は執行までウォレットに残ります。dPERPSはセルフカストディ型のスマートコントラクト取引モデルを採用しており、担保は該当するコントラクトで管理されます。資金の流れはプロダクトごとに異なります。",
+   "where": "p"
+  },
+  "191a3cb733": {
+   "en": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
+   "ko": "주요 수탁 서비스, 자체 MPC, EIP-712 호환 서명 도구를 활용할 수 있습니다.",
+   "ja": "主要なカストディプロバイダー、自社運用のMPC、またはEIP-712対応の署名者に対応します。",
+   "where": "p"
+  },
+  "af69136245": {
+   "en": "Your policy engine. Your approval workflows. Your signers. <span class=\"gradient-text\">Orbs integrates and executes.</span>",
+   "ko": "정책 엔진, 승인 절차, 서명 체계는 그대로. <span class=\"gradient-text\">Orbs가 연동과 실행을 담당합니다.</span>",
+   "ja": "ポリシーエンジンも、承認フローも、署名者も自社のまま。<span class=\"gradient-text\">連携と執行はOrbsが担います。</span>",
+   "where": "p"
+  },
+  "59126cfa3e": {
+   "en": "Where Orbs sits in an institutional stack",
+   "ko": "기관용 시스템에서 Orbs의 위치",
+   "ja": "機関投資家のスタックにおけるOrbsの位置づけ",
+   "where": "attr:aria-label"
+  },
+  "8cef488ff4": {
+   "en": "Policy engine and approval workflows",
+   "ko": "정책 엔진 및 승인 절차",
+   "ja": "ポリシーエンジンと承認フロー",
+   "where": "b"
+  },
+  "82a502527b": {
+   "en": "Limits, approvers and rules stay where they are today.",
+   "ko": "한도, 승인자, 규칙은 지금처럼 그대로 유지됩니다.",
+   "ja": "上限、承認者、ルールは現在のまま維持されます。",
+   "where": "span"
+  },
+  "6a94c55b49": {
+   "en": "Your signer",
+   "ko": "서명 주체",
+   "ja": "自社の署名者",
+   "where": "span"
+  },
+  "8c956449b1": {
+   "en": "Any major custody provider, in house MPC or an EIP-712 compatible signer",
+   "ko": "주요 수탁 서비스, 자체 MPC 또는 EIP-712 호환 서명 도구",
+   "ja": "主要なカストディプロバイダー、自社運用のMPC、またはEIP-712対応の署名者",
+   "where": "b"
+  },
+  "6d525b7156": {
+   "en": "Execution",
+   "ko": "실행",
+   "ja": "執行",
+   "where": "b"
+  },
+  "5e46793aff": {
+   "en": "Routing, order types and settlement on the Orbs L3 network.",
+   "ko": "Orbs L3 네트워크에서 라우팅, 주문 유형, 정산을 처리합니다.",
+   "ja": "Orbs L3ネットワーク上でのルーティング、注文タイプ、決済。",
+   "where": "span"
+  },
+  "991cf6894f": {
+   "en": "Onchain",
+   "ko": "온체인",
+   "ja": "オンチェーン",
+   "where": "span"
+  },
+  "7f0b4226f5": {
+   "en": "Decentralized venues and liquidity",
+   "ko": "탈중앙화 거래 플랫폼과 유동성",
+   "ja": "分散型取引所と流動性",
+   "where": "b"
+  },
+  "bea62c9476": {
+   "en": "On the chains you already use.",
+   "ko": "이미 사용 중인 체인에서.",
+   "ja": "すでに利用しているチェーン上で。",
+   "where": "span"
+  },
+  "5b54acae94": {
+   "en": "[ Integration ]",
+   "ko": "[ 연동 ]",
+   "ja": "[ 導入方法 ]",
+   "where": "span"
+  },
+  "0d87c53720": {
+   "en": "Two integration paths",
+   "ko": "두 가지 연동 방식",
+   "ja": "2つの導入パス",
+   "where": "h2"
+  },
+  "e12ba67fe8": {
+   "en": "Institutional users",
+   "ko": "기관 사용자",
+   "ja": "機関投資家ユーザー",
+   "where": "h3"
+  },
+  "6cc35762a3": {
+   "en": "API access for trading desks, OTC desks, treasuries, asset managers and institutional execution teams.",
+   "ko": "트레이딩 데스크, OTC 데스크, 재무 조직, 자산운용사, 기관 실행 팀을 위한 API 접근을 제공합니다.",
+   "ja": "トレーディングデスク、OTCデスク、トレジャリー、資産運用会社、機関投資家の執行チーム向けのAPI連携。",
+   "where": "p"
+  },
+  "5582f1a5eb": {
+   "en": "Who is it for?",
+   "ko": "누구를 위한 솔루션인가요?",
+   "ja": "対象",
+   "where": "span"
+  },
+  "0f5754ebf0": {
+   "en": "Trading desks",
+   "ko": "트레이딩 데스크",
+   "ja": "トレーディングデスク",
+   "where": "span"
+  },
+  "3d0998ecdb": {
+   "en": "OTC desks",
+   "ko": "OTC 데스크",
+   "ja": "OTCデスク",
+   "where": "span"
+  },
+  "f0cf2b0e1f": {
+   "en": "Treasuries: DAOs, protocols, corporates",
+   "ko": "재무 조직: DAO, 프로토콜, 기업",
+   "ja": "トレジャリー：DAO、プロトコル、企業",
+   "where": "span"
+  },
+  "0015faad2a": {
+   "en": "Asset managers",
+   "ko": "자산운용사",
+   "ja": "資産運用会社",
+   "where": "span"
+  },
+  "255f4ad811": {
+   "en": "Payment and fintech rails",
+   "ko": "결제·핀테크 인프라",
+   "ja": "決済・フィンテック基盤",
+   "where": "span"
+  },
+  "fbfc325760": {
+   "en": "Infrastructure and access partners",
+   "ko": "인프라 및 접근 채널 파트너",
+   "ja": "インフラ・アクセスパートナー",
+   "where": "h3"
+  },
+  "7018938f37": {
+   "en": "Embed Orbs execution inside the platform your client already uses, with co branded or fully white labeled options.",
+   "ko": "고객이 이미 사용 중인 플랫폼에 Orbs 실행 기능을 통합하세요. 공동 브랜딩 또는 완전한 화이트라벨 방식을 선택할 수 있습니다.",
+   "ja": "クライアントがすでに利用しているプラットフォームにOrbsの執行機能を組み込めます。共同ブランドと完全ホワイトラベルから選べます。",
+   "where": "p"
+  },
+  "1b1f943227": {
+   "en": "Wallets and MPC providers",
+   "ko": "지갑 및 MPC 제공업체",
+   "ja": "ウォレット・MPCプロバイダー",
+   "where": "span"
+  },
+  "b4380f0363": {
+   "en": "Custodians",
+   "ko": "수탁사",
+   "ja": "カストディアン",
+   "where": "span"
+  },
+  "a55af0b5c6": {
+   "en": "Exchanges",
+   "ko": "거래소",
+   "ja": "取引所",
+   "where": "span"
+  },
+  "b8965c9423": {
+   "en": "Prime brokers",
+   "ko": "프라임 브로커",
+   "ja": "プライムブローカー",
+   "where": "span"
+  },
+  "0588cd5202": {
+   "en": "[ Key features and benefits ]",
+   "ko": "[ 핵심 기능과 이점 ]",
+   "ja": "[ 主な機能とメリット ]",
+   "where": "span"
+  },
+  "d82c3d7aeb": {
+   "en": "Institutional grade, by default.",
+   "ko": "기관급 성능을 기본으로.",
+   "ja": "標準で、機関投資家グレード。",
+   "where": "h2"
+  },
+  "1295d78c82": {
+   "en": "Non custodial by design",
+   "ko": "설계부터 비수탁 구조",
+   "ja": "ノンカストディアル設計",
+   "where": "h4"
+  },
+  "7ef47a16f9": {
+   "en": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
+   "ko": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다.",
+   "ja": "dSPOTの注文は自社ウォレットから署名され、資金は執行までウォレットに残ります。",
+   "where": "p"
+  },
+  "34a26e16bf": {
+   "en": "Gasless order placement",
+   "ko": "가스비 없는 주문 등록",
+   "ja": "ガスレスな注文",
+   "where": "h4"
+  },
+  "e24592dacf": {
+   "en": "Placing an order costs no gas.",
+   "ko": "주문을 넣을 때 가스비가 들지 않습니다.",
+   "ja": "注文の発注にガス代はかかりません。",
+   "where": "p"
+  },
+  "8625806b76": {
+   "en": "MEV protection",
+   "ko": "MEV 보호",
+   "ja": "MEV保護",
+   "where": "h4"
+  },
+  "553c3424b4": {
+   "en": "Trades route through a private RFQ layer that prices offchain and settles onchain.",
+   "ko": "거래는 오프체인에서 가격을 산정하고 온체인에서 정산하는 비공개 RFQ 레이어를 통해 라우팅됩니다.",
+   "ja": "取引はプライベートなRFQレイヤーを経由し、オフチェーンで価格を決定してオンチェーンで決済されます。",
+   "where": "p"
+  },
+  "62c07afcf3": {
+   "en": "Permissionless integration",
+   "ko": "별도 허가 없이 연동 가능",
+   "ja": "パーミッションレスな導入",
+   "where": "h4"
+  },
+  "cf212a16a6": {
+   "en": "Open SDKs, public smart contracts, audited docs.",
+   "ko": "공개 SDK, 퍼블릭 스마트 컨트랙트, 검토된 개발 문서.",
+   "ja": "オープンなSDK、公開されたスマートコントラクト、監査済みのドキュメント。",
+   "where": "p"
+  },
+  "12bde15113": {
+   "en": "Robust infrastructure",
+   "ko": "견고한 인프라",
+   "ja": "堅牢なインフラ",
+   "where": "h4"
+  },
+  "18d13508ae": {
+   "en": "Spot products live since 2023.",
+   "ko": "2023년부터 운영된 현물 제품.",
+   "ja": "現物プロダクトは2023年から稼働しています。",
+   "where": "p"
+  },
+  "999b79c0ef": {
+   "en": "White label ready",
+   "ko": "화이트라벨 지원",
+   "ja": "ホワイトラベル対応",
+   "where": "h4"
+  },
+  "027b8864fc": {
+   "en": "Embed Orbs execution under your own brand.",
+   "ko": "자체 브랜드로 Orbs 실행 기능을 통합하세요.",
+   "ja": "Orbsの執行機能を自社ブランドで組み込めます。",
+   "where": "p"
+  },
+  "b2339d1d68": {
+   "en": "Reporting and audit trails",
+   "ko": "보고 및 감사용 추적 기록",
+   "ja": "レポートと監査証跡",
+   "where": "h4"
+  },
+  "571af6736c": {
+   "en": "Every order leaves a deterministic onchain trail.",
+   "ko": "모든 주문은 재현 가능한 온체인 기록을 남깁니다.",
+   "ja": "すべての注文が、確定的なオンチェーンの記録を残します。",
+   "where": "p"
+  },
+  "816e9a2afe": {
+   "en": "Audited, immutable, ownerless contracts",
+   "ko": "보안 감사를 거쳤으며, 변경할 수 없고 소유자가 없는 컨트랙트",
+   "ja": "監査済み、変更不可、オーナー不在のコントラクト",
+   "where": "h4"
+  },
+  "9aa73e4535": {
+   "en": "No admin keys. <a class=\"link-arrow\" href=\"https://www.orbs.com/security-and-audits/\">Reports</a>",
+   "ko": "관리자 키가 없습니다. <a class=\"link-arrow\" href=\"https://www.orbs.com/security-and-audits/\">감사 보고서</a>",
+   "ja": "管理者キーはありません。<a class=\"link-arrow\" href=\"https://www.orbs.com/security-and-audits/\">レポート</a>",
+   "where": "p"
+  },
+  "527ee0b52d": {
+   "en": "Tell the team about your desk, platform or clients, and get the integration path that fits.",
+   "ko": "데스크, 플랫폼 또는 고객에 대해 알려주시면 가장 적합한 연동 방식을 안내해 드립니다.",
+   "ja": "デスク、プラットフォーム、クライアントについてお聞かせください。最適な導入パスをご提案します。",
+   "where": "p"
+  }
+ }
+}

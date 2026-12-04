@@ -1,0 +1,100 @@
+{
+ "segments": {
+  "9745387dfe": {
+   "en": "Ecosystem: venues, solvers and chains running on Orbs | Orbs",
+   "ko": "생태계: Orbs 기반으로 운영되는 거래 플랫폼, 솔버, 체인 | Orbs",
+   "ja": "エコシステム：Orbs上で稼働する取引所、ソルバー、チェーン | Orbs",
+   "where": "title"
+  },
+  "b77ebae323": {
+   "en": "The DEXs, solvers and chains that run dPERPS, dSPOT and stop loss and take profit on Orbs.",
+   "ko": "Orbs에서 dPERPS, dSPOT, 손절·익절을 운영하는 DEX, 솔버, 체인을 소개합니다.",
+   "ja": "Orbs上でdPERPS、dSPOT、損切り・利確注文を稼働させているDEX、ソルバー、チェーンをご紹介します。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "현재 위치",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "10017cae5b": {
+   "en": "[ Ecosystem ]",
+   "ko": "[ 생태계 ]",
+   "ja": "[ エコシステム ]",
+   "where": "span"
+  },
+  "2b786105df": {
+   "en": "Built on Orbs",
+   "ko": "Orbs 기반 프로젝트",
+   "ja": "Orbs上に構築",
+   "where": "h1"
+  },
+  "d3502c3b75": {
+   "en": "The venues, solvers and chains running dPERPS, dSPOT and stop loss and take profit on the Orbs network.",
+   "ko": "Orbs 네트워크에서 dPERPS, dSPOT, 손절·익절을 운영하는 거래 플랫폼, 솔버, 체인입니다.",
+   "ja": "Orbsネットワーク上でdPERPS、dSPOT、損切り・利確注文を稼働させている取引所、ソルバー、チェーンです。",
+   "where": "p"
+  },
+  "459a08e4a2": {
+   "en": "Filter by category",
+   "ko": "카테고리별 필터",
+   "ja": "カテゴリーで絞り込み",
+   "where": "attr:aria-label"
+  },
+  "6a72085653": {
+   "en": "All",
+   "ko": "전체",
+   "ja": "すべて",
+   "where": "button"
+  },
+  "4a04f797eb": {
+   "en": "Stop loss and take profit",
+   "ko": "손절·익절",
+   "ja": "損切り・利確注文",
+   "where": "button"
+  },
+  "fde68155d3": {
+   "en": "Solvers",
+   "ko": "솔버",
+   "ja": "ソルバー",
+   "where": "button"
+  },
+  "2b81308032": {
+   "en": "Chains",
+   "ko": "체인",
+   "ja": "チェーン",
+   "where": "button"
+  },
+  "2212b12df6": {
+   "en": "Solver",
+   "ko": "솔버",
+   "ja": "ソルバー",
+   "where": "span"
+  },
+  "d81f3692d7": {
+   "en": "Chain",
+   "ko": "체인",
+   "ja": "チェーン",
+   "where": "span"
+  },
+  "e2905bbc35": {
+   "en": "<b>Want your venue here?</b> Launch perps under your brand, or add spot trading and advanced orders to your DEX or app.",
+   "ko": "<b>귀사의 플랫폼도 소개되길 원하시나요?</b> 자체 브랜드로 무기한 선물 거래 서비스를 출시하거나, DEX 또는 앱에 현물 거래와 고급 주문 기능을 추가하세요.",
+   "ja": "<b>貴社の取引所も掲載しませんか？</b> 自社ブランドで無期限先物取引所を立ち上げることも、DEXやアプリに現物取引と高度な注文機能を追加することもできます。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}
