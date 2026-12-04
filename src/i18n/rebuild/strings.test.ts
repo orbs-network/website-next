@@ -15,7 +15,9 @@ import {
   type SourceFile,
   type TagSpec,
 } from './compile'
-import { richTags, richTagsFromSpecs } from './rich'
+import { linkHref, richTags, richTagsFromSpecs } from './rich'
+import { localesFor } from '@/i18n/availability'
+import { splitLocale } from '@/i18n/locales'
 
 const dir = join(process.cwd(), 'src/i18n/rebuild')
 const sourceDir = join(dir, 'source')
@@ -132,12 +134,37 @@ describe('richTags', () => {
 
   it('renders internal links in the reader locale and external ones in a new tab', () => {
     expect(html('ko', '<a href="https://www.orbs.com/dspot/">x</a>')).toContain('href="/ko/dspot/"')
-    expect(html('ja', '<a href="dperps.html">x</a>')).toContain('href="/jp/dperps/"')
+    expect(html('ko', '<a href="dperps.html">x</a>')).toContain('href="/ko/dperps/"')
     const docs = html('en', '<a href="https://ornate-babka-2c796a.netlify.app/ai">x</a>')
     expect(docs).toContain(`href="${DOCS_ORIGIN}/ai"`)
     expect(docs).toContain('target="_blank"')
     expect(docs).toContain('rel="noopener"')
     expect(html('en', '<a href="https://launch.orbs.network/">x</a>')).toContain(`href="${PORTAL_URL}"`)
+  })
+
+  it('sends readers to the English page where their locale has none', () => {
+    expect(html('ko', '<a href="https://www.orbs.com/blog/">x</a>')).toContain('href="/blog/"')
+    expect(html('ja', '<a href="https://www.orbs.com/governance-blog/">x</a>')).toContain('href="/governance-blog/"')
+    // No Japanese dSPOT page until RB-07 ports it; the fragment survives either way.
+    expect(html('ja', '<a href="dspot.html#faq">x</a>')).toContain('href="/dspot/#faq"')
+    expect(html('ko', '<a href="dspot.html#faq">x</a>')).toContain('href="/ko/dspot/#faq"')
+  })
+
+  it('produces only internal links that resolve in the reader locale or in English', () => {
+    const bad: string[] = []
+    for (const locale of LOCALES) {
+      for (const byKey of Object.values(compiled.tags[locale])) {
+        for (const specs of Object.values(byKey)) {
+          for (const s of Object.values(specs)) {
+            if (s.kind !== 'link' || !('route' in s.to)) continue
+            const href = linkHref(locale, s.to).split('#')[0]
+            const { locale: served, pathname } = splitLocale(href)
+            if (!localesFor(pathname).includes(served)) bad.push(`${locale} ${href}`)
+          }
+        }
+      }
+    }
+    expect(bad).toEqual([])
   })
 
   it('keeps the staking fallback in the markup for the live value to replace', () => {

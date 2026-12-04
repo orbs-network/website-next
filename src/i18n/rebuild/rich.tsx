@@ -2,7 +2,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { OrbsMark } from '@/components/icons'
 import { docsUrl, PORTAL_URL } from '@/app/lib/site'
-import { localePath, type Locale } from '@/i18n/locales'
+import { localeHref } from '@/i18n/availability'
+import type { Locale } from '@/i18n/locales'
 import type { LinkTarget, TagSpec, TagSpecs } from './compile'
 import tagsJson from './tags.json'
 
@@ -33,11 +34,13 @@ const PLAIN: Record<string, Renderer> = {
 
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
 
+/**
+ * Internal links go to the reader's locale only where that page exists in it;
+ * otherwise to the English page (the blog, and anything not yet localised).
+ * `localeHref` owns that rule for the language selector too.
+ */
 export function linkHref(locale: Locale, to: LinkTarget): string {
-  if ('route' in to) {
-    const [path, hash] = to.route.split('#')
-    return localePath(locale, path) + (hash ? `#${hash}` : '')
-  }
+  if ('route' in to) return localeHref(to.route, locale)
   if ('docs' in to) return docsUrl(to.docs)
   if ('portal' in to) return PORTAL_URL
   return to.href
