@@ -1,0 +1,256 @@
+{
+ "segments": {
+  "ce34e0a4d7": {
+   "en": "Execution Services: Orbs Lambda and Orbs VM | Orbs",
+   "ko": "Execution Services: Orbs Lambda와 Orbs VM | Orbs",
+   "ja": "Execution Services：Orbs LambdaとOrbs VM | Orbs",
+   "where": "title"
+  },
+  "f3fb91e710": {
+   "en": "Run the logic beyond your smart contracts. Orbs Lambda runs event driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
+   "ko": "스마트 컨트랙트 너머의 로직을 실행하세요. Orbs Lambda는 이벤트 기반 JavaScript 함수를, Orbs VM은 Docker 컨테이너 기반 상시 실행 서비스를 탈중앙화된 Orbs 네트워크에서 실행합니다.",
+   "ja": "スマートコントラクトの外側でロジックを実行。Orbs LambdaはイベントドリブンなJavaScript関数を、Orbs VMはDockerコンテナで常駐サービスを、分散型のOrbsネットワーク上で実行します。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "730ebc470d": {
+   "en": "[ Network / Compute ]",
+   "ko": "[ 네트워크 / 컴퓨팅 ]",
+   "ja": "[ ネットワーク / コンピュート ]",
+   "where": "span"
+  },
+  "80786d0ebb": {
+   "en": "Run the logic beyond your smart contracts",
+   "ko": "스마트 컨트랙트 너머의 로직을 실행하세요",
+   "ja": "スマートコントラクトの先にあるロジックを実行",
+   "where": "h1"
+  },
+  "c607f51df1": {
+   "en": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event driven automation and persistent services, using familiar development tools.",
+   "ko": "기관 거래 애플리케이션에는 개별 트랜잭션을 넘어 지속적으로 작동하는 실행 로직이 필요합니다. Orbs Lambda와 Orbs VM은 익숙한 개발 도구를 활용해 이벤트 기반 자동화와 상시 실행 서비스를 위한 탈중앙화 컴퓨팅을 제공합니다.",
+   "ja": "機関投資家向けのトレーディングアプリケーションには、個々のトランザクションを超えて動き続ける実行ロジックが必要です。Orbs LambdaとOrbs VMは、使い慣れた開発ツールで、イベントドリブンな自動化と常駐サービスを支える分散型コンピュートを提供します。",
+   "where": "p"
+  },
+  "a9ad9ad96b": {
+   "en": "About the network",
+   "ko": "네트워크 소개",
+   "ja": "ネットワークについて",
+   "where": "a"
+  },
+  "5158b884cf": {
+   "en": "[ Event driven functions ]",
+   "ko": "[ 이벤트 기반 함수 ]",
+   "ja": "[ イベントドリブン関数 ]",
+   "where": "span"
+  },
+  "08c860fa1d": {
+   "en": "Functions that respond to onchain events.",
+   "ko": "온체인 이벤트에 반응하는 함수.",
+   "ja": "オンチェーンイベントに応答する関数。",
+   "where": "p"
+  },
+  "49185d9a50": {
+   "en": "Write a JavaScript function that tells your application what to do when an onchain event occurs. Deploy it to Orbs and it runs automatically, using familiar Node.js libraries and external data.",
+   "ko": "온체인 이벤트가 발생했을 때 애플리케이션이 수행할 작업을 JavaScript 함수로 작성하세요. Orbs에 배포하면 익숙한 Node.js 라이브러리와 외부 데이터를 활용해 자동으로 실행됩니다.",
+   "ja": "オンチェーンイベントが発生したときにアプリケーションが何をすべきかを、JavaScript関数で記述します。Orbsにデプロイすれば、使い慣れたNode.jsライブラリや外部データを使って自動的に実行されます。",
+   "where": "p"
+  },
+  "4839715bc1": {
+   "en": "Node.js libraries",
+   "ko": "Node.js 라이브러리",
+   "ja": "Node.jsライブラリ",
+   "where": "span"
+  },
+  "e18244e665": {
+   "en": "External data",
+   "ko": "외부 데이터",
+   "ja": "外部データ",
+   "where": "span"
+  },
+  "f6d3b6fe8f": {
+   "en": "Onchain triggers",
+   "ko": "온체인 트리거",
+   "ja": "オンチェーントリガー",
+   "where": "span"
+  },
+  "eab0445475": {
+   "en": "Example Orbs Lambda function: an onchain event triggers a JavaScript function, which runs to completion",
+   "ko": "Orbs Lambda 함수 예시: 온체인 이벤트가 JavaScript 함수를 트리거하고, 함수가 끝까지 실행됩니다",
+   "ja": "Orbs Lambda関数の例：オンチェーンイベントがJavaScript関数をトリガーし、関数が最後まで実行される",
+   "where": "attr:aria-label"
+  },
+  "bace43eb7c": {
+   "en": "JavaScript function",
+   "ko": "JavaScript 함수",
+   "ja": "JavaScript関数",
+   "where": "span"
+  },
+  "20c7c5522f": {
+   "en": "Ready",
+   "ko": "준비됨",
+   "ja": "準備完了",
+   "where": "span"
+  },
+  "d3f06a581b": {
+   "en": "Trigger",
+   "ko": "트리거",
+   "ja": "トリガー",
+   "where": "small"
+  },
+  "034cc669f1": {
+   "en": "Onchain event",
+   "ko": "온체인 이벤트",
+   "ja": "オンチェーンイベント",
+   "where": "b"
+  },
+  "f1e410ad14": {
+   "en": "Function",
+   "ko": "함수",
+   "ja": "関数",
+   "where": "small"
+  },
+  "d397645c14": {
+   "en": "Run function",
+   "ko": "함수 실행",
+   "ja": "関数を実行",
+   "where": "b"
+  },
+  "9274a363ae": {
+   "en": "<b>&#10003;</b>Run completed",
+   "ko": "<b>&#10003;</b>실행 완료",
+   "ja": "<b>&#10003;</b>実行完了",
+   "where": "span"
+  },
+  "767417402f": {
+   "en": "[ Persistent services ]",
+   "ko": "[ 상시 실행 서비스 ]",
+   "ja": "[ 常駐サービス ]",
+   "where": "span"
+  },
+  "b931f94a77": {
+   "en": "Choose your tools. Keep your service running.",
+   "ko": "원하는 도구를 선택하세요. 서비스는 계속 실행됩니다.",
+   "ja": "ツールは自由に。サービスは止めずに。",
+   "where": "p"
+  },
+  "5b6d2f7a74": {
+   "en": "Use your preferred programming language and libraries. Package your service in a Docker container and deploy it to Orbs, where it keeps running to monitor data and support your application.",
+   "ko": "선호하는 프로그래밍 언어와 라이브러리를 사용하세요. 서비스를 Docker 컨테이너로 패키징해 Orbs에 배포하면, 계속 실행되면서 데이터를 모니터링하고 애플리케이션을 지원합니다.",
+   "ja": "お好みのプログラミング言語とライブラリを使えます。サービスをDockerコンテナにパッケージしてOrbsにデプロイすれば、稼働し続けてデータを監視し、アプリケーションを支えます。",
+   "where": "p"
+  },
+  "867dd44171": {
+   "en": "Any language",
+   "ko": "모든 언어",
+   "ja": "あらゆる言語",
+   "where": "span"
+  },
+  "ba4cd92e39": {
+   "en": "Docker containers",
+   "ko": "Docker 컨테이너",
+   "ja": "Dockerコンテナ",
+   "where": "span"
+  },
+  "531e456560": {
+   "en": "Always on",
+   "ko": "상시 실행",
+   "ja": "常時稼働",
+   "where": "span"
+  },
+  "7ce32ad208": {
+   "en": "Example Orbs VM service: pick a language, add your libraries, run it in a Docker container that stays on",
+   "ko": "Orbs VM 서비스 예시: 언어를 선택하고 라이브러리를 추가한 뒤, 상시 실행되는 Docker 컨테이너에서 구동합니다",
+   "ja": "Orbs VMサービスの例：言語を選び、ライブラリを追加し、常時稼働するDockerコンテナで実行する",
+   "where": "attr:aria-label"
+  },
+  "329cb8b6ba": {
+   "en": "Service",
+   "ko": "서비스",
+   "ja": "サービス",
+   "where": "span"
+  },
+  "73989d9c59": {
+   "en": "Running",
+   "ko": "실행 중",
+   "ja": "稼働中",
+   "where": "span"
+  },
+  "27c968e669": {
+   "en": "Libraries",
+   "ko": "라이브러리",
+   "ja": "ライブラリ",
+   "where": "span"
+  },
+  "c6c43044ff": {
+   "en": "+ Your libraries",
+   "ko": "+ 자체 라이브러리",
+   "ja": "+ 独自のライブラリ",
+   "where": "span"
+  },
+  "2a7f345730": {
+   "en": "Docker container",
+   "ko": "Docker 컨테이너",
+   "ja": "Dockerコンテナ",
+   "where": "b"
+  },
+  "dfcd2c791e": {
+   "en": "Always on service",
+   "ko": "상시 실행 서비스",
+   "ja": "常時稼働サービス",
+   "where": "span"
+  },
+  "05ad9c1542": {
+   "en": "[ Orbs L3 ]",
+   "ko": "[ Orbs L3 ]",
+   "ja": "[ Orbs L3 ]",
+   "where": "span"
+  },
+  "528bd52e89": {
+   "en": "Same network as dPERPS and dSPOT",
+   "ko": "dPERPS, dSPOT과 같은 네트워크",
+   "ja": "dPERPS・dSPOTと同じネットワーク",
+   "where": "h2"
+  },
+  "b55bbc4f27": {
+   "en": "Execution Services run on Orbs L3, operated by independent Guardians and secured by Proof of Stake.",
+   "ko": "Execution Services는 독립 가디언이 운영하고 지분증명으로 보안을 유지하는 Orbs L3에서 실행됩니다.",
+   "ja": "Execution ServicesはOrbs L3上で動作します。Orbs L3は独立したガーディアンが運用し、Proof of Stakeで保護されています。",
+   "where": "p"
+  },
+  "2dc76b127f": {
+   "en": "Network overview",
+   "ko": "네트워크 개요",
+   "ja": "ネットワーク概要",
+   "where": "a"
+  },
+  "a0682b9104": {
+   "en": "Put your logic on Orbs",
+   "ko": "Orbs에서 로직을 실행하세요",
+   "ja": "ロジックをOrbsへ",
+   "where": "h2"
+  },
+  "242641d372": {
+   "en": "Start with a function, grow into a service.",
+   "ko": "함수로 시작해 서비스로 확장하세요.",
+   "ja": "関数から始めて、サービスへと拡張。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}

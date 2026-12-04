@@ -1,0 +1,1463 @@
+{
+  "en": {
+    "common": {
+      "_5b92162ce3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "dd-tag"
+        }
+      },
+      "_62cb837471": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "ext",
+          "ariaHidden": true
+        }
+      },
+      "_a5fca45add": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    },
+    "agentic": {
+      "_463fe77447": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-live"
+        }
+      },
+      "_f1a857dab5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        }
+      }
+    },
+    "dperps": {
+      "_30c3b4faf6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://qperps.exchange"
+          },
+          "className": "link-quiet"
+        }
+      },
+      "_0b1061cb46": {
+        "t0": {
+          "kind": "el",
+          "el": "i",
+          "className": "u"
+        }
+      },
+      "_29122aabad": {
+        "t0": {
+          "kind": "img",
+          "src": "assets/orbs-mark.svg"
+        }
+      },
+      "_0f008ce2e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "dspot": {
+      "_86011e4c90": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_f2d07d1da3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-y",
+          "ariaLabel": "Supported",
+          "role": "img"
+        }
+      },
+      "_9c769f228c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-p",
+          "ariaLabel": "Partial",
+          "role": "img"
+        }
+      },
+      "_1ba5d3482e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-n",
+          "ariaLabel": "Not supported",
+          "role": "img"
+        }
+      },
+      "_ae0268725e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-na",
+          "ariaLabel": "Not applicable",
+          "role": "img"
+        }
+      },
+      "_1f833dcb21": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "faq": {
+      "_786fb60643": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/overview/"
+          }
+        }
+      },
+      "_8bd6819ba9": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        }
+      },
+      "_b0a78564c6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/institutional/"
+          }
+        },
+        "t4": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      },
+      "_9950017bb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_9c63090cb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/ecosystem/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_8d0d8455db": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        }
+      },
+      "_69251cd0f7": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/pos/"
+          }
+        }
+      },
+      "_c483d2b7e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_bc8e4ae4f1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      }
+    },
+    "governance": {
+      "_1981a51068": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_619906f5fb": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_625afd6cd6": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_403a9414cd": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_4fa7f630f4": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_f74b26f679": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a2e8077177": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_1c6902f11c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a81f7b2c5c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_103eb74b28": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_2d3f4adcb2": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_8c0bb0a2b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a15c84b778": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      }
+    },
+    "home": {
+      "_edcb2e908e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_434c7ab9b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        },
+        "t2": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      },
+      "_dc5ab7e408": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_a4bcc8e6a5": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/ai/skill"
+          }
+        }
+      },
+      "_a2bf7b8bd5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      }
+    },
+    "institutional": {
+      "_08b4abfcb8": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
+      "_af69136245": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_9aa73e4535": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "news": {
+      "_9059209107": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/blog/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "pos": {
+      "_a1731a1181": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/tetra-orbs-staking-wallet-tutorial/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_7f51ee396b": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://staking.orbs.network/?p=/guardians"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_017c9a5fe0": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/governance-blog/"
+          }
+        }
+      }
+    },
+    "security-and-audits": {
+      "_bc471be21f": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    }
+  },
+  "ko": {
+    "common": {
+      "_5b92162ce3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "dd-tag"
+        }
+      },
+      "_62cb837471": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "ext",
+          "ariaHidden": true
+        }
+      },
+      "_a5fca45add": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    },
+    "agentic": {
+      "_463fe77447": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-live"
+        }
+      },
+      "_f1a857dab5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        }
+      }
+    },
+    "dperps": {
+      "_30c3b4faf6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://qperps.exchange"
+          },
+          "className": "link-quiet"
+        }
+      },
+      "_0b1061cb46": {
+        "t0": {
+          "kind": "el",
+          "el": "i",
+          "className": "u"
+        }
+      },
+      "_29122aabad": {
+        "t0": {
+          "kind": "img",
+          "src": "assets/orbs-mark.svg"
+        }
+      },
+      "_0f008ce2e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "dspot": {
+      "_86011e4c90": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_f2d07d1da3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-y",
+          "ariaLabel": "지원",
+          "role": "img"
+        }
+      },
+      "_9c769f228c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-p",
+          "ariaLabel": "부분 지원",
+          "role": "img"
+        }
+      },
+      "_1ba5d3482e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-n",
+          "ariaLabel": "미지원",
+          "role": "img"
+        }
+      },
+      "_ae0268725e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-na",
+          "ariaLabel": "해당 없음",
+          "role": "img"
+        }
+      },
+      "_1f833dcb21": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "faq": {
+      "_786fb60643": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/overview/"
+          }
+        }
+      },
+      "_8bd6819ba9": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        }
+      },
+      "_b0a78564c6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/institutional/"
+          }
+        },
+        "t4": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      },
+      "_9950017bb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_9c63090cb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/ecosystem/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_8d0d8455db": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        }
+      },
+      "_69251cd0f7": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/pos/"
+          }
+        }
+      },
+      "_c483d2b7e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_bc8e4ae4f1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      }
+    },
+    "governance": {
+      "_1981a51068": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_619906f5fb": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_625afd6cd6": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_403a9414cd": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_4fa7f630f4": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_f74b26f679": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a2e8077177": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_1c6902f11c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a81f7b2c5c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_103eb74b28": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_2d3f4adcb2": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_8c0bb0a2b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a15c84b778": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      }
+    },
+    "home": {
+      "_edcb2e908e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_434c7ab9b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        },
+        "t2": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      },
+      "_dc5ab7e408": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_a4bcc8e6a5": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/ai/skill"
+          }
+        }
+      },
+      "_a2bf7b8bd5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      }
+    },
+    "institutional": {
+      "_08b4abfcb8": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
+      "_af69136245": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_9aa73e4535": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "news": {
+      "_9059209107": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/blog/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "pos": {
+      "_a1731a1181": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/tetra-orbs-staking-wallet-tutorial/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_7f51ee396b": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://staking.orbs.network/?p=/guardians"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_017c9a5fe0": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/governance-blog/"
+          }
+        }
+      }
+    },
+    "security-and-audits": {
+      "_bc471be21f": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    }
+  },
+  "ja": {
+    "common": {
+      "_5b92162ce3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "dd-tag"
+        }
+      },
+      "_62cb837471": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "ext",
+          "ariaHidden": true
+        }
+      },
+      "_a5fca45add": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    },
+    "agentic": {
+      "_463fe77447": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-live"
+        }
+      },
+      "_f1a857dab5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "cc-opt"
+        }
+      }
+    },
+    "dperps": {
+      "_30c3b4faf6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://qperps.exchange"
+          },
+          "className": "link-quiet"
+        }
+      },
+      "_0b1061cb46": {
+        "t0": {
+          "kind": "el",
+          "el": "i",
+          "className": "u"
+        }
+      },
+      "_29122aabad": {
+        "t0": {
+          "kind": "img",
+          "src": "assets/orbs-mark.svg"
+        }
+      },
+      "_0f008ce2e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "dspot": {
+      "_86011e4c90": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_f2d07d1da3": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-y",
+          "ariaLabel": "Supported",
+          "role": "img"
+        }
+      },
+      "_9c769f228c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-p",
+          "ariaLabel": "Partial",
+          "role": "img"
+        }
+      },
+      "_1ba5d3482e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-n",
+          "ariaLabel": "Not supported",
+          "role": "img"
+        }
+      },
+      "_ae0268725e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "cm cm-na",
+          "ariaLabel": "Not applicable",
+          "role": "img"
+        }
+      },
+      "_1f833dcb21": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "faq": {
+      "_786fb60643": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/overview/"
+          }
+        }
+      },
+      "_8bd6819ba9": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/dperps/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "route": "/dspot/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        }
+      },
+      "_b0a78564c6": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/institutional/"
+          }
+        },
+        "t4": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      },
+      "_9950017bb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_9c63090cb1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/ecosystem/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        }
+      },
+      "_8d0d8455db": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/execution-services/"
+          }
+        }
+      },
+      "_69251cd0f7": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/pos/"
+          }
+        }
+      },
+      "_c483d2b7e1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_bc8e4ae4f1": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/"
+          }
+        },
+        "t1": {
+          "kind": "link",
+          "to": {
+            "portal": true
+          }
+        },
+        "t2": {
+          "kind": "link",
+          "to": {
+            "route": "/agentic/"
+          }
+        },
+        "t3": {
+          "kind": "link",
+          "to": {
+            "route": "/contact/"
+          }
+        }
+      }
+    },
+    "governance": {
+      "_1981a51068": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_619906f5fb": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_625afd6cd6": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_403a9414cd": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_4fa7f630f4": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_f74b26f679": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a2e8077177": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_1c6902f11c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a81f7b2c5c": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_103eb74b28": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_2d3f4adcb2": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_8c0bb0a2b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "_a15c84b778": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      }
+    },
+    "home": {
+      "_edcb2e908e": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_434c7ab9b1": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        },
+        "t1": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        },
+        "t2": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      },
+      "_dc5ab7e408": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
+      "_a4bcc8e6a5": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "docs": "/ai/skill"
+          }
+        }
+      },
+      "_a2bf7b8bd5": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "nowrap"
+        }
+      }
+    },
+    "institutional": {
+      "_08b4abfcb8": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
+      "_af69136245": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "gradient-text"
+        }
+      },
+      "_9aa73e4535": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "news": {
+      "_9059209107": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/blog/"
+          },
+          "className": "link-arrow"
+        }
+      }
+    },
+    "pos": {
+      "_a1731a1181": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/tetra-orbs-staking-wallet-tutorial/"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_7f51ee396b": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "href": "https://staking.orbs.network/?p=/guardians"
+          },
+          "className": "link-arrow"
+        }
+      },
+      "_017c9a5fe0": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/governance-blog/"
+          }
+        }
+      }
+    },
+    "security-and-audits": {
+      "_bc471be21f": {
+        "t0": {
+          "kind": "staking"
+        }
+      }
+    }
+  }
+}

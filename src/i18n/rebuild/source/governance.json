@@ -1,0 +1,550 @@
+{
+ "segments": {
+  "ebcc552178": {
+   "en": "Governance: the Orbs DAO and Orbs Improvement Proposals | Orbs",
+   "ko": "거버넌스: Orbs DAO와 Orbs 개선 제안(OIP) | Orbs",
+   "ja": "ガバナンス：Orbs DAOとOrbs Improvement Proposals | Orbs",
+   "where": "title"
+  },
+  "e398c53dcd": {
+   "en": "Staked ORBS holders govern the Orbs network through Orbs Improvement Proposals and Snapshot votes. OIP-9 established the Orbs DAO; OIP-10 set Season 1 tokenomics.",
+   "ko": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크를 운영합니다. OIP-9로 Orbs DAO가 설립되었고, OIP-10으로 토크노믹스 시즌 1이 정해졌습니다.",
+   "ja": "ORBSのステーキング保有者が、Orbs Improvement ProposalsとSnapshot投票を通じてOrbsネットワークを統治します。OIP-9でOrbs DAOが設立され、OIP-10でSeason 1のトークノミクスが定められました。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "b5d2cf9bfe": {
+   "en": "[ Governance ]",
+   "ko": "[ 거버넌스 ]",
+   "ja": "[ ガバナンス ]",
+   "where": "span"
+  },
+  "61a72e2961": {
+   "en": "Governed by staked ORBS",
+   "ko": "스테이킹된 ORBS가 이끄는 거버넌스",
+   "ja": "ステークされたORBSによるガバナンス",
+   "where": "h1"
+  },
+  "94feed0c72": {
+   "en": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
+   "ko": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크의 방향을 결정합니다. 2026년 OIP-9로 Orbs DAO가 설립되었습니다.",
+   "ja": "ORBSをステーキングしている保有者が、Orbs Improvement Proposals（OIP）とSnapshot投票を通じてOrbsネットワークを統治します。2026年、OIP-9によりOrbs DAOが設立されました。",
+   "where": "p"
+  },
+  "a9288e7c54": {
+   "en": "Vote on Snapshot",
+   "ko": "Snapshot에서 투표하기",
+   "ja": "Snapshotで投票",
+   "where": "a"
+  },
+  "8152fb8731": {
+   "en": "Proposals on GitHub",
+   "ko": "GitHub에서 제안 보기",
+   "ja": "GitHubの提案一覧",
+   "where": "a"
+  },
+  "ae1a9927bd": {
+   "en": "Orbs Improvement Proposals, OIP-1 to OIP-10",
+   "ko": "Orbs 개선 제안, OIP-1부터 OIP-10까지",
+   "ja": "Orbs Improvement Proposals（OIP-1〜OIP-10）",
+   "where": "attr:aria-label"
+  },
+  "1a72a6f05d": {
+   "en": "Orbs Improvement Proposals",
+   "ko": "Orbs 개선 제안",
+   "ja": "Orbs Improvement Proposals",
+   "where": "span"
+  },
+  "61a0572c48": {
+   "en": "Accepted",
+   "ko": "가결",
+   "ja": "可決",
+   "where": "span"
+  },
+  "4439e1a7d5": {
+   "en": "Aug 2022",
+   "ko": "2022년 8월",
+   "ja": "2022年8月",
+   "where": "span"
+  },
+  "9db5967d85": {
+   "en": "Reinstate minimum self delegation",
+   "ko": "최소 자기 위임 복원",
+   "ja": "最低セルフデリゲーションの復活",
+   "where": "h3"
+  },
+  "e7f83857b2": {
+   "en": "The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.",
+   "ko": "Snapshot에서 진행된 첫 Orbs 거버넌스 투표입니다. 가디언이 다시 최소 자기 지분을 보유하게 되었습니다.",
+   "ja": "Snapshotで行われた初のOrbsガバナンス投票。ガーディアンが再び自らの最低ステークを保有することになりました。",
+   "where": "p"
+  },
+  "f61a76b445": {
+   "en": "Sep 2022",
+   "ko": "2022년 9월",
+   "ja": "2022年9月",
+   "where": "span"
+  },
+  "49b691f982": {
+   "en": "Set the minimum self delegation amount",
+   "ko": "최소 자기 위임 수량 설정",
+   "ja": "最低セルフデリゲーション額の設定",
+   "where": "h3"
+  },
+  "e9a122f56d": {
+   "en": "A second Snapshot vote chose how large that Guardian self stake must be, from three options.",
+   "ko": "두 번째 Snapshot 투표에서 세 가지 안 가운데 가디언 자기 지분의 최소 규모를 정했습니다.",
+   "ja": "2回目のSnapshot投票で、ガーディアンのセルフステークに必要な規模を3つの選択肢から決定しました。",
+   "where": "p"
+  },
+  "3a2b9108bf": {
+   "en": "Oct 2022",
+   "ko": "2022년 10월",
+   "ja": "2022年10月",
+   "where": "span"
+  },
+  "e58ced1eb7": {
+   "en": "Introduced OIPs: a public process for anyone to suggest changes to the Orbs network and put them to a vote.",
+   "ko": "OIP를 도입했습니다. 누구나 Orbs 네트워크의 변경을 제안하고 투표에 부칠 수 있는 공개 절차입니다.",
+   "ja": "OIPを導入。誰でもOrbsネットワークへの変更を提案し、投票にかけられる公開プロセスです。",
+   "where": "p"
+  },
+  "27eeb7a291": {
+   "en": "Rejected",
+   "ko": "부결",
+   "ja": "否決",
+   "where": "span"
+  },
+  "5ab2d3b3ac": {
+   "en": "Dec 2022",
+   "ko": "2022년 12월",
+   "ja": "2022年12月",
+   "where": "span"
+  },
+  "c148c65878": {
+   "en": "Allocate 6.3M ORBS to assist holders affected by FTX",
+   "ko": "FTX 피해 보유자 지원을 위한 6.3M ORBS 할당",
+   "ja": "FTXの影響を受けた保有者支援のため630万ORBSを割り当て",
+   "where": "h3"
+  },
+  "ce45941bb7": {
+   "en": "Proposed setting aside ORBS from the long term reserve pool for holders who lost tokens on FTX.",
+   "ko": "FTX에서 토큰을 잃은 보유자를 위해 장기 준비금 풀의 ORBS를 따로 마련하자는 제안이었습니다.",
+   "ja": "FTXでトークンを失った保有者のために、長期準備プールからORBSを確保することを提案しました。",
+   "where": "p"
+  },
+  "64492d7985": {
+   "en": "May 2023",
+   "ko": "2023년 5월",
+   "ja": "2023年5月",
+   "where": "span"
+  },
+  "ae48b72252": {
+   "en": "Migration paths to recover compromised tokens",
+   "ko": "탈취된 토큰 복구를 위한 마이그레이션 경로",
+   "ja": "侵害されたトークンを回復するための移行パス",
+   "where": "h3"
+  },
+  "1fe998714f": {
+   "en": "A policy to open individual migration paths, so Delegators whose wallets were compromised can recover their staked ORBS.",
+   "ko": "지갑이 탈취된 델리게이터가 스테이킹한 ORBS를 복구할 수 있도록 개별 마이그레이션 경로를 여는 정책입니다.",
+   "ja": "ウォレットが侵害されたデリゲーターが、ステーク済みのORBSを回復できるよう、個別の移行パスを開く方針です。",
+   "where": "p"
+  },
+  "15d7491272": {
+   "en": "Sep 2023",
+   "ko": "2023년 9월",
+   "ja": "2023年9月",
+   "where": "span"
+  },
+  "66c1360eef": {
+   "en": "Relief for Multichain bridged ORBS holders",
+   "ko": "Multichain 브리지 ORBS 보유자 지원",
+   "ja": "MultichainでブリッジされたORBS保有者への救済",
+   "where": "h3"
+  },
+  "74fc3a21f5": {
+   "en": "A response for holders of ORBS bridged by Multichain to BNB Chain, Avalanche and Fantom, after Multichain stopped operating.",
+   "ko": "Multichain이 운영을 중단한 이후, Multichain을 통해 BNB Chain, Avalanche, Fantom으로 브리지된 ORBS 보유자를 위한 대응책입니다.",
+   "ja": "Multichainの運営停止を受け、MultichainによってBNB Chain、Avalanche、FantomへブリッジされたORBSの保有者への対応策です。",
+   "where": "p"
+  },
+  "b9e5633c46": {
+   "en": "Nov 2023",
+   "ko": "2023년 11월",
+   "ja": "2023年11月",
+   "where": "span"
+  },
+  "9977dfc9bf": {
+   "en": "Long Term Reserve Pool for a staking promotion",
+   "ko": "스테이킹 프로모션을 위한 장기 준비금 풀 활용",
+   "ja": "長期準備プールを活用したステーキングプロモーション",
+   "where": "h3"
+  },
+  "71dca6c223": {
+   "en": "Extra staking rewards for new stake in November and December 2023, funded from the Long Term Reserve Pool.",
+   "ko": "2023년 11월과 12월에 새로 스테이킹된 지분에 장기 준비금 풀 재원으로 추가 스테이킹 보상을 지급했습니다.",
+   "ja": "2023年11月と12月の新規ステークに対し、長期準備プールを原資とする追加のステーキング報酬を付与しました。",
+   "where": "p"
+  },
+  "872142d583": {
+   "en": "Increase staking promotion rewards for December 2023",
+   "ko": "2023년 12월 스테이킹 프로모션 보상 상향",
+   "ja": "2023年12月のステーキングプロモーション報酬の増額",
+   "where": "h3"
+  },
+  "8019ced2b3": {
+   "en": "Raised the promotion rewards for ORBS newly staked in December 2023 to the November level.",
+   "ko": "2023년 12월에 새로 스테이킹된 ORBS의 프로모션 보상을 11월 수준으로 높였습니다.",
+   "ja": "2023年12月に新たにステークされたORBSのプロモーション報酬を、11月の水準まで引き上げました。",
+   "where": "p"
+  },
+  "dc42a1ad20": {
+   "en": "Aug 2026",
+   "ko": "2026년 8월",
+   "ja": "2026年8月",
+   "where": "span"
+  },
+  "e53e5d44d0": {
+   "en": "Establishing the Orbs DAO",
+   "ko": "Orbs DAO 설립",
+   "ja": "Orbs DAOの設立",
+   "where": "h3"
+  },
+  "dd4ebf78e7": {
+   "en": "The founding proposal of the Orbs DAO. Passed with 351.97M staked ORBS in favor and none against.",
+   "ko": "Orbs DAO 설립 제안입니다. 찬성 351.97M 스테이킹 ORBS, 반대 없음으로 가결되었습니다.",
+   "ja": "Orbs DAOの設立提案。3億5,197万のステーク済みORBSが賛成、反対ゼロで可決されました。",
+   "where": "p"
+  },
+  "54d4a6738c": {
+   "en": "Nov 2026",
+   "ko": "2026년 11월",
+   "ja": "2026年11月",
+   "where": "span"
+  },
+  "f8ceb2bf4f": {
+   "en": "Season 1 of Tokenomics, Token Burn",
+   "ko": "토크노믹스 시즌 1, 토큰 소각",
+   "ja": "トークノミクス Season 1：トークンバーン",
+   "where": "h3"
+  },
+  "403874848b": {
+   "en": "Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches.",
+   "ko": "장기 준비금 풀에서 약 507.5M ORBS를 매주 나누어 소각합니다.",
+   "ja": "長期準備プールから約5億750万ORBSを毎週分割でバーンします。",
+   "where": "p"
+  },
+  "e0665102ae": {
+   "en": "Choose a proposal",
+   "ko": "제안 선택",
+   "ja": "提案を選択",
+   "where": "attr:aria-label"
+  },
+  "6da39972bb": {
+   "en": "Show OIP-1",
+   "ko": "OIP-1 보기",
+   "ja": "OIP-1を表示",
+   "where": "attr:aria-label"
+  },
+  "d31ecba43a": {
+   "en": "Show OIP-2",
+   "ko": "OIP-2 보기",
+   "ja": "OIP-2を表示",
+   "where": "attr:aria-label"
+  },
+  "45a969007b": {
+   "en": "Show OIP-3",
+   "ko": "OIP-3 보기",
+   "ja": "OIP-3を表示",
+   "where": "attr:aria-label"
+  },
+  "7699bc1993": {
+   "en": "Show OIP-4",
+   "ko": "OIP-4 보기",
+   "ja": "OIP-4を表示",
+   "where": "attr:aria-label"
+  },
+  "ff8799f7d8": {
+   "en": "Show OIP-5",
+   "ko": "OIP-5 보기",
+   "ja": "OIP-5を表示",
+   "where": "attr:aria-label"
+  },
+  "901352db44": {
+   "en": "Show OIP-6",
+   "ko": "OIP-6 보기",
+   "ja": "OIP-6を表示",
+   "where": "attr:aria-label"
+  },
+  "3ea13fc801": {
+   "en": "Show OIP-7",
+   "ko": "OIP-7 보기",
+   "ja": "OIP-7を表示",
+   "where": "attr:aria-label"
+  },
+  "16c7d52080": {
+   "en": "Show OIP-8",
+   "ko": "OIP-8 보기",
+   "ja": "OIP-8を表示",
+   "where": "attr:aria-label"
+  },
+  "e502468aa6": {
+   "en": "Show OIP-9",
+   "ko": "OIP-9 보기",
+   "ja": "OIP-9を表示",
+   "where": "attr:aria-label"
+  },
+  "caee8e7e63": {
+   "en": "Show OIP-10",
+   "ko": "OIP-10 보기",
+   "ja": "OIP-10を表示",
+   "where": "attr:aria-label"
+  },
+  "90abfab623": {
+   "en": "Previous proposal",
+   "ko": "이전 제안",
+   "ja": "前の提案",
+   "where": "attr:aria-label"
+  },
+  "6f6d77a39d": {
+   "en": "&#8249; Prev",
+   "ko": "&#8249; 이전",
+   "ja": "&#8249; 前へ",
+   "where": "button"
+  },
+  "781961bc81": {
+   "en": "Pause",
+   "ko": "일시정지",
+   "ja": "一時停止",
+   "where": "button"
+  },
+  "0ca4a9d2d8": {
+   "en": "Next proposal",
+   "ko": "다음 제안",
+   "ja": "次の提案",
+   "where": "attr:aria-label"
+  },
+  "ed2e4c7cd7": {
+   "en": "Next &#8250;",
+   "ko": "다음 &#8250;",
+   "ja": "次へ &#8250;",
+   "where": "button"
+  },
+  "9d1b04c49b": {
+   "en": "Voting power = ORBS staked at the snapshot block",
+   "ko": "의결권 = 스냅샷 블록 시점에 스테이킹된 ORBS",
+   "ja": "投票権 = スナップショットブロック時点でステークされているORBS",
+   "where": "span"
+  },
+  "f11ecccfe2": {
+   "en": "[ How it works ]",
+   "ko": "[ 작동 방식 ]",
+   "ja": "[ 仕組み ]",
+   "where": "span"
+  },
+  "c58049cde9": {
+   "en": "From proposal to result",
+   "ko": "제안부터 결과까지",
+   "ja": "提案から結果まで",
+   "where": "h2"
+  },
+  "01b18813e2": {
+   "en": "Voting power is the ORBS staked at the proposal's snapshot block. Guardians vote their delegated stake by default, and Delegators can always vote for themselves.",
+   "ko": "의결권은 제안의 스냅샷 블록 시점에 스테이킹된 ORBS 수량입니다. 기본적으로 가디언이 위임받은 지분으로 투표하며, 델리게이터는 언제든 직접 투표할 수 있습니다.",
+   "ja": "投票権は、提案のスナップショットブロック時点でステークされているORBSの量です。ガーディアンはデフォルトで委任されたステークで投票し、デリゲーターはいつでも自ら投票できます。",
+   "where": "p"
+  },
+  "929017ada0": {
+   "en": "Proposal",
+   "ko": "제안",
+   "ja": "提案",
+   "where": "h3"
+  },
+  "06d5f5ff2d": {
+   "en": "An OIP is posted in the orbs-network/OIPs repository.",
+   "ko": "OIP를 orbs-network/OIPs 저장소에 게시합니다.",
+   "ja": "OIPがorbs-network/OIPsリポジトリに投稿されます。",
+   "where": "p"
+  },
+  "bfd58ee3a2": {
+   "en": "Community",
+   "ko": "커뮤니티",
+   "ja": "コミュニティ",
+   "where": "span"
+  },
+  "8fb937b602": {
+   "en": "Discussion",
+   "ko": "논의",
+   "ja": "議論",
+   "where": "h3"
+  },
+  "bdc8eb044a": {
+   "en": "A blog post explains it, and the community discusses it for about a week.",
+   "ko": "블로그 게시물로 내용을 설명하고, 커뮤니티가 약 1주일간 논의합니다.",
+   "ja": "ブログ記事で内容を説明し、コミュニティが約1週間議論します。",
+   "where": "p"
+  },
+  "64f8729141": {
+   "en": "Vote",
+   "ko": "투표",
+   "ja": "投票",
+   "where": "h3"
+  },
+  "72e9bc60e4": {
+   "en": "Staked ORBS votes on Snapshot, usually over about seven days.",
+   "ko": "스테이킹된 ORBS로 Snapshot에서 투표하며, 투표 기간은 보통 약 7일입니다.",
+   "ja": "ステークされたORBSがSnapshotで投票します。期間は通常約7日間です。",
+   "where": "p"
+  },
+  "5faa59d4bc": {
+   "en": "Result",
+   "ko": "결과",
+   "ja": "結果",
+   "where": "h3"
+  },
+  "eb5ddf8626": {
+   "en": "Results are published, and approved proposals are carried out.",
+   "ko": "결과가 공개되고, 승인된 제안이 실행됩니다.",
+   "ja": "結果が公開され、承認された提案が実行されます。",
+   "where": "p"
+  },
+  "4f80568723": {
+   "en": "[ Proposals and posts ]",
+   "ko": "[ 제안 및 게시물 ]",
+   "ja": "[ 提案と記事 ]",
+   "where": "span"
+  },
+  "ba05aedf26": {
+   "en": "Governance history",
+   "ko": "거버넌스 연혁",
+   "ja": "ガバナンスの歴史",
+   "where": "h2"
+  },
+  "49fd85cd6a": {
+   "en": "All OIPs on GitHub",
+   "ko": "GitHub에서 전체 OIP 보기",
+   "ja": "GitHubですべてのOIPを見る",
+   "where": "a"
+  },
+  "1981a51068": {
+   "en": "Season 1 of Tokenomics, Token Burn<span class=\"sub\">Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches. Burn tracker live.</span>",
+   "ko": "토크노믹스 시즌 1, 토큰 소각<span class=\"sub\">장기 준비금 풀에서 약 507.5M ORBS를 매주 나누어 소각합니다. 소각 현황 트래커 운영 중.</span>",
+   "ja": "トークノミクス Season 1：トークンバーン<span class=\"sub\">長期準備プールから約5億750万ORBSを毎週分割でバーンします。バーントラッカー公開中。</span>",
+   "where": "span"
+  },
+  "619906f5fb": {
+   "en": "Establishing the Orbs DAO<span class=\"sub\">Passed with 351.97M staked ORBS in favor and none against.</span>",
+   "ko": "Orbs DAO 설립<span class=\"sub\">찬성 351.97M 스테이킹 ORBS, 반대 없음으로 가결되었습니다.</span>",
+   "ja": "Orbs DAOの設立<span class=\"sub\">3億5,197万のステーク済みORBSが賛成、反対ゼロで可決。</span>",
+   "where": "span"
+  },
+  "625afd6cd6": {
+   "en": "Increase staking promotion rewards for December 2023<span class=\"sub\">Raised the promotion rewards for ORBS newly staked in December to the November level.</span>",
+   "ko": "2023년 12월 스테이킹 프로모션 보상 상향<span class=\"sub\">12월에 새로 스테이킹된 ORBS의 프로모션 보상을 11월 수준으로 높였습니다.</span>",
+   "ja": "2023年12月のステーキングプロモーション報酬の増額<span class=\"sub\">12月に新たにステークされたORBSのプロモーション報酬を11月の水準まで引き上げ。</span>",
+   "where": "span"
+  },
+  "403a9414cd": {
+   "en": "Utilize the Long Term Reserve Pool for a staking promotion<span class=\"sub\">Extra staking rewards for new stake in November and December 2023.</span>",
+   "ko": "스테이킹 프로모션을 위한 장기 준비금 풀 활용<span class=\"sub\">2023년 11월과 12월 신규 스테이킹에 대한 추가 스테이킹 보상.</span>",
+   "ja": "長期準備プールを活用したステーキングプロモーション<span class=\"sub\">2023年11月と12月の新規ステークに追加のステーキング報酬。</span>",
+   "where": "span"
+  },
+  "4fa7f630f4": {
+   "en": "Relief for Multichain bridged ORBS token holders<span class=\"sub\">Relief for holders of ORBS bridged by Multichain, after Multichain stopped operating.</span>",
+   "ko": "Multichain 브리지 ORBS 토큰 보유자 지원<span class=\"sub\">Multichain 운영 중단 이후, Multichain으로 브리지된 ORBS 보유자를 위한 지원책.</span>",
+   "ja": "MultichainでブリッジされたORBSトークン保有者への救済<span class=\"sub\">Multichainの運営停止を受けた、MultichainでブリッジされたORBS保有者への救済策。</span>",
+   "where": "span"
+  },
+  "f74b26f679": {
+   "en": "Policy to enable individual migration paths so Delegators can recover compromised funds<span class=\"sub\">Delegators with compromised wallets can recover their staked ORBS.</span>",
+   "ko": "델리게이터의 탈취 자금 복구를 위한 개별 마이그레이션 경로 정책<span class=\"sub\">지갑이 탈취된 델리게이터가 스테이킹한 ORBS를 복구할 수 있습니다.</span>",
+   "ja": "デリゲーターが侵害された資金を回復できる個別移行パスを可能にする方針<span class=\"sub\">ウォレットが侵害されたデリゲーターが、ステーク済みのORBSを回復できます。</span>",
+   "where": "span"
+  },
+  "a2e8077177": {
+   "en": "Allocate 6.3M ORBS to compensate FTX users<span class=\"sub\">Proposed ORBS from the long term reserve pool for holders who lost tokens on FTX.</span>",
+   "ko": "FTX 사용자 보상을 위한 6.3M ORBS 할당<span class=\"sub\">FTX에서 토큰을 잃은 보유자를 위해 장기 준비금 풀의 ORBS를 활용하자는 제안.</span>",
+   "ja": "FTXユーザーへの補償として630万ORBSを割り当て<span class=\"sub\">FTXでトークンを失った保有者のため、長期準備プールからORBSを充てる提案。</span>",
+   "where": "span"
+  },
+  "1c6902f11c": {
+   "en": "Introducing Orbs Improvement Proposals<span class=\"sub\">A public process for anyone to suggest network changes and put them to a vote.</span>",
+   "ko": "Orbs 개선 제안(OIP) 도입<span class=\"sub\">누구나 네트워크 변경을 제안하고 투표에 부칠 수 있는 공개 절차.</span>",
+   "ja": "Orbs Improvement Proposalsの導入<span class=\"sub\">誰でもネットワークの変更を提案し、投票にかけられる公開プロセス。</span>",
+   "where": "span"
+  },
+  "a81f7b2c5c": {
+   "en": "Orbs Improvement Proposal guidelines<span class=\"sub\">How an OIP is written, discussed and voted on.</span>",
+   "ko": "Orbs 개선 제안 가이드라인<span class=\"sub\">OIP의 작성, 논의, 투표 방식.</span>",
+   "ja": "Orbs Improvement Proposalのガイドライン<span class=\"sub\">OIPの作成、議論、投票の進め方。</span>",
+   "where": "span"
+  },
+  "103eb74b28": {
+   "en": "Proposal to set minimum self delegation<span class=\"sub\">A Snapshot vote set how large the Guardian self stake must be.</span>",
+   "ko": "최소 자기 위임 설정 제안<span class=\"sub\">Snapshot 투표로 가디언 자기 지분의 최소 규모를 정했습니다.</span>",
+   "ja": "最低セルフデリゲーション設定の提案<span class=\"sub\">Snapshot投票で、ガーディアンのセルフステークに必要な規模を決定。</span>",
+   "where": "span"
+  },
+  "2d3f4adcb2": {
+   "en": "Reinstate minimum self delegation<span class=\"sub\">The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.</span>",
+   "ko": "최소 자기 위임 복원<span class=\"sub\">Snapshot에서 진행된 첫 Orbs 거버넌스 투표입니다. 가디언이 다시 최소 자기 지분을 보유하게 되었습니다.</span>",
+   "ja": "最低セルフデリゲーションの復活<span class=\"sub\">Snapshotで行われた初のOrbsガバナンス投票。ガーディアンが再び自らの最低ステークを保有することに。</span>",
+   "where": "span"
+  },
+  "7858ac3ff6": {
+   "en": "Post",
+   "ko": "게시물",
+   "ja": "記事",
+   "where": "span"
+  },
+  "8c0bb0a2b1": {
+   "en": "Proposal to reinstate minimum self delegation<span class=\"sub\">The blog post that put the proposal forward ahead of the first vote.</span>",
+   "ko": "최소 자기 위임 복원 제안<span class=\"sub\">첫 투표에 앞서 제안을 공식화한 블로그 게시물.</span>",
+   "ja": "最低セルフデリゲーション復活の提案<span class=\"sub\">初の投票に先立ち、この提案を示したブログ記事。</span>",
+   "where": "span"
+  },
+  "a15c84b778": {
+   "en": "Introducing Orbs governance<span class=\"sub\">The post that introduced community governance for the Orbs network.</span>",
+   "ko": "Orbs 거버넌스 소개<span class=\"sub\">Orbs 네트워크의 커뮤니티 거버넌스를 소개한 게시물.</span>",
+   "ja": "Orbsガバナンスの紹介<span class=\"sub\">Orbsネットワークのコミュニティガバナンスを紹介した記事。</span>",
+   "where": "span"
+  },
+  "f369423cd2": {
+   "en": "Stake to get a vote",
+   "ko": "스테이킹하고 의결권을 받으세요",
+   "ja": "ステーキングで投票権を",
+   "where": "h2"
+  },
+  "b529159de1": {
+   "en": "Staked ORBS carries voting power on every proposal.",
+   "ko": "스테이킹된 ORBS는 모든 제안에 대한 의결권을 갖습니다.",
+   "ja": "ステークされたORBSは、すべての提案に対する投票権を持ちます。",
+   "where": "p"
+  },
+  "84f1a01ace": {
+   "en": "How staking works",
+   "ko": "스테이킹 방식 알아보기",
+   "ja": "ステーキングの仕組み",
+   "where": "a"
+  },
+  "58b9862d71": {
+   "en": "Snapshot space",
+   "ko": "Snapshot 스페이스",
+   "ja": "Snapshotスペース",
+   "where": "a"
+  }
+ }
+}

@@ -1,0 +1,946 @@
+{
+ "segments": {
+  "911df78c87": {
+   "en": "dSPOT by Orbs: one API for swaps, limit orders, TWAP and stop loss",
+   "ko": "Orbs dSPOT: 스왑, 지정가 주문, TWAP, 손절을 하나의 API로",
+   "ja": "dSPOT by Orbs：スワップ、指値注文、TWAP、ストップロスを1つのAPIで",
+   "where": "title"
+  },
+  "51b9ecce6f": {
+   "en": "Spot trading tools from Orbs, the team behind dPERPS: best price swaps, limit orders, TWAP, and stop loss and take profit through one integration.",
+   "ko": "dPERPS를 만든 Orbs 팀의 현물 거래 도구. 최적 가격 스왑, 지정가 주문, TWAP, 손절·익절을 한 번의 연동으로 제공합니다.",
+   "ja": "dPERPSを手がけるOrbsの現物取引ツール。最良価格スワップ、指値注文、TWAP、ストップロスとテイクプロフィットを1つの統合で提供します。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "1591c7abd9": {
+   "en": "Advanced spot trading. Unified execution.",
+   "ko": "고급 현물 거래. 하나로 통합된 실행.",
+   "ja": "高度な現物取引。統合された執行。",
+   "where": "h1"
+  },
+  "3374f6cdee": {
+   "en": "Best price swaps, limit orders, TWAP, and stop loss and take profit in one execution stack powered by Orbs L3. One integration for your app, and funds stay in the user's wallet until a trade fills.",
+   "ko": "최적 가격 스왑, 지정가 주문, TWAP, 손절·익절을 Orbs L3 기반의 하나의 실행 스택으로 제공합니다. 앱에는 한 번의 연동이면 충분하며, 자금은 거래가 체결될 때까지 사용자 지갑에 남아 있습니다.",
+   "ja": "最良価格スワップ、指値注文、TWAP、ストップロスとテイクプロフィットを、Orbs L3が支える1つの執行スタックで。アプリへの統合は1回だけ。資金は取引が約定するまでユーザーのウォレットにとどまります。",
+   "where": "p"
+  },
+  "fce87068b9": {
+   "en": "Discover order types",
+   "ko": "주문 유형 살펴보기",
+   "ja": "注文タイプを見る",
+   "where": "a"
+  },
+  "918c9e64ff": {
+   "en": "Try the live demo",
+   "ko": "라이브 데모 체험하기",
+   "ja": "ライブデモを試す",
+   "where": "a"
+  },
+  "86011e4c90": {
+   "en": "Running perps? <a class=\"link-arrow\" href=\"dperps.html\">dPERPS</a>",
+   "ko": "무기한 선물을 운영하시나요? <a class=\"link-arrow\" href=\"dperps.html\">dPERPS</a>",
+   "ja": "無期限先物を運営中なら <a class=\"link-arrow\" href=\"dperps.html\">dPERPS</a>",
+   "where": "span"
+  },
+  "4477d3906f": {
+   "en": "[ dSPOT modules ]",
+   "ko": "[ dSPOT 모듈 ]",
+   "ja": "[ dSPOTモジュール ]",
+   "where": "span"
+  },
+  "20f9eaa515": {
+   "en": "Advanced orders and best price liquidity in one execution stack",
+   "ko": "고급 주문과 최적 가격 유동성을 하나의 실행 스택으로",
+   "ja": "高度な注文と最良価格の流動性を、1つの執行スタックで",
+   "where": "h2"
+  },
+  "38a3931e32": {
+   "en": "dSPOT combines advanced order types with the Swap Aggregator, formerly Liquidity Hub. Traders get more control over execution, and venues get extra liquidity routes and competitive pricing.",
+   "ko": "dSPOT은 고급 주문 유형과 Swap Aggregator(구 Liquidity Hub)를 결합합니다. 트레이더에게는 더 세밀한 실행 제어를, 거래 플랫폼에는 추가 유동성 경로와 경쟁력 있는 가격을 제공합니다.",
+   "ja": "dSPOTは高度な注文タイプと、旧Liquidity HubであるSwap Aggregatorを組み合わせています。トレーダーは執行をより細かくコントロールでき、ベニューは追加の流動性ルートと競争力のある価格を得られます。",
+   "where": "p"
+  },
+  "86b48940b8": {
+   "en": "1 of 4",
+   "ko": "1/4",
+   "ja": "1 / 4",
+   "where": "span"
+  },
+  "9b90b5ab1b": {
+   "en": "2 of 4",
+   "ko": "2/4",
+   "ja": "2 / 4",
+   "where": "span"
+  },
+  "9df1f815cc": {
+   "en": "3 of 4",
+   "ko": "3/4",
+   "ja": "3 / 4",
+   "where": "span"
+  },
+  "f757f2dd9b": {
+   "en": "4 of 4",
+   "ko": "4/4",
+   "ja": "4 / 4",
+   "where": "span"
+  },
+  "ea52904cd2": {
+   "en": "TWAP and recurring buys",
+   "ko": "TWAP 및 정기 매수",
+   "ja": "TWAPと定期購入",
+   "where": "span"
+  },
+  "bb1afa6747": {
+   "en": "Split larger trades over time to help reduce price impact.",
+   "ko": "대규모 거래를 시간에 따라 분할해 가격 영향을 줄이세요.",
+   "ja": "大口の取引を時間をかけて分割し、価格インパクトの低減に役立てます。",
+   "where": "p"
+  },
+  "b10fa585d3": {
+   "en": "TARGET 4,000",
+   "ko": "목표가 4,000",
+   "ja": "目標 4,000",
+   "where": "text"
+  },
+  "9ec9d7464a": {
+   "en": "FILLED",
+   "ko": "체결됨",
+   "ja": "約定済み",
+   "where": "text"
+  },
+  "f7b37d0289": {
+   "en": "Limit orders",
+   "ko": "지정가 주문",
+   "ja": "指値注文",
+   "where": "span"
+  },
+  "cf7891632a": {
+   "en": "Place orders at a target price or better.",
+   "ko": "목표 가격 또는 그보다 유리한 가격으로 주문하세요.",
+   "ja": "目標価格かそれより有利な価格で注文を発注。",
+   "where": "p"
+  },
+  "cb7e8ead66": {
+   "en": "TAKE PROFIT 4,400",
+   "ko": "익절 4,400",
+   "ja": "テイクプロフィット 4,400",
+   "where": "text"
+  },
+  "226ab60725": {
+   "en": "STOP LOSS 2,900",
+   "ko": "손절 2,900",
+   "ja": "ストップロス 2,900",
+   "where": "text"
+  },
+  "4a04f797eb": {
+   "en": "Stop loss and take profit",
+   "ko": "손절·익절",
+   "ja": "損切り・利確注文",
+   "where": "span"
+  },
+  "4d735578d6": {
+   "en": "Automate stop loss and take profit orders on spot markets.",
+   "ko": "현물 시장의 손절·익절 주문을 자동화하세요.",
+   "ja": "現物市場でストップロスとテイクプロフィットの注文を自動化。",
+   "where": "p"
+  },
+  "613b61b035": {
+   "en": "SOLVER QUOTE",
+   "ko": "솔버 견적",
+   "ja": "ソルバー見積もり",
+   "where": "text"
+  },
+  "14c6fc5f57": {
+   "en": "Formerly Liquidity Hub",
+   "ko": "구 Liquidity Hub",
+   "ja": "旧Liquidity Hub",
+   "where": "span"
+  },
+  "b025aba280": {
+   "en": "Let DEXs tap external liquidity sources for better prices on swaps.",
+   "ko": "DEX가 외부 유동성 공급원을 활용해 더 나은 스왑 가격을 제공하도록 지원합니다.",
+   "ja": "DEXが外部の流動性ソースを活用し、スワップでより良い価格を実現します。",
+   "where": "p"
+  },
+  "0a13d9071f": {
+   "en": "Solvers competing for Swap Aggregator quotes",
+   "ko": "Swap Aggregator 견적을 두고 경쟁하는 솔버",
+   "ja": "Swap Aggregatorの見積もりを競い合うソルバー",
+   "where": "span"
+  },
+  "d467aaef82": {
+   "en": "[ Best execution ]",
+   "ko": "[ 최적 체결 ]",
+   "ja": "[ ベストエグゼキューション ]",
+   "where": "span"
+  },
+  "5434d92f96": {
+   "en": "Built for best execution",
+   "ko": "최적의 체결을 위한 설계",
+   "ja": "ベストエグゼキューションのために",
+   "where": "h2"
+  },
+  "2aaa9fe168": {
+   "en": "More liquidity routes and competing quotes on every swap. Funds stay in the user's wallet, and settlement stays onchain.",
+   "ko": "모든 스왑에 더 많은 유동성 경로와 경쟁 견적을 제공합니다. 자금은 사용자 지갑에 남아 있고, 정산은 온체인에서 이루어집니다.",
+   "ja": "すべてのスワップで、より多くの流動性ルートと競合する見積もりを。資金はユーザーのウォレットにとどまり、決済はオンチェーンで行われます。",
+   "where": "p"
+  },
+  "2c0b0b84af": {
+   "en": "BEST QUOTE",
+   "ko": "최적 견적",
+   "ja": "最良見積もり",
+   "where": "text"
+  },
+  "a6cd6d1b4a": {
+   "en": "SOLVER",
+   "ko": "솔버",
+   "ja": "ソルバー",
+   "where": "text"
+  },
+  "50a0adc48d": {
+   "en": "FALLBACK",
+   "ko": "대체 경로",
+   "ja": "フォールバック",
+   "where": "text"
+  },
+  "ef3b580193": {
+   "en": "Competitive pricing",
+   "ko": "경쟁력 있는 가격",
+   "ja": "競争力のある価格",
+   "where": "h4"
+  },
+  "a1ba3901b3": {
+   "en": "Solvers compete for each quote, and the AMM price stays as the fallback.",
+   "ko": "솔버들이 견적마다 경쟁하며, AMM 가격은 대체 경로로 유지됩니다.",
+   "ja": "ソルバーが見積もりごとに競い合い、AMM価格はフォールバックとして残ります。",
+   "where": "p"
+  },
+  "33d3b1a765": {
+   "en": "USER WALLET",
+   "ko": "사용자 지갑",
+   "ja": "ユーザーウォレット",
+   "where": "text"
+  },
+  "0b400b6337": {
+   "en": "UNTIL FILL",
+   "ko": "체결 시까지",
+   "ja": "約定まで",
+   "where": "text"
+  },
+  "57bcdc2732": {
+   "en": "Self custody until execution",
+   "ko": "실행 시점까지 자기수탁",
+   "ja": "執行までセルフカストディ",
+   "where": "h4"
+  },
+  "879bcd7ef2": {
+   "en": "Assets stay in the user's wallet until the trade fills.",
+   "ko": "거래가 체결될 때까지 자산은 사용자 지갑에 남아 있습니다.",
+   "ja": "資産は取引が約定するまでユーザーのウォレットにとどまります。",
+   "where": "p"
+  },
+  "bf55ddd972": {
+   "en": "BLOCK",
+   "ko": "블록",
+   "ja": "ブロック",
+   "where": "text"
+  },
+  "b1bde429e5": {
+   "en": "SETTLED",
+   "ko": "정산 완료",
+   "ja": "決済済み",
+   "where": "text"
+  },
+  "04841d4fdb": {
+   "en": "SWAP",
+   "ko": "스왑",
+   "ja": "スワップ",
+   "where": "text"
+  },
+  "99723d4149": {
+   "en": "Onchain settlement",
+   "ko": "온체인 정산",
+   "ja": "オンチェーン決済",
+   "where": "h4"
+  },
+  "068af942bb": {
+   "en": "Every swap settles transparently onchain, with less overhead through Orbs L3.",
+   "ko": "모든 스왑은 온체인에서 투명하게 정산되며, Orbs L3로 처리 부담을 줄입니다.",
+   "ja": "すべてのスワップは透明性をもってオンチェーンで決済され、Orbs L3によりオーバーヘッドが削減されます。",
+   "where": "p"
+  },
+  "5d530c59ba": {
+   "en": "[ How signing works ]",
+   "ko": "[ 서명 방식 ]",
+   "ja": "[ 署名の仕組み ]",
+   "where": "span"
+  },
+  "c7e8f411c5": {
+   "en": "The user signs the worst price they will accept",
+   "ko": "사용자는 허용 가능한 최저 체결 가격에 서명합니다",
+   "ja": "ユーザーが署名するのは、許容できる最悪の価格",
+   "where": "h2"
+  },
+  "4adec89516": {
+   "en": "Every limit, TWAP slice and stop loss carries a signed minimum. Orbs L3 decides when to execute. The contract decides whether the fill is good enough.",
+   "ko": "모든 지정가 주문, TWAP 분할 주문, 손절 주문에는 서명된 최소 수령액이 포함됩니다. 실행 시점은 Orbs L3가 결정하고, 체결 조건 충족 여부는 컨트랙트가 판단합니다.",
+   "ja": "すべての指値注文、TWAPの各分割注文、ストップロスには、署名済みの最低受取額が含まれます。いつ執行するかはOrbs L3が判断し、約定が条件を満たすかはコントラクトが判断します。",
+   "where": "p"
+  },
+  "2a51d9c2a7": {
+   "en": "The user signs",
+   "ko": "사용자 서명",
+   "ja": "ユーザーが署名",
+   "where": "span"
+  },
+  "2fddacf27c": {
+   "en": "A minimum they will accept",
+   "ko": "수용 가능한 최소 수령액",
+   "ja": "許容できる最低額に",
+   "where": "h4"
+  },
+  "03e3204b06": {
+   "en": "One wallet signature, no gas to place. The order carries the smallest amount the user agreed to receive and an expiry.",
+   "ko": "지갑 서명 한 번이면 되며, 주문 등록에 가스비가 들지 않습니다. 주문에는 사용자가 동의한 최소 수령액과 만료 시점이 포함됩니다.",
+   "ja": "ウォレットでの署名は1回だけ、発注にガス代は不要です。注文には、ユーザーが合意した最低受取額と有効期限が含まれます。",
+   "where": "p"
+  },
+  "2988651862": {
+   "en": "Orbs L3 executes",
+   "ko": "Orbs L3 실행",
+   "ja": "Orbs L3が執行",
+   "where": "span"
+  },
+  "edeb68be65": {
+   "en": "When the condition is met",
+   "ko": "조건이 충족되면",
+   "ja": "条件が満たされたときに",
+   "where": "h4"
+  },
+  "1e617533b1": {
+   "en": "Decentralized Orbs L3 nodes watch the price and submit the trade. No keeper bots or servers on your side.",
+   "ko": "탈중앙화된 Orbs L3 노드가 가격을 모니터링하고 거래를 제출합니다. 별도의 키퍼 봇이나 서버를 운영할 필요가 없습니다.",
+   "ja": "分散型のOrbs L3ノードが価格を監視し、取引を送信します。キーパーボットやサーバーを自社で用意する必要はありません。",
+   "where": "p"
+  },
+  "f1116afabc": {
+   "en": "The contract checks",
+   "ko": "컨트랙트 검증",
+   "ja": "コントラクトが検証",
+   "where": "span"
+  },
+  "bbdb48332e": {
+   "en": "And refuses anything worse",
+   "ko": "더 불리한 체결은 거부",
+   "ja": "条件より悪いものはすべて拒否",
+   "where": "h4"
+  },
+  "0782f75f29": {
+   "en": "No fill below the signed minimum. Funds stay in the wallet until a fill, and the user can cancel onchain at any time.",
+   "ko": "서명된 최소 수령액 미만으로는 체결되지 않습니다. 체결 전까지 자금은 지갑에 남아 있으며, 사용자는 언제든지 온체인에서 주문을 취소할 수 있습니다.",
+   "ja": "署名済みの最低受取額を下回る約定はありません。資金は約定までウォレットにとどまり、ユーザーはいつでもオンチェーンでキャンセルできます。",
+   "where": "p"
+  },
+  "c2de4a9f66": {
+   "en": "A signed limit order: sell 1.50 ETH, minimum 6,000 USDC, expires in 7 days. Orbs L3 submits the fill when the price is reached and the contract accepts it only at or above the signed minimum",
+   "ko": "서명된 지정가 주문: 1.50 ETH 매도, 최소 6,000 USDC, 7일 후 만료. 가격에 도달하면 Orbs L3가 체결을 제출하고, 컨트랙트는 서명된 최소 수령액 이상일 때만 이를 승인합니다",
+   "ja": "署名済み指値注文：1.50 ETHを売却、最低受取額6,000 USDC、有効期限7日。価格に到達するとOrbs L3が約定を送信し、コントラクトは署名済みの最低受取額以上の場合のみ受け入れる",
+   "where": "attr:aria-label"
+  },
+  "7f0d8264e8": {
+   "en": "Signed order",
+   "ko": "서명된 주문",
+   "ja": "署名済み注文",
+   "where": "span"
+  },
+  "30e44c2f0b": {
+   "en": "EIP-712 typed data",
+   "ko": "EIP-712 타입 데이터",
+   "ja": "EIP-712 型付きデータ",
+   "where": "span"
+  },
+  "089633bd8a": {
+   "en": "1. User signs",
+   "ko": "1. 사용자 서명",
+   "ja": "1. ユーザーが署名",
+   "where": "span"
+  },
+  "d740ba0d36": {
+   "en": "Example values",
+   "ko": "예시 값",
+   "ja": "値の例",
+   "where": "span"
+  },
+  "fa3cf2ad51": {
+   "en": "Sell",
+   "ko": "매도",
+   "ja": "売却",
+   "where": "span"
+  },
+  "b23a2cdc21": {
+   "en": "Limit price",
+   "ko": "지정가",
+   "ja": "指値",
+   "where": "span"
+  },
+  "e067c90ced": {
+   "en": "4,000 USDC per ETH",
+   "ko": "ETH당 4,000 USDC",
+   "ja": "1 ETHあたり4,000 USDC",
+   "where": "b"
+  },
+  "0fbc8c580d": {
+   "en": "Signed minimum",
+   "ko": "서명된 최소 수령액",
+   "ja": "署名済み最低受取額",
+   "where": "span"
+  },
+  "a99be3da0c": {
+   "en": "Expires",
+   "ko": "만료",
+   "ja": "有効期限",
+   "where": "span"
+  },
+  "43f764d7fc": {
+   "en": "in 7 days",
+   "ko": "7일 후",
+   "ja": "7日後",
+   "where": "b"
+  },
+  "e1037d573b": {
+   "en": "&#10003; Signed in the wallet, 0x7c1e&hellip;a94b",
+   "ko": "&#10003; 지갑에서 서명 완료, 0x7c1e&hellip;a94b",
+   "ja": "&#10003; ウォレットで署名済み、0x7c1e&hellip;a94b",
+   "where": "div"
+  },
+  "8b26ed85ae": {
+   "en": "2. Orbs L3 executes",
+   "ko": "2. Orbs L3 실행",
+   "ja": "2. Orbs L3が執行",
+   "where": "span"
+  },
+  "2ff5806e60": {
+   "en": "Price reached 4,000. Submitting the fill.",
+   "ko": "가격이 4,000에 도달했습니다. 체결 트랜잭션을 제출합니다.",
+   "ja": "価格が4,000に到達。約定を送信中。",
+   "where": "div"
+  },
+  "3e7c3cc309": {
+   "en": "3. Contract checks",
+   "ko": "3. 컨트랙트 검증",
+   "ja": "3. コントラクトが検証",
+   "where": "span"
+  },
+  "7b0cbe3540": {
+   "en": "Fill 6,018 USDC &ge; 6,000 signed minimum",
+   "ko": "체결 6,018 USDC &ge; 서명된 최소 수령액 6,000",
+   "ja": "約定 6,018 USDC &ge; 署名済み最低受取額 6,000",
+   "where": "span"
+  },
+  "a7419509e7": {
+   "en": "Filled",
+   "ko": "체결됨",
+   "ja": "約定",
+   "where": "b"
+  },
+  "0aa0b21b0d": {
+   "en": "Nothing moves until the check passes. The user can cancel onchain at any time.",
+   "ko": "검증을 통과하기 전에는 자금이 이동하지 않습니다. 사용자는 언제든지 온체인에서 주문을 취소할 수 있습니다.",
+   "ja": "検証を通過するまで何も動きません。ユーザーはいつでもオンチェーンでキャンセルできます。",
+   "where": "div"
+  },
+  "f881858fb8": {
+   "en": "A trigger price makes an order eligible to fill. It does not guarantee a fill at that exact price when the market gaps.",
+   "ko": "트리거 가격은 주문을 체결 가능한 상태로 만들 뿐이며, 시장 가격이 급변할 때 정확히 그 가격으로 체결된다는 보장은 없습니다.",
+   "ja": "トリガー価格は注文を約定可能な状態にするものです。相場が急変（ギャップ）した場合、その価格ちょうどでの約定は保証されません。",
+   "where": "p"
+  },
+  "7bb6748567": {
+   "en": "[ Compare ]",
+   "ko": "[ 비교 ]",
+   "ja": "[ 比較 ]",
+   "where": "span"
+  },
+  "00653b6dd3": {
+   "en": "Who enforces the price?",
+   "ko": "가격 조건을 적용하는 주체는 누구인가요?",
+   "ja": "価格を守るのは誰か？",
+   "where": "h2"
+  },
+  "486ad1a5ab": {
+   "en": "Every API on this list offers some advanced orders. The difference is where the order lives and what the user's signature protects.",
+   "ko": "이 목록의 모든 API는 특정 고급 주문을 제공합니다. 차이는 주문이 어디에 보관되는지, 그리고 사용자의 서명이 무엇을 보호하는지에 있습니다.",
+   "ja": "このリストのAPIはいずれも何らかの高度な注文を提供しています。違いは、注文がどこに置かれ、ユーザーの署名が何を守るかです。",
+   "where": "p"
+  },
+  "ad565d9d01": {
+   "en": "Feature",
+   "ko": "기능",
+   "ja": "機能",
+   "where": "span"
+  },
+  "4cc24a9d5b": {
+   "en": "Competitor A",
+   "ko": "경쟁사 A",
+   "ja": "競合A",
+   "where": "th"
+  },
+  "885b0cb35c": {
+   "en": "Competitor B",
+   "ko": "경쟁사 B",
+   "ja": "競合B",
+   "where": "th"
+  },
+  "f26b06cbd5": {
+   "en": "Competitor C",
+   "ko": "경쟁사 C",
+   "ja": "競合C",
+   "where": "th"
+  },
+  "9fbc834e05": {
+   "en": "Stop loss from a regular wallet",
+   "ko": "일반 지갑에서 손절 주문",
+   "ja": "通常のウォレットからのストップロス",
+   "where": "th"
+  },
+  "0bf8509ba5": {
+   "en": "Supported",
+   "ko": "지원",
+   "ja": "対応",
+   "where": "attr:aria-label"
+  },
+  "8e635455c1": {
+   "en": "Not supported",
+   "ko": "미지원",
+   "ja": "非対応",
+   "where": "attr:aria-label"
+  },
+  "3b5df7e869": {
+   "en": "Needs a Safe",
+   "ko": "Safe 필요",
+   "ja": "Safeが必要",
+   "where": "small"
+  },
+  "67c4d0506a": {
+   "en": "Not applicable",
+   "ko": "해당 없음",
+   "ja": "該当なし",
+   "where": "attr:aria-label"
+  },
+  "f97dc725e4": {
+   "en": "Minimum output in the user's signature",
+   "ko": "사용자 서명에 최소 수령액 포함",
+   "ja": "ユーザーの署名に最低受取額を含む",
+   "where": "th"
+  },
+  "4693ec8583": {
+   "en": "Pending orders checked by contract",
+   "ko": "대기 주문을 컨트랙트가 검증",
+   "ja": "待機中の注文をコントラクトが検証",
+   "where": "th"
+  },
+  "96060b3a96": {
+   "en": "Vendor servers",
+   "ko": "업체 서버",
+   "ja": "ベンダーのサーバー",
+   "where": "small"
+  },
+  "0bdc321e6d": {
+   "en": "Offchain book",
+   "ko": "오프체인 오더북",
+   "ja": "オフチェーンの板",
+   "where": "small"
+  },
+  "ec8989a510": {
+   "en": "Perps from the same vendor",
+   "ko": "동일 업체의 무기한 선물",
+   "ja": "同一ベンダーの無期限先物",
+   "where": "th"
+  },
+  "5846955db6": {
+   "en": "Legend",
+   "ko": "범례",
+   "ja": "凡例",
+   "where": "attr:aria-label"
+  },
+  "f2d07d1da3": {
+   "en": "<span class=\"cm cm-y\" role=\"img\" aria-label=\"Supported\">&#10003;</span> Supported",
+   "ko": "<span class=\"cm cm-y\" role=\"img\" aria-label=\"지원\">&#10003;</span> 지원",
+   "ja": "<span class=\"cm cm-y\" role=\"img\" aria-label=\"Supported\">&#10003;</span> 対応",
+   "where": "li"
+  },
+  "9c769f228c": {
+   "en": "<span class=\"cm cm-p\" role=\"img\" aria-label=\"Partial\">&#9680;</span> Partial",
+   "ko": "<span class=\"cm cm-p\" role=\"img\" aria-label=\"부분 지원\">&#9680;</span> 부분 지원",
+   "ja": "<span class=\"cm cm-p\" role=\"img\" aria-label=\"Partial\">&#9680;</span> 一部対応",
+   "where": "li"
+  },
+  "65de2e2a3b": {
+   "en": "Partial",
+   "ko": "부분 지원",
+   "ja": "一部対応",
+   "where": "attr:aria-label"
+  },
+  "1ba5d3482e": {
+   "en": "<span class=\"cm cm-n\" role=\"img\" aria-label=\"Not supported\">&#10005;</span> Not supported",
+   "ko": "<span class=\"cm cm-n\" role=\"img\" aria-label=\"미지원\">&#10005;</span> 미지원",
+   "ja": "<span class=\"cm cm-n\" role=\"img\" aria-label=\"Not supported\">&#10005;</span> 非対応",
+   "where": "li"
+  },
+  "ae0268725e": {
+   "en": "<span class=\"cm cm-na\" role=\"img\" aria-label=\"Not applicable\">&ndash;</span> Not applicable",
+   "ko": "<span class=\"cm cm-na\" role=\"img\" aria-label=\"해당 없음\">&ndash;</span> 해당 없음",
+   "ja": "<span class=\"cm cm-na\" role=\"img\" aria-label=\"Not applicable\">&ndash;</span> 該当なし",
+   "where": "li"
+  },
+  "42cf650770": {
+   "en": "Not yet confirmed",
+   "ko": "확인 전",
+   "ja": "未確認",
+   "where": "attr:aria-label"
+  },
+  "bd935877ed": {
+   "en": "Show the full comparison",
+   "ko": "전체 비교 보기",
+   "ja": "比較表をすべて表示",
+   "where": "summary"
+  },
+  "06d04f45a2": {
+   "en": "Not packaged",
+   "ko": "패키지 미제공",
+   "ja": "パッケージ化されていない",
+   "where": "small"
+  },
+  "f4b0ca9d1f": {
+   "en": "Via order framework",
+   "ko": "주문 프레임워크 경유",
+   "ja": "注文フレームワーク経由",
+   "where": "small"
+  },
+  "b204d7bcc6": {
+   "en": "Cancel onchain",
+   "ko": "온체인 취소",
+   "ja": "オンチェーンでのキャンセル",
+   "where": "th"
+  },
+  "8ee8464c38": {
+   "en": "Offchain message",
+   "ko": "오프체인 메시지",
+   "ja": "オフチェーンメッセージ",
+   "where": "small"
+  },
+  "549540b59d": {
+   "en": "Advanced orders on Robinhood Chain",
+   "ko": "Robinhood Chain 고급 주문",
+   "ja": "Robinhood Chainでの高度な注文",
+   "where": "th"
+  },
+  "3860e775d0": {
+   "en": "Live via Kodiak",
+   "ko": "Kodiak에서 운영 중",
+   "ja": "Kodiak経由で稼働中",
+   "where": "small"
+  },
+  "54d97bc596": {
+   "en": "Chain listed",
+   "ko": "체인 등재",
+   "ja": "チェーン掲載のみ",
+   "where": "small"
+  },
+  "14be1cd7e8": {
+   "en": "[ For builders ]",
+   "ko": "[ 개발자를 위해 ]",
+   "ja": "[ ビルダー向け ]",
+   "where": "span"
+  },
+  "8cfb1d6fed": {
+   "en": "Built for production on day one",
+   "ko": "처음부터 실제 서비스에 적용할 수 있도록",
+   "ja": "初日から本番運用に対応",
+   "where": "h2"
+  },
+  "08011e7cfa": {
+   "en": "No gas to place",
+   "ko": "주문 등록 가스비 없음",
+   "ja": "発注にガス代不要",
+   "where": "h4"
+  },
+  "d38471ec2c": {
+   "en": "Users sign an order. Approvals, wrapping and onchain cancels are normal transactions.",
+   "ko": "사용자는 주문에 서명만 하면 됩니다. 승인, 래핑, 온체인 취소는 일반 트랜잭션으로 처리됩니다.",
+   "ja": "ユーザーは注文に署名するだけ。承認、ラップ、オンチェーンでのキャンセルは通常のトランザクションです。",
+   "where": "p"
+  },
+  "0827237658": {
+   "en": "Regular wallets",
+   "ko": "일반 지갑 지원",
+   "ja": "通常のウォレット",
+   "where": "h4"
+  },
+  "47b9d9e120": {
+   "en": "Works with MetaMask and other standard wallets. No smart contract wallet needed.",
+   "ko": "MetaMask를 비롯한 일반 지갑에서 작동합니다. 스마트 컨트랙트 지갑이 필요하지 않습니다.",
+   "ja": "MetaMaskなどの標準的なウォレットで利用可能。スマートコントラクトウォレットは不要です。",
+   "where": "p"
+  },
+  "bf09cb420f": {
+   "en": "The user can cancel at any time with one onchain call.",
+   "ko": "사용자는 한 번의 온체인 호출로 언제든지 취소할 수 있습니다.",
+   "ja": "ユーザーは1回のオンチェーン呼び出しでいつでもキャンセルできます。",
+   "where": "p"
+  },
+  "71d49ada7f": {
+   "en": "No keepers to run",
+   "ko": "키퍼 운영 불필요",
+   "ja": "キーパーの運用は不要",
+   "where": "h4"
+  },
+  "ea39d1dbad": {
+   "en": "Decentralized Orbs L3 nodes execute when conditions are met.",
+   "ko": "조건이 충족되면 탈중앙화된 Orbs L3 노드가 실행합니다.",
+   "ja": "条件が満たされると、分散型のOrbs L3ノードが執行します。",
+   "where": "p"
+  },
+  "b671e29aa6": {
+   "en": "React and TypeScript",
+   "ko": "React 및 TypeScript",
+   "ja": "ReactとTypeScript",
+   "where": "h4"
+  },
+  "640704c7d0": {
+   "en": "Drop in hooks, or build your own UI on the core SDK.",
+   "ko": "훅을 바로 적용하거나, 코어 SDK로 자체 UI를 구축하세요.",
+   "ja": "フックを組み込むだけ。コアSDKで独自のUIを構築することもできます。",
+   "where": "p"
+  },
+  "a90a0dbdf9": {
+   "en": "Plain HTTP",
+   "ko": "일반 HTTP",
+   "ja": "シンプルなHTTP",
+   "where": "h4"
+  },
+  "1c82dd1d7d": {
+   "en": "Config and order endpoints for any backend language.",
+   "ko": "어떤 백엔드 언어에서도 사용할 수 있는 설정 및 주문 엔드포인트.",
+   "ja": "あらゆるバックエンド言語から使える設定・注文エンドポイント。",
+   "where": "p"
+  },
+  "2a5af254c0": {
+   "en": "Start with \"external\"",
+   "ko": "\"external\"로 시작하기",
+   "ja": "まずは「external」で",
+   "where": "h4"
+  },
+  "8a9454815a": {
+   "en": "Every SDK works today with partner ID external. No signup needed to try it.",
+   "ko": "모든 SDK는 지금 바로 파트너 ID external로 사용할 수 있습니다. 별도 가입 없이 체험할 수 있습니다.",
+   "ja": "すべてのSDKは、パートナーID「external」で今すぐ使えます。試すのに登録は不要です。",
+   "where": "p"
+  },
+  "9d3201225c": {
+   "en": "Audited",
+   "ko": "감사 완료",
+   "ja": "監査済み",
+   "where": "h4"
+  },
+  "1f833dcb21": {
+   "en": "Contracts audited by AstraSec. <a class=\"link-arrow\" href=\"security-and-audits.html\">Reports</a>",
+   "ko": "AstraSec의 감사를 받은 컨트랙트입니다. <a class=\"link-arrow\" href=\"security-and-audits.html\">보고서</a>",
+   "ja": "コントラクトはAstraSecが監査済み。<a class=\"link-arrow\" href=\"security-and-audits.html\">レポート</a>",
+   "where": "p"
+  },
+  "fd00e431ba": {
+   "en": "Pick your starting point",
+   "ko": "시작점을 선택하세요",
+   "ja": "始め方を選ぶ",
+   "where": "h3"
+  },
+  "46d44d8002": {
+   "en": "Guide &middot; React",
+   "ko": "가이드 &middot; React",
+   "ja": "ガイド &middot; React",
+   "where": "span"
+  },
+  "cdde88f8c3": {
+   "en": "Add limit orders to a React DEX",
+   "ko": "React DEX에 지정가 주문 추가하기",
+   "ja": "React DEXに指値注文を追加",
+   "where": "h4"
+  },
+  "852b438f91": {
+   "en": "Read",
+   "ko": "읽기",
+   "ja": "読む",
+   "where": "span"
+  },
+  "ef8aa2f448": {
+   "en": "Guide &middot; Wallets",
+   "ko": "가이드 &middot; 지갑",
+   "ja": "ガイド &middot; ウォレット",
+   "where": "span"
+  },
+  "3556652576": {
+   "en": "Add stop loss to a wallet",
+   "ko": "지갑에 손절 주문 추가하기",
+   "ja": "ウォレットにストップロスを追加",
+   "where": "h4"
+  },
+  "3b7f3d5901": {
+   "en": "Guide &middot; TypeScript",
+   "ko": "가이드 &middot; TypeScript",
+   "ja": "ガイド &middot; TypeScript",
+   "where": "span"
+  },
+  "8b7e1a646e": {
+   "en": "Add TWAP or recurring buys to an app",
+   "ko": "앱에 TWAP 또는 정기 매수 추가하기",
+   "ja": "アプリにTWAPや定期購入を追加",
+   "where": "h4"
+  },
+  "150424cafa": {
+   "en": "Guide &middot; Agents",
+   "ko": "가이드 &middot; 에이전트",
+   "ja": "ガイド &middot; エージェント",
+   "where": "span"
+  },
+  "ac3b942763": {
+   "en": "Let an AI agent place limit and stop loss orders",
+   "ko": "AI 에이전트가 지정가 및 손절 주문을 넣도록 하기",
+   "ja": "AIエージェントに指値注文とストップロス注文を任せる",
+   "where": "h4"
+  },
+  "ec05c5adc6": {
+   "en": "[ Network ]",
+   "ko": "[ 네트워크 ]",
+   "ja": "[ ネットワーク ]",
+   "where": "span"
+  },
+  "7b0f723abc": {
+   "en": "Powered by Orbs L3",
+   "ko": "Orbs L3 기반",
+   "ja": "Powered by Orbs L3",
+   "where": "h2"
+  },
+  "5ed3cbc9b5": {
+   "en": "Orbs L3 provides the execution infrastructure behind dSPOT. It reduces onchain overhead while settlement stays transparent and verifiable onchain.",
+   "ko": "Orbs L3는 dSPOT을 뒷받침하는 실행 인프라입니다. 온체인 처리 부담을 줄이면서 정산의 투명성과 온체인 검증 가능성을 유지합니다.",
+   "ja": "Orbs L3は、dSPOTを支える執行インフラを提供します。オンチェーンのオーバーヘッドを削減しながら、決済は透明かつ検証可能な形でオンチェーンに残ります。",
+   "where": "p"
+  },
+  "d4a74b503a": {
+   "en": "Read the docs",
+   "ko": "개발 문서 읽기",
+   "ja": "ドキュメントを読む",
+   "where": "a"
+  },
+  "db2be0f927": {
+   "en": "[ Quick answers ]",
+   "ko": "[ 자주 묻는 질문 ]",
+   "ja": "[ よくある質問 ]",
+   "where": "span"
+  },
+  "5118abd500": {
+   "en": "dSPOT questions",
+   "ko": "dSPOT 관련 질문",
+   "ja": "dSPOTに関する質問",
+   "where": "h2"
+  },
+  "c509214391": {
+   "en": "Is Liquidity Hub part of dSPOT?",
+   "ko": "Liquidity Hub는 dSPOT의 일부인가요?",
+   "ja": "Liquidity HubはdSPOTの一部ですか？",
+   "where": "summary"
+  },
+  "053fc1c498": {
+   "en": "Yes. Liquidity Hub is now the Swap Aggregator inside dSPOT, next to limit orders, TWAP, and stop loss and take profit.",
+   "ko": "네. Liquidity Hub는 이제 dSPOT 내 Swap Aggregator로, 지정가 주문, TWAP, 손절·익절과 함께 제공됩니다.",
+   "ja": "はい。Liquidity Hubは現在、dSPOT内のSwap Aggregatorとして、指値注文、TWAP、ストップロスとテイクプロフィットと並んで提供されています。",
+   "where": "p"
+  },
+  "12e5580fcb": {
+   "en": "Do users need a smart contract wallet?",
+   "ko": "사용자에게 스마트 컨트랙트 지갑이 필요한가요?",
+   "ja": "ユーザーにスマートコントラクトウォレットは必要ですか？",
+   "where": "summary"
+  },
+  "603500136b": {
+   "en": "No. dSPOT orders work from MetaMask and other regular wallets. The user signs an order and the contract checks it at fill time.",
+   "ko": "아니요. dSPOT 주문은 MetaMask를 비롯한 일반 지갑에서 작동합니다. 사용자가 주문에 서명하면 컨트랙트가 체결 시점에 이를 검증합니다.",
+   "ja": "いいえ。dSPOTの注文はMetaMaskなどの通常のウォレットから利用できます。ユーザーが注文に署名し、約定時にコントラクトがそれを検証します。",
+   "where": "p"
+  },
+  "6a91544643": {
+   "en": "Is there a minimum trade size?",
+   "ko": "최소 거래 금액이 있나요?",
+   "ja": "最低取引額はありますか？",
+   "where": "summary"
+  },
+  "1a52d9b834": {
+   "en": "Yes. Each fill must be worth at least 10 US dollars. For TWAP, that applies to every slice.",
+   "ko": "네. 각 체결 금액은 최소 10달러 이상이어야 합니다. TWAP의 경우 분할 주문마다 이 기준이 적용됩니다.",
+   "ja": "はい。1回の約定ごとに10米ドル以上の価値が必要です。TWAPの場合は、各分割注文に適用されます。",
+   "where": "p"
+  },
+  "a755aa5836": {
+   "en": "Does a trigger guarantee the fill price?",
+   "ko": "트리거가 체결 가격을 보장하나요?",
+   "ja": "トリガーは約定価格を保証しますか？",
+   "where": "summary"
+  },
+  "432e5c6304": {
+   "en": "No. A trigger makes the order eligible to fill. The contract still refuses any fill below the user's signed minimum.",
+   "ko": "아니요. 트리거는 주문을 체결 가능한 상태로 만들 뿐입니다. 컨트랙트는 여전히 사용자가 서명한 최소 수령액 미만의 체결을 거부합니다.",
+   "ja": "いいえ。トリガーは注文を約定可能な状態にするものです。ユーザーの署名済み最低受取額を下回る約定は、引き続きコントラクトが拒否します。",
+   "where": "p"
+  },
+  "18f4505899": {
+   "en": "Do I need an API key?",
+   "ko": "API 키가 필요한가요?",
+   "ja": "APIキーは必要ですか？",
+   "where": "summary"
+  },
+  "fee9c63e69": {
+   "en": "Not to start. Every SDK and the HTTP API work with partner ID external. A personal partner ID links volume and earnings to your app.",
+   "ko": "시작할 때는 필요 없습니다. 모든 SDK와 HTTP API는 파트너 ID external로 작동합니다. 개인 파트너 ID를 사용하면 거래량과 수익이 앱에 연결됩니다.",
+   "ja": "始めるだけなら不要です。すべてのSDKとHTTP APIは、パートナーID「external」で動作します。個別のパートナーIDを使うと、取引量と収益をあなたのアプリに紐付けられます。",
+   "where": "p"
+  },
+  "978dde3848": {
+   "en": "Add dSPOT this week",
+   "ko": "이번 주에 dSPOT을 추가하세요",
+   "ja": "今週、dSPOTを導入しよう",
+   "where": "h2"
+  },
+  "03036abcaa": {
+   "en": "Start with limit orders or swaps. Add TWAP and stop loss with the same client when your users ask.",
+   "ko": "지정가 주문이나 스왑부터 시작하세요. 사용자가 원할 때 같은 클라이언트로 TWAP과 손절을 추가할 수 있습니다.",
+   "ja": "まずは指値注文かスワップから。ユーザーの要望に応じて、同じクライアントでTWAPやストップロスを追加できます。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  },
+  "f5e65dd733": {
+   "en": "Or launch your own perps exchange",
+   "ko": "또는 자체 무기한 선물 거래소 출시하기",
+   "ja": "または、独自の無期限先物取引所を立ち上げる",
+   "where": "a"
+  }
+ }
+}

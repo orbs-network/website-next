@@ -1,0 +1,352 @@
+{
+ "segments": {
+  "572173557f": {
+   "en": "Network overview: the L3 powering onchain finance | Orbs",
+   "ko": "네트워크 개요: 온체인 금융을 구동하는 L3 | Orbs",
+   "ja": "ネットワーク概要：オンチェーンファイナンスを支えるL3 | Orbs",
+   "where": "title"
+  },
+  "8c31b0b4e5": {
+   "en": "Orbs is a decentralized Layer 3 network that runs alongside existing chains and powers dPERPS, dSPOT and Execution Services. Independent Guardians operate it, secured by Proof of Stake.",
+   "ko": "Orbs는 기존 체인과 함께 작동하며 dPERPS, dSPOT, Execution Services를 지원하는 탈중앙화 Layer 3 네트워크입니다. 독립 가디언이 운영하고 지분증명으로 보안을 유지합니다.",
+   "ja": "Orbsは既存チェーンと並行して動作する分散型Layer 3ネットワークで、dPERPS、dSPOT、Execution Servicesを支えています。独立したガーディアンが運用し、Proof of Stakeで保護されています。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "2dc76b127f": {
+   "en": "Network overview",
+   "ko": "네트워크 개요",
+   "ja": "ネットワーク概要",
+   "where": "span"
+  },
+  "1b59eeb0d1": {
+   "en": "[ Network overview ]",
+   "ko": "[ 네트워크 개요 ]",
+   "ja": "[ ネットワーク概要 ]",
+   "where": "span"
+  },
+  "362d7ed681": {
+   "en": "The L3 powering onchain finance",
+   "ko": "온체인 금융을 구동하는 L3",
+   "ja": "オンチェーンファイナンスを支えるL3",
+   "where": "h1"
+  },
+  "3273cea95d": {
+   "en": "Orbs extends smart contract capabilities to meet the demands of professional trading. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services, bringing advanced execution to onchain finance.",
+   "ko": "Orbs는 전문 거래의 요구를 충족하도록 스마트 컨트랙트의 기능을 확장합니다. 탈중앙화 Layer 3 네트워크가 dPERPS, dSPOT, Execution Services를 지원하며 온체인 금융에 고급 실행 기능을 제공합니다.",
+   "ja": "Orbsは、プロのトレーディングの要求に応えるためにスマートコントラクトの機能を拡張します。分散型Layer 3ネットワークがdPERPS、dSPOT、Execution Servicesを支え、オンチェーンファイナンスに高度な執行をもたらします。",
+   "where": "p"
+  },
+  "b2072f216a": {
+   "en": "Explore the products",
+   "ko": "제품 살펴보기",
+   "ja": "プロダクトを見る",
+   "where": "a"
+  },
+  "6c2d81ab2f": {
+   "en": "Learn about staking",
+   "ko": "스테이킹 알아보기",
+   "ja": "ステーキングについて",
+   "where": "a"
+  },
+  "085c491644": {
+   "en": "Where Orbs sits: apps and venues on top, the Orbs L3 network run by Guardians in the middle with dPERPS, dSPOT and Execution Services, and the existing chains below, where liquidity stays: BNB Chain, Polygon, Base, Arbitrum, Robinhood Chain, Sonic, Sei, Monad, plus any EVM chain",
+   "ko": "Orbs의 위치: 상단에는 앱과 거래 플랫폼, 중간에는 가디언이 운영하며 dPERPS, dSPOT, Execution Services를 제공하는 Orbs L3 네트워크, 하단에는 유동성이 그대로 머무는 기존 체인(BNB Chain, Polygon, Base, Arbitrum, Robinhood Chain, Sonic, Sei, Monad 및 모든 EVM 체인)이 있습니다",
+   "ja": "Orbsの位置づけ：上層にアプリとベニュー、中間層にガーディアンが運用するOrbs L3ネットワーク（dPERPS、dSPOT、Execution Services）、下層に流動性がとどまる既存チェーン（BNB Chain、Polygon、Base、Arbitrum、Robinhood Chain、Sonic、Sei、Monad、その他あらゆるEVMチェーン）",
+   "where": "attr:aria-label"
+  },
+  "d9a36850b7": {
+   "en": "Apps",
+   "ko": "앱",
+   "ja": "アプリ",
+   "where": "b"
+  },
+  "36401dd790": {
+   "en": "The products your users touch.",
+   "ko": "사용자가 직접 이용하는 제품.",
+   "ja": "ユーザーが触れるプロダクト。",
+   "where": "span"
+  },
+  "7c4bceee0f": {
+   "en": "Venues",
+   "ko": "거래 플랫폼",
+   "ja": "ベニュー",
+   "where": "span"
+  },
+  "98d5a197e5": {
+   "en": "Wallets",
+   "ko": "지갑",
+   "ja": "ウォレット",
+   "where": "span"
+  },
+  "dcd439a732": {
+   "en": "Institutions",
+   "ko": "기관",
+   "ja": "機関投資家",
+   "where": "span"
+  },
+  "64acf7e2a7": {
+   "en": "Agents",
+   "ko": "에이전트",
+   "ja": "エージェント",
+   "where": "span"
+  },
+  "2a1d31aa4e": {
+   "en": "Execution, run by Guardians.",
+   "ko": "가디언이 운영하는 실행 인프라",
+   "ja": "ガーディアンが担う執行。",
+   "where": "span"
+  },
+  "f1e9a4d689": {
+   "en": "Mainnet since 2019",
+   "ko": "2019년부터 메인넷 운영",
+   "ja": "2019年からメインネット稼働",
+   "where": "em"
+  },
+  "cd48285ee5": {
+   "en": "Guardians",
+   "ko": "가디언",
+   "ja": "ガーディアン",
+   "where": "span"
+  },
+  "bdc3637429": {
+   "en": "L1 and L2",
+   "ko": "L1 및 L2",
+   "ja": "L1とL2",
+   "where": "b"
+  },
+  "13d7ac3be7": {
+   "en": "The chains you already use.",
+   "ko": "이미 사용 중인 체인.",
+   "ja": "すでに使っているチェーン。",
+   "where": "span"
+  },
+  "4fd5bd2074": {
+   "en": "+ Any EVM chain",
+   "ko": "+ 모든 EVM 체인",
+   "ja": "+ あらゆるEVMチェーン",
+   "where": "span"
+  },
+  "2c10c9add7": {
+   "en": "Liquidity stays where it is.",
+   "ko": "유동성은 그대로 유지됩니다.",
+   "ja": "流動性は移動しません。",
+   "where": "p"
+  },
+  "7eac42c85d": {
+   "en": "[ Execution ]",
+   "ko": "[ 실행 ]",
+   "ja": "[ 執行 ]",
+   "where": "span"
+  },
+  "6d3a4b3ce5": {
+   "en": "Professional execution. Same underlying chains.",
+   "ko": "전문적인 실행. 기존 체인 그대로.",
+   "ja": "プロ水準の執行。基盤チェーンはそのまま。",
+   "where": "h2"
+  },
+  "93475e479d": {
+   "en": "Professional trading needs continuous monitoring, conditional orders and coordinated execution beyond single transactions. Orbs provides these alongside existing Layer 1 and Layer 2 networks, without asking apps to move their liquidity to a new chain.",
+   "ko": "전문 거래에는 단일 트랜잭션을 넘어서는 지속적인 모니터링, 조건부 주문, 조율된 실행이 필요합니다. Orbs는 기존 Layer 1 및 Layer 2 네트워크와 함께 이러한 기능을 제공하므로, 앱이 유동성을 새로운 체인으로 옮길 필요가 없습니다.",
+   "ja": "プロのトレーディングには、単一のトランザクションを超えた継続的な監視、条件付き注文、協調的な執行が必要です。Orbsはこれらを既存のLayer 1・Layer 2ネットワークと並行して提供し、アプリに流動性を新しいチェーンへ移すことを求めません。",
+   "where": "p"
+  },
+  "413f10514f": {
+   "en": "Continuous monitoring: a price line is watched until it crosses an order's trigger, then the order executes",
+   "ko": "지속적인 모니터링: 가격 흐름을 지켜보다가 주문의 트리거 가격을 넘으면 주문이 실행됩니다",
+   "ja": "継続的な監視：価格ラインが注文のトリガーを超えるまで監視され、超えた時点で注文が執行される",
+   "where": "attr:aria-label"
+  },
+  "dcb39519a0": {
+   "en": "Trigger price",
+   "ko": "트리거 가격",
+   "ja": "トリガー価格",
+   "where": "text"
+  },
+  "a51fdb209c": {
+   "en": "Continuous monitoring",
+   "ko": "지속적인 모니터링",
+   "ja": "継続的な監視",
+   "where": "span"
+  },
+  "558a74ea01": {
+   "en": "Conditional orders",
+   "ko": "조건부 주문",
+   "ja": "条件付き注文",
+   "where": "span"
+  },
+  "a1544732f8": {
+   "en": "Coordinated execution",
+   "ko": "조율된 실행",
+   "ja": "協調的な執行",
+   "where": "span"
+  },
+  "8b808a8112": {
+   "en": "[ Network security ]",
+   "ko": "[ 네트워크 보안 ]",
+   "ja": "[ ネットワークセキュリティ ]",
+   "where": "span"
+  },
+  "b98f82c79d": {
+   "en": "Decentralized execution. Built for institutions.",
+   "ko": "탈중앙화된 실행. 기관을 위한 설계.",
+   "ja": "分散型の執行。機関投資家のために。",
+   "where": "h2"
+  },
+  "7847e5f406": {
+   "en": "Independent Guardians operate the Orbs network, secured through Proof of Stake and ORBS delegation. No single operator runs it, which gives institutional onchain finance the resilience it needs.",
+   "ko": "독립 가디언이 Orbs 네트워크를 운영하며, 지분증명과 ORBS 위임으로 보안을 유지합니다. 단일 운영자가 네트워크를 운영하지 않으므로 기관의 온체인 금융에 필요한 회복력을 제공합니다.",
+   "ja": "Orbsネットワークは独立したガーディアンが運用し、Proof of StakeとORBSの委任によって保護されています。単一の運用者に依存しないため、機関投資家向けオンチェーンファイナンスに必要なレジリエンスを提供します。",
+   "where": "p"
+  },
+  "6f212e84c1": {
+   "en": "22 independent Guardians, each backed by its own stake and its Delegators' stake. Bar heights are illustrative",
+   "ko": "22개의 독립 가디언이 각자의 스테이크와 델리게이터의 스테이크로 뒷받침됩니다. 막대 높이는 예시입니다",
+   "ja": "22の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
+   "where": "attr:aria-label"
+  },
+  "4f12bdeb03": {
+   "en": "22 elected Guardians",
+   "ko": "선출된 가디언 22개",
+   "ja": "選出された22のガーディアン",
+   "where": "span"
+  },
+  "8918329544": {
+   "en": "Stake backing each one (illustrative)",
+   "ko": "각 가디언을 뒷받침하는 스테이크(예시)",
+   "ja": "各ガーディアンを支えるステーク（イメージ）",
+   "where": "span"
+  },
+  "2310678a77": {
+   "en": "No single operator",
+   "ko": "단일 운영자 없음",
+   "ja": "単一の運用者なし",
+   "where": "span"
+  },
+  "952bc9ea3e": {
+   "en": "[ Products ]",
+   "ko": "[ 제품 ]",
+   "ja": "[ プロダクト ]",
+   "where": "span"
+  },
+  "dc2c660ab9": {
+   "en": "Built for onchain execution",
+   "ko": "온체인 실행을 위한 설계",
+   "ja": "オンチェーン執行のために",
+   "where": "h2"
+  },
+  "158c47228d": {
+   "en": "Perpetual futures infrastructure for venues and builders, from execution to a branded trading interface.",
+   "ko": "주문 실행부터 자체 브랜드 거래 인터페이스까지, 거래 플랫폼과 개발자를 위한 무기한 선물 인프라.",
+   "ja": "ベニューとビルダー向けの無期限先物インフラ。執行からブランド付きトレーディングインターフェースまで。",
+   "where": "span"
+  },
+  "cea3d47fcb": {
+   "en": "Discover dPERPS",
+   "ko": "dPERPS 살펴보기",
+   "ja": "dPERPSを見る",
+   "where": "span"
+  },
+  "82bda43900": {
+   "en": "Aggregated liquidity and advanced spot orders, built into your platform.",
+   "ko": "통합 유동성과 고급 현물 주문을 플랫폼에 직접 통합.",
+   "ja": "アグリゲートされた流動性と高度な現物注文を、あなたのプラットフォームに。",
+   "where": "span"
+  },
+  "5c3dba193c": {
+   "en": "Discover dSPOT",
+   "ko": "dSPOT 살펴보기",
+   "ja": "dSPOTを見る",
+   "where": "span"
+  },
+  "97830b0520": {
+   "en": "Event driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
+   "ko": "Orbs Lambda의 이벤트 기반 함수와 Orbs VM의 컨테이너 기반 상시 실행 서비스.",
+   "ja": "Orbs LambdaによるイベントドリブンなJavaScript関数と、Orbs VMによるコンテナ型の常駐サービス。",
+   "where": "span"
+  },
+  "64c3b1e1cb": {
+   "en": "Discover Execution Services",
+   "ko": "Execution Services 살펴보기",
+   "ja": "Execution Servicesを見る",
+   "where": "span"
+  },
+  "11987239f8": {
+   "en": "[ Track record ]",
+   "ko": "[ 실적 ]",
+   "ja": "[ 実績 ]",
+   "where": "span"
+  },
+  "2c02ce01b0": {
+   "en": "Built for the long run",
+   "ko": "장기적인 운영을 위한 설계",
+   "ja": "長期運用を前提に",
+   "where": "h2"
+  },
+  "4899df4398": {
+   "en": "Project live since",
+   "ko": "프로젝트 출범",
+   "ja": "プロジェクト開始",
+   "where": "span"
+  },
+  "088985b26e": {
+   "en": "Mainnet live since",
+   "ko": "메인넷 운영 시작",
+   "ja": "メインネット稼働開始",
+   "where": "span"
+  },
+  "24345a1437": {
+   "en": "Today",
+   "ko": "현재",
+   "ja": "現在",
+   "where": "span"
+  },
+  "f72c15594f": {
+   "en": "ORBS staked",
+   "ko": "스테이킹된 ORBS",
+   "ja": "ステーク済みORBS",
+   "where": "span"
+  },
+  "54c2236f64": {
+   "en": "Elected Guardians on Ethereum",
+   "ko": "이더리움에서 선출된 가디언",
+   "ja": "Ethereum上の選出済みガーディアン",
+   "where": "span"
+  },
+  "c5308e6694": {
+   "en": "Network status",
+   "ko": "네트워크 상태",
+   "ja": "ネットワークステータス",
+   "where": "a"
+  },
+  "468805a795": {
+   "en": "Build on the Orbs network",
+   "ko": "Orbs 네트워크에서 구축하세요",
+   "ja": "Orbsネットワークで構築する",
+   "where": "h2"
+  },
+  "350c90d8ef": {
+   "en": "Launch perps, add spot trading and advanced orders, or run your own logic next to your contracts.",
+   "ko": "무기한 선물 거래 서비스를 출시하고, 현물 거래와 고급 주문 기능을 추가하거나, 컨트랙트와 함께 작동하는 자체 로직을 실행하세요.",
+   "ja": "無期限先物をローンチし、現物取引と高度な注文を追加し、あるいはコントラクトの隣で独自のロジックを実行できます。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}

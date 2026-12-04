@@ -1,0 +1,982 @@
+{
+ "segments": {
+  "b7c4853d48": {
+   "en": "Brand assets | Orbs",
+   "ko": "브랜드 자료 | Orbs",
+   "ja": "ブランドアセット | Orbs",
+   "where": "title"
+  },
+  "689e0428e8": {
+   "en": "Official Orbs logos, colors, typography and messaging, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
+   "ko": "Orbs 공식 로고, 색상, 서체, 메시지와 사용 가이드라인입니다. 파트너, 언론, Orbs 기반으로 운영되는 모든 거래 플랫폼이 자유롭게 다운로드할 수 있습니다.",
+   "ja": "Orbs公式のロゴ、カラー、タイポグラフィ、メッセージングと、その使用ガイドライン。パートナー、メディア、Orbs上で稼働するすべての取引所が無料でダウンロードできます。",
+   "where": "desc"
+  },
+  "8913853036": {
+   "en": "Brand<br>assets",
+   "ko": "브랜드<br>자료",
+   "ja": "ブランド<br>アセット",
+   "where": "h1"
+  },
+  "070e5dc51f": {
+   "en": "Official logos, colors, typography and messaging for Orbs, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
+   "ko": "Orbs의 공식 로고, 색상, 서체, 메시지와 사용 가이드라인입니다. 파트너, 언론, Orbs 기반으로 운영되는 모든 거래 플랫폼이 자유롭게 다운로드할 수 있습니다.",
+   "ja": "Orbs公式のロゴ、カラー、タイポグラフィ、メッセージングと、その使用ガイドラインです。パートナー、メディア、Orbs上で稼働するすべての取引所が無料でダウンロードできます。",
+   "where": "p"
+  },
+  "333d0f88c4": {
+   "en": "Orbs at the center, powering partner platforms in orbit",
+   "ko": "중심의 Orbs가 궤도를 도는 파트너 플랫폼을 구동하는 모습",
+   "ja": "中心にOrbs、その軌道上でパートナープラットフォームを支える様子",
+   "where": "attr:aria-label"
+  },
+  "9646913dad": {
+   "en": "[ Logo ]",
+   "ko": "[ 로고 ]",
+   "ja": "[ ロゴ ]",
+   "where": "div"
+  },
+  "bea9d932de": {
+   "en": "The Orbs logo",
+   "ko": "Orbs 로고",
+   "ja": "Orbsロゴ",
+   "where": "h2"
+  },
+  "972ad8d8a5": {
+   "en": "Layout",
+   "ko": "레이아웃",
+   "ja": "レイアウト",
+   "where": "h4"
+  },
+  "4f57a1ce99": {
+   "en": "Horizontal",
+   "ko": "가로형",
+   "ja": "横組み",
+   "where": "button"
+  },
+  "9eafca4643": {
+   "en": "Stacked",
+   "ko": "세로형",
+   "ja": "縦組み",
+   "where": "button"
+  },
+  "31e9697d43": {
+   "en": "Mark",
+   "ko": "심볼",
+   "ja": "マーク",
+   "where": "button"
+  },
+  "64dd60fe1a": {
+   "en": "Background",
+   "ko": "배경",
+   "ja": "背景",
+   "where": "h4"
+  },
+  "a36ef8aba2": {
+   "en": "Light",
+   "ko": "라이트",
+   "ja": "ライト",
+   "where": "button"
+  },
+  "ae1ef01432": {
+   "en": "Dark",
+   "ko": "다크",
+   "ja": "ダーク",
+   "where": "button"
+  },
+  "1d0c8304ba": {
+   "en": "Color",
+   "ko": "색상",
+   "ja": "カラー",
+   "where": "h4"
+  },
+  "c5c5533844": {
+   "en": "Mono",
+   "ko": "단색",
+   "ja": "モノクロ",
+   "where": "button"
+  },
+  "7a1775f21b": {
+   "en": "Copy SVG",
+   "ko": "SVG 복사",
+   "ja": "SVGをコピー",
+   "where": "button"
+  },
+  "23fc668979": {
+   "en": "Download all logos",
+   "ko": "모든 로고 다운로드",
+   "ja": "すべてのロゴをダウンロード",
+   "where": "a"
+  },
+  "1a1b155e92": {
+   "en": "Orbs logo preview",
+   "ko": "Orbs 로고 미리보기",
+   "ja": "Orbsロゴのプレビュー",
+   "where": "attr:alt"
+  },
+  "7f1d562d6e": {
+   "en": "[ Clearspace ]",
+   "ko": "[ 여백 ]",
+   "ja": "[ アイソレーション ]",
+   "where": "div"
+  },
+  "762a3e5f99": {
+   "en": "Room to breathe",
+   "ko": "충분한 여백",
+   "ja": "余白を確保する",
+   "where": "h2"
+  },
+  "b36c04c0b4": {
+   "en": "mark height = 4x",
+   "ko": "심볼 높이 = 4x",
+   "ja": "マークの高さ = 4x",
+   "where": "span"
+  },
+  "85d3e0e45e": {
+   "en": "Where x comes from",
+   "ko": "x의 기준",
+   "ja": "xの求め方",
+   "where": "h4"
+  },
+  "695403d798": {
+   "en": "Split the height of the mark into <b>four equal parts</b>. One part is <b>x</b>.",
+   "ko": "심볼 높이를 <b>네 등분</b>합니다. 그중 한 부분이 <b>x</b>입니다.",
+   "ja": "マークの高さを<b>4等分</b>します。その1つ分が<b>x</b>です。",
+   "where": "p"
+  },
+  "3a7bb91392": {
+   "en": "Leave a margin of x on all four sides of the logo, as shown below. Nothing else enters that space.",
+   "ko": "아래 그림처럼 로고의 네 면 모두에 x만큼 여백을 둡니다. 이 공간에는 다른 요소를 배치하지 않습니다.",
+   "ja": "下図のように、ロゴの上下左右すべてにxの余白を確保してください。この領域には何も配置しないでください。",
+   "where": "p"
+  },
+  "0f56f9144b": {
+   "en": "¼ of the mark’s height",
+   "ko": "심볼 높이의 ¼",
+   "ja": "マークの高さの¼",
+   "where": "span"
+  },
+  "0744907169": {
+   "en": "Horizontal · minimum",
+   "ko": "가로형 · 최소 크기",
+   "ja": "横組み · 最小サイズ",
+   "where": "span"
+  },
+  "2bab90d7d1": {
+   "en": "Stacked · minimum",
+   "ko": "세로형 · 최소 크기",
+   "ja": "縦組み · 最小サイズ",
+   "where": "span"
+  },
+  "d7d0130ae2": {
+   "en": "Mark · minimum",
+   "ko": "심볼 · 최소 크기",
+   "ja": "マーク · 最小サイズ",
+   "where": "span"
+  },
+  "8855ee0dd9": {
+   "en": "[ Usage ]",
+   "ko": "[ 사용 ]",
+   "ja": "[ 使用方法 ]",
+   "where": "div"
+  },
+  "892361fbed": {
+   "en": "Do and don’t",
+   "ko": "권장 사항과 금지 사항",
+   "ja": "推奨例と禁止例",
+   "where": "h2"
+  },
+  "22bdf47be3": {
+   "en": "Do",
+   "ko": "권장",
+   "ja": "推奨",
+   "where": "h3"
+  },
+  "08b1ba4a76": {
+   "en": "<b>Use the supplied files</b>Download the SVG or PNG. Don’t trace or recreate it.",
+   "ko": "<b>제공된 파일 사용</b>SVG 또는 PNG 파일을 다운로드하세요. 직접 따라 그리거나 다시 만들지 마세요.",
+   "ja": "<b>提供ファイルを使う</b>SVGまたはPNGをダウンロードしてください。トレースや再作成はしないでください。",
+   "where": "div"
+  },
+  "c6146a7de1": {
+   "en": "<b>Pick the right version</b>Color on light or dark, black or white when color won’t work.",
+   "ko": "<b>알맞은 버전 선택</b>밝거나 어두운 배경에는 컬러 버전을, 컬러가 어울리지 않을 때는 검정 또는 흰색 버전을 사용하세요.",
+   "ja": "<b>適切なバージョンを選ぶ</b>ライトまたはダーク背景にはカラー版を、カラーが使えない場合は黒または白を使用します。",
+   "where": "div"
+  },
+  "abeca02f35": {
+   "en": "<b>Scale proportionally</b>Hold Shift and resize from a corner. Respect the minimum size.",
+   "ko": "<b>비율 유지 확대·축소</b>Shift 키를 누른 채 모서리를 끌어 크기를 조정하세요. 최소 크기를 지켜 주세요.",
+   "ja": "<b>縦横比を保って拡大縮小する</b>Shiftキーを押しながら角からサイズを変更してください。最小サイズを守ってください。",
+   "where": "div"
+  },
+  "9c51b33601": {
+   "en": "Don’t",
+   "ko": "금지",
+   "ja": "禁止",
+   "where": "h3"
+  },
+  "3a5b83a1a0": {
+   "en": "<b>Stretch, squash or skew</b>Never change the proportions or slant the logo.",
+   "ko": "<b>늘리기, 누르기, 기울이기</b>로고의 비율을 바꾸거나 기울이지 마세요.",
+   "ja": "<b>伸縮・圧縮・傾斜</b>ロゴの縦横比を変えたり、傾けたりしないでください。",
+   "where": "div"
+  },
+  "77ec6be2d2": {
+   "en": "<b>Rotate</b>Keep the logo level.",
+   "ko": "<b>회전</b>로고를 수평으로 유지하세요.",
+   "ja": "<b>回転</b>ロゴは水平に保ってください。",
+   "where": "div"
+  },
+  "db127a6d9e": {
+   "en": "<b>Recolor</b>Only use the colors in the logo suite.",
+   "ko": "<b>색상 변경</b>로고 세트에 포함된 색상만 사용하세요.",
+   "ja": "<b>色の変更</b>ロゴスイートに含まれる色のみを使用してください。",
+   "where": "div"
+  },
+  "b8936b6142": {
+   "en": "<b>Add effects</b>No shadows, glows, outlines or gradients.",
+   "ko": "<b>효과 추가</b>그림자, 광채, 외곽선, 그라데이션을 넣지 마세요.",
+   "ja": "<b>効果の追加</b>影、光彩、輪郭線、グラデーションは加えないでください。",
+   "where": "div"
+  },
+  "fe4b9cf345": {
+   "en": "<b>Enclose in a shape</b>No pills, badges or containers. (The Powered by badge is the one exception.)",
+   "ko": "<b>도형 안에 배치</b>알약형, 배지, 컨테이너 안에 넣지 마세요. (Powered by 배지만 예외입니다.)",
+   "ja": "<b>図形で囲む</b>ピル型、バッジ、枠で囲まないでください（Powered byバッジのみ例外です）。",
+   "where": "div"
+  },
+  "da4bba7cbc": {
+   "en": "<b>Rearrange or retype</b>Don’t swap the order or set it in another typeface.",
+   "ko": "<b>재배치 또는 다른 서체 사용</b>구성 순서를 바꾸거나 다른 서체로 쓰지 마세요.",
+   "ja": "<b>配置や書体の変更</b>要素の順序を入れ替えたり、別の書体で組んだりしないでください。",
+   "where": "div"
+  },
+  "61713d45db": {
+   "en": "[ Color ]",
+   "ko": "[ 색상 ]",
+   "ja": "[ カラー ]",
+   "where": "div"
+  },
+  "b356299862": {
+   "en": "Orbs spectrum",
+   "ko": "Orbs 스펙트럼",
+   "ja": "Orbsスペクトラム",
+   "where": "h2"
+  },
+  "8511b89ce1": {
+   "en": "Copy Orbs Dark 121214",
+   "ko": "Orbs Dark 121214 복사",
+   "ja": "Orbs Dark 121214をコピー",
+   "where": "attr:aria-label"
+  },
+  "98f2d7b7e3": {
+   "en": "Orbs Dark",
+   "ko": "Orbs Dark",
+   "ja": "Orbs Dark",
+   "where": "b"
+  },
+  "c3efea8376": {
+   "en": "Copy Orbs Light F6F6F6",
+   "ko": "Orbs Light F6F6F6 복사",
+   "ja": "Orbs Light F6F6F6をコピー",
+   "where": "attr:aria-label"
+  },
+  "bf8289c91c": {
+   "en": "Orbs Light",
+   "ko": "Orbs Light",
+   "ja": "Orbs Light",
+   "where": "b"
+  },
+  "96a1fc975b": {
+   "en": "Primary colors",
+   "ko": "기본 색상",
+   "ja": "プライマリカラー",
+   "where": "h3"
+  },
+  "6076cc5db9": {
+   "en": "Copy Cyan 2CEDFC",
+   "ko": "Cyan 2CEDFC 복사",
+   "ja": "Cyan 2CEDFCをコピー",
+   "where": "attr:aria-label"
+  },
+  "8e1fe2d505": {
+   "en": "Cyan",
+   "ko": "Cyan",
+   "ja": "Cyan",
+   "where": "b"
+  },
+  "211d6410f1": {
+   "en": "Copy Periwinkle 7A89E9",
+   "ko": "Periwinkle 7A89E9 복사",
+   "ja": "Periwinkle 7A89E9をコピー",
+   "where": "attr:aria-label"
+  },
+  "20559fe93c": {
+   "en": "Periwinkle",
+   "ko": "Periwinkle",
+   "ja": "Periwinkle",
+   "where": "b"
+  },
+  "64c1d4f3e7": {
+   "en": "Copy Pink DC8AE0",
+   "ko": "Pink DC8AE0 복사",
+   "ja": "Pink DC8AE0をコピー",
+   "where": "attr:aria-label"
+  },
+  "54076359fd": {
+   "en": "Pink",
+   "ko": "Pink",
+   "ja": "Pink",
+   "where": "b"
+  },
+  "7c81d029f2": {
+   "en": "Secondary colors",
+   "ko": "보조 색상",
+   "ja": "セカンダリーカラー",
+   "where": "h3"
+  },
+  "d79fcabb82": {
+   "en": "Copy Lilac A17AE9",
+   "ko": "Lilac A17AE9 복사",
+   "ja": "Lilac A17AE9をコピー",
+   "where": "attr:aria-label"
+  },
+  "a742758d95": {
+   "en": "Lilac",
+   "ko": "Lilac",
+   "ja": "Lilac",
+   "where": "b"
+  },
+  "e3f0ce8551": {
+   "en": "Copy Coral FFADAE",
+   "ko": "Coral FFADAE 복사",
+   "ja": "Coral FFADAEをコピー",
+   "where": "attr:aria-label"
+  },
+  "d27ca6c0da": {
+   "en": "Coral",
+   "ko": "Coral",
+   "ja": "Coral",
+   "where": "b"
+  },
+  "21ada33bc1": {
+   "en": "Copy Indigo 3346F2",
+   "ko": "Indigo 3346F2 복사",
+   "ja": "Indigo 3346F2をコピー",
+   "where": "attr:aria-label"
+  },
+  "3b4e294693": {
+   "en": "Indigo",
+   "ko": "Indigo",
+   "ja": "Indigo",
+   "where": "b"
+  },
+  "80401dd88d": {
+   "en": "Gradients",
+   "ko": "그라데이션",
+   "ja": "グラデーション",
+   "where": "h3"
+  },
+  "09d4730de8": {
+   "en": "Click to copy CSS",
+   "ko": "클릭해 CSS 복사",
+   "ja": "クリックしてCSSをコピー",
+   "where": "attr:title"
+  },
+  "2ffbf16ad9": {
+   "en": "Cyan · Periwinkle · Pink",
+   "ko": "Cyan · Periwinkle · Pink",
+   "ja": "Cyan · Periwinkle · Pink",
+   "where": "span"
+  },
+  "a74f1882f7": {
+   "en": "Cyan · Periwinkle",
+   "ko": "Cyan · Periwinkle",
+   "ja": "Cyan · Periwinkle",
+   "where": "span"
+  },
+  "620f0ff229": {
+   "en": "Cyan · Pink",
+   "ko": "Cyan · Pink",
+   "ja": "Cyan · Pink",
+   "where": "span"
+  },
+  "ad209ca489": {
+   "en": "Pink · Periwinkle",
+   "ko": "Pink · Periwinkle",
+   "ja": "Pink · Periwinkle",
+   "where": "span"
+  },
+  "8fd8e67af6": {
+   "en": "Gradients stand for light, energy and movement. Use them sparingly, as fine lines and accents, and only from this set. Click one to copy its CSS.",
+   "ko": "그라데이션은 빛, 에너지, 움직임을 상징합니다. 가는 선과 포인트 요소로 절제해 사용하고, 이 세트에 있는 그라데이션만 사용하세요. 하나를 클릭하면 CSS가 복사됩니다.",
+   "ja": "グラデーションは光、エネルギー、動きを表します。細い線やアクセントとして控えめに、このセットからのみ使用してください。クリックするとCSSをコピーできます。",
+   "where": "p"
+  },
+  "a9238be9ba": {
+   "en": "[ Typography ]",
+   "ko": "[ 서체 ]",
+   "ja": "[ タイポグラフィ ]",
+   "where": "div"
+  },
+  "c6c553ea37": {
+   "en": "Primary typeface",
+   "ko": "기본 서체",
+   "ja": "メイン書体",
+   "where": "h3"
+  },
+  "334fefe9ca": {
+   "en": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789",
+   "ko": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789",
+   "ja": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789",
+   "where": "small"
+  },
+  "7525996a15": {
+   "en": "Light headline",
+   "ko": "Light 헤드라인",
+   "ja": "Light 見出し",
+   "where": "span"
+  },
+  "f9b117c3b9": {
+   "en": "Light 200–300",
+   "ko": "Light 200–300",
+   "ja": "Light 200–300",
+   "where": "span"
+  },
+  "8d4e4ef3ea": {
+   "en": "Regular",
+   "ko": "Regular",
+   "ja": "Regular",
+   "where": "span"
+  },
+  "9af537519c": {
+   "en": "Regular 400",
+   "ko": "Regular 400",
+   "ja": "Regular 400",
+   "where": "span"
+  },
+  "24abf27cef": {
+   "en": "SemiBold",
+   "ko": "SemiBold",
+   "ja": "SemiBold",
+   "where": "span"
+  },
+  "e947ae4fbf": {
+   "en": "SemiBold 600",
+   "ko": "SemiBold 600",
+   "ja": "SemiBold 600",
+   "where": "span"
+  },
+  "19e07430ee": {
+   "en": "Bold",
+   "ko": "Bold",
+   "ja": "Bold",
+   "where": "span"
+  },
+  "635dc2710f": {
+   "en": "Bold 700",
+   "ko": "Bold 700",
+   "ja": "Bold 700",
+   "where": "span"
+  },
+  "fcdcd9b1b4": {
+   "en": "Get Montserrat on Google Fonts",
+   "ko": "Google Fonts에서 Montserrat 받기",
+   "ja": "Google FontsでMontserratを入手",
+   "where": "a"
+  },
+  "33f7a09d00": {
+   "en": "Secondary typeface",
+   "ko": "보조 서체",
+   "ja": "サブ書体",
+   "where": "h3"
+  },
+  "6df3351478": {
+   "en": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · [ ] / → +",
+   "ko": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · [ ] / → +",
+   "ja": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · [ ] / → +",
+   "where": "small"
+  },
+  "54458ea192": {
+   "en": "DM Mono",
+   "ko": "DM Mono",
+   "ja": "DM Mono",
+   "where": "span"
+  },
+  "58897d02fb": {
+   "en": "Light 300",
+   "ko": "Light 300",
+   "ja": "Light 300",
+   "where": "span"
+  },
+  "53c8382da1": {
+   "en": "A quiet companion to Montserrat. Use it sparingly for small labels, tags, figures and technical details in social and digital work. Headlines and body copy stay in Montserrat.",
+   "ko": "Montserrat와 어울리는 절제된 보조 서체입니다. 소셜 및 디지털 작업에서 작은 라벨, 태그, 수치, 기술적 세부 정보에만 제한적으로 사용하세요. 헤드라인과 본문은 Montserrat를 사용합니다.",
+   "ja": "Montserratに寄り添う控えめなサブ書体です。SNSやデジタル制作物で、小さなラベル、タグ、数値、技術的な詳細にのみ控えめに使用してください。見出しと本文はMontserratを使用します。",
+   "where": "div"
+  },
+  "67611493bf": {
+   "en": "Get DM Mono on Google Fonts",
+   "ko": "Google Fonts에서 DM Mono 받기",
+   "ja": "Google FontsでDM Monoを入手",
+   "where": "a"
+  },
+  "9c99b287db": {
+   "en": "[ Messaging ]",
+   "ko": "[ 메시지 ]",
+   "ja": "[ メッセージング ]",
+   "where": "div"
+  },
+  "0bf4076a6a": {
+   "en": "How Orbs talks",
+   "ko": "Orbs의 커뮤니케이션 방식",
+   "ja": "Orbsの語り口",
+   "where": "h2"
+  },
+  "0874b88c8f": {
+   "en": "Slogan",
+   "ko": "슬로건",
+   "ja": "スローガン",
+   "where": "h4"
+  },
+  "fa57d66189": {
+   "en": "White label trading infrastructure for onchain finance.",
+   "ko": "온체인 금융을 위한 화이트라벨 거래 인프라.",
+   "ja": "オンチェーン金融のためのホワイトラベル取引インフラ。",
+   "where": "div"
+  },
+  "af74f7c536": {
+   "en": "Copy",
+   "ko": "복사",
+   "ja": "コピー",
+   "where": "button"
+  },
+  "e4698d4cea": {
+   "en": "Mission",
+   "ko": "미션",
+   "ja": "ミッション",
+   "where": "h4"
+  },
+  "5a4516fb31": {
+   "en": "Your brand, your venue. Orbs runs the engine behind it.",
+   "ko": "브랜드도, 거래 플랫폼도 당신의 것. 그 뒤의 엔진은 Orbs가 운영합니다.",
+   "ja": "あなたのブランド、あなたの取引所。その裏側のエンジンはOrbsが動かします。",
+   "where": "div"
+  },
+  "0e543ba3c8": {
+   "en": "Supporting line",
+   "ko": "보조 문구",
+   "ja": "サポートライン",
+   "where": "h4"
+  },
+  "545a574883": {
+   "en": "Launch a perps exchange under your own brand, or add limit, TWAP, stop loss and take profit orders to the DEX you already run. No code, or the full API. Orbs runs the engine behind it.",
+   "ko": "자체 브랜드의 무기한 선물 거래소를 출시하거나, 운영 중인 DEX에 지정가·TWAP·손절·익절 주문 기능을 추가하세요. 코딩 없이 시작하거나 API의 모든 기능을 활용해 구축할 수 있습니다. 이를 구동하는 엔진은 Orbs가 운영합니다.",
+   "ja": "自社ブランドで無期限先物取引所を立ち上げる。あるいは、運営中のDEXに指値、TWAP、ストップロス、テイクプロフィット注文を追加する。ノーコードでも、フルAPIでも。その裏側のエンジンはOrbsが動かします。",
+   "where": "div"
+  },
+  "4cc2d3648b": {
+   "en": "Boilerplate",
+   "ko": "회사 소개 문구",
+   "ja": "ボイラープレート",
+   "where": "h4"
+  },
+  "82ec128955": {
+   "en": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on 30+ venues across 10+ chains. Mainnet since 2019.",
+   "ko": "Orbs는 온체인 금융을 위한 화이트라벨 거래 인프라를 구축합니다. dPERPS를 이용하면 누구나 자체 브랜드로 무기한 선물 거래소를 출시할 수 있습니다. dSPOT은 모든 DEX, 지갑, 앱에 통합 유동성과 고급 주문(지정가, TWAP, 손절, 익절)을 더합니다. 같은 스택이 Orbs Agentic을 통해 AI 에이전트를, Orbs Institutional을 통해 기관을 지원합니다. Orbs는 스테이킹된 ORBS로 보안을 유지하는 자체 탈중앙화 L3 네트워크에서 운영되며, 10개 이상의 체인에 걸쳐 30개 이상의 거래 플랫폼에서 가동 중입니다. 2019년부터 메인넷을 운영하고 있습니다.",
+   "ja": "Orbsは、オンチェーン金融のためのホワイトラベル取引インフラを構築しています。dPERPSを使えば、誰でも自社ブランドで無期限先物取引所を立ち上げられます。dSPOTは、あらゆるDEX、ウォレット、アプリに集約された流動性と高度な注文（指値、TWAP、ストップロス、テイクプロフィット）を追加します。同じスタックが、Orbs Agenticを通じてAIエージェントに、Orbs Institutionalを通じて機関投資家にも提供されています。OrbsはステークされたORBSによって保護された独自の分散型L3ネットワーク上で稼働し、10以上のチェーンにまたがる30以上の取引所で利用されています。2019年からメインネット稼働。",
+   "where": "div"
+  },
+  "bd44f3ffee": {
+   "en": "Launch a perps exchange under your own brand. Orbs runs pricing, execution, hedging, liquidations and settlement.",
+   "ko": "자체 브랜드로 무기한 선물 거래소를 출시하세요. 가격 산정, 주문 체결, 헤징, 강제 청산, 정산은 Orbs가 담당합니다.",
+   "ja": "自社ブランドで無期限先物取引所を立ち上げ。価格設定、執行、ヘッジ、清算、決済はOrbsが担います。",
+   "where": "p"
+  },
+  "d4f0b3c651": {
+   "en": "Add TWAP, limit, stop loss and take profit orders plus the Swap Aggregator to your DEX, wallet or app.",
+   "ko": "DEX, 지갑, 앱에 TWAP, 지정가, 손절, 익절 주문과 Swap Aggregator를 더하세요.",
+   "ja": "DEX、ウォレット、アプリに、TWAP、指値、ストップロス、テイクプロフィット注文とSwap Aggregatorを追加します。",
+   "where": "p"
+  },
+  "6d6865bca8": {
+   "en": "Run the logic beyond your smart contracts: event-driven functions and persistent services on the Orbs network.",
+   "ko": "스마트 컨트랙트 너머의 로직을 실행하세요. Orbs 네트워크에서 이벤트 기반 함수와 상시 실행 서비스를 제공합니다.",
+   "ja": "スマートコントラクトの枠を超えたロジックを実行：Orbsネットワーク上のイベント駆動型関数と常駐サービス。",
+   "where": "p"
+  },
+  "ab772c4da0": {
+   "en": "Who it’s for",
+   "ko": "대상",
+   "ja": "対象",
+   "where": "h4"
+  },
+  "53277a61da": {
+   "en": "KOLs, trading groups, DEXs, wallets and apps: your own perps venue or advanced orders, under your brand.",
+   "ko": "KOL, 트레이딩 그룹, DEX, 지갑, 앱: 자체 브랜드로 운영하는 무기한 선물 거래 플랫폼 또는 고급 주문.",
+   "ja": "KOL、トレーディンググループ、DEX、ウォレット、アプリ：自社ブランドで、独自の無期限先物取引所や高度な注文を。",
+   "where": "p"
+  },
+  "dcd439a732": {
+   "en": "Institutions",
+   "ko": "기관",
+   "ja": "機関投資家",
+   "where": "h5"
+  },
+  "6016b32374": {
+   "en": "Desks, treasuries and asset managers: execution that works with your own custody and signers.",
+   "ko": "트레이딩 데스크, 재무 조직, 자산운용사: 자체 수탁 환경 및 서명자와 함께 작동하는 실행 인프라.",
+   "ja": "トレーディングデスク、トレジャリー、アセットマネージャー：自社のカストディと署名者のもとで機能する執行。",
+   "where": "p"
+  },
+  "2b51b10f65": {
+   "en": "AI agents",
+   "ko": "AI 에이전트",
+   "ja": "AIエージェント",
+   "where": "h5"
+  },
+  "5b215340eb": {
+   "en": "Agents prepare, sign and manage orders through one integration, and every trade is cosigned by an independent oracle.",
+   "ko": "에이전트는 하나의 연동으로 주문을 준비·서명·관리하며, 모든 거래에 독립 오라클이 공동 서명합니다.",
+   "ja": "エージェントは1つの統合で注文の準備、署名、管理を行い、すべての取引は独立したオラクルによって共同署名されます。",
+   "where": "p"
+  },
+  "ccce0543b7": {
+   "en": "Why Orbs",
+   "ko": "Orbs를 선택하는 이유",
+   "ja": "Orbsを選ぶ理由",
+   "where": "h4"
+  },
+  "2ed69684c0": {
+   "en": "Your brand up front · no code or the full API · perps and advanced spot orders from one provider · users keep custody until a dSPOT order fills · placing an order is gasless · audited contracts · a decentralized network, live since 2019.",
+   "ko": "자체 브랜드를 전면에 · 코딩 없이 시작하거나 API의 모든 기능 활용 · 무기한 선물과 고급 현물 주문을 한 곳에서 제공 · dSPOT 주문 체결 전까지 사용자가 자산을 직접 보관 · 가스비 없는 주문 등록 · 보안 감사를 거친 컨트랙트 · 2019년부터 운영 중인 탈중앙화 네트워크",
+   "ja": "自社ブランドを前面に · ノーコードでもフルAPIでも · 無期限先物と高度な現物注文を1つのプロバイダーで · dSPOTの注文が約定するまでユーザーが資産を自己管理 · 注文はガスレス · 監査済みコントラクト · 2019年から稼働する分散型ネットワーク。",
+   "where": "div"
+  },
+  "0b91825e50": {
+   "en": "Brand values",
+   "ko": "브랜드 가치",
+   "ja": "ブランドバリュー",
+   "where": "h4"
+  },
+  "90b4ffcf21": {
+   "en": "Precise",
+   "ko": "정확함",
+   "ja": "正確",
+   "where": "h5"
+  },
+  "b31dc2fabc": {
+   "en": "Numbers over adjectives. Say what it does, on which chains, at what scale.",
+   "ko": "형용사보다 숫자. 무엇을, 어떤 체인에서, 어느 규모로 하는지 말합니다.",
+   "ja": "形容詞より数字を。何ができるのか、どのチェーンで、どの規模でかを伝えます。",
+   "where": "p"
+  },
+  "994ea2559d": {
+   "en": "Assured",
+   "ko": "확신",
+   "ja": "確信",
+   "where": "h5"
+  },
+  "20c438bb3d": {
+   "en": "Let the product speak for itself. No hype, just execution that works at scale.",
+   "ko": "제품이 스스로 말하게 합니다. 과장 없이, 대규모로 작동하는 실행만 보여 줍니다.",
+   "ja": "プロダクトに語らせる。誇張はせず、大規模に機能する執行を示します。",
+   "where": "p"
+  },
+  "355b7a4c94": {
+   "en": "Plain-spoken",
+   "ko": "담백함",
+   "ja": "率直",
+   "where": "h5"
+  },
+  "7e8a5c8876": {
+   "en": "Short sentences, no jargon for show. Confident, never corporate, with the odd dry line.",
+   "ko": "짧은 문장, 과시용 전문 용어는 쓰지 않습니다. 자신 있되 딱딱하지 않게, 가끔은 건조한 유머도 곁들입니다.",
+   "ja": "短い文で、見せかけの専門用語は使わない。自信を持ち、堅苦しくならず、ときにはドライなひと言も。",
+   "where": "p"
+  },
+  "d26d55c7f8": {
+   "en": "Words",
+   "ko": "표현",
+   "ja": "言葉づかい",
+   "where": "h4"
+  },
+  "3646bfefa0": {
+   "en": "<b>Say</b>Onchain trading · white label · your brand · trading infrastructure · advanced orders · perps exchange",
+   "ko": "<b>사용할 표현</b>온체인 트레이딩 · 화이트라벨 · 자체 브랜드 · 거래 인프라 · 고급 주문 · 무기한 선물 거래소",
+   "ja": "<b>使う言葉</b>オンチェーン取引 · ホワイトラベル · あなたのブランド · 取引インフラ · 高度な注文 · 無期限先物取引所",
+   "where": "div"
+  },
+  "3701ee958e": {
+   "en": "<b>Avoid</b>“We” or “our” for Orbs · degen, ape, moon · revolutionizing, disrupting, game changing · naming exchanges as liquidity sources · fee figures · financial advice or yield promises",
+   "ko": "<b>피할 표현</b>Orbs를 가리키는 “우리”, “저희” · degen, ape, moon 같은 은어 · 혁신, 파괴적, 판도를 바꾸는 같은 과장 · 거래소를 유동성 출처로 명시 · 수수료 수치 · 투자 조언 또는 수익 약속",
+   "ja": "<b>避ける言葉</b>Orbsを「私たち」「当社」と表現すること · degen、ape、moon · 革命的、破壊的、ゲームチェンジャー · 取引所を流動性の供給源として名指しすること · 手数料の数値 · 投資助言や利回りの約束",
+   "where": "div"
+  },
+  "e6b7c1fd01": {
+   "en": "[ Visual language ]",
+   "ko": "[ 비주얼 언어 ]",
+   "ja": "[ ビジュアル言語 ]",
+   "where": "div"
+  },
+  "557e6cea01": {
+   "en": "Triangles that point somewhere",
+   "ko": "방향을 가리키는 삼각형",
+   "ja": "方向を指し示す三角形",
+   "where": "h2"
+  },
+  "f7ed7e8b6f": {
+   "en": "Orbs is drawn as the sun that onchain trading revolves around. The identity borrows from galaxies, travel and the atlas: a sphere, orbits and triangles that always point somewhere. You’ll see the triangle repeated across the mark, the product icons and Orbs social and website visuals, each one guiding the way.",
+   "ko": "Orbs는 온체인 거래가 그 주위를 도는 태양으로 표현됩니다. 아이덴티티는 은하, 여행, 지도책에서 영감을 받았습니다. 구체, 궤도, 그리고 언제나 어딘가를 가리키는 삼각형입니다. 삼각형은 심볼, 제품 아이콘, Orbs 소셜 및 웹사이트 비주얼 곳곳에 반복되며 각각 방향을 안내합니다.",
+   "ja": "Orbsは、オンチェーン取引がその周りを巡る太陽として描かれます。アイデンティティは銀河、旅、地図帳から着想を得ており、球体、軌道、そして常にどこかを指し示す三角形で構成されています。三角形はマーク、プロダクトアイコン、OrbsのSNSやウェブサイトのビジュアル全体に繰り返し登場し、それぞれが進む道を示しています。",
+   "where": "p"
+  },
+  "0446c38835": {
+   "en": "Sphere",
+   "ko": "구체",
+   "ja": "球体",
+   "where": "span"
+  },
+  "50c64e3397": {
+   "en": "The mark: a geodesic sphere",
+   "ko": "심볼: 측지 구체",
+   "ja": "マーク：測地線ドーム状の球体",
+   "where": "small"
+  },
+  "fd8e45bac7": {
+   "en": "Direction",
+   "ko": "방향",
+   "ja": "方向",
+   "where": "span"
+  },
+  "c29c7edba8": {
+   "en": "<b>dSPOT</b>: limit, TWAP, stop loss and liquidity, drawn together and pointing in",
+   "ko": "<b>dSPOT</b>: 지정가, TWAP, 손절, 유동성이 한데 모여 안쪽을 가리키는 형태",
+   "ja": "<b>dSPOT</b>：指値、TWAP、ストップロス、流動性をひとつに束ね、内側を指し示す",
+   "where": "small"
+  },
+  "dc812752b7": {
+   "en": "Movement",
+   "ko": "움직임",
+   "ja": "動き",
+   "where": "span"
+  },
+  "618b0bab39": {
+   "en": "<b>dPERPS</b>: perpetual markets, always moving",
+   "ko": "<b>dPERPS</b>: 끊임없이 움직이는 무기한 선물 시장",
+   "ja": "<b>dPERPS</b>：常に動き続ける無期限先物市場",
+   "where": "small"
+  },
+  "952bc9ea3e": {
+   "en": "[ Products ]",
+   "ko": "[ 제품 ]",
+   "ja": "[ プロダクト ]",
+   "where": "div"
+  },
+  "53e60a9170": {
+   "en": "Product icons",
+   "ko": "제품 아이콘",
+   "ja": "プロダクトアイコン",
+   "where": "h2"
+  },
+  "0014e43e71": {
+   "en": "Launch a perps exchange under your own brand.",
+   "ko": "자체 브랜드로 무기한 선물 거래소를 출시하세요.",
+   "ja": "自社ブランドで無期限先物取引所を立ち上げ。",
+   "where": "p"
+  },
+  "87ca6239eb": {
+   "en": "Logo · SVG",
+   "ko": "로고 · SVG",
+   "ja": "ロゴ · SVG",
+   "where": "a"
+  },
+  "b17dfa11d5": {
+   "en": "Logo · PNG",
+   "ko": "로고 · PNG",
+   "ja": "ロゴ · PNG",
+   "where": "a"
+  },
+  "073225483d": {
+   "en": "Mark · SVG",
+   "ko": "마크 · SVG",
+   "ja": "マーク · SVG",
+   "where": "a"
+  },
+  "df2a382ce1": {
+   "en": "Mark · PNG",
+   "ko": "마크 · PNG",
+   "ja": "マーク · PNG",
+   "where": "a"
+  },
+  "0f3b042bfc": {
+   "en": "Advanced orders and aggregated liquidity for any DEX, wallet or app.",
+   "ko": "모든 DEX, 지갑, 앱을 위한 고급 주문과 통합 유동성.",
+   "ja": "あらゆるDEX、ウォレット、アプリに高度な注文と集約された流動性を。",
+   "where": "p"
+  },
+  "b2598d6b0f": {
+   "en": "[ Use &amp; permission ]",
+   "ko": "[ 사용 및 허가 ]",
+   "ja": "[ 使用と許可 ]",
+   "where": "div"
+  },
+  "0266b0296c": {
+   "en": "Using the Orbs brand",
+   "ko": "Orbs 브랜드 사용",
+   "ja": "Orbsブランドの使用について",
+   "where": "h2"
+  },
+  "99c8dee138": {
+   "en": "You may",
+   "ko": "허용",
+   "ja": "使用できるケース",
+   "where": "h4"
+  },
+  "59eddf2677": {
+   "en": "Show the logo to say your product is powered by Orbs.",
+   "ko": "제품이 Orbs 기반임을 알리기 위해 로고를 표시할 수 있습니다.",
+   "ja": "自社プロダクトがOrbsで稼働していることを示すためにロゴを表示する。",
+   "where": "li"
+  },
+  "ed56eb6e45": {
+   "en": "Use it in press, articles and presentations about Orbs.",
+   "ko": "Orbs에 관한 보도, 기사, 프레젠테이션에 사용할 수 있습니다.",
+   "ja": "Orbsに関するプレス、記事、プレゼンテーションで使用する。",
+   "where": "li"
+  },
+  "808dc1366b": {
+   "en": "Use the Powered by Orbs badge on products running on Orbs.",
+   "ko": "Orbs 기반으로 운영되는 제품에 Powered by Orbs 배지를 사용할 수 있습니다.",
+   "ja": "Orbs上で稼働するプロダクトにPowered by Orbsバッジを使用する。",
+   "where": "li"
+  },
+  "1aeb84dfd6": {
+   "en": "Ask first",
+   "ko": "사전 문의 필요",
+   "ja": "事前の確認が必要なケース",
+   "where": "h4"
+  },
+  "b26d7c2617": {
+   "en": "Advertising, sponsorship or event materials featuring the logo.",
+   "ko": "로고가 들어간 광고, 후원, 이벤트 자료.",
+   "ja": "ロゴを掲載した広告、スポンサーシップ、イベント用の資料。",
+   "where": "li"
+  },
+  "f9bd45c8b7": {
+   "en": "Merchandise or physical goods.",
+   "ko": "굿즈 또는 실물 제품.",
+   "ja": "グッズや物理的な製品。",
+   "where": "li"
+  },
+  "a3e41d036f": {
+   "en": "Co-branded or partnership announcements.",
+   "ko": "공동 브랜딩 또는 파트너십 발표.",
+   "ja": "共同ブランドやパートナーシップの発表。",
+   "where": "li"
+  },
+  "7a6c1b78de": {
+   "en": "You may not",
+   "ko": "금지",
+   "ja": "禁止されているケース",
+   "where": "h4"
+  },
+  "cef7025e6e": {
+   "en": "Imply endorsement, partnership or affiliation that doesn’t exist.",
+   "ko": "존재하지 않는 보증, 파트너십, 제휴 관계를 암시하는 행위.",
+   "ja": "存在しない推奨、パートナーシップ、提携関係をほのめかすこと。",
+   "where": "li"
+  },
+  "866057dc16": {
+   "en": "Use the logo in a name, domain or social handle.",
+   "ko": "이름, 도메인, 소셜 계정명에 로고를 사용하는 행위.",
+   "ja": "名称、ドメイン、SNSのハンドル名にロゴを使用すること。",
+   "where": "li"
+  },
+  "22862fd30b": {
+   "en": "Modify, recreate or animate the logo beyond the supplied files.",
+   "ko": "제공된 파일 범위를 넘어 로고를 수정, 재제작하거나 애니메이션으로 만드는 행위.",
+   "ja": "提供ファイルの範囲を超えて、ロゴを改変、再作成、アニメーション化すること。",
+   "where": "li"
+  },
+  "a49bc87db2": {
+   "en": "<b>Not sure, or need something else?</b> Tell the Orbs team what you’re making to get the right assets or an approval.",
+   "ko": "<b>확실하지 않거나 다른 자료가 필요하신가요?</b> 제작하려는 내용을 Orbs 팀에 알려 주시면 알맞은 자료를 제공하거나 승인 여부를 안내해 드립니다.",
+   "ja": "<b>判断に迷う場合や、ほかに必要なものがある場合は？</b>制作物の内容をOrbsチームにお伝えいただければ、適切なアセットのご案内や承認を行います。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  },
+  "09ca55ca52": {
+   "en": "Share",
+   "ko": "공유",
+   "ja": "共有",
+   "where": "button"
+  },
+  "18c436da80": {
+   "en": "Hide contents",
+   "ko": "목차 숨기기",
+   "ja": "目次を隠す",
+   "where": "attr:aria-label"
+  },
+  "f5cbdf6bfb": {
+   "en": "Contents",
+   "ko": "목차",
+   "ja": "目次",
+   "where": "div"
+  },
+  "83fce83274": {
+   "en": "Logo",
+   "ko": "로고",
+   "ja": "ロゴ",
+   "where": "a"
+  },
+  "b1d6fe2a28": {
+   "en": "Clearspace",
+   "ko": "여백",
+   "ja": "アイソレーション",
+   "where": "a"
+  },
+  "0bb18642b7": {
+   "en": "Usage",
+   "ko": "사용",
+   "ja": "使用方法",
+   "where": "a"
+  },
+  "f4beb9af58": {
+   "en": "Typography",
+   "ko": "서체",
+   "ja": "タイポグラフィ",
+   "where": "a"
+  },
+  "caef62a004": {
+   "en": "Messaging",
+   "ko": "메시지",
+   "ja": "メッセージング",
+   "where": "a"
+  },
+  "11ae5e133f": {
+   "en": "Visual language",
+   "ko": "비주얼 언어",
+   "ja": "ビジュアル言語",
+   "where": "a"
+  },
+  "356bdfd24e": {
+   "en": "Use &amp; permission",
+   "ko": "사용 및 허가",
+   "ja": "使用と許可",
+   "where": "a"
+  },
+  "0d66dcc281": {
+   "en": "Show contents",
+   "ko": "목차 보기",
+   "ja": "目次を表示",
+   "where": "attr:aria-label"
+  }
+ }
+}

@@ -32,6 +32,14 @@ scripts/orbs-website-migration/authors/
 # byte-for-byte from public/. Reformatting it would change an approved artefact.
 public/oip10-burn/
 
+# Orbs rebuild string catalogs, copied verbatim from the hand-off so that later
+# copy edits (sent as diffs by string key) apply cleanly; and the messages and
+# tag specs generated from them by `npm run rebuild-strings`, which writes its
+# own stable formatting.
+src/i18n/rebuild/source/
+src/i18n/rebuild/tags.json
+src/i18n/messages/rebuild/
+
 # Build output, dependencies and review artefacts.
 .next/
 node_modules/

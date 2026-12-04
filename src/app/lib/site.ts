@@ -82,3 +82,24 @@ export function shouldAllowIndexing(): boolean {
 export function absoluteUrl(path: string): string {
   return `${siteUrl}${path.startsWith('/') ? path : `/${path}`}`
 }
+
+/**
+ * Docs origin for the rebuilt pages (SPEC RB-23), no trailing slash.
+ *
+ * The temporary docs preview until the launch PR switches it to
+ * https://docs.orbs.network, once every docs path the site links answers 200
+ * there. A constant, not an environment variable, for the reason in
+ * `CANONICAL_ORIGIN` (#71): a promoted preview build must not carry a
+ * different host into production.
+ *
+ * Never delete or rename the temporary Netlify project while anything links to
+ * it: a freed name can be claimed by someone else.
+ */
+export const DOCS_ORIGIN = 'https://ornate-babka-2c796a.netlify.app'
+
+/** The partner portal, already on its final address (DEC-3). Root only. */
+export const PORTAL_URL = 'https://launch.orbs.network/'
+
+export function docsUrl(path: string): string {
+  return path === '/' ? `${DOCS_ORIGIN}/` : `${DOCS_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
+}

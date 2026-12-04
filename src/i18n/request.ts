@@ -19,8 +19,15 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from './locales'
 export default getRequestConfig(async ({ locale }) => {
   const resolved: Locale = locale && isLocale(locale) ? locale : DEFAULT_LOCALE
 
+  const [base, rebuild] = await Promise.all([
+    import(`./messages/${resolved}.json`),
+    import(`./messages/rebuild/${resolved}.json`),
+  ])
+
   return {
     locale: resolved,
-    messages: (await import(`./messages/${resolved}.json`)).default,
+    // `rb` is generated from the Orbs rebuild catalogs (scripts/rebuild-strings.mjs);
+    // never edit it by hand.
+    messages: { ...base.default, rb: rebuild.default },
   }
 })

@@ -1,0 +1,850 @@
+{
+ "segments": {
+  "7b7288eaaa": {
+   "en": "Launch your own perps exchange | Orbs dPERPS",
+   "ko": "나만의 무기한 선물 거래소 출시 | Orbs dPERPS",
+   "ja": "独自ブランドで無期限先物取引所を開設 | Orbs dPERPS",
+   "where": "title"
+  },
+  "938e512bf8": {
+   "en": "For KOLs, trading groups, institutions, DEXs and apps. Your brand on the front; Orbs runs pricing, execution, hedging, liquidations and settlement.",
+   "ko": "KOL, 트레이딩 그룹, 기관, DEX, 앱을 위한 솔루션입니다. 전면에는 자체 브랜드를 내세우고, 가격 산정, 주문 체결, 헤징, 강제 청산, 정산은 Orbs가 담당합니다.",
+   "ja": "KOL、トレーディンググループ、金融機関・機関投資家、DEX、アプリ事業者向け。あなたのブランドが主役。価格算出、注文執行、ヘッジ、強制清算、決済はOrbsが担います。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "현재 위치",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "a30e0dd1b4": {
+   "en": "Launch your own perps exchange",
+   "ko": "나만의 무기한 선물 거래소를 출시하세요",
+   "ja": "独自ブランドで無期限先物取引所を開設",
+   "where": "h1"
+  },
+  "f0e3246fb3": {
+   "en": "For KOLs, trading groups, institutions, DEXs and apps. Your brand and community up front; Orbs runs pricing, execution, hedging, liquidations and settlement behind it.",
+   "ko": "KOL, 트레이딩 그룹, 기관, DEX, 앱을 위한 솔루션입니다. 전면에는 자체 브랜드와 커뮤니티를 내세우고, 그 뒤에서 가격 산정, 주문 체결, 헤징, 강제 청산, 정산은 Orbs가 담당합니다.",
+   "ja": "KOL、トレーディンググループ、金融機関・機関投資家、DEX、アプリ事業者向け。あなたのブランドとコミュニティが主役。価格算出、注文執行、ヘッジ、強制清算、決済は、Orbsがバックエンドで担います。",
+   "where": "p"
+  },
+  "d484944d11": {
+   "en": "See a live venue",
+   "ko": "운영 중인 거래 플랫폼 보기",
+   "ja": "稼働中の取引所を見る",
+   "where": "a"
+  },
+  "30c3b4faf6": {
+   "en": "Live on <a class=\"link-quiet\" href=\"https://qperps.exchange\">QuickSwap</a>: Robinhood Chain, Arbitrum and BNB Chain.",
+   "ko": "<a class=\"link-quiet\" href=\"https://qperps.exchange\">QuickSwap</a>에서 운영 중: Robinhood Chain, Arbitrum, BNB Chain.",
+   "ja": "<a class=\"link-quiet\" href=\"https://qperps.exchange\">QuickSwap</a>で稼働中：Robinhood Chain、Arbitrum、BNB Chain。",
+   "where": "p"
+  },
+  "0bf4932964": {
+   "en": "Animation: a full perps exchange screen running live, with a price chart, order book, trades, an order panel, positions and account balances. The exchange name, logo, web address and colour change every few seconds while the same engine keeps trading underneath. Example values.",
+   "ko": "애니메이션: 가격 차트, 호가창, 체결 내역, 주문 패널, 포지션, 계좌 잔고를 갖춘 무기한 선물 거래소 화면이 실시간으로 작동합니다. 거래소 이름, 로고, 웹 주소, 색상은 몇 초마다 바뀌지만, 그 아래에서는 동일한 엔진이 계속 거래를 처리합니다. 예시 값입니다.",
+   "ja": "アニメーション：稼働中の無期限先物取引所の画面全体。価格チャート、オーダーブック、取引履歴、注文パネル、ポジション、口座残高が表示されています。取引所の名称、ロゴ、URL、カラーは数秒ごとに切り替わりますが、その下では同じエンジンが取引を続けています。表示値は例です。",
+   "where": "attr:aria-label"
+  },
+  "65c821a596": {
+   "en": "Live",
+   "ko": "실시간",
+   "ja": "ライブ",
+   "where": "span"
+  },
+  "c15641e4ff": {
+   "en": "Your Exchange",
+   "ko": "Your Exchange",
+   "ja": "Your Exchange",
+   "where": "b"
+  },
+  "35fdea1160": {
+   "en": "Alpha Callers",
+   "ko": "Alpha Callers",
+   "ja": "Alpha Callers",
+   "where": "b"
+  },
+  "08269717bd": {
+   "en": "YourDEX",
+   "ko": "YourDEX",
+   "ja": "YourDEX",
+   "where": "b"
+  },
+  "062a517f78": {
+   "en": "Signal Room",
+   "ko": "Signal Room",
+   "ja": "Signal Room",
+   "where": "b"
+  },
+  "210dd62a81": {
+   "en": "Swap",
+   "ko": "스왑",
+   "ja": "スワップ",
+   "where": "span"
+  },
+  "6825ba06e0": {
+   "en": "Perps",
+   "ko": "무기한 선물",
+   "ja": "無期限先物",
+   "where": "span"
+  },
+  "2b0e3a3c69": {
+   "en": "Referrals",
+   "ko": "추천",
+   "ja": "紹介",
+   "where": "span"
+  },
+  "4b2a6a3149": {
+   "en": "Points",
+   "ko": "포인트",
+   "ja": "ポイント",
+   "where": "span"
+  },
+  "036b18f02a": {
+   "en": "Portfolio",
+   "ko": "포트폴리오",
+   "ja": "ポートフォリオ",
+   "where": "span"
+  },
+  "778627418c": {
+   "en": "Pool",
+   "ko": "풀",
+   "ja": "プール",
+   "where": "span"
+  },
+  "c3215b7909": {
+   "en": "Farm",
+   "ko": "파밍",
+   "ja": "ファーム",
+   "where": "span"
+  },
+  "96118dd41c": {
+   "en": "More &#9662;",
+   "ko": "더보기 &#9662;",
+   "ja": "その他 &#9662;",
+   "where": "span"
+  },
+  "31e9697d43": {
+   "en": "Mark",
+   "ko": "마크 가격",
+   "ja": "マーク価格",
+   "where": "dt"
+  },
+  "c2df9b9326": {
+   "en": "Index",
+   "ko": "인덱스 가격",
+   "ja": "インデックス価格",
+   "where": "dt"
+  },
+  "2f6ef5fcaf": {
+   "en": "24h Change",
+   "ko": "24시간 변동",
+   "ja": "24時間変動率",
+   "where": "dt"
+  },
+  "9aeb4bd09c": {
+   "en": "24h Volume",
+   "ko": "24시간 거래량",
+   "ja": "24時間取引量",
+   "where": "dt"
+  },
+  "352d0af85b": {
+   "en": "Open Interest",
+   "ko": "미결제약정",
+   "ja": "未決済建玉",
+   "where": "dt"
+  },
+  "044aa839b1": {
+   "en": "Funding / Countdown",
+   "ko": "펀딩 / 카운트다운",
+   "ja": "資金調達率 / カウントダウン",
+   "where": "dt"
+  },
+  "0b1061cb46": {
+   "en": "Volume <i class=\"u\" data-vl>1.24 K</i>",
+   "ko": "거래량 <i class=\"u\" data-vl>1.24 K</i>",
+   "ja": "取引量 <i class=\"u\" data-vl>1.24 K</i>",
+   "where": "div"
+  },
+  "86c86ea60e": {
+   "en": "Order Book",
+   "ko": "호가창",
+   "ja": "オーダーブック",
+   "where": "span"
+  },
+  "597b1092b3": {
+   "en": "Trades",
+   "ko": "체결 내역",
+   "ja": "約定履歴",
+   "where": "span"
+  },
+  "3e8248e32e": {
+   "en": "Price",
+   "ko": "가격",
+   "ja": "価格",
+   "where": "span"
+  },
+  "8214fdbc73": {
+   "en": "Size (BTC)",
+   "ko": "수량 (BTC)",
+   "ja": "数量 (BTC)",
+   "where": "span"
+  },
+  "e6adbf1ede": {
+   "en": "Total (BTC)",
+   "ko": "합계 (BTC)",
+   "ja": "合計 (BTC)",
+   "where": "span"
+  },
+  "2bde101117": {
+   "en": "Spread",
+   "ko": "스프레드",
+   "ja": "スプレッド",
+   "where": "span"
+  },
+  "569bbd757e": {
+   "en": "Market",
+   "ko": "시장가",
+   "ja": "成行",
+   "where": "span"
+  },
+  "24d948e4bd": {
+   "en": "Limit",
+   "ko": "지정가",
+   "ja": "指値注文",
+   "where": "span"
+  },
+  "ca43d465ca": {
+   "en": "Buy / Long",
+   "ko": "매수 / 롱",
+   "ja": "買い / ロング",
+   "where": "span"
+  },
+  "e41594bc87": {
+   "en": "Sell / Short",
+   "ko": "매도 / 숏",
+   "ja": "売り / ショート",
+   "where": "span"
+  },
+  "b5cb9dac69": {
+   "en": "Leverage",
+   "ko": "레버리지",
+   "ja": "レバレッジ",
+   "where": "span"
+  },
+  "3e323cef43": {
+   "en": "Available to Trade",
+   "ko": "거래 가능 금액",
+   "ja": "取引可能額",
+   "where": "span"
+  },
+  "959e8f40a0": {
+   "en": "Current Position",
+   "ko": "현재 포지션",
+   "ja": "現在のポジション",
+   "where": "span"
+  },
+  "b7152342a2": {
+   "en": "Size",
+   "ko": "수량",
+   "ja": "数量",
+   "where": "span"
+  },
+  "decf6d05f5": {
+   "en": "Reduce Only",
+   "ko": "포지션 축소 전용",
+   "ja": "リデュースオンリー",
+   "where": "span"
+  },
+  "86bdb0e4f9": {
+   "en": "Take Profit / Stop Loss",
+   "ko": "익절 / 손절",
+   "ja": "テイクプロフィット / ストップロス",
+   "where": "span"
+  },
+  "190ddfd68a": {
+   "en": "Est. Liquidation Price",
+   "ko": "예상 청산 가격",
+   "ja": "推定清算価格",
+   "where": "span"
+  },
+  "fdd37fc793": {
+   "en": "Order Value",
+   "ko": "주문 금액",
+   "ja": "注文額",
+   "where": "span"
+  },
+  "63e7bbbace": {
+   "en": "Margin Required",
+   "ko": "필요 증거금",
+   "ja": "必要証拠金",
+   "where": "span"
+  },
+  "a29ef53457": {
+   "en": "Buying Power",
+   "ko": "매수 가능 금액",
+   "ja": "購入可能額",
+   "where": "span"
+  },
+  "cd4683fadf": {
+   "en": "Positions",
+   "ko": "포지션",
+   "ja": "ポジション",
+   "where": "span"
+  },
+  "d22c44361d": {
+   "en": "Open Orders",
+   "ko": "미체결 주문",
+   "ja": "未約定注文",
+   "where": "span"
+  },
+  "42bd929775": {
+   "en": "Trade History",
+   "ko": "거래 내역",
+   "ja": "取引履歴",
+   "where": "span"
+  },
+  "f85c4858f9": {
+   "en": "Funding History",
+   "ko": "펀딩 내역",
+   "ja": "資金調達履歴",
+   "where": "span"
+  },
+  "9c3f4c77de": {
+   "en": "Order History",
+   "ko": "주문 내역",
+   "ja": "注文履歴",
+   "where": "span"
+  },
+  "929b7e2556": {
+   "en": "Deposits and Withdrawals",
+   "ko": "입출금",
+   "ja": "入出金",
+   "where": "span"
+  },
+  "53eedf83b1": {
+   "en": "Entry Price",
+   "ko": "진입가",
+   "ja": "エントリー価格",
+   "where": "span"
+  },
+  "3a194570c3": {
+   "en": "Mark Price",
+   "ko": "마크 가격",
+   "ja": "マーク価格",
+   "where": "span"
+  },
+  "adc64757da": {
+   "en": "Liq. Price",
+   "ko": "청산가",
+   "ja": "清算価格",
+   "where": "span"
+  },
+  "bbfa773e5a": {
+   "en": "Close",
+   "ko": "포지션 종료",
+   "ja": "決済",
+   "where": "span"
+  },
+  "6c82e6dd86": {
+   "en": "Time",
+   "ko": "시간",
+   "ja": "時刻",
+   "where": "span"
+  },
+  "e7b0b317a6": {
+   "en": "Deposit",
+   "ko": "입금",
+   "ja": "入金",
+   "where": "span"
+  },
+  "47e5641946": {
+   "en": "Withdraw",
+   "ko": "출금",
+   "ja": "出金",
+   "where": "span"
+  },
+  "c8a46d1dd6": {
+   "en": "Account Equity",
+   "ko": "계좌 자산",
+   "ja": "口座資産",
+   "where": "b"
+  },
+  "3b5c9568eb": {
+   "en": "Wallet Balance",
+   "ko": "지갑 잔고",
+   "ja": "ウォレット残高",
+   "where": "span"
+  },
+  "9b4b067a49": {
+   "en": "Margin Balance",
+   "ko": "증거금 잔고",
+   "ja": "証拠金残高",
+   "where": "span"
+  },
+  "359efc4be6": {
+   "en": "Maintenance Margin",
+   "ko": "유지 증거금",
+   "ja": "維持証拠金",
+   "where": "span"
+  },
+  "32a6461dc6": {
+   "en": "Unrealized PNL",
+   "ko": "미실현 손익",
+   "ja": "未実現損益",
+   "where": "span"
+  },
+  "f49724c773": {
+   "en": "Margin Ratio",
+   "ko": "증거금 비율",
+   "ja": "証拠金率",
+   "where": "span"
+  },
+  "c3e839df60": {
+   "en": "Online",
+   "ko": "온라인",
+   "ja": "オンライン",
+   "where": "span"
+  },
+  "29122aabad": {
+   "en": "Powered by <img src=\"assets/orbs-mark.svg\" alt=\"\"> Orbs",
+   "ko": "Powered by <img src=\"assets/orbs-mark.svg\" alt=\"\"> Orbs",
+   "ja": "Powered by <img src=\"assets/orbs-mark.svg\" alt=\"\"> Orbs",
+   "where": "span"
+  },
+  "d740ba0d36": {
+   "en": "Example values",
+   "ko": "예시 값",
+   "ja": "表示値は例です",
+   "where": "em"
+  },
+  "f32d5a3b17": {
+   "en": "Support",
+   "ko": "고객 지원",
+   "ja": "サポート",
+   "where": "span"
+  },
+  "a55a275aa6": {
+   "en": "Terms",
+   "ko": "약관",
+   "ja": "規約",
+   "where": "span"
+  },
+  "50a326d307": {
+   "en": "Your earnings",
+   "ko": "나의 수익",
+   "ja": "あなたの収益",
+   "where": "div"
+  },
+  "94fc754d22": {
+   "en": "Your own fee",
+   "ko": "자체 수수료",
+   "ja": "手数料を自由に設定",
+   "where": "span"
+  },
+  "73f7e896cd": {
+   "en": "set in the partner portal, paid to your revenue wallet",
+   "ko": "파트너 포털에서 설정하며, 수익 지갑으로 지급됩니다",
+   "ja": "パートナーポータルで手数料を設定し、収益を指定のウォレットで受け取れます",
+   "where": "p"
+  },
+  "525f61b672": {
+   "en": "Where",
+   "ko": "운영 체인",
+   "ja": "対応チェーン",
+   "where": "div"
+  },
+  "630365b51a": {
+   "en": "Any EVM chain",
+   "ko": "모든 EVM 체인",
+   "ja": "すべてのEVMチェーンに対応",
+   "where": "span"
+  },
+  "cdd9a868bb": {
+   "en": "Perps live on 8+ chains today",
+   "ko": "현재 8개 이상의 체인에서 무기한 선물 운영 중",
+   "ja": "すでに8つ以上のチェーンで無期限先物取引が稼働中",
+   "where": "p"
+  },
+  "2e6ac4f739": {
+   "en": "Custody",
+   "ko": "자산 보관",
+   "ja": "カストディ",
+   "where": "div"
+  },
+  "ee678857ea": {
+   "en": "Traders keep custody",
+   "ko": "자산은 트레이더가 직접 보관",
+   "ja": "トレーダー自身が資産を管理",
+   "where": "span"
+  },
+  "b52124127d": {
+   "en": "[ Who launches ]",
+   "ko": "[ 누가 출시하나요 ]",
+   "ja": "[ 導入対象 ]",
+   "where": "span"
+  },
+  "3469de9dd1": {
+   "en": "A perps exchange for whoever has the audience",
+   "ko": "커뮤니티를 가진 누구나 운영하는 무기한 선물 거래소",
+   "ja": "コミュニティやユーザー基盤を持つすべての人に、無期限先物取引所を",
+   "where": "h2"
+  },
+  "11d12bab43": {
+   "en": "KOLs",
+   "ko": "KOL",
+   "ja": "KOL",
+   "where": "h3"
+  },
+  "fd7e180199": {
+   "en": "Your own venue, not a referral link. Followers trade under your brand.",
+   "ko": "레퍼럴 링크가 아닌 나만의 거래소. 팔로워가 내 브랜드로 거래합니다.",
+   "ja": "紹介リンクではなく、独自の取引所を。フォロワーはあなたのブランドのもとで取引できます。",
+   "where": "p"
+  },
+  "79f2b3d1d4": {
+   "en": "Trading groups",
+   "ko": "트레이딩 그룹",
+   "ja": "トレーディンググループ",
+   "where": "h3"
+  },
+  "a84c12808b": {
+   "en": "Your fee and your rules, no exchange team to hire.",
+   "ko": "자체 수수료와 자체 규칙. 거래소 운영팀을 채용할 필요가 없습니다.",
+   "ja": "手数料もルールも自由に設定。取引所運営のために専任チームを雇う必要はありません。",
+   "where": "p"
+  },
+  "71fb8d614c": {
+   "en": "Perps next to your spot trading, like QuickSwap and THENA.",
+   "ko": "QuickSwap, THENA처럼 현물 거래 옆에 무기한 선물을 제공하세요.",
+   "ja": "QuickSwapやTHENAのように、現物取引に加えて無期限先物取引を提供できます。",
+   "where": "p"
+  },
+  "63b7d2b672": {
+   "en": "Wallets and apps",
+   "ko": "지갑 및 앱",
+   "ja": "ウォレット・アプリ",
+   "where": "h3"
+  },
+  "ff8dfef137": {
+   "en": "The Perps API inside your own interface.",
+   "ko": "자체 인터페이스 안에 Perps API를 통합하세요.",
+   "ja": "自社のインターフェースにPerps APIを組み込めます。",
+   "where": "p"
+  },
+  "0352e1e33f": {
+   "en": "[ What Orbs runs ]",
+   "ko": "[ Orbs가 운영하는 영역 ]",
+   "ja": "[ Orbsが担うこと ]",
+   "where": "span"
+  },
+  "3a55070a62": {
+   "en": "The whole engine, behind your brand",
+   "ko": "브랜드 뒤에서 작동하는 완전한 엔진",
+   "ja": "あなたのブランドを支える取引エンジンのすべてをOrbsが提供",
+   "where": "h2"
+  },
+  "a0d9bbad5f": {
+   "en": "Pricing",
+   "ko": "가격 산정",
+   "ja": "価格算出",
+   "where": "h4"
+  },
+  "399c63142d": {
+   "en": "Mark and index prices for every market on your venue.",
+   "ko": "거래 플랫폼의 모든 마켓에 마크 가격과 인덱스 가격을 제공합니다.",
+   "ja": "取引所の全マーケットについて、マーク価格とインデックス価格を算出します。",
+   "where": "p"
+  },
+  "6d525b7156": {
+   "en": "Execution",
+   "ko": "주문 체결",
+   "ja": "注文執行",
+   "where": "h4"
+  },
+  "6c2332effe": {
+   "en": "Order matching and fills in a trusted execution environment on Orbs L3.",
+   "ko": "Orbs L3의 신뢰 실행 환경에서 주문 매칭과 체결을 처리합니다.",
+   "ja": "Orbs L3上の信頼できる実行環境（TEE）で、注文のマッチングと約定を行います。",
+   "where": "p"
+  },
+  "998a03d5e3": {
+   "en": "Margin, PnL and funding, tracked for every trader.",
+   "ko": "모든 트레이더의 증거금, 손익, 펀딩을 추적합니다.",
+   "ja": "証拠金、損益（PnL）、ファンディングをトレーダーごとに管理します。",
+   "where": "p"
+  },
+  "4f9473812a": {
+   "en": "Hedging",
+   "ko": "헤징",
+   "ja": "ヘッジ",
+   "where": "h4"
+  },
+  "e32b1aba33": {
+   "en": "Risk hedged across multiple liquidity venues.",
+   "ko": "여러 유동성 공급처를 활용해 위험을 헤징합니다.",
+   "ja": "複数の流動性提供先を活用してリスクをヘッジします。",
+   "where": "p"
+  },
+  "30d1693268": {
+   "en": "Liquidations",
+   "ko": "강제 청산",
+   "ja": "強制清算",
+   "where": "h4"
+  },
+  "931f6b6176": {
+   "en": "Handled automatically, with no keeper for you to run.",
+   "ko": "자동으로 처리되므로 별도의 키퍼를 운영할 필요가 없습니다.",
+   "ja": "強制清算は自動で処理され、キーパーを運用する必要はありません。",
+   "where": "p"
+  },
+  "45eaad8b8c": {
+   "en": "Settlement",
+   "ko": "정산",
+   "ja": "決済",
+   "where": "h4"
+  },
+  "801fe109d0": {
+   "en": "Settled on the chain your users already use.",
+   "ko": "사용자가 이미 이용 중인 체인에서 정산합니다.",
+   "ja": "ユーザーがすでに使っているチェーン上で決済されます。",
+   "where": "p"
+  },
+  "72bcc05c6a": {
+   "en": "Branded interface",
+   "ko": "브랜드 인터페이스",
+   "ja": "独自ブランドのUI",
+   "where": "h4"
+  },
+  "0bec9cba3c": {
+   "en": "A trading UI with your logo, colors and domain.",
+   "ko": "자체 로고, 색상, 도메인을 적용한 거래 UI입니다.",
+   "ja": "独自のロゴ、ブランドカラー、ドメインを使用した取引インターフェース。",
+   "where": "p"
+  },
+  "98d0086f5e": {
+   "en": "REST and WebSocket",
+   "ko": "REST 및 WebSocket",
+   "ja": "REST・WebSocket",
+   "where": "h4"
+  },
+  "4da783c6ae": {
+   "en": "Build your own front end or bots on the Perps API.",
+   "ko": "Perps API로 자체 프런트엔드나 봇을 구축하세요.",
+   "ja": "Perps APIで独自のフロントエンドやボットを構築できます。",
+   "where": "p"
+  },
+  "b277f8d197": {
+   "en": "[ How launch works ]",
+   "ko": "[ 출시 방법 ]",
+   "ja": "[ 開設までの流れ ]",
+   "where": "span"
+  },
+  "e2a6c2d375": {
+   "en": "Four steps, no call, no code",
+   "ko": "상담 통화도 코딩도 필요 없는 4단계",
+   "ja": "わずか4ステップ。商談もコーディングも不要",
+   "where": "h2"
+  },
+  "4afd20d07e": {
+   "en": "Devs and pros can skip straight to the full Perps API.",
+   "ko": "개발자와 전문가는 Perps API의 모든 기능을 활용해 바로 구축을 시작할 수 있습니다.",
+   "ja": "開発者や上級ユーザーは、すべての機能を備えたPerps APIを直接利用することもできます。",
+   "where": "p"
+  },
+  "58ba72b9a1": {
+   "en": "Connect and pick a network",
+   "ko": "연결하고 네트워크 선택",
+   "ja": "ウォレット接続・チェーン選択",
+   "where": "h4"
+  },
+  "f537aeeffd": {
+   "en": "Sign in with your wallet and choose the chain for your exchange.",
+   "ko": "지갑으로 로그인하고 거래소를 운영할 체인을 선택하세요.",
+   "ja": "ウォレットでサインインし、取引所を展開するチェーンを選びます。",
+   "where": "p"
+  },
+  "07a146b04a": {
+   "en": "Brand it",
+   "ko": "브랜드 설정",
+   "ja": "ブランドを設定",
+   "where": "h4"
+  },
+  "236187f87c": {
+   "en": "Exchange name, logo and brand color.",
+   "ko": "거래소 이름, 로고, 브랜드 색상.",
+   "ja": "取引所名、ロゴ、ブランドカラーを設定します。",
+   "where": "p"
+  },
+  "db0eab43a0": {
+   "en": "Set your earnings",
+   "ko": "수익 설정",
+   "ja": "収益の受け取り方法を設定",
+   "where": "h4"
+  },
+  "bfd63113ac": {
+   "en": "Pick your revenue wallet and set your own fee on top.",
+   "ko": "수익 지갑을 선택하고 자체 수수료를 추가로 설정하세요.",
+   "ja": "収益を受け取るウォレットを選択し、追加で徴収する独自の手数料を設定します。",
+   "where": "p"
+  },
+  "c981bc38b6": {
+   "en": "Submit and go live",
+   "ko": "제출 후 운영 시작",
+   "ja": "申請・取引所の開設",
+   "where": "h4"
+  },
+  "4a161f626c": {
+   "en": "Accept the terms, fund the trading deposit and submit. The team confirms activation.",
+   "ko": "약관에 동의하고 거래 예치금을 입금한 뒤 제출하세요. 팀이 활성화를 확인합니다.",
+   "ja": "利用規約に同意し、取引用の資金を入金して申請します。Orbsチームが有効化を確認します。",
+   "where": "p"
+  },
+  "8ab91a8338": {
+   "en": "[ Live venues ]",
+   "ko": "[ 운영 중인 거래 플랫폼 ]",
+   "ja": "[ 稼働中の取引所 ]",
+   "where": "span"
+  },
+  "37621755b0": {
+   "en": "Running on dPERPS",
+   "ko": "dPERPS로 운영 중",
+   "ja": "dPERPS導入実績",
+   "where": "h2"
+  },
+  "bc35014b8e": {
+   "en": "Your venue here",
+   "ko": "귀사의 거래 플랫폼",
+   "ja": "次はあなたの取引所",
+   "where": "span"
+  },
+  "2bcb63ff5f": {
+   "en": "[ Perps API ]",
+   "ko": "[ Perps API ]",
+   "ja": "[ Perps API ]",
+   "where": "span"
+  },
+  "a5ee356093": {
+   "en": "Bring your own front end",
+   "ko": "자체 프런트엔드를 사용하세요",
+   "ja": "独自のフロントエンドで無期限先物取引を提供",
+   "where": "h2"
+  },
+  "d9699be83a": {
+   "en": "Wallets and apps can skip the branded interface and call the Perps API directly.",
+   "ko": "지갑과 앱은 브랜드 인터페이스 없이 Perps API를 직접 호출할 수 있습니다.",
+   "ja": "ウォレットやアプリは、Orbsが提供する独自ブランドのUIを使用せず、Perps APIを直接利用できます。",
+   "where": "p"
+  },
+  "f3600c96e9": {
+   "en": "Perps API docs",
+   "ko": "Perps API 문서",
+   "ja": "Perps APIドキュメント",
+   "where": "a"
+  },
+  "af74f7c536": {
+   "en": "Copy",
+   "ko": "복사",
+   "ja": "コピー",
+   "where": "button"
+  },
+  "d64d7c4d51": {
+   "en": "Illustrative until confirmed.",
+   "ko": "확정 전까지는 예시입니다.",
+   "ja": "確定するまでは参考例です。",
+   "where": "span"
+  },
+  "db2be0f927": {
+   "en": "[ Quick answers ]",
+   "ko": "[ 간단한 답변 ]",
+   "ja": "[ よくある質問 ]",
+   "where": "span"
+  },
+  "2b2634057d": {
+   "en": "dPERPS questions",
+   "ko": "dPERPS 자주 묻는 질문",
+   "ja": "dPERPSに関するよくある質問",
+   "where": "h2"
+  },
+  "d153064a40": {
+   "en": "dPERPS is in beta. Trading perpetual futures with leverage carries a high risk of loss.",
+   "ko": "dPERPS는 베타 버전입니다. 레버리지를 이용한 무기한 선물 거래에는 높은 손실 위험이 따릅니다.",
+   "ja": "dPERPSはベータ版です。レバレッジを用いた無期限先物取引には、大きな損失を被るリスクがあります。",
+   "where": "div"
+  },
+  "1381faf018": {
+   "en": "How do I launch my own perps exchange?",
+   "ko": "나만의 무기한 선물 거래소는 어떻게 출시하나요?",
+   "ja": "独自の無期限先物取引所を開設するには？",
+   "where": "summary"
+  },
+  "25d0fb6446": {
+   "en": "Open the partner portal, connect a wallet, brand the exchange, set your fee, fund the trading deposit and submit. The team confirms activation. Orbs runs pricing, execution, hedging, liquidations and settlement.",
+   "ko": "파트너 포털을 열고 지갑을 연결한 뒤 거래소 브랜드를 설정하고, 수수료를 정하고, 거래 예치금을 입금한 다음 제출하세요. 팀이 활성화를 확인합니다. 가격 산정, 주문 체결, 헤징, 강제 청산, 정산은 Orbs가 담당합니다.",
+   "ja": "パートナーポータルを開き、ウォレットを接続します。取引所のブランドと手数料を設定し、取引用の資金を入金して申請します。Orbsチームが有効化を確認します。価格算出、注文執行、ヘッジ、強制清算、決済はOrbsが担います。",
+   "where": "p"
+  },
+  "1c667ef355": {
+   "en": "Can a KOL launch a perps exchange?",
+   "ko": "KOL도 무기한 선물 거래소를 출시할 수 있나요?",
+   "ja": "KOLでも無期限先物取引所を開設できますか？",
+   "where": "summary"
+  },
+  "4dc9a0ec0f": {
+   "en": "Yes. dPERPS is built for KOLs and trading groups as well as DEXs and apps. You need an audience, not an exchange team.",
+   "ko": "네. dPERPS는 DEX와 앱뿐 아니라 KOL과 트레이딩 그룹을 위해 설계되었습니다. 필요한 것은 거래소 운영팀이 아니라 커뮤니티입니다.",
+   "ja": "はい。dPERPSは、DEXやアプリだけでなく、KOLやトレーディンググループ向けにも設計されています。必要なのは取引所の運営チームではなく、フォロワーやユーザー基盤です。",
+   "where": "p"
+  },
+  "81bf49be09": {
+   "en": "What leverage is available?",
+   "ko": "레버리지는 얼마까지 가능한가요?",
+   "ja": "利用可能なレバレッジは何倍ですか？",
+   "where": "summary"
+  },
+  "d39c74fc13": {
+   "en": "It is set per venue and market. QuickSwap perps offer up to 150x.",
+   "ko": "거래 플랫폼과 마켓별로 설정됩니다. QuickSwap 무기한 선물은 최대 150x를 제공합니다.",
+   "ja": "レバレッジは取引所やマーケットごとに設定されます。QuickSwapの無期限先物取引では、最大150倍のレバレッジを利用できます。",
+   "where": "p"
+  },
+  "28b674a739": {
+   "en": "Can I add spot trading too?",
+   "ko": "현물 거래도 추가할 수 있나요?",
+   "ja": "現物取引も追加できますか？",
+   "where": "summary"
+  },
+  "0f008ce2e1": {
+   "en": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop loss and take profit through one API. <a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
+   "ko": "네. dSPOT은 하나의 API로 스왑, 지정가 주문, TWAP, 손절·익절을 추가합니다. <a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
+   "ja": "はい。dSPOTを利用すれば、スワップ、指値注文、TWAP、損切り・利確注文を1つのAPIで追加できます。<a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
+   "where": "p"
+  },
+  "c6e26f463c": {
+   "en": "Your audience. Your exchange.",
+   "ko": "나의 커뮤니티. 나의 거래소.",
+   "ja": "あなたのコミュニティに、あなたの取引所を。",
+   "where": "h2"
+  },
+  "23076e5657": {
+   "en": "Launch a perps venue under your brand and earn on every trade.",
+   "ko": "자체 브랜드로 무기한 선물 거래 플랫폼을 출시하고 모든 거래에서 수익을 얻으세요.",
+   "ja": "独自ブランドで無期限先物取引所を開設し、取引ごとに収益を得ましょう。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "segments": {
+  "3125eb74a0": {
+   "en": "FAQ | Orbs",
+   "ko": "FAQ | Orbs",
+   "ja": "よくある質問（FAQ） | Orbs",
+   "where": "title"
+  },
+  "ba6e230cc9": {
+   "en": "Answers about Orbs, the Layer 3 network, dPERPS, dSPOT, Orbs Agentic, Execution Services, custody, chains, Guardians, staking, audits and where to start.",
+   "ko": "Orbs, Layer 3 네트워크, dPERPS, dSPOT, Orbs Agentic, Execution Services, 자산 수탁, 지원 체인, 가디언, 스테이킹, 감사, 시작 방법에 관한 질문과 답변입니다.",
+   "ja": "Orbs、Layer 3ネットワーク、dPERPS、dSPOT、Orbs Agentic、Execution Services、カストディ、対応チェーン、ガーディアン、ステーキング、監査、始め方についての回答をまとめています。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "f69c33562c": {
+   "en": "[ FAQ ]",
+   "ko": "[ FAQ ]",
+   "ja": "[ FAQ ]",
+   "where": "span"
+  },
+  "40567a5d84": {
+   "en": "Questions, answered",
+   "ko": "자주 묻는 질문",
+   "ja": "よくある質問",
+   "where": "h1"
+  },
+  "368fc7071a": {
+   "en": "Orbs, the network, the products and how to get started.",
+   "ko": "Orbs와 네트워크, 제품, 시작 방법을 안내합니다.",
+   "ja": "Orbs、ネットワーク、プロダクト、始め方について。",
+   "where": "p"
+  },
+  "eee02a3b9f": {
+   "en": "FAQ sections",
+   "ko": "FAQ 섹션",
+   "ja": "FAQのセクション",
+   "where": "attr:aria-label"
+  },
+  "55b565b4ef": {
+   "en": "Orbs and the network",
+   "ko": "Orbs와 네트워크",
+   "ja": "Orbsとネットワーク",
+   "where": "a"
+  },
+  "5100d43206": {
+   "en": "Trading and integration",
+   "ko": "거래 및 연동",
+   "ja": "取引と統合",
+   "where": "a"
+  },
+  "9a7b7937c3": {
+   "en": "Execution and staking",
+   "ko": "실행 및 스테이킹",
+   "ja": "実行とステーキング",
+   "where": "a"
+  },
+  "ba8fd32611": {
+   "en": "Security and getting started",
+   "ko": "보안 및 시작 방법",
+   "ja": "セキュリティと始め方",
+   "where": "a"
+  },
+  "511ae2aca7": {
+   "en": "[ Orbs and the network ]",
+   "ko": "[ Orbs와 네트워크 ]",
+   "ja": "[ Orbsとネットワーク ]",
+   "where": "span"
+  },
+  "d0a0b59aea": {
+   "en": "What is Orbs?",
+   "ko": "Orbs는 무엇인가요?",
+   "ja": "Orbsとは？",
+   "where": "summary"
+  },
+  "a970a0f62e": {
+   "en": "Orbs provides trading infrastructure for onchain finance, bringing perpetual futures, aggregated liquidity and advanced spot orders to venues, institutions and agents. Its Layer 3 network powers dPERPS, dSPOT and Execution Services alongside existing blockchains.",
+   "ko": "Orbs는 온체인 금융을 위한 거래 인프라입니다. 거래 플랫폼, 기관, 에이전트에 무기한 선물, 통합 유동성, 고급 현물 주문 기능을 제공합니다. Layer 3 네트워크가 기존 블록체인과 함께 dPERPS, dSPOT, Execution Services를 지원합니다.",
+   "ja": "Orbsはオンチェーン金融のための取引インフラを提供し、無期限先物、集約された流動性、高度な現物注文を取引所（venue）、機関投資家、エージェントに届けます。OrbsのLayer 3ネットワークは、既存のブロックチェーンと並行してdPERPS、dSPOT、Execution Servicesを支えています。",
+   "where": "p"
+  },
+  "4895cd72fc": {
+   "en": "What does Layer 3 mean here?",
+   "ko": "여기서 Layer 3는 어떤 의미인가요?",
+   "ja": "ここでいうLayer 3とは？",
+   "where": "summary"
+  },
+  "786fb60643": {
+   "en": "Orbs adds an execution layer alongside existing Layer 1 and Layer 2 networks. It runs application logic and services beyond what a smart contract can handle on its own, without moving liquidity to a new chain. <a href=\"https://www.orbs.com/overview/\">Network overview</a>",
+   "ko": "Orbs는 기존 Layer 1·Layer 2 네트워크와 함께 작동하는 실행 레이어를 더합니다. 스마트 컨트랙트만으로 처리하기 어려운 애플리케이션 로직과 서비스를 실행하며, 유동성을 새 체인으로 옮길 필요가 없습니다. <a href=\"https://www.orbs.com/overview/\">네트워크 개요</a>",
+   "ja": "Orbsは既存のLayer 1およびLayer 2ネットワークと並行して、実行レイヤーを追加します。スマートコントラクト単体では処理しきれないアプリケーションロジックやサービスを、流動性を新しいチェーンへ移すことなく実行します。<a href=\"https://www.orbs.com/overview/\">ネットワーク概要</a>",
+   "where": "p"
+  },
+  "51267bd721": {
+   "en": "What are the Orbs products?",
+   "ko": "Orbs에는 어떤 제품이 있나요?",
+   "ja": "Orbsのプロダクトは？",
+   "where": "summary"
+  },
+  "8bd6819ba9": {
+   "en": "<a href=\"dperps.html\">dPERPS</a> for perpetual futures infrastructure, <a href=\"dspot.html\">dSPOT</a> for spot execution, and <a href=\"https://www.orbs.com/execution-services/\">Execution Services</a> for running application logic on the Orbs network. <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a> gives AI agents access to dSPOT execution.",
+   "ko": "무기한 선물 인프라를 위한 <a href=\"dperps.html\">dPERPS</a>, 현물 거래 실행을 위한 <a href=\"dspot.html\">dSPOT</a>, Orbs 네트워크에서 애플리케이션 로직을 실행하는 <a href=\"https://www.orbs.com/execution-services/\">Execution Services</a>가 있습니다. <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>은 AI 에이전트가 dSPOT 실행 기능을 이용할 수 있도록 합니다.",
+   "ja": "無期限先物インフラの<a href=\"dperps.html\">dPERPS</a>、現物取引の執行を担う<a href=\"dspot.html\">dSPOT</a>、そしてOrbsネットワーク上でアプリケーションロジックを実行する<a href=\"https://www.orbs.com/execution-services/\">Execution Services</a>です。<a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>は、AIエージェントにdSPOTの執行機能を提供します。",
+   "where": "p"
+  },
+  "11c4f2506b": {
+   "en": "[ Trading and integration ]",
+   "ko": "[ 거래 및 연동 ]",
+   "ja": "[ 取引と統合 ]",
+   "where": "span"
+  },
+  "a84f5b5f58": {
+   "en": "What is dPERPS?",
+   "ko": "dPERPS는 무엇인가요?",
+   "ja": "dPERPSとは？",
+   "where": "summary"
+  },
+  "6db8f22022": {
+   "en": "dPERPS is Orbs' perpetual futures infrastructure for venues, communities and builders. It brings together everything needed to offer perpetual trading under your own brand, set up without code in the partner portal or built on the Perps API.",
+   "ko": "dPERPS는 거래 플랫폼, 커뮤니티, 개발자를 위한 Orbs의 무기한 선물 인프라입니다. 자체 브랜드로 무기한 선물 거래를 제공하는 데 필요한 모든 요소를 하나로 제공하며, 파트너 포털에서 코드 없이 설정하거나 Perps API로 직접 구축할 수 있습니다.",
+   "ja": "dPERPSは、取引所（venue）、コミュニティ、ビルダー向けのOrbsの無期限先物インフラです。自社ブランドで無期限先物取引を提供するために必要なものをすべて揃えており、パートナーポータルでノーコードで立ち上げることも、Perps APIで構築することもできます。",
+   "where": "p"
+  },
+  "7ca2fc86f9": {
+   "en": "What does dSPOT include?",
+   "ko": "dSPOT에는 어떤 기능이 포함되나요?",
+   "ja": "dSPOTには何が含まれますか？",
+   "where": "summary"
+  },
+  "065e5ab42a": {
+   "en": "dSPOT combines aggregated liquidity with advanced spot order types: limit, TWAP, stop loss and take profit. Features available to users depend on the venue and integration.",
+   "ko": "dSPOT은 통합 유동성과 지정가, TWAP, 손절, 익절 등의 고급 현물 주문 유형을 결합합니다. 사용자가 이용할 수 있는 기능은 거래 플랫폼과 연동 환경에 따라 다릅니다.",
+   "ja": "dSPOTは、集約された流動性と高度な現物注文タイプ（指値、TWAP、ストップロス、テイクプロフィット）を組み合わせたものです。ユーザーが利用できる機能は、取引所（venue）や統合内容によって異なります。",
+   "where": "p"
+  },
+  "d6bdd529ee": {
+   "en": "How does TWAP work?",
+   "ko": "TWAP은 어떻게 작동하나요?",
+   "ja": "TWAPの仕組みは？",
+   "where": "summary"
+  },
+  "c5fdd21b33": {
+   "en": "TWAP splits a larger order into smaller trades over time to help reduce price impact. Execution depends on market conditions and available liquidity.",
+   "ko": "TWAP은 대규모 주문을 시간에 따라 여러 소규모 거래로 나누어 가격 영향을 줄이는 데 도움을 줍니다. 실제 체결은 시장 상황과 가용 유동성에 따라 달라집니다.",
+   "ja": "TWAPは大口の注文を時間をかけて小口の取引に分割し、価格インパクトの低減に役立てます。執行は市場の状況と利用可能な流動性に左右されます。",
+   "where": "p"
+  },
+  "5558f4aebc": {
+   "en": "How can I integrate Orbs?",
+   "ko": "Orbs를 어떻게 연동하나요?",
+   "ja": "Orbsを統合するには？",
+   "where": "summary"
+  },
+  "b0a78564c6": {
+   "en": "Launch a branded perps exchange in the <a href=\"https://launch.orbs.network/\">partner portal</a>, build with the <a href=\"https://ornate-babka-2c796a.netlify.app/\">integration docs</a>, or use <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a> for agent workflows. Institutions can start on the <a href=\"https://www.orbs.com/institutional/\">institutional page</a>, or <a href=\"https://www.orbs.com/contact/\">contact the team</a> to pick the right route.",
+   "ko": "<a href=\"https://launch.orbs.network/\">파트너 포털</a>에서 자체 브랜드 무기한 선물 거래소를 출시하거나, <a href=\"https://ornate-babka-2c796a.netlify.app/\">연동 문서</a>를 참고해 개발하거나, 에이전트 워크플로에는 <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>을 활용하세요. 기관은 <a href=\"https://www.orbs.com/institutional/\">기관용 페이지</a>에서 시작할 수 있으며, 적합한 방식은 <a href=\"https://www.orbs.com/contact/\">팀에 문의</a>해 확인할 수 있습니다.",
+   "ja": "<a href=\"https://launch.orbs.network/\">パートナーポータル</a>で自社ブランドの無期限先物取引所を立ち上げる、<a href=\"https://ornate-babka-2c796a.netlify.app/\">統合ドキュメント</a>を使って構築する、またはエージェントのワークフローに<a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>を使う、といった方法があります。機関投資家の方は<a href=\"https://www.orbs.com/institutional/\">機関投資家向けページ</a>から始めるか、<a href=\"https://www.orbs.com/contact/\">チームにお問い合わせ</a>いただければ最適な方法をご案内します。",
+   "where": "p"
+  },
+  "45b08a7fcb": {
+   "en": "Does Orbs take custody of my assets?",
+   "ko": "Orbs가 제 자산을 수탁하나요?",
+   "ja": "Orbsは資産をカストディ（預託）しますか？",
+   "where": "summary"
+  },
+  "9950017bb1": {
+   "en": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. The funding flow differs by product, so check the <a href=\"https://ornate-babka-2c796a.netlify.app/\">documentation</a> for your integration.",
+   "ko": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다. dPERPS는 자기수탁형 스마트 컨트랙트 거래 모델을 사용하며 관련 컨트랙트가 담보를 처리합니다. 자금 흐름은 제품마다 다르므로 연동에 해당하는 <a href=\"https://ornate-babka-2c796a.netlify.app/\">문서</a>를 확인하세요.",
+   "ja": "dSPOTの注文はご自身のウォレットから署名され、資金は執行されるまでウォレット内に留まります。dPERPSはセルフカストディ型のスマートコントラクト取引モデルを採用しており、担保は該当するコントラクトで管理されます。資金の流れはプロダクトによって異なるため、統合内容に応じて<a href=\"https://ornate-babka-2c796a.netlify.app/\">ドキュメント</a>をご確認ください。",
+   "where": "p"
+  },
+  "4b626d00f3": {
+   "en": "Which chains and venues are supported?",
+   "ko": "어떤 체인과 거래 플랫폼을 지원하나요?",
+   "ja": "対応しているチェーンと取引所は？",
+   "where": "summary"
+  },
+  "9c63090cb1": {
+   "en": "Orbs runs on EVM chains, and availability varies by product and integration. See the <a href=\"https://www.orbs.com/ecosystem/\">ecosystem page</a> for live venues and chains, and the <a href=\"https://ornate-babka-2c796a.netlify.app/\">developer docs</a> for details.",
+   "ko": "Orbs는 EVM 체인에서 운영되며, 이용 가능 여부는 제품과 연동 환경에 따라 다릅니다. 운영 중인 거래 플랫폼과 체인은 <a href=\"https://www.orbs.com/ecosystem/\">생태계 페이지</a>에서, 자세한 내용은 <a href=\"https://ornate-babka-2c796a.netlify.app/\">개발 문서</a>에서 확인하세요.",
+   "ja": "OrbsはEVMチェーン上で稼働しており、利用可否はプロダクトや統合内容によって異なります。稼働中の取引所とチェーンは<a href=\"https://www.orbs.com/ecosystem/\">エコシステムページ</a>を、詳細は<a href=\"https://ornate-babka-2c796a.netlify.app/\">開発者向けドキュメント</a>をご覧ください。",
+   "where": "p"
+  },
+  "2a84d8b767": {
+   "en": "[ Execution and staking ]",
+   "ko": "[ 실행 및 스테이킹 ]",
+   "ja": "[ 実行とステーキング ]",
+   "where": "span"
+  },
+  "db37e5c42c": {
+   "en": "What are Orbs Lambda and Orbs VM?",
+   "ko": "Orbs Lambda와 Orbs VM은 무엇인가요?",
+   "ja": "Orbs LambdaとOrbs VMとは？",
+   "where": "summary"
+  },
+  "8d0d8455db": {
+   "en": "Lambda runs event driven JavaScript functions. VM runs persistent services packaged as Docker containers. Both let developers extend onchain applications with decentralized execution on Orbs. <a href=\"https://www.orbs.com/execution-services/\">Execution Services</a>",
+   "ko": "Lambda는 이벤트 기반 JavaScript 함수를 실행합니다. VM은 Docker 컨테이너로 패키징한 서비스를 상시 실행합니다. 두 제품 모두 개발자가 Orbs의 탈중앙화 실행으로 온체인 애플리케이션의 기능을 확장할 수 있도록 합니다. <a href=\"https://www.orbs.com/execution-services/\">Execution Services</a>",
+   "ja": "Lambdaはイベント駆動型のJavaScript関数を実行します。VMはDockerコンテナとしてパッケージ化された常駐サービスを実行します。どちらも、Orbs上の分散型実行によってオンチェーンアプリケーションを拡張できるようにするものです。<a href=\"https://www.orbs.com/execution-services/\">Execution Services</a>",
+   "where": "p"
+  },
+  "6b64d6a8db": {
+   "en": "What are Guardians, and what is ORBS used for?",
+   "ko": "가디언은 누구이며, ORBS는 어디에 사용되나요?",
+   "ja": "ガーディアンとは？ORBSは何に使われますか？",
+   "where": "summary"
+  },
+  "69251cd0f7": {
+   "en": "Guardians operate the network's validator nodes. ORBS is the network's native token and supports its Proof of Stake system: holders delegate stake to Guardians and vote on governance proposals. <a href=\"https://www.orbs.com/pos/\">Proof of Stake</a> explains participation and rewards.",
+   "ko": "가디언은 네트워크의 검증자 노드를 운영합니다. ORBS는 네트워크의 네이티브 토큰으로 지분증명 시스템을 뒷받침합니다. 토큰 보유자는 가디언에게 지분을 위임하고 거버넌스 제안에 투표합니다. 참여 방법과 보상은 <a href=\"https://www.orbs.com/pos/\">지분증명</a> 페이지에서 확인하세요.",
+   "ja": "ガーディアンはネットワークのバリデーターノードを運用します。ORBSはネットワークのネイティブトークンで、Proof of Stakeの仕組みを支えています。保有者はガーディアンにステークを委任し、ガバナンス提案に投票します。参加方法と報酬については<a href=\"https://www.orbs.com/pos/\">Proof of Stake</a>をご覧ください。",
+   "where": "p"
+  },
+  "1a5b5926a8": {
+   "en": "When did Orbs launch?",
+   "ko": "Orbs는 언제 시작되었나요?",
+   "ja": "Orbsはいつローンチしましたか？",
+   "where": "summary"
+  },
+  "c4ebd0d001": {
+   "en": "The project has been live since 2017, and mainnet has been live since 2019.",
+   "ko": "프로젝트는 2017년부터, 메인넷은 2019년부터 운영 중입니다.",
+   "ja": "プロジェクトは2017年に始動し、メインネットは2019年から稼働しています。",
+   "where": "p"
+  },
+  "0284d9a3eb": {
+   "en": "[ Security and getting started ]",
+   "ko": "[ 보안 및 시작 방법 ]",
+   "ja": "[ セキュリティと始め方 ]",
+   "where": "span"
+  },
+  "856e1d047a": {
+   "en": "Where can I find audits and source code?",
+   "ko": "보안 감사 보고서와 소스 코드는 어디서 확인하나요?",
+   "ja": "監査レポートとソースコードはどこで確認できますか？",
+   "where": "summary"
+  },
+  "c483d2b7e1": {
+   "en": "On <a href=\"https://www.orbs.com/security-and-audits/\">Security and audits</a>, with published reports and links to the repositories. Each audit applies to the code and version described in its report.",
+   "ko": "<a href=\"https://www.orbs.com/security-and-audits/\">보안·감사</a> 페이지에서 공개된 보고서와 저장소 링크를 확인할 수 있습니다. 각 감사는 보고서에 명시된 코드와 버전에만 적용됩니다.",
+   "ja": "<a href=\"https://www.orbs.com/security-and-audits/\">セキュリティと監査</a>のページで、公開済みのレポートとリポジトリへのリンクを確認できます。各監査は、そのレポートに記載されたコードとバージョンに対して適用されます。",
+   "where": "p"
+  },
+  "356c2571c2": {
+   "en": "Where do I start?",
+   "ko": "어디서 시작하면 되나요?",
+   "ja": "どこから始めればよいですか？",
+   "where": "summary"
+  },
+  "bc8e4ae4f1": {
+   "en": "Use the <a href=\"https://ornate-babka-2c796a.netlify.app/\">docs</a> for integration guides, the <a href=\"https://launch.orbs.network/\">partner portal</a> to set up perps, <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a> for agent workflows, or <a href=\"https://www.orbs.com/contact/\">contact the team</a> about your venue, institution or application.",
+   "ko": "연동 가이드는 <a href=\"https://ornate-babka-2c796a.netlify.app/\">문서</a>에서, 무기한 선물 설정은 <a href=\"https://launch.orbs.network/\">파트너 포털</a>에서, 에이전트 워크플로는 <a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>에서 시작하세요. 거래 플랫폼, 기관, 애플리케이션 관련 문의는 <a href=\"https://www.orbs.com/contact/\">팀에 문의</a>해 주세요.",
+   "ja": "統合ガイドは<a href=\"https://ornate-babka-2c796a.netlify.app/\">ドキュメント</a>、無期限先物の設定は<a href=\"https://launch.orbs.network/\">パートナーポータル</a>、エージェントのワークフローは<a href=\"https://www.orbs.com/agentic/\">Orbs Agentic</a>をご利用ください。取引所、機関、アプリケーションについてのご相談は<a href=\"https://www.orbs.com/contact/\">チームにお問い合わせ</a>ください。",
+   "where": "p"
+  },
+  "6f324caf47": {
+   "en": "Still have a question?",
+   "ko": "더 궁금한 점이 있으신가요?",
+   "ja": "まだ疑問がありますか？",
+   "where": "h2"
+  },
+  "6455888ddb": {
+   "en": "The team answers on Telegram and Discord, or by message.",
+   "ko": "Telegram, Discord 또는 메시지로 팀이 답변해 드립니다.",
+   "ja": "チームがTelegram、Discord、またはメッセージでお答えします。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}

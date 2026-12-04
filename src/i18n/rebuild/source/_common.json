@@ -1,0 +1,638 @@
+{
+ "segments": {
+  "0a4470d64e": {
+   "en": "Skip to content",
+   "ko": "본문으로 건너뛰기",
+   "ja": "コンテンツへスキップ",
+   "where": "a"
+  },
+  "f129c0dfc9": {
+   "en": "Orbs home",
+   "ko": "Orbs 홈",
+   "ja": "Orbs ホーム",
+   "where": "attr:aria-label"
+  },
+  "62bce9422f": {
+   "en": "Main",
+   "ko": "주 메뉴",
+   "ja": "メイン",
+   "where": "attr:aria-label"
+  },
+  "fe0a091fdb": {
+   "en": "Products",
+   "ko": "제품",
+   "ja": "プロダクト",
+   "where": "button"
+  },
+  "c8d8de39be": {
+   "en": "Institutional",
+   "ko": "기관",
+   "ja": "金融機関・機関投資家向け",
+   "where": "a"
+  },
+  "b369566dc1": {
+   "en": "Builders",
+   "ko": "개발자",
+   "ja": "開発者向け",
+   "where": "button"
+  },
+  "68a4194227": {
+   "en": "Docs",
+   "ko": "개발 문서",
+   "ja": "ドキュメント",
+   "where": "a"
+  },
+  "5b92162ce3": {
+   "en": "dSPOT SDK <span class=\"dd-tag\">Quickstart</span>",
+   "ko": "dSPOT SDK <span class=\"dd-tag\">퀵스타트</span>",
+   "ja": "dSPOT SDK <span class=\"dd-tag\">クイックスタート</span>",
+   "where": "a"
+  },
+  "d80d1fa8d1": {
+   "en": "Build with AI",
+   "ko": "AI로 개발하기",
+   "ja": "AIを活用した開発",
+   "where": "a"
+  },
+  "a68eb23082": {
+   "en": "Playground",
+   "ko": "플레이그라운드",
+   "ja": "プレイグラウンド",
+   "where": "a"
+  },
+  "53ebc572b4": {
+   "en": "Network",
+   "ko": "네트워크",
+   "ja": "ネットワーク",
+   "where": "button"
+  },
+  "0efc2e6be4": {
+   "en": "Overview",
+   "ko": "개요",
+   "ja": "概要",
+   "where": "a"
+  },
+  "4ef2df6c2a": {
+   "en": "Security and audits",
+   "ko": "보안·감사",
+   "ja": "セキュリティと監査",
+   "where": "a"
+  },
+  "62cb837471": {
+   "en": "Network status <span class=\"ext\" aria-hidden=\"true\">&#8599;</span>",
+   "ko": "네트워크 상태 <span class=\"ext\" aria-hidden=\"true\">&#8599;</span>",
+   "ja": "ネットワークステータス <span class=\"ext\" aria-hidden=\"true\">&#8599;</span>",
+   "where": "a"
+  },
+  "4998e8537b": {
+   "en": "Proof of Stake",
+   "ko": "지분증명",
+   "ja": "プルーフ・オブ・ステーク",
+   "where": "a"
+  },
+  "823619e079": {
+   "en": "Governance",
+   "ko": "거버넌스",
+   "ja": "ガバナンス",
+   "where": "a"
+  },
+  "b51950f974": {
+   "en": "Burn tracker",
+   "ko": "소각 트래커",
+   "ja": "バーントラッカー",
+   "where": "a"
+  },
+  "87df60de33": {
+   "en": "Resources",
+   "ko": "리소스",
+   "ja": "リソース",
+   "where": "button"
+  },
+  "6c2dfe2312": {
+   "en": "Newsroom",
+   "ko": "뉴스룸",
+   "ja": "ニュースルーム",
+   "where": "a"
+  },
+  "0c77aeece8": {
+   "en": "Media",
+   "ko": "미디어",
+   "ja": "メディア掲載",
+   "where": "a"
+  },
+  "adbac5cdf9": {
+   "en": "Brand assets",
+   "ko": "브랜드 자료",
+   "ja": "ブランドアセット",
+   "where": "a"
+  },
+  "03688ba6aa": {
+   "en": "FAQ",
+   "ko": "자주 묻는 질문",
+   "ja": "よくある質問",
+   "where": "a"
+  },
+  "b37456c453": {
+   "en": "Contact",
+   "ko": "문의하기",
+   "ja": "お問い合わせ",
+   "where": "a"
+  },
+  "9f12cdfc54": {
+   "en": "Ecosystem",
+   "ko": "생태계",
+   "ja": "エコシステム",
+   "where": "a"
+  },
+  "13f7fa6b55": {
+   "en": "Set up perps",
+   "ko": "선물 거래소 제작",
+   "ja": "無期限先物取引所を開設する",
+   "where": "a"
+  },
+  "3705ecb9b5": {
+   "en": "Language and theme",
+   "ko": "언어 및 테마",
+   "ja": "言語とテーマ",
+   "where": "attr:aria-label"
+  },
+  "89b86ab0e6": {
+   "en": "Language",
+   "ko": "언어",
+   "ja": "言語",
+   "where": "span"
+  },
+  "c29220f958": {
+   "en": "Switch to dark mode",
+   "ko": "다크 모드로 전환",
+   "ja": "ダークモードに切り替え",
+   "where": "attr:aria-label"
+  },
+  "197101e9db": {
+   "en": "Open menu",
+   "ko": "메뉴 열기",
+   "ja": "メニューを開く",
+   "where": "attr:aria-label"
+  },
+  "a5fca45add": {
+   "en": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, 30+ venues operate on 10+ chains. The network is secured by <span data-staking=\"total\">1.1B</span> ORBS staked. Project live since 2017. Mainnet live since 2019.",
+   "ko": "Orbs는 온체인 금융을 위한 거래 인프라를 제공합니다. 탈중앙화 L3 네트워크가 dPERPS, dSPOT, Execution Services를 지원합니다. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼이 10개 이상의 체인에서 운영되고 있습니다. 네트워크는 스테이킹된 <span data-staking=\"total\">1.1B</span> ORBS로 보호됩니다. 프로젝트는 2017년에 출범했고, 메인넷은 2019년부터 운영 중입니다.",
+   "ja": "Orbsは、オンチェーン金融向けの取引インフラを提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを支えています。Orbsの各プロダクトを通じて、30以上の取引所が10以上のブロックチェーン上で稼働しています。<span data-staking=\"total\">11億</span>ORBSのステーキングによって、ネットワークのセキュリティが確保されています。プロジェクトは2017年に始動し、メインネットは2019年から稼働しています。",
+   "where": "p"
+  },
+  "4fa8cc860c": {
+   "en": "Tools",
+   "ko": "도구",
+   "ja": "ツール",
+   "where": "h2"
+  },
+  "811fcbce6c": {
+   "en": "Start building",
+   "ko": "개발 시작하기",
+   "ja": "開発を始める",
+   "where": "a"
+  },
+  "a80e3858c0": {
+   "en": "Audits",
+   "ko": "보안 감사",
+   "ja": "セキュリティ監査",
+   "where": "a"
+  },
+  "05b004a92e": {
+   "en": "Solutions",
+   "ko": "솔루션",
+   "ja": "ソリューション",
+   "where": "h2"
+  },
+  "d3e62452c5": {
+   "en": "For Exchanges &amp; Wallets",
+   "ko": "거래소 및 지갑용",
+   "ja": "取引所・ウォレット向け",
+   "where": "a"
+  },
+  "61596783b3": {
+   "en": "For Institutions",
+   "ko": "기관용",
+   "ja": "金融機関・機関投資家向け",
+   "where": "a"
+  },
+  "aaa347da2f": {
+   "en": "For AI Agents",
+   "ko": "AI 에이전트용",
+   "ja": "AIエージェント向け",
+   "where": "a"
+  },
+  "d231194e2e": {
+   "en": "Proof of Stake &amp; Staking",
+   "ko": "지분증명 및 스테이킹",
+   "ja": "プルーフ・オブ・ステークとステーキング",
+   "where": "a"
+  },
+  "9269758789": {
+   "en": "Burn Tracker",
+   "ko": "소각 트래커",
+   "ja": "バーントラッカー",
+   "where": "a"
+  },
+  "bae7d5be70": {
+   "en": "Status",
+   "ko": "상태",
+   "ja": "ステータス",
+   "where": "a"
+  },
+  "0b9d2b2362": {
+   "en": "Blog",
+   "ko": "블로그",
+   "ja": "ブログ",
+   "where": "a"
+  },
+  "d6833e3367": {
+   "en": "Brand Assets",
+   "ko": "브랜드 자료",
+   "ja": "ブランドアセット",
+   "where": "a"
+  },
+  "01020d46d2": {
+   "en": "Network status: Live",
+   "ko": "네트워크 상태: 정상 운영 중",
+   "ja": "ネットワークステータス：稼働中",
+   "where": "a"
+  },
+  "97738411d6": {
+   "en": "Terms of Use",
+   "ko": "이용약관",
+   "ja": "利用規約",
+   "where": "a"
+  },
+  "524cf50b5d": {
+   "en": "Cookies",
+   "ko": "쿠키",
+   "ja": "Cookieポリシー",
+   "where": "a"
+  },
+  "9db108ba6b": {
+   "en": "Privacy Policy",
+   "ko": "개인정보처리방침",
+   "ja": "プライバシーポリシー",
+   "where": "a"
+  },
+  "d655a5313d": {
+   "en": "Accessibility Declaration",
+   "ko": "접근성 선언문",
+   "ja": "アクセシビリティ宣言",
+   "where": "a"
+  }
+ },
+ "js": {
+  "da57050ad0": {
+   "en": "Previous step",
+   "ko": "이전 단계",
+   "ja": "前のステップ",
+   "where": "script"
+  },
+  "5500eef9fd": {
+   "en": "Next step",
+   "ko": "다음 단계",
+   "ja": "次のステップ",
+   "where": "script"
+  },
+  "8e3df45a49": {
+   "en": "Copied",
+   "ko": "복사됨",
+   "ja": "コピーしました",
+   "where": "script"
+  },
+  "af74f7c536": {
+   "en": "Copy",
+   "ko": "복사",
+   "ja": "コピー",
+   "where": "script"
+  },
+  "92cf0e73b9": {
+   "en": "Copy not allowed here",
+   "ko": "이 위치에서는 복사할 수 없습니다",
+   "ja": "ここではコピーできません",
+   "where": "script"
+  },
+  "b46101de09": {
+   "en": "Copy not available",
+   "ko": "복사 기능을 사용할 수 없습니다",
+   "ja": "コピーを利用できません",
+   "where": "script"
+  },
+  "96dd749268": {
+   "en": "Press Ctrl+C",
+   "ko": "Ctrl+C를 누르세요",
+   "ja": "Ctrl+Cを押してください",
+   "where": "script"
+  },
+  "0e73834873": {
+   "en": "Copied to clipboard",
+   "ko": "클립보드에 복사되었습니다",
+   "ja": "クリップボードにコピーしました",
+   "where": "script"
+  },
+  "a71a6e2965": {
+   "en": "{amount} / month",
+   "ko": "월 {amount}",
+   "ja": "{amount} / 月",
+   "where": "script"
+  },
+  "2e09edea51": {
+   "en": "Enter a valid email address.",
+   "ko": "올바른 이메일 주소를 입력하세요.",
+   "ja": "有効なメールアドレスを入力してください。",
+   "where": "script"
+  },
+  "14864a386b": {
+   "en": "Enter your email address.",
+   "ko": "이메일 주소를 입력하세요.",
+   "ja": "メールアドレスを入力してください。",
+   "where": "script"
+  },
+  "bea8fc278a": {
+   "en": "Long 20x, {size} BTC",
+   "ko": "롱 20x, {size} BTC",
+   "ja": "ロング 20x、{size} BTC",
+   "where": "script"
+  },
+  "c29220f958": {
+   "en": "Switch to dark mode",
+   "ko": "다크 모드로 전환",
+   "ja": "ダークモードに切り替え",
+   "where": "script"
+  },
+  "fc45091249": {
+   "en": "Switch to light mode",
+   "ko": "라이트 모드로 전환",
+   "ja": "ライトモードに切り替え",
+   "where": "script"
+  },
+  "a432696f05": {
+   "en": "Slice {i} of {n}",
+   "ko": "{n}개 중 {i}번째 분할",
+   "ja": "スライス {i} / {n}",
+   "where": "script"
+  },
+  "378dced1d1": {
+   "en": "Swipe",
+   "ko": "밀어서 보기",
+   "ja": "スワイプ",
+   "where": "script"
+  },
+  "78d48f6841": {
+   "en": "Swipe to compare",
+   "ko": "밀어서 비교하기",
+   "ja": "スワイプして比較",
+   "where": "script"
+  },
+  "d9c883a905": {
+   "en": "Back to top",
+   "ko": "맨 위로",
+   "ja": "ページトップへ",
+   "where": "script"
+  },
+  "7b0cbe3540": {
+   "en": "Fill 6,018 USDC &ge; 6,000 signed minimum",
+   "ko": "6,018 USDC 체결 &ge; 서명된 최소 금액 6,000",
+   "ja": "約定 6,018 USDC &ge; 署名済み最低額 6,000",
+   "where": "script"
+  },
+  "3fd467fecd": {
+   "en": "Fill 5,982 USDC &lt; 6,000 signed minimum",
+   "ko": "5,982 USDC 체결 &lt; 서명된 최소 금액 6,000",
+   "ja": "約定 5,982 USDC &lt; 署名済み最低額 6,000",
+   "where": "script"
+  },
+  "a7419509e7": {
+   "en": "Filled",
+   "ko": "체결됨",
+   "ja": "約定",
+   "where": "script"
+  },
+  "735ec50d7d": {
+   "en": "Refused",
+   "ko": "거부됨",
+   "ja": "拒否",
+   "where": "script"
+  },
+  "20c7c5522f": {
+   "en": "Ready",
+   "ko": "준비됨",
+   "ja": "準備完了",
+   "where": "script"
+  },
+  "73989d9c59": {
+   "en": "Running",
+   "ko": "실행 중",
+   "ja": "実行中",
+   "where": "script"
+  },
+  "cbe7f71432": {
+   "en": "Waiting for an onchain event",
+   "ko": "온체인 이벤트 대기 중",
+   "ja": "オンチェーンイベントを待機中",
+   "where": "script"
+  },
+  "65fd020037": {
+   "en": "Event received",
+   "ko": "이벤트 수신",
+   "ja": "イベントを受信",
+   "where": "script"
+  },
+  "dad36e0134": {
+   "en": "Running your function",
+   "ko": "함수 실행 중",
+   "ja": "関数を実行中",
+   "where": "script"
+  },
+  "5a92e376d2": {
+   "en": "Run completed",
+   "ko": "실행 완료",
+   "ja": "実行完了",
+   "where": "script"
+  },
+  "5d12bd5355": {
+   "en": "Play",
+   "ko": "재생",
+   "ja": "再生",
+   "where": "script"
+  },
+  "781961bc81": {
+   "en": "Pause",
+   "ko": "일시정지",
+   "ja": "一時停止",
+   "where": "script"
+  },
+  "8b47e9bd1a": {
+   "en": "{k} of {n}",
+   "ko": "{n}개 중 {k}",
+   "ja": "{k} / {n}",
+   "where": "script"
+  },
+  "1f5a1abf2f": {
+   "en": "Complete",
+   "ko": "완료",
+   "ja": "完了",
+   "where": "script"
+  },
+  "1d3411a7c6": {
+   "en": "Executing",
+   "ko": "실행 중",
+   "ja": "執行中",
+   "where": "script"
+  },
+  "569bbd757e": {
+   "en": "Market",
+   "ko": "시장가",
+   "ja": "マーケット",
+   "where": "script"
+  },
+  "fdc7fe210f": {
+   "en": "Position closed",
+   "ko": "포지션 종료",
+   "ja": "ポジションをクローズしました",
+   "where": "script"
+  },
+  "a19273addc": {
+   "en": "{market} {side} {lev}x, PnL {pnl} USDC",
+   "ko": "{market} {side} {lev}x, 손익 {pnl} USDC",
+   "ja": "{market} {side} {lev}x、損益 {pnl} USDC",
+   "where": "script"
+  },
+  "397e2b2d7e": {
+   "en": "Order filled",
+   "ko": "주문 체결",
+   "ja": "注文が約定しました",
+   "where": "script"
+  },
+  "666a3b22e8": {
+   "en": "{side} BTC 20x, {size} BTC at {price}",
+   "ko": "{side} BTC 20x, {price}에 {size} BTC",
+   "ja": "{side} BTC 20x、{size} BTC @ {price}",
+   "where": "script"
+  },
+  "11eda67f9b": {
+   "en": "Long",
+   "ko": "롱",
+   "ja": "ロング",
+   "where": "script"
+  },
+  "0fe7d82f25": {
+   "en": "Short",
+   "ko": "숏",
+   "ja": "ショート",
+   "where": "script"
+  },
+  "ca43d465ca": {
+   "en": "Buy / Long",
+   "ko": "매수 / 롱",
+   "ja": "買い / ロング",
+   "where": "script"
+  },
+  "e41594bc87": {
+   "en": "Sell / Short",
+   "ko": "매도 / 숏",
+   "ja": "売り / ショート",
+   "where": "script"
+  },
+  "08d2e98e67": {
+   "en": "N/A",
+   "ko": "해당 없음",
+   "ja": "N/A",
+   "where": "script"
+  },
+  "a6ef943eca": {
+   "en": "Show all {n} burns",
+   "ko": "전체 소각 {n}건 보기",
+   "ja": "全{n}件のバーンを表示",
+   "where": "script"
+  },
+  "e7475230da": {
+   "en": "Show latest 5",
+   "ko": "최근 5건 보기",
+   "ja": "最新5件を表示",
+   "where": "script"
+  },
+  "395c18e56d": {
+   "en": "SVG copied",
+   "ko": "SVG 복사됨",
+   "ja": "SVGをコピーしました",
+   "where": "script"
+  },
+  "4335c5edc9": {
+   "en": "Copy works once the page is hosted. Use Download for now",
+   "ko": "페이지가 호스팅된 후에 복사할 수 있습니다. 지금은 다운로드를 이용하세요",
+   "ja": "コピーはページ公開後に利用できます。現在はダウンロードをご利用ください",
+   "where": "script"
+  },
+  "9101834c65": {
+   "en": "{hex} copied",
+   "ko": "{hex} 복사됨",
+   "ja": "{hex} をコピーしました",
+   "where": "script"
+  },
+  "2895019111": {
+   "en": "Select the text to copy",
+   "ko": "복사할 텍스트를 선택하세요",
+   "ja": "テキストを選択してコピーしてください",
+   "where": "script"
+  },
+  "fb8ce076b7": {
+   "en": "Orbs brand assets",
+   "ko": "Orbs 브랜드 자료",
+   "ja": "Orbs ブランドアセット",
+   "where": "script"
+  },
+  "c2e98476ef": {
+   "en": "Link copied",
+   "ko": "링크 복사됨",
+   "ja": "リンクをコピーしました",
+   "where": "script"
+  },
+  "207bf8d625": {
+   "en": "Gradient CSS copied",
+   "ko": "그라데이션 CSS 복사됨",
+   "ja": "グラデーションCSSをコピーしました",
+   "where": "script"
+  },
+  "bd5acbff63": {
+   "en": "Copy failed",
+   "ko": "복사 실패",
+   "ja": "コピーに失敗しました",
+   "where": "script"
+  },
+  "ad16a6589b": {
+   "en": "The Orbs sphere",
+   "ko": "Orbs 구체",
+   "ja": "Orbsのスフィア",
+   "where": "script"
+  }
+ },
+ "css": {
+  "31d6503bb5": {
+   "en": " · paused",
+   "ko": " · 일시정지됨",
+   "ja": " · 一時停止中",
+   "where": "css",
+   "selector": ".terminal.cc.cc-paused .cc-tb em::after",
+   "scope": "page"
+  },
+  "ba3647bdb7": {
+   "en": "Paused · ",
+   "ko": "일시정지됨 · ",
+   "ja": "一時停止中 · ",
+   "where": "css",
+   "selector": ".rvc-oips.paused .ct::before",
+   "scope": "page"
+  },
+  "369b32a172": {
+   "en": " · copied",
+   "ko": " · 복사됨",
+   "ja": " · コピー済み",
+   "where": "css",
+   "selector": ".sw.copied .t em::after",
+   "scope": "bk-tpl"
+  }
+ }
+}

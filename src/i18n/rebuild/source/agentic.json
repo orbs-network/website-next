@@ -1,0 +1,658 @@
+{
+ "segments": {
+  "8a045bd4cf": {
+   "en": "Orbs Agentic: the execution layer for AI agents | Orbs",
+   "ko": "Orbs Agentic: AI 에이전트를 위한 실행 레이어 | Orbs",
+   "ja": "Orbs Agentic：AIエージェントのための執行レイヤー | Orbs",
+   "where": "title"
+  },
+  "9495d2801d": {
+   "en": "Orbs Agentic lets AI agents swap, place limit orders and run TWAP through one tool, with cosigned oracle verification and onchain enforcement. Not a wallet, not custodial, not AI trading.",
+   "ko": "Orbs Agentic으로 AI 에이전트는 하나의 도구로 스왑, 지정가 주문, TWAP을 실행할 수 있으며, 공동 서명 오라클 검증과 온체인 강제 적용이 함께 제공됩니다. 지갑도, 수탁 서비스도, AI 트레이딩도 아닙니다.",
+   "ja": "Orbs Agenticは、AIエージェントが1つのツールでスワップ、指値注文、TWAPを実行できるようにします。共同署名オラクルによる検証とオンチェーンでの強制執行付き。ウォレットでも、カストディでも、AIトレーディングでもありません。",
+   "where": "desc"
+  },
+  "c766e66518": {
+   "en": "Breadcrumb",
+   "ko": "이동 경로",
+   "ja": "パンくずリスト",
+   "where": "attr:aria-label"
+  },
+  "70f8bb9a8a": {
+   "en": "Home",
+   "ko": "홈",
+   "ja": "ホーム",
+   "where": "a"
+  },
+  "4cfad967ba": {
+   "en": "[ Orbs Agentic &middot; Beta ]",
+   "ko": "[ Orbs Agentic &middot; 베타 ]",
+   "ja": "[ Orbs Agentic &middot; ベータ ]",
+   "where": "span"
+  },
+  "d7f8acfb14": {
+   "en": "The execution layer for AI agents",
+   "ko": "AI 에이전트를 위한 실행 레이어",
+   "ja": "AIエージェントのための執行レイヤー",
+   "where": "h1"
+  },
+  "de3831e293": {
+   "en": "When an agent needs to swap, place a limit order or run a TWAP strategy, it calls an Orbs Agentic tool. The Orbs Network handles execution, routing and cosigned oracle verification.",
+   "ko": "에이전트가 스왑, 지정가 주문, TWAP 전략을 실행해야 할 때 Orbs Agentic 도구를 호출합니다. 실행, 라우팅, 공동 서명 오라클 검증은 Orbs Network가 처리합니다.",
+   "ja": "エージェントがスワップ、指値注文、TWAP戦略を実行する必要があるとき、Orbs Agenticのツールを呼び出します。執行、ルーティング、共同署名オラクルによる検証はOrbs Networkが担います。",
+   "where": "p"
+  },
+  "90e40d5043": {
+   "en": "Get started",
+   "ko": "시작하기",
+   "ja": "はじめる",
+   "where": "a"
+  },
+  "467b13b2b6": {
+   "en": "Agent skill on GitHub",
+   "ko": "GitHub의 에이전트 스킬",
+   "ja": "GitHubのエージェントスキル",
+   "where": "a"
+  },
+  "721dedb434": {
+   "en": "Example session in a coding agent: the user asks to buy ETH with 5,000 USDC on Arbitrum over an hour, never above 3,400 USDC per ETH. The agent reads the Orbs agent skill and its params reference, maps the request to a TWAP order with a price limit in 10 slices, asks the user to approve USDC and sign the order in their wallet, submits it to the Orbs relay and reports the order live.",
+   "ko": "코딩 에이전트의 예시 세션: 사용자가 Arbitrum에서 5,000 USDC로 1시간에 걸쳐 ETH를 매수하되 ETH당 3,400 USDC를 넘지 않도록 요청합니다. 에이전트는 Orbs 에이전트 스킬과 파라미터 레퍼런스를 읽고, 요청을 가격 제한이 있는 10회 분할 TWAP 주문으로 변환한 뒤, 사용자에게 USDC 승인과 지갑에서의 주문 서명을 요청합니다. 이후 주문을 Orbs 릴레이에 제출하고 주문이 활성화되었음을 알립니다.",
+   "ja": "コーディングエージェントでのセッション例：ユーザーが、Arbitrum上で5,000 USDCを使い1時間かけてETHを購入し、1 ETHあたり3,400 USDCを超えては支払わないよう依頼する。エージェントはOrbsのエージェントスキルとそのパラメータリファレンスを読み、依頼を10分割の指値付きTWAP注文に変換し、ユーザーにUSDCの承認とウォレットでの注文署名を求め、Orbsリレーに送信して注文が有効になったことを報告する。",
+   "where": "attr:aria-label"
+  },
+  "f9c4d3e034": {
+   "en": "Example session",
+   "ko": "예시 세션",
+   "ja": "セッション例",
+   "where": "em"
+  },
+  "fddd92cc7f": {
+   "en": "Buy ETH with 5,000 USDC on Arbitrum over the next hour. Never pay more than 3,400 USDC per ETH.",
+   "ko": "Arbitrum에서 앞으로 1시간 동안 5,000 USDC로 ETH를 매수해 줘. ETH당 3,400 USDC 이상은 지불하지 마.",
+   "ja": "Arbitrumで5,000 USDCを使って、今後1時間かけてETHを買って。1 ETHあたり3,400 USDCより高くは払わないで。",
+   "where": "span"
+  },
+  "312ee76b8a": {
+   "en": "I'll place this with the Orbs spot skill.",
+   "ko": "Orbs spot 스킬로 이 주문을 넣겠습니다.",
+   "ja": "Orbsのspotスキルで発注します。",
+   "where": "div"
+  },
+  "20275d9e49": {
+   "en": "Read 58 lines",
+   "ko": "58줄 읽음",
+   "ja": "58行を読み込みました",
+   "where": "div"
+  },
+  "7c083c99a7": {
+   "en": "Read 26 lines",
+   "ko": "26줄 읽음",
+   "ja": "26行を読み込みました",
+   "where": "div"
+  },
+  "665e7f32f7": {
+   "en": "Arbitrum One (42161) is supported. That's a TWAP with a price limit:",
+   "ko": "Arbitrum One(42161)은 지원됩니다. 가격 제한이 있는 TWAP 주문입니다:",
+   "ja": "Arbitrum One (42161) はサポートされています。指値付きのTWAPになります：",
+   "where": "div"
+  },
+  "3a1347cb7c": {
+   "en": "500 USDC each, 5,000 USDC total &rarr; 10",
+   "ko": "회당 500 USDC, 총 5,000 USDC &rarr; 10",
+   "ja": "各500 USDC、合計5,000 USDC &rarr; 10",
+   "where": "span"
+  },
+  "f148f502a8": {
+   "en": "360 s, about one slice every 6 min",
+   "ko": "360초, 약 6분마다 1회 분할 체결",
+   "ja": "360秒、約6分ごとに1回",
+   "where": "span"
+  },
+  "da4eb9e955": {
+   "en": "at least 0.1470 ETH a slice (3,400 USDC per ETH)",
+   "ko": "회당 최소 0.1470 ETH (ETH당 3,400 USDC)",
+   "ja": "1回あたり最低0.1470 ETH（1 ETHあたり3,400 USDC）",
+   "where": "span"
+  },
+  "e02bfb182c": {
+   "en": "0x6F10...1ae9 (Arbitrum One)",
+   "ko": "0x6F10...1ae9 (Arbitrum One)",
+   "ja": "0x6F10...1ae9 (Arbitrum One)",
+   "where": "span"
+  },
+  "0a6947965f": {
+   "en": "Filled repermit.template.json, swapper 0x3b9c...e41a",
+   "ko": "repermit.template.json 작성 완료, swapper 0x3b9c...e41a",
+   "ja": "repermit.template.jsonを作成、swapper 0x3b9c...e41a",
+   "where": "div"
+  },
+  "22f89ce756": {
+   "en": "Approve 5,000 USDC (exact amount), then sign the order in your wallet.",
+   "ko": "5,000 USDC(정확한 금액)를 승인한 다음 지갑에서 주문에 서명하세요.",
+   "ja": "5,000 USDCを承認（金額ちょうど）してから、ウォレットで注文に署名してください。",
+   "where": "div"
+  },
+  "af6891fa13": {
+   "en": "Wallet 0x3b9c...e41a",
+   "ko": "지갑 0x3b9c...e41a",
+   "ja": "ウォレット 0x3b9c...e41a",
+   "where": "span"
+  },
+  "7991fedb12": {
+   "en": "&#10003; USDC approved",
+   "ko": "&#10003; USDC 승인 완료",
+   "ja": "&#10003; USDC承認済み",
+   "where": "span"
+  },
+  "1bd5f3ab2a": {
+   "en": "&#10003; Order signed (EIP-712)",
+   "ko": "&#10003; 주문 서명 완료 (EIP-712)",
+   "ja": "&#10003; 注文署名済み (EIP-712)",
+   "where": "span"
+  },
+  "463fe77447": {
+   "en": "status <span class=\"cc-live\">eligible</span> &middot; 0 of 10 slices filled",
+   "ko": "상태 <span class=\"cc-live\">eligible</span> &middot; 10회 중 0회 체결",
+   "ja": "ステータス <span class=\"cc-live\">eligible</span> &middot; 10回中0回約定",
+   "where": "div"
+  },
+  "f1a857dab5": {
+   "en": "Your TWAP is live on Arbitrum: 10 slices of 500 USDC<span class=\"cc-opt\">, about one every 6 minutes</span>, each filling only at 3,400 USDC per ETH or better.<span class=\"cc-opt\"> I'll keep checking the relay and report each fill.</span>",
+   "ko": "Arbitrum에서 TWAP 주문이 활성화되었습니다. 500 USDC씩 10회 분할<span class=\"cc-opt\">, 약 6분마다 1회</span>이며, 각 분할 주문은 ETH당 3,400 USDC 이하의 가격에서만 체결됩니다.<span class=\"cc-opt\"> 릴레이를 계속 확인하고 체결될 때마다 알려 드리겠습니다.</span>",
+   "ja": "ArbitrumでTWAPが有効になりました：500 USDC×10回<span class=\"cc-opt\">、約6分ごとに1回</span>、いずれも1 ETHあたり3,400 USDC以下でのみ約定します。<span class=\"cc-opt\">リレーを引き続き確認し、約定ごとに報告します。</span>",
+   "where": "div"
+  },
+  "e0ba43513f": {
+   "en": "Example session. Amounts, wallet and order are illustrative.",
+   "ko": "예시 세션입니다. 금액, 지갑, 주문은 설명을 위한 것입니다.",
+   "ja": "セッション例です。金額、ウォレット、注文はイメージです。",
+   "where": "p"
+  },
+  "de96e996f3": {
+   "en": "[ The bottleneck ]",
+   "ko": "[ 병목 ]",
+   "ja": "[ ボトルネック ]",
+   "where": "span"
+  },
+  "7e31cbb950": {
+   "en": "Autonomous DeFi isn't held back by reasoning. It's trust, safety and execution.",
+   "ko": "자율 DeFi의 걸림돌은 추론이 아닙니다. 신뢰, 안전, 실행입니다.",
+   "ja": "自律型DeFiを阻んでいるのは推論ではありません。信頼、安全性、そして執行です。",
+   "where": "h2"
+  },
+  "c23ae6adc4": {
+   "en": "Every trade is independently verified onchain.",
+   "ko": "모든 거래는 온체인에서 독립적으로 검증됩니다.",
+   "ja": "すべての取引はオンチェーンで独立して検証されます。",
+   "where": "p"
+  },
+  "18033318c0": {
+   "en": "Not a wallet. Not a custodial layer. Not AI trading. The verification layer that lets agents execute DeFi safely.",
+   "ko": "지갑이 아닙니다. 수탁 레이어도 아닙니다. AI 트레이딩도 아닙니다. 에이전트가 DeFi를 안전하게 실행할 수 있도록 하는 검증 레이어입니다.",
+   "ja": "ウォレットではありません。カストディレイヤーでもありません。AIトレーディングでもありません。エージェントが安全にDeFiを執行するための検証レイヤーです。",
+   "where": "p"
+  },
+  "db6e7e4104": {
+   "en": "Safety",
+   "ko": "안전성",
+   "ja": "安全性",
+   "where": "h3"
+  },
+  "bec1b723cd": {
+   "en": "Every trade is cosigned by an independent oracle before execution, so an agent can't go rogue.",
+   "ko": "모든 거래는 실행 전에 독립 오라클의 공동 서명을 받으므로, 에이전트가 임의로 거래할 수 없습니다.",
+   "ja": "すべての取引は執行前に独立したオラクルが共同署名するため、エージェントが暴走することはありません。",
+   "where": "p"
+  },
+  "af6722a7bf": {
+   "en": "Execution quality",
+   "ko": "실행 품질",
+   "ja": "執行品質",
+   "where": "h3"
+  },
+  "f1931aafeb": {
+   "en": "Smart routing across DEXs with slippage protection, from the same engine behind $2.2B+ in executed volume since 2022.",
+   "ko": "슬리피지 보호 기능을 갖춘 DEX 간 스마트 라우팅. 2022년 이후 22억 달러 이상의 거래를 실행한 엔진을 그대로 사용합니다.",
+   "ja": "スリッページ保護付きでDEXをまたぐスマートルーティング。2022年以降、22億ドル以上の執行実績を持つエンジンと同じ基盤です。",
+   "where": "p"
+  },
+  "6780c75034": {
+   "en": "Reliability",
+   "ko": "안정성",
+   "ja": "信頼性",
+   "where": "h3"
+  },
+  "87a3afe6f1": {
+   "en": "Retries, partial fills, native balance approvals and RPC failures are handled, so the agent doesn't have to.",
+   "ko": "재시도, 부분 체결, 네이티브 잔고 승인, RPC 오류를 대신 처리하므로 에이전트가 직접 처리할 필요가 없습니다.",
+   "ja": "リトライ、部分約定、ネイティブ残高の承認、RPCエラーまで処理するため、エージェント側で対応する必要はありません。",
+   "where": "p"
+  },
+  "98f60a0244": {
+   "en": "[ Execution tool ]",
+   "ko": "[ 실행 도구 ]",
+   "ja": "[ 執行ツール ]",
+   "where": "span"
+  },
+  "37c4aa89bd": {
+   "en": "One tool, four ways to execute",
+   "ko": "하나의 도구, 네 가지 실행 방식",
+   "ja": "1つのツール、4つの執行方法",
+   "where": "h2"
+  },
+  "e1c1a0cf8a": {
+   "en": "A single execution tool with flexible, composable parameters. The agent defines the order, and Orbs handles the execution flow.",
+   "ko": "유연하고 조합 가능한 파라미터를 갖춘 단일 실행 도구입니다. 에이전트가 주문을 정의하면 실행 흐름은 Orbs가 처리합니다.",
+   "ja": "柔軟で組み合わせ可能なパラメータを持つ、単一の執行ツール。エージェントが注文を定義し、Orbsが執行フローを処理します。",
+   "where": "p"
+  },
+  "8a5cf57c99": {
+   "en": "SMART ROUTE",
+   "ko": "스마트 라우팅",
+   "ja": "スマートルート",
+   "where": "text"
+  },
+  "5491e5e9d0": {
+   "en": "SLIPPAGE GUARD",
+   "ko": "슬리피지 보호",
+   "ja": "スリッページガード",
+   "where": "text"
+  },
+  "029c309813": {
+   "en": "Auto Swap",
+   "ko": "Auto Swap",
+   "ja": "Auto Swap",
+   "where": "h4"
+  },
+  "4fc8158ada": {
+   "en": "Agent driven token swaps with smart routing and slippage protection.",
+   "ko": "스마트 라우팅과 슬리피지 보호를 갖춘 에이전트 주도형 토큰 스왑.",
+   "ja": "スマートルーティングとスリッページ保護を備えた、エージェント主導のトークンスワップ。",
+   "where": "p"
+  },
+  "5b9fd86ad3": {
+   "en": "The default for most trades",
+   "ko": "대부분의 거래에 기본 적용",
+   "ja": "ほとんどの取引の標準",
+   "where": "span"
+  },
+  "08cfa38d37": {
+   "en": "TARGET PRICE",
+   "ko": "목표 가격",
+   "ja": "目標価格",
+   "where": "text"
+  },
+  "9ec9d7464a": {
+   "en": "FILLED",
+   "ko": "체결됨",
+   "ja": "約定済み",
+   "where": "text"
+  },
+  "17862a7621": {
+   "en": "Auto Limit",
+   "ko": "Auto Limit",
+   "ja": "Auto Limit",
+   "where": "h4"
+  },
+  "00fd5bcafa": {
+   "en": "Limit orders with onchain execution guarantees. Set a price and walk away.",
+   "ko": "온체인 실행이 보장되는 지정가 주문. 가격만 설정하면 나머지는 자동으로 처리됩니다.",
+   "ja": "オンチェーンでの執行が保証された指値注文。価格を設定したら、あとは任せるだけ。",
+   "where": "p"
+  },
+  "c9b5ec3753": {
+   "en": "Price targets",
+   "ko": "목표 가격",
+   "ja": "目標価格",
+   "where": "span"
+  },
+  "635643b676": {
+   "en": "AGENT",
+   "ko": "에이전트",
+   "ja": "エージェント",
+   "where": "text"
+  },
+  "b6cdd206dd": {
+   "en": "ORACLE",
+   "ko": "오라클",
+   "ja": "オラクル",
+   "where": "text"
+  },
+  "04841d4fdb": {
+   "en": "SWAP",
+   "ko": "스왑",
+   "ja": "スワップ",
+   "where": "text"
+  },
+  "f1c3ee8a5a": {
+   "en": "COSIGNED",
+   "ko": "공동 서명",
+   "ja": "共同署名済み",
+   "where": "text"
+  },
+  "f141861b1f": {
+   "en": "Secure Swap",
+   "ko": "Secure Swap",
+   "ja": "Secure Swap",
+   "where": "h4"
+  },
+  "ebde40170a": {
+   "en": "Additional cosigned oracle verification for higher stakes trades. Extra checks before anything moves.",
+   "ko": "고액 거래를 위한 추가 공동 서명 오라클 검증. 자금이 이동하기 전에 한 번 더 확인합니다.",
+   "ja": "高額な取引のための、共同署名オラクルによる追加検証。資金が動く前に追加のチェックを行います。",
+   "where": "p"
+  },
+  "07b8e7c645": {
+   "en": "Higher stakes",
+   "ko": "고액 거래",
+   "ja": "高額取引",
+   "where": "span"
+  },
+  "b5cc64a981": {
+   "en": "ONE LARGE ORDER, FOUR SLICES",
+   "ko": "대규모 주문 1건, 4회 분할",
+   "ja": "1つの大口注文を4分割",
+   "where": "text"
+  },
+  "86b48940b8": {
+   "en": "1 of 4",
+   "ko": "1/4",
+   "ja": "1 / 4",
+   "where": "text"
+  },
+  "9b90b5ab1b": {
+   "en": "2 of 4",
+   "ko": "2/4",
+   "ja": "2 / 4",
+   "where": "text"
+  },
+  "9df1f815cc": {
+   "en": "3 of 4",
+   "ko": "3/4",
+   "ja": "3 / 4",
+   "where": "text"
+  },
+  "f757f2dd9b": {
+   "en": "4 of 4",
+   "ko": "4/4",
+   "ja": "4 / 4",
+   "where": "text"
+  },
+  "065d040879": {
+   "en": "Spread large trades over time to reduce price impact, with configurable duration and slicing.",
+   "ko": "기간과 분할 횟수를 설정해 대규모 거래를 시간에 따라 나누고 가격 영향을 줄입니다.",
+   "ja": "大口の取引を時間をかけて分散し、価格インパクトを低減。期間と分割数は設定可能です。",
+   "where": "p"
+  },
+  "91a95d323c": {
+   "en": "Large orders",
+   "ko": "대규모 주문",
+   "ja": "大口注文",
+   "where": "span"
+  },
+  "848963bfcd": {
+   "en": "[ Verification ]",
+   "ko": "[ 검증 ]",
+   "ja": "[ 検証 ]",
+   "where": "span"
+  },
+  "4711b6e7d3": {
+   "en": "Cosigned oracle verification",
+   "ko": "공동 서명 오라클 검증",
+   "ja": "共同署名オラクルによる検証",
+   "where": "h2"
+  },
+  "648a2e4a65": {
+   "en": "Every execution is independently verified. No single agent, wallet or operator can push a trade through without the oracle's cosignature.",
+   "ko": "모든 실행은 독립적으로 검증됩니다. 오라클의 공동 서명 없이는 어떤 에이전트, 지갑, 운영자도 단독으로 거래를 실행할 수 없습니다.",
+   "ja": "すべての執行は独立して検証されます。エージェント、ウォレット、運用者のいずれも、オラクルの共同署名なしに取引を通すことはできません。",
+   "where": "p"
+  },
+  "0ece5421f9": {
+   "en": "decides",
+   "ko": "결정",
+   "ja": "判断",
+   "where": "text"
+  },
+  "5fb0fcde90": {
+   "en": "submits",
+   "ko": "제출",
+   "ja": "送信",
+   "where": "text"
+  },
+  "a37fa0eba2": {
+   "en": "COSIGNED ORACLE",
+   "ko": "공동 서명 오라클",
+   "ja": "共同署名オラクル",
+   "where": "text"
+  },
+  "7354fb826f": {
+   "en": "checks",
+   "ko": "검증",
+   "ja": "検証",
+   "where": "text"
+  },
+  "2002055295": {
+   "en": "SMART CONTRACTS",
+   "ko": "스마트 컨트랙트",
+   "ja": "スマートコントラクト",
+   "where": "text"
+  },
+  "140839cc2a": {
+   "en": "enforces",
+   "ko": "강제 적용",
+   "ja": "強制",
+   "where": "text"
+  },
+  "5ce2e6f402": {
+   "en": "Agent",
+   "ko": "에이전트",
+   "ja": "エージェント",
+   "where": "span"
+  },
+  "67d3027f92": {
+   "en": "Decides",
+   "ko": "결정",
+   "ja": "判断",
+   "where": "h4"
+  },
+  "5566a18c42": {
+   "en": "The agent decides what to do based on its policy and market inputs.",
+   "ko": "에이전트는 자체 정책과 시장 데이터를 바탕으로 무엇을 할지 결정합니다.",
+   "ja": "エージェントは自身のポリシーと市場の入力に基づいて、何をするかを判断します。",
+   "where": "p"
+  },
+  "24084a96b7": {
+   "en": "Submits",
+   "ko": "제출",
+   "ja": "送信",
+   "where": "h4"
+  },
+  "aa4814de17": {
+   "en": "It submits execution parameters through an Orbs Agentic tool.",
+   "ko": "Orbs Agentic 도구를 통해 실행 파라미터를 제출합니다.",
+   "ja": "Orbs Agenticのツールを通じて執行パラメータを送信します。",
+   "where": "p"
+  },
+  "b2b0424f01": {
+   "en": "Cosigned oracle",
+   "ko": "공동 서명 오라클",
+   "ja": "共同署名オラクル",
+   "where": "span"
+  },
+  "5098dd1999": {
+   "en": "Checks",
+   "ko": "검증",
+   "ja": "検証",
+   "where": "h4"
+  },
+  "1ef73ab59c": {
+   "en": "The oracle provides signed input and output token prices. Contracts check slippage and price conditions to protect the user.",
+   "ko": "오라클이 입력 및 출력 토큰의 서명된 가격을 제공합니다. 컨트랙트는 슬리피지와 가격 조건을 확인해 사용자를 보호합니다.",
+   "ja": "オラクルが入力・出力トークンの署名付き価格を提供します。コントラクトはスリッページと価格条件を検証し、ユーザーを保護します。",
+   "where": "p"
+  },
+  "0cb277847a": {
+   "en": "Smart contracts",
+   "ko": "스마트 컨트랙트",
+   "ja": "スマートコントラクト",
+   "where": "span"
+  },
+  "80c7845c66": {
+   "en": "Enforces",
+   "ko": "강제 적용",
+   "ja": "強制",
+   "where": "h4"
+  },
+  "5242495b38": {
+   "en": "If the checks pass, the oracle cosigns, and the transaction is verified and enforced onchain.",
+   "ko": "검증을 통과하면 오라클이 공동 서명하고, 온체인에서 트랜잭션을 검증해 실행 조건이 지켜지도록 합니다.",
+   "ja": "検証を通過するとオラクルが共同署名し、トランザクションはオンチェーンで検証・強制執行されます。",
+   "where": "p"
+  },
+  "78ebaff7d0": {
+   "en": "[ Supported chains ]",
+   "ko": "[ 지원 체인 ]",
+   "ja": "[ 対応チェーン ]",
+   "where": "span"
+  },
+  "1c3b3986b2": {
+   "en": "Where agents can trade",
+   "ko": "에이전트가 거래할 수 있는 곳",
+   "ja": "エージェントが取引できるチェーン",
+   "where": "h2"
+  },
+  "eca7ae93fe": {
+   "en": "Chain details in the docs",
+   "ko": "문서에서 체인 세부 정보 보기",
+   "ja": "チェーンの詳細はドキュメントへ",
+   "where": "a"
+  },
+  "11987239f8": {
+   "en": "[ Track record ]",
+   "ko": "[ 실적 ]",
+   "ja": "[ 実績 ]",
+   "where": "span"
+  },
+  "fedf730f1f": {
+   "en": "Powered by the Orbs Network",
+   "ko": "Orbs Network 기반",
+   "ja": "Orbs Networkが支える",
+   "where": "h2"
+  },
+  "df3ac3e203": {
+   "en": "Not a new protocol. The same L3 infrastructure that has executed $2.2B+ in DeFi volume across limit orders, TWAP and DCA strategies since 2022, with live integrations at PancakeSwap, SushiSwap, THENA, QuickSwap, SpookySwap and more.",
+   "ko": "새로운 프로토콜이 아닙니다. 2022년 이후 지정가 주문, TWAP, DCA 전략으로 22억 달러 이상의 DeFi 거래를 실행해 온 동일한 L3 인프라이며, PancakeSwap, SushiSwap, THENA, QuickSwap, SpookySwap 등과 연동되어 운영 중입니다.",
+   "ja": "新しいプロトコルではありません。2022年以降、指値注文、TWAP、DCA戦略で22億ドル以上のDeFi取引量を執行してきたのと同じL3インフラです。PancakeSwap、SushiSwap、THENA、QuickSwap、SpookySwapなどで稼働中の統合があります。",
+   "where": "p"
+  },
+  "f72c15594f": {
+   "en": "ORBS staked",
+   "ko": "스테이킹된 ORBS",
+   "ja": "ステーク済みORBS",
+   "where": "div"
+  },
+  "54c2236f64": {
+   "en": "Elected Guardians on Ethereum",
+   "ko": "이더리움에서 선출된 가디언",
+   "ja": "Ethereum上の選出済みガーディアン",
+   "where": "div"
+  },
+  "1eea4b4b5e": {
+   "en": "Mainnet since",
+   "ko": "메인넷 운영 시작",
+   "ja": "メインネット稼働開始",
+   "where": "div"
+  },
+  "95f6177698": {
+   "en": "[ Get started ]",
+   "ko": "[ 시작하기 ]",
+   "ja": "[ はじめる ]",
+   "where": "span"
+  },
+  "fe6628ffee": {
+   "en": "Start trading in five minutes",
+   "ko": "5분 만에 거래 시작하기",
+   "ja": "5分で取引を開始",
+   "where": "h2"
+  },
+  "d4a74b503a": {
+   "en": "Read the docs",
+   "ko": "개발 문서 읽기",
+   "ja": "ドキュメントを読む",
+   "where": "h3"
+  },
+  "366f97439c": {
+   "en": "Understand the tools and integration patterns.",
+   "ko": "도구와 연동 패턴을 알아보세요.",
+   "ja": "ツールと統合パターンを理解する。",
+   "where": "p"
+  },
+  "37f85b3edb": {
+   "en": "Docs: Build with AI",
+   "ko": "문서: AI를 활용한 개발 가이드",
+   "ja": "ドキュメント：Build with AI",
+   "where": "span"
+  },
+  "bf077c9676": {
+   "en": "Agent skill",
+   "ko": "에이전트 스킬",
+   "ja": "エージェントスキル",
+   "where": "span"
+  },
+  "3197de50cf": {
+   "en": "Install the agent skill",
+   "ko": "에이전트 스킬 설치하기",
+   "ja": "エージェントスキルをインストール",
+   "where": "h3"
+  },
+  "e1e5ad5975": {
+   "en": "Give your coding agent autoswap, autolimit and TWAP in one step.",
+   "ko": "한 번의 설치로 코딩 에이전트에 autoswap, autolimit, TWAP 기능을 제공하세요.",
+   "ja": "コーディングエージェントに、autoswap、autolimit、TWAPを一度に追加。",
+   "where": "p"
+  },
+  "94cbffb24e": {
+   "en": "MCP server",
+   "ko": "MCP 서버",
+   "ja": "MCPサーバー",
+   "where": "span"
+  },
+  "f1f85a2b37": {
+   "en": "Make your first call",
+   "ko": "첫 호출 실행하기",
+   "ja": "最初の呼び出しを実行",
+   "where": "h3"
+  },
+  "2a97132d9a": {
+   "en": "Connect the order MCP server: describe, prepare, submit and query orders.",
+   "ko": "주문 MCP 서버를 연결하세요: 주문 설명, 준비, 제출, 조회.",
+   "ja": "注文用MCPサーバーに接続：注文の記述、準備、送信、照会。",
+   "where": "p"
+  },
+  "4284d4ae4a": {
+   "en": "Orbs Agentic is a beta product under active development. All underlying digital assets, blockchain networks and DeFi platforms are subject to ongoing development and various risks. Use at your own risk.",
+   "ko": "Orbs Agentic은 현재 활발히 개발 중인 베타 제품입니다. 모든 기반 디지털 자산, 블록체인 네트워크, DeFi 플랫폼은 지속적으로 개발되고 있으며 다양한 위험에 노출됩니다. 본인의 책임하에 이용하시기 바랍니다.",
+   "ja": "Orbs Agenticは現在開発中のベータ版プロダクトです。基盤となるすべてのデジタル資産、ブロックチェーンネットワーク、DeFiプラットフォームは継続的な開発の途上にあり、さまざまなリスクを伴います。ご利用は自己責任でお願いします。",
+   "where": "p"
+  },
+  "713fa87111": {
+   "en": "Give your agent a safe way to trade",
+   "ko": "에이전트에게 안전한 거래 방법을 제공하세요",
+   "ja": "エージェントに安全な取引手段を",
+   "where": "h2"
+  },
+  "65533a072e": {
+   "en": "One tool for swaps, limit orders and TWAP, verified before anything moves.",
+   "ko": "스왑, 지정가 주문, TWAP을 하나의 도구로. 자금이 이동하기 전에 검증합니다.",
+   "ja": "スワップ、指値注文、TWAPを1つのツールで。資金が動く前に検証します。",
+   "where": "p"
+  },
+  "f33465c2fa": {
+   "en": "Talk to the team",
+   "ko": "팀에 문의하기",
+   "ja": "チームに相談する",
+   "where": "a"
+  }
+ }
+}
