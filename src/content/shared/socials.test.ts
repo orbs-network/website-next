@@ -1,29 +1,37 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { FooterSocials } from '@/app/components/layout/footer/footer-socials'
+import { FOOTER_SOCIALS } from '@/app/components/rebuild/footer/footer-model'
 import { ClosingSocialButtons } from '@/components/marketing/closing-cta'
 import { CONTACT_CHANNELS, contactChannelsForLocale } from '@/content/pages/contact'
-import { FOOTER_SOCIALS } from './footer'
-import { KOREAN_SOCIAL_LINKS } from './socials'
+import type { Locale } from '@/i18n/locales'
+import { JAPANESE_SOCIAL_LINKS, KOREAN_SOCIAL_LINKS, socialHrefForLocale } from './socials'
 
-const labels = Object.fromEntries(FOOTER_SOCIALS.map((social) => [social.key, social.key]))
+const footerHrefs = (locale: Locale) =>
+  Object.fromEntries(FOOTER_SOCIALS.map(({ key, href }) => [key, socialHrefForLocale(key, href, locale)]))
 
-describe('Korean edition community destinations', () => {
-  it('overrides only three footer destinations and preserves new-tab behavior', () => {
-    const html = renderToStaticMarkup(createElement(FooterSocials, { labels, locale: 'ko' }))
-    for (const href of Object.values(KOREAN_SOCIAL_LINKS)) expect(html).toContain(`href="${href}"`)
-    for (const social of FOOTER_SOCIALS.filter(({ key }) => ['github', 'discord', 'snapshot'].includes(key))) {
-      expect(html).toContain(`href="${social.href}"`)
-    }
-    expect(html.match(/target="_blank"/g)).toHaveLength(6)
-    const original = renderToStaticMarkup(createElement(FooterSocials, { labels }))
-    for (const locale of ['en', 'ja'] as const) {
-      expect(renderToStaticMarkup(createElement(FooterSocials, { labels, locale }))).toBe(original)
-    }
+describe('footer community destinations', () => {
+  const english = Object.fromEntries(FOOTER_SOCIALS.map(({ key, href }) => [key, href]))
+
+  it('keeps the global accounts in English', () => {
+    expect(footerHrefs('en')).toEqual(english)
   })
 
-  it('updates the shared closing CTAs without changing English and Japanese links', () => {
+  it('overrides X, Telegram and YouTube in Korean', () => {
+    expect(footerHrefs('ko')).toEqual({ ...english, ...KOREAN_SOCIAL_LINKS })
+  })
+
+  it('overrides X and Telegram in Japanese (SPEC RB-04)', () => {
+    expect(footerHrefs('ja')).toEqual({
+      ...english,
+      x: 'https://x.com/JapanOrbs',
+      telegram: 'https://t.me/orbsjpannouncements',
+    })
+  })
+})
+
+describe('Korean edition community destinations', () => {
+  it('updates the shared closing CTAs per locale', () => {
     const props = {
       follow: 'Follow',
       community: 'Join',
@@ -33,11 +41,12 @@ describe('Korean edition community destinations', () => {
     const korean = renderToStaticMarkup(createElement(ClosingSocialButtons, { ...props, locale: 'ko' }))
     expect(korean).toContain(`href="${KOREAN_SOCIAL_LINKS.x}"`)
     expect(korean).toContain(`href="${KOREAN_SOCIAL_LINKS.telegram}"`)
-    for (const locale of ['en', 'ja'] as const) {
-      const html = renderToStaticMarkup(createElement(ClosingSocialButtons, { ...props, locale }))
-      expect(html).toContain(`href="${props.x}"`)
-      expect(html).toContain(`href="${props.telegram}"`)
-    }
+    const english = renderToStaticMarkup(createElement(ClosingSocialButtons, { ...props, locale: 'en' }))
+    expect(english).toContain(`href="${props.x}"`)
+    expect(english).toContain(`href="${props.telegram}"`)
+    const japanese = renderToStaticMarkup(createElement(ClosingSocialButtons, { ...props, locale: 'ja' }))
+    expect(japanese).toContain(`href="${JAPANESE_SOCIAL_LINKS.x}"`)
+    expect(japanese).toContain(`href="${JAPANESE_SOCIAL_LINKS.telegram}"`)
   })
 
   it('updates only Korean-audience contact rows on the Korean page', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { HOME_SOLUTIONS, HOME_DISCOVER, homeStackForLocale } from './home'
 import { overviewProductsForLocale } from './overview'
-import { footerColumnsForLocale } from '@/content/shared/footer'
+import { FOOTER_COLUMNS } from '@/app/components/rebuild/footer/footer-model'
 import { navigationForLocale } from '@/content/shared/navigation'
 
 describe('English-first product grouping', () => {
@@ -13,11 +13,12 @@ describe('English-first product grouping', () => {
         navigationForLocale(locale)
           .groups.find(({ key }) => key === 'solutions')!
           .links.find(({ key }) => key === 'aiAgents'),
-        footerColumnsForLocale(locale)
-          .find(({ key }) => key === 'solutions')!
-          .links.find(({ key }) => key === 'aiAgents'),
       ]
       for (const link of links) expect(link?.href).toBe('/agentic')
+      const footer = FOOTER_COLUMNS.find(({ key }) => key === 'solutions')!.links.find(
+        (l) => 'key' in l.label && l.label.key === 'footer.forAiAgents'
+      )
+      expect(footer?.to).toEqual({ route: '/agentic/' })
     }
   )
   it('links Discover to current developer docs instead of the white-paper archive', () => {
