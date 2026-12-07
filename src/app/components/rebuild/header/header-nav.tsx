@@ -70,6 +70,7 @@ export function HeaderNav({
   }
   const nav = useRef<HTMLElement>(null)
   const burger = useRef<HTMLButtonElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
   const hover = useRef<ReturnType<typeof setTimeout>>(undefined)
   const id = useId()
 
@@ -119,7 +120,20 @@ export function HeaderNav({
     const overflow = root.style.overflow
     root.style.overflow = 'hidden'
     nav.current?.querySelector<HTMLElement>('[aria-expanded="true"], button, a')?.focus()
+    // Tab cycles through the bar and the panel; nothing else is reachable.
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !bar.current) return
+      const stops = Array.from(bar.current.querySelectorAll<HTMLElement>('a[href], button')).filter(
+        (el) => el.getClientRects().length > 0
+      )
+      const edge = e.shiftKey ? stops[0] : stops[stops.length - 1]
+      if (document.activeElement !== edge && bar.current.contains(document.activeElement)) return
+      e.preventDefault()
+      ;(e.shiftKey ? stops[stops.length - 1] : stops[0])?.focus()
+    }
+    document.addEventListener('keydown', onTab)
     return () => {
+      document.removeEventListener('keydown', onTab)
       behind.forEach((el) => (el.inert = false))
       root.style.overflow = overflow
     }
@@ -139,7 +153,10 @@ export function HeaderNav({
   }
 
   return (
-    <div className="bar h-[60px] bg-[color-mix(in_srgb,var(--rb-bg)_90%,transparent)] dark:bg-[color-mix(in_srgb,var(--rb-bg)_86%,transparent)] min-[1201px]:h-16">
+    <div
+      ref={bar}
+      className="bar h-[60px] bg-[color-mix(in_srgb,var(--rb-bg)_90%,transparent)] dark:bg-[color-mix(in_srgb,var(--rb-bg)_86%,transparent)] min-[1201px]:h-16"
+    >
       {/*
         The rule is on this row, not the bar, so it stops at the gutters. Its
         colours are the reference's computed values; neither is a token.
@@ -224,6 +241,7 @@ export function HeaderNav({
               lang={cta.lang}
               target="_blank"
               rel="noopener"
+              onClick={closeAll}
               className="flex h-12 w-full items-center justify-center gap-[10px] border border-rb-fg bg-rb-fg px-5 text-[12px] font-medium uppercase tracking-[.12em] text-white transition-colors dark:text-rb-bg"
             >
               {cta.label}
@@ -239,6 +257,7 @@ export function HeaderNav({
             lang={cta.lang}
             target="_blank"
             rel="noopener"
+            onClick={closeAll}
             className="flex h-[33px] shrink-0 items-center gap-2 whitespace-nowrap border border-[#59595a] px-[10px] text-[11px] uppercase tracking-[.08em] text-rb-fg transition-colors hover:border-rb-accent hover:text-rb-accent dark:border-[#e2e2e2] dark:text-[#e2e2e2] dark:hover:border-rb-accent dark:hover:text-rb-accent max-[639px]:hidden"
           >
             {cta.label}
@@ -251,11 +270,6 @@ export function HeaderNav({
             aria-expanded={menuOpen}
             aria-controls={`${id}-nav`}
             onClick={toggleMenu}
-            onKeyDown={(e) => {
-              if (!menuOpen || e.key !== 'Tab' || e.shiftKey) return
-              e.preventDefault()
-              nav.current?.querySelector<HTMLElement>('button, a')?.focus()
-            }}
             className="group relative -mr-[10px] hidden size-11 shrink-0 items-center justify-center max-[1200px]:flex"
           >
             <span
@@ -305,7 +319,7 @@ function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: bo
     )
   }
   return (
-    <a href={link.href} lang={link.lang} target="_blank" rel="noopener" className={className}>
+    <a href={link.href} lang={link.lang} target="_blank" rel="noopener" onClick={onNavigate} className={className}>
       {link.label}
       {!link.arrowInCopy && (
         <span className="ext" aria-hidden="true">

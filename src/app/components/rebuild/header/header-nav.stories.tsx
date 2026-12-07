@@ -42,7 +42,7 @@ const meta = {
     ecosystem: { href: '/ecosystem/', label: 'Ecosystem', external: false, match: '/ecosystem' },
     cta: { href: 'https://launch.orbs.network/', label: 'Set up perps' },
     labels: { main: 'Main', openMenu: 'Open menu' },
-    logo: <span>Orbs</span>,
+    logo: <a href="#home">Orbs</a>,
     utilities: null,
   },
   decorators: [
@@ -157,9 +157,17 @@ export const OpenPanelHoldsFocusAndScroll: Story = {
     await expect(document.activeElement).toBe(groupButton(canvasElement, 'Products'))
     await expect(main.inert).toBe(true)
     await expect(getComputedStyle(document.documentElement).overflow).toBe('hidden')
+    // Tab and Shift+Tab cycle through the bar and panel, never reaching the page.
+    const logo = within(canvasElement).getByRole('link', { name: 'Orbs' })
     burger.focus()
     await userEvent.tab()
+    await expect(document.activeElement).toBe(logo)
+    await userEvent.tab()
     await expect(document.activeElement).toBe(groupButton(canvasElement, 'Products'))
+    await userEvent.tab({ shift: true })
+    await expect(document.activeElement).toBe(logo)
+    await userEvent.tab({ shift: true })
+    await expect(document.activeElement).toBe(burger)
     await userEvent.click(burger)
     await expect(main.inert).toBe(false)
     await expect(document.documentElement.style.overflow).toBe('')
@@ -173,6 +181,13 @@ export const FollowingALinkClosesThePanel: Story = {
     const burger = within(canvasElement).getByRole('button', { name: 'Open menu' })
     await userEvent.click(burger)
     await userEvent.click(within(canvasElement).getByRole('link', { name: 'dPERPS' }))
+    await expect(burger).toHaveAttribute('aria-expanded', 'false')
+    // External links open a new tab; the panel is closed on return.
+    await userEvent.click(burger)
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /^Network/ }))
+    const github = within(canvasElement).getByRole('link', { name: 'GitHub' })
+    github.addEventListener('click', (e) => e.preventDefault())
+    await userEvent.click(github)
     await expect(burger).toHaveAttribute('aria-expanded', 'false')
     await expect(canvasElement.querySelector('main')!.inert).toBe(false)
   },
