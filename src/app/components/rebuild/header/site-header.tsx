@@ -103,7 +103,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
             role="group"
             aria-label={utilitiesLabel}
             lang={textLang(utilitiesLabel, locale)}
-            className="flex h-9 items-center max-[1200px]:h-11"
+            className="flex h-9 items-center [@media(max-width:75em)]:h-11"
           >
             <LanguageMenu label={text('header.language')} />
             <ThemeToggle toDark={text('header.toDark')} toLight={text('header.toLight')} />

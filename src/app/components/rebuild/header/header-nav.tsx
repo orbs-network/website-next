@@ -18,8 +18,17 @@ export type HeaderLink = {
 
 export type HeaderGroup = { key: string; label: string; lang?: 'en'; links: HeaderLink[] }
 
-/** The reference switches to the burger at 1200px and below. */
-const DESKTOP = '(min-width: 1201px)'
+/**
+ * The reference switches to the burger at 1200px and below. Written in em
+ * (75em = 1200px at the default 16px) so that a reader who enlarges the
+ * browser's text size gets the burger sooner, rather than menus that no longer
+ * fit the bar. Media-query em follows the browser setting, not the page's CSS.
+ * Desktop is the exact complement of the burger query: a `min-width` one step
+ * above would leave a sliver (1801.5px at a 24px default) where neither shows.
+ * The classes use the same queries as arbitrary `[@media...]:` variants:
+ * Tailwind's `min-[]`/`max-[]` refuse em while the screens are in px.
+ */
+const DESKTOP = 'not all and (max-width: 75em)'
 const isDesktop = () => window.matchMedia(DESKTOP).matches
 
 /** Hover intent, from the reference: open after 90ms, close 140ms after leaving. */
@@ -76,6 +85,8 @@ export function HeaderNav({
 
   const currentGroup = groups.find((g) => g.links.some((l) => isCurrentPage(pathname, l.match)))?.key ?? null
   const closeAll = () => {
+    // A hover still waiting to open would undo the dismissal.
+    clearTimeout(hover.current)
     setMenuOpen(false)
     showGroup(null)
   }
@@ -93,7 +104,7 @@ export function HeaderNav({
       else if (item?.contains(active)) item.querySelector('button')?.focus()
     }
     const onPointerDown = (e: PointerEvent) => {
-      if (isDesktop() && !nav.current?.contains(e.target as Node)) showGroup(null)
+      if (isDesktop() && !nav.current?.contains(e.target as Node)) closeAll()
     }
     const desktop = window.matchMedia(DESKTOP)
     const onWidth = () => desktop.matches && setMenuOpen(false)
@@ -155,23 +166,29 @@ export function HeaderNav({
   return (
     <div
       ref={bar}
-      className="bar h-[60px] bg-[color-mix(in_srgb,var(--rb-bg)_90%,transparent)] dark:bg-[color-mix(in_srgb,var(--rb-bg)_86%,transparent)] min-[1201px]:h-16"
+      className="bar h-[60px] bg-[color-mix(in_srgb,var(--rb-bg)_90%,transparent)] dark:bg-[color-mix(in_srgb,var(--rb-bg)_86%,transparent)] [@media_not_all_and_(max-width:75em)]:h-16"
     >
       {/*
         The rule is on this row, not the bar, so it stops at the gutters. Its
         colours are the reference's computed values; neither is a token.
+
+        On desktop the row is three columns with equal outer tracks, so the
+        menus sit at the centre as in the reference. Unlike the reference's
+        absolute centring, a track never shrinks below its content: with
+        enlarged text the menus move aside instead of running under the
+        utilities.
       */}
-      <div className="relative mx-auto flex h-full w-[calc(100%-40px)] max-w-rb-header items-center justify-between gap-[14px] border-b border-[#c5c5c5] dark:border-[#414142] max-[360px]:gap-[6px] min-[1024px]:w-[calc(100%-66px)]">
-        {logo}
+      <div className="relative mx-auto flex h-full w-[calc(100%-40px)] max-w-rb-header items-center justify-between gap-[14px] border-b border-[#c5c5c5] dark:border-[#414142] max-[360px]:gap-[6px] min-[1024px]:w-[calc(100%-66px)] [@media_not_all_and_(max-width:75em)]:grid [@media_not_all_and_(max-width:75em)]:grid-cols-[1fr_auto_1fr]">
+        <div className="flex [@media_not_all_and_(max-width:75em)]:justify-self-start">{logo}</div>
 
         <nav
           ref={nav}
           aria-label={labels.main}
           id={`${id}-nav`}
           className={cn(
-            'hidden min-[1201px]:absolute min-[1201px]:inset-y-0 min-[1201px]:left-1/2 min-[1201px]:flex min-[1201px]:-translate-x-1/2',
+            'hidden [@media_not_all_and_(max-width:75em)]:flex [@media_not_all_and_(max-width:75em)]:h-full',
             menuOpen &&
-              'max-[1200px]:fixed max-[1200px]:inset-x-0 max-[1200px]:bottom-0 max-[1200px]:top-[60px] max-[1200px]:block max-[1200px]:overflow-y-auto max-[1200px]:overscroll-contain max-[1200px]:border-t max-[1200px]:border-rb-line max-[1200px]:bg-rb-surface max-[1200px]:pb-[120px]'
+              '[@media(max-width:75em)]:fixed [@media(max-width:75em)]:inset-x-0 [@media(max-width:75em)]:bottom-0 [@media(max-width:75em)]:top-[60px] [@media(max-width:75em)]:block [@media(max-width:75em)]:overflow-y-auto [@media(max-width:75em)]:overscroll-contain [@media(max-width:75em)]:border-t [@media(max-width:75em)]:border-rb-line [@media(max-width:75em)]:bg-rb-surface [@media(max-width:75em)]:pb-[120px]'
           )}
         >
           {groups.map((g) => {
@@ -180,7 +197,7 @@ export function HeaderNav({
               <div
                 key={g.key}
                 data-group={g.key}
-                className="relative max-[1200px]:border-b max-[1200px]:border-rb-line"
+                className="relative [@media(max-width:75em)]:border-b [@media(max-width:75em)]:border-rb-line"
                 onMouseEnter={() => onHover(g.key)}
                 onMouseLeave={() => onHover(null)}
                 onBlur={(e) => {
@@ -192,7 +209,10 @@ export function HeaderNav({
                   lang={g.lang}
                   aria-expanded={open}
                   aria-controls={`${id}-${g.key}`}
-                  onClick={() => showGroup(open ? null : g.key)}
+                  onClick={() => {
+                    clearTimeout(hover.current)
+                    showGroup(open ? null : g.key)
+                  }}
                   className={navLinkClass(open || currentGroup === g.key)}
                 >
                   {g.label}
@@ -201,19 +221,19 @@ export function HeaderNav({
                 <div
                   id={`${id}-${g.key}`}
                   className={cn(
-                    'min-[1201px]:absolute min-[1201px]:left-[-8px] min-[1201px]:top-[57px] min-[1201px]:w-max min-[1201px]:min-w-[214px]',
-                    'min-[1201px]:rounded-[6px] min-[1201px]:border min-[1201px]:border-rb-line min-[1201px]:bg-rb-surface dark:min-[1201px]:border-rb-line-2',
-                    'min-[1201px]:shadow-[0_16px_40px_-18px_rgba(18,18,20,.28),0_2px_6px_rgba(18,18,20,.05)] dark:min-[1201px]:shadow-[0_18px_44px_-16px_rgba(0,0,0,.75)]',
-                    'min-[1201px]:transition-[opacity,transform,visibility] min-[1201px]:duration-[160ms] motion-reduce:transition-none',
-                    'max-[1200px]:bg-rb-bg',
+                    '[@media_not_all_and_(max-width:75em)]:absolute [@media_not_all_and_(max-width:75em)]:left-[-8px] [@media_not_all_and_(max-width:75em)]:top-[57px] [@media_not_all_and_(max-width:75em)]:w-max [@media_not_all_and_(max-width:75em)]:min-w-[214px]',
+                    '[@media_not_all_and_(max-width:75em)]:rounded-[6px] [@media_not_all_and_(max-width:75em)]:border [@media_not_all_and_(max-width:75em)]:border-rb-line [@media_not_all_and_(max-width:75em)]:bg-rb-surface dark:[@media_not_all_and_(max-width:75em)]:border-rb-line-2',
+                    '[@media_not_all_and_(max-width:75em)]:shadow-[0_16px_40px_-18px_rgba(18,18,20,.28),0_2px_6px_rgba(18,18,20,.05)] dark:[@media_not_all_and_(max-width:75em)]:shadow-[0_18px_44px_-16px_rgba(0,0,0,.75)]',
+                    '[@media_not_all_and_(max-width:75em)]:transition-[opacity,transform,visibility] [@media_not_all_and_(max-width:75em)]:duration-[160ms] motion-reduce:transition-none',
+                    '[@media(max-width:75em)]:bg-rb-bg',
                     // Visible the instant it opens, so a Tab straight after Enter lands
                     // inside; on close, visibility waits for the fade.
                     open
-                      ? 'min-[1201px]:visible min-[1201px]:translate-y-0 min-[1201px]:opacity-100 min-[1201px]:[transition-property:opacity,transform]'
-                      : 'max-[1200px]:hidden min-[1201px]:invisible min-[1201px]:-translate-y-1 min-[1201px]:opacity-0'
+                      ? '[@media_not_all_and_(max-width:75em)]:visible [@media_not_all_and_(max-width:75em)]:translate-y-0 [@media_not_all_and_(max-width:75em)]:opacity-100 [@media_not_all_and_(max-width:75em)]:[transition-property:opacity,transform]'
+                      : '[@media(max-width:75em)]:hidden [@media_not_all_and_(max-width:75em)]:invisible [@media_not_all_and_(max-width:75em)]:-translate-y-1 [@media_not_all_and_(max-width:75em)]:opacity-0'
                   )}
                 >
-                  <ul className="grid min-[1201px]:p-2 max-[1200px]:px-3 max-[1200px]:pb-4 max-[1200px]:pt-1">
+                  <ul className="grid [@media_not_all_and_(max-width:75em)]:p-2 [@media(max-width:75em)]:px-3 [@media(max-width:75em)]:pb-4 [@media(max-width:75em)]:pt-1">
                     {g.links.map((l) => (
                       <li key={l.href}>
                         <MenuLink link={l} current={isCurrentPage(pathname, l.match)} onNavigate={closeAll} />
@@ -224,7 +244,7 @@ export function HeaderNav({
               </div>
             )
           })}
-          <div className="max-[1200px]:border-b max-[1200px]:border-rb-line">
+          <div className="[@media(max-width:75em)]:border-b [@media(max-width:75em)]:border-rb-line">
             <Link
               href={ecosystem.href}
               lang={ecosystem.lang}
@@ -235,7 +255,7 @@ export function HeaderNav({
               {ecosystem.label}
             </Link>
           </div>
-          <div className={cn('hidden p-6', menuOpen && 'max-[1200px]:block')}>
+          <div className={cn('hidden p-6', menuOpen && '[@media(max-width:75em)]:block')}>
             <a
               href={cta.href}
               lang={cta.lang}
@@ -250,7 +270,7 @@ export function HeaderNav({
           </div>
         </nav>
 
-        <div className="ml-auto flex items-center gap-6 max-[639px]:gap-[2px]">
+        <div className="ml-auto flex items-center gap-6 max-[639px]:gap-[2px] [@media_not_all_and_(max-width:75em)]:justify-self-end">
           {utilities}
           <a
             href={cta.href}
@@ -270,7 +290,7 @@ export function HeaderNav({
             aria-expanded={menuOpen}
             aria-controls={`${id}-nav`}
             onClick={toggleMenu}
-            className="group relative -mr-[10px] hidden size-11 shrink-0 items-center justify-center max-[1200px]:flex"
+            className="group relative -mr-[10px] hidden size-11 shrink-0 items-center justify-center [@media(max-width:75em)]:flex"
           >
             <span
               aria-hidden="true"
@@ -292,7 +312,7 @@ export function HeaderNav({
 function navLinkClass(active: boolean) {
   return cn(
     'flex h-[63px] items-center gap-1 px-[15px] text-[.6797rem] font-medium uppercase tracking-[.13em] text-rb-fg transition-colors hover:text-rb-accent',
-    'max-[1200px]:h-14 max-[1200px]:w-full max-[1200px]:justify-between max-[1200px]:gap-[6px] max-[1200px]:px-6 max-[1200px]:text-[13px] max-[1200px]:tracking-[.14em]',
+    '[@media(max-width:75em)]:h-14 [@media(max-width:75em)]:w-full [@media(max-width:75em)]:justify-between [@media(max-width:75em)]:gap-[6px] [@media(max-width:75em)]:px-6 [@media(max-width:75em)]:text-[13px] [@media(max-width:75em)]:tracking-[.14em]',
     active && 'text-rb-accent'
   )
 }
@@ -301,9 +321,9 @@ function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: bo
   const className = cn(
     'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] duration-[120ms]',
     'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent dark:hover:bg-[#22222a] dark:focus-visible:bg-[#22222a]',
-    'max-[1200px]:py-[10px] max-[1200px]:text-[15px]',
+    '[@media(max-width:75em)]:py-[10px] [@media(max-width:75em)]:text-[15px]',
     current &&
-      'max-[1200px]:rounded-none max-[1200px]:bg-rb-accent-soft max-[1200px]:font-semibold max-[1200px]:text-rb-accent max-[1200px]:shadow-[inset_3px_0_0_var(--rb-accent)] dark:max-[1200px]:bg-[rgba(149,161,237,.12)] dark:max-[1200px]:text-rb-peri-300 dark:max-[1200px]:shadow-[inset_3px_0_0_var(--rb-peri-300)]'
+      '[@media(max-width:75em)]:rounded-none [@media(max-width:75em)]:bg-rb-accent-soft [@media(max-width:75em)]:font-semibold [@media(max-width:75em)]:text-rb-accent [@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-accent)] dark:[@media(max-width:75em)]:bg-[rgba(149,161,237,.12)] dark:[@media(max-width:75em)]:text-rb-peri-300 dark:[@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-peri-300)]'
   )
   if (!link.external) {
     return (

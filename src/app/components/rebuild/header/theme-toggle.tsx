@@ -24,7 +24,7 @@ export function ThemeToggle({ toDark, toLight }: { toDark: string; toLight: stri
     <button
       type="button"
       onClick={() => setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark')}
-      className="rb-theme relative flex size-9 shrink-0 items-center justify-center text-rb-fg transition-colors duration-150 hover:text-rb-accent max-[1200px]:size-11"
+      className="rb-theme relative flex size-9 shrink-0 items-center justify-center text-rb-fg transition-colors duration-150 hover:text-rb-accent [@media(max-width:75em)]:size-11"
     >
       <span className="sr-only dark:hidden">{toDark}</span>
       <span className="sr-only hidden dark:inline">{toLight}</span>

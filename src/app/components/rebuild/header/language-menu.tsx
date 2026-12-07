@@ -91,7 +91,7 @@ export function LanguageMenu({ label }: { label: string }) {
         onClick={() => setOpenAt(open ? null : pathname)}
         className={cn(
           'flex h-full min-w-[44px] items-center justify-center gap-[5px] px-2 text-[.6797rem] font-medium uppercase tracking-[.13em] text-rb-fg transition-colors hover:text-rb-accent',
-          'max-[1200px]:px-[6px] max-[1200px]:text-[12px] max-[360px]:gap-1 max-[360px]:px-1',
+          '[@media(max-width:75em)]:px-[6px] [@media(max-width:75em)]:text-[12px] max-[360px]:gap-1 max-[360px]:px-1',
           open && 'text-rb-accent'
         )}
       >
@@ -117,7 +117,7 @@ export function LanguageMenu({ label }: { label: string }) {
         className={cn(
           'absolute right-[-10px] top-[44px] z-[70] min-w-[156px] rounded-[6px] border border-rb-line bg-rb-surface p-[6px]',
           'shadow-[0_16px_40px_-18px_rgba(18,18,20,.28),0_2px_6px_rgba(18,18,20,.05)] dark:shadow-[0_16px_40px_-18px_rgba(0,0,0,.7),0_2px_6px_rgba(0,0,0,.3)]',
-          'max-[1200px]:right-[-6px] max-[1200px]:top-[50px] max-[1200px]:min-w-[168px]'
+          '[@media(max-width:75em)]:right-[-6px] [@media(max-width:75em)]:top-[50px] [@media(max-width:75em)]:min-w-[168px]'
         )}
       >
         {CHOICES.map(({ locale, name }) => (
@@ -130,7 +130,7 @@ export function LanguageMenu({ label }: { label: string }) {
               className={cn(
                 'flex items-center justify-between gap-3 rounded px-3 py-2 text-[14px] font-medium text-rb-fg transition-colors',
                 'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent',
-                'max-[1200px]:min-h-[44px] max-[1200px]:text-[15px]',
+                '[@media(max-width:75em)]:min-h-[44px] [@media(max-width:75em)]:text-[15px]',
                 locale === current &&
                   "text-rb-accent after:mb-[3px] after:h-[5px] after:w-[9px] after:-rotate-45 after:border-b after:border-l after:border-current after:content-['']"
               )}
