@@ -366,14 +366,14 @@
       }
     },
     "home": {
-      "_edcb2e908e": {
+      "hero.title": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "gradient-text"
         }
       },
-      "_434c7ab9b1": {
+      "why.title": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -390,7 +390,7 @@
           "className": "nowrap"
         }
       },
-      "_dc5ab7e408": {
+      "why.key.body": {
         "t0": {
           "kind": "link",
           "to": {
@@ -398,7 +398,7 @@
           }
         }
       },
-      "_a4bcc8e6a5": {
+      "agents.claude.skill": {
         "t0": {
           "kind": "link",
           "to": {
@@ -406,7 +406,7 @@
           }
         }
       },
-      "_a2bf7b8bd5": {
+      "newsletter.description": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -853,14 +853,14 @@
       }
     },
     "home": {
-      "_edcb2e908e": {
+      "hero.title": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "gradient-text"
         }
       },
-      "_434c7ab9b1": {
+      "why.title": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -877,7 +877,7 @@
           "className": "nowrap"
         }
       },
-      "_dc5ab7e408": {
+      "why.key.body": {
         "t0": {
           "kind": "link",
           "to": {
@@ -885,7 +885,7 @@
           }
         }
       },
-      "_a4bcc8e6a5": {
+      "agents.claude.skill": {
         "t0": {
           "kind": "link",
           "to": {
@@ -893,7 +893,7 @@
           }
         }
       },
-      "_a2bf7b8bd5": {
+      "newsletter.description": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -1340,14 +1340,14 @@
       }
     },
     "home": {
-      "_edcb2e908e": {
+      "hero.title": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "gradient-text"
         }
       },
-      "_434c7ab9b1": {
+      "why.title": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -1364,7 +1364,7 @@
           "className": "nowrap"
         }
       },
-      "_dc5ab7e408": {
+      "why.key.body": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1372,7 +1372,7 @@
           }
         }
       },
-      "_a4bcc8e6a5": {
+      "agents.claude.skill": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1380,7 +1380,7 @@
           }
         }
       },
-      "_a2bf7b8bd5": {
+      "newsletter.description": {
         "t0": {
           "kind": "el",
           "el": "span",

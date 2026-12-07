@@ -4,6 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import en from '@/i18n/messages/en.json'
 import ja from '@/i18n/messages/ja.json'
 import ko from '@/i18n/messages/ko.json'
+import rbEn from '@/i18n/messages/rebuild/en.json'
+import rbJa from '@/i18n/messages/rebuild/ja.json'
+import rbKo from '@/i18n/messages/rebuild/ko.json'
 import type { Locale } from '@/i18n/locales'
 import { WHITE_PAPERS } from '@/content/pages/white-papers'
 import { getPostBySlug, type BlogPostFields } from './api'
@@ -32,7 +35,10 @@ vi.mock('next-intl/server', () => ({
     createTranslator({
       locale,
       namespace,
-      messages: { en, ja, ko }[locale] as AbstractIntlMessages,
+      messages: {
+        ...{ en, ja, ko }[locale],
+        rb: { en: rbEn, ja: rbJa, ko: rbKo }[locale],
+      } as unknown as AbstractIntlMessages,
       onError: (error) => {
         throw error
       },
@@ -45,11 +51,22 @@ beforeEach(() => {
 })
 
 describe('metadata entry points outside the marketing registry', () => {
-  it('covers all three homepages and every archive/index with page-specific sharing text', async () => {
+  it('covers all three homepages with their own title, which already names Orbs', async () => {
+    for (const page of [await home(), await japaneseHome(), await koreanHome()]) {
+      expect(page.title).toMatchObject({ absolute: expect.stringMatching(/Orbs/) })
+      const title = (page.title as { absolute: string }).absolute
+      expect(page.openGraph).toMatchObject({
+        title,
+        description: page.description,
+        url: page.alternates?.canonical,
+        images: [{ url: `https://www.orbs.com${DEFAULT_SOCIAL_IMAGE.url}` }],
+      })
+      expect(page.twitter).toMatchObject({ card: 'summary_large_image', title, description: page.description })
+    }
+  })
+
+  it('covers every archive/index with page-specific sharing text', async () => {
     const metadata = [
-      await home(),
-      await japaneseHome(),
-      await koreanHome(),
       blog,
       news,
       koreanNews,
