@@ -96,3 +96,16 @@ export function splitName(name: string): { firstName: string; lastName: string }
 
   return { firstName: trimmed.slice(0, at), lastName: trimmed.slice(at + 1).trim() }
 }
+
+/**
+ * How `/api/subscribe/confirm/` tells the home page what happened: it lands
+ * the reader on `/?newsletter=<outcome>#newsletter`, and the form shows the
+ * matching state. Fixed values, so the query can carry nothing else.
+ */
+export const CONFIRM_PARAM = 'newsletter'
+export const CONFIRM_OUTCOMES = ['confirmed', 'expired', 'failed'] as const
+export type ConfirmOutcome = (typeof CONFIRM_OUTCOMES)[number]
+
+export function isConfirmOutcome(value: string | null): value is ConfirmOutcome {
+  return (CONFIRM_OUTCOMES as readonly (string | null)[]).includes(value)
+}

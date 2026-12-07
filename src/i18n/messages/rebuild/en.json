@@ -1,16 +1,13 @@
 {
   "common": {
     "_08d2e98e67": "N/A",
-    "_0e73834873": "Copied to clipboard",
     "_0fe7d82f25": "Short",
     "_11eda67f9b": "Long",
-    "_14864a386b": "Enter your email address.",
     "_1d3411a7c6": "Executing",
     "_1f5a1abf2f": "Complete",
     "_207bf8d625": "Gradient CSS copied",
     "_20c7c5522f": "Ready",
     "_2895019111": "Select the text to copy",
-    "_2e09edea51": "Enter a valid email address.",
     "_31d6503bb5": " · paused",
     "_369b32a172": " · copied",
     "_395c18e56d": "SVG copied",
@@ -29,10 +26,8 @@
     "_78d48f6841": "Swipe to compare",
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
     "_8b47e9bd1a": "{k} of {n}",
-    "_8e3df45a49": "Copied",
     "_9101834c65": "{hex} copied",
     "_92cf0e73b9": "Copy not allowed here",
-    "_96dd749268": "Press Ctrl+C",
     "_a19273addc": "{market} {side} {lev}x, PnL {pnl} USDC",
     "_a432696f05": "Slice {i} of {n}",
     "_a6ef943eca": "Show all {n} burns",
@@ -40,7 +35,6 @@
     "_a7419509e7": "Filled",
     "_ad16a6589b": "The Orbs sphere",
     "_af74f7c536": "Copy",
-    "_b46101de09": "Copy not available",
     "_ba3647bdb7": "Paused · ",
     "_bd5acbff63": "Copy failed",
     "_c2e98476ef": "Link copied",
@@ -110,7 +104,13 @@
       "securityAndAudits": "Security and audits"
     },
     "script": {
+      "copied": "Copied",
+      "copiedToClipboard": "Copied to clipboard",
+      "copyNotAvailable": "Copy not available",
+      "emailInvalid": "Enter a valid email address.",
+      "emailRequired": "Enter your email address.",
       "orderToast": "Long 20x, {size} BTC",
+      "pressCtrlC": "Press Ctrl+C",
       "swipe": "Swipe"
     }
   },

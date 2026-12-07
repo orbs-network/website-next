@@ -2,42 +2,55 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { clientAddress, withinRateLimit } from '@/lib/rate-limit'
 import { isSameOrigin } from '@/lib/same-origin'
-import { looksAutomated, splitName, validateSubscribeMessage } from '@/lib/subscribe-message'
+import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/locales'
+import {
+  confirmationEmail,
+  confirmationLink,
+  confirmationOrigin,
+  setting,
+  type ConfirmationCopy,
+} from '@/lib/subscribe-confirmation'
+import { looksAutomated, validateSubscribeMessage } from '@/lib/subscribe-message'
+import { signSubscribeToken, subscribeTokenSecret } from '@/lib/subscribe-token'
 
 /**
- * Adds someone to the newsletter segment.
+ * Starts a newsletter signup: sends a confirmation link to the address.
  *
- * Straight add, no confirmation email — the team's decision (#145). So a
- * submission here puts an address on a list immediately, which is precisely why
- * the guards below are not optional: an unauthenticated endpoint that writes to
- * a mailing list is worth abusing, and every address added by a bot is one the
- * team has to notice and remove.
+ * Double opt-in. Nothing is added to the list here: the address receives an
+ * email whose link carries a signed, expiring token (`@/lib/subscribe-token`),
+ * and only `confirm/` writes to the Resend segment, once the owner of the
+ * inbox has clicked it. This replaces the straight add of #145, which put any
+ * address a caller typed on the list immediately.
  *
- * Nothing is SENT from here. The segment is written to and that is all, which
- * keeps this endpoint unable to deliver mail to an address of the caller's
- * choosing — the same property the contact route has, and worth preserving for
- * the same reason.
+ * The cost is that this endpoint now SENDS mail to an address of the caller's
+ * choosing, which the straight add never did. What keeps that from being worth
+ * abusing:
+ *  - the email holds no text from the request: subject, body and link are
+ *    built from the catalog and our own token, so it cannot carry a message;
+ *  - two rate limits, one per client and one per recipient, so a script
+ *    rotating addresses still cannot bury one inbox (per instance; see
+ *    `rate-limit.ts` for what that does and does not mean);
+ *  - the same-origin check and the honeypot, as before.
+ *
+ * Every refusal that is not a misconfiguration or a failed send answers the
+ * same plain 200, so the response says nothing about the address, and an
+ * address already on the list gets the same email and the same answer as a
+ * new one. The membership oracle the straight add had (Resend erroring on a
+ * duplicate contact) is gone with it.
  *
  * The legacy newsletter posted to `orbs-website-mailer.herokuapp.com`, which
- * has returned 404 for long enough that nobody noticed. Every signup on the
- * live site today is silently discarded.
+ * has returned 404 for long enough that nobody noticed.
  */
 
-/** Blank environment variables are not values. `??` does not catch `''`. */
-function setting(value: string | undefined): string | undefined {
-  const trimmed = value?.trim()
-  return trimmed === '' ? undefined : trimmed
-}
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
 
 /**
- * The Resend segment that receives subscribers.
- *
- * Required, with no fallback, for the reason `CONTACT_FROM_EMAIL` has none: a
- * default that happens to work in one environment and silently writes to the
- * wrong list in another is worse than a loud failure. Each environment must
- * explicitly choose its newsletter segment.
+ * Who the confirmation email is from. Required, no default, for the reason
+ * `CONTACT_FROM_EMAIL` has none (see .env.example): a sandbox sender passes
+ * every smoke test and fails every real address.
  */
-const SEGMENT_ID = setting(process.env.RESEND_SEGMENT_ID)
+const FROM = setting(process.env.NEWSLETTER_FROM_EMAIL)
 
 /**
  * A plain 200 whatever the reason.
@@ -46,19 +59,26 @@ const SEGMENT_ID = setting(process.env.RESEND_SEGMENT_ID)
  * invalid" or "you are rate limited" answers questions for whoever is probing
  * it, and the browser has already run the same validation, so a real subscriber
  * never reaches this path. The detail goes to the log.
- *
- * It does NOT hide list membership, and an earlier version of this comment
- * claimed it did. If Resend reports an existing contact as an error then a
- * duplicate answers 502 where a new address answers 200, which is a membership
- * oracle for anyone willing to try addresses one at a time.
- *
- * That is a real cost and it is the lesser one. The alternative — answering
- * success on every error — tells people they subscribed when they did not, and
- * covers a revoked key or an outage just as happily. Worth revisiting if
- * Resend turns out to upsert, in which case the question never arises.
  */
 function accepted() {
   return NextResponse.json({ ok: true })
+}
+
+/** The page's locale, sent by the form. Anything else is English: it only picks the email's language. */
+function requestLocale(body: unknown): Locale {
+  const value = (body as Record<string, unknown> | null)?.locale
+  return typeof value === 'string' && isLocale(value) ? value : DEFAULT_LOCALE
+}
+
+/**
+ * The email's words. Catalog keys awaiting Orbs copy (`needsOrbsCopy`), loaded
+ * per locale the way `i18n/request.ts` loads catalogs, so one request does not
+ * parse all three.
+ */
+async function emailCopy(locale: Locale): Promise<ConfirmationCopy> {
+  const catalog = (await import(`../../../i18n/messages/${locale}.json`)).default
+  const { emailSubject, emailIntro, emailAction } = catalog.needsOrbsCopy.newsletter
+  return { subject: emailSubject, intro: emailIntro, action: emailAction }
 }
 
 export async function POST(request: Request) {
@@ -100,53 +120,43 @@ export async function POST(request: Request) {
   }
 
   const apiKey = setting(process.env.RESEND_API_KEY)
+  const secret = subscribeTokenSecret()
 
   // Loud, and a failure the browser surfaces. A signup form that looks like it
   // works while every address is dropped is the exact state the legacy one has
-  // been in for years.
-  if (!apiKey || !SEGMENT_ID) {
-    console.error(
-      `[subscribe] misconfigured (${!apiKey ? 'RESEND_API_KEY' : 'RESEND_SEGMENT_ID'} is not set) — "${result.message.email}" was NOT subscribed`
-    )
+  // been in for years. Names the variable, never its value.
+  if (!apiKey || !FROM || !secret) {
+    const missing = !apiKey ? 'RESEND_API_KEY' : !FROM ? 'NEWSLETTER_FROM_EMAIL' : 'SUBSCRIBE_TOKEN_SECRET'
+    console.error(`[subscribe] misconfigured (${missing} is not set, or too short) — no confirmation was sent`)
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 
-  const { firstName, lastName } = splitName(result.message.name)
+  const email = result.message.email
+
+  // Per recipient as well as per client: the client limit alone lets a script
+  // that rotates addresses send one inbox as many confirmations as it likes.
+  // Silent like the rest: the answer must not differ by address.
+  const recipient = withinRateLimit('subscribe-recipient', email.toLowerCase(), Date.now())
+  if (!recipient.allowed) {
+    if (recipient.firstBlock) console.warn('[subscribe] recipient rate limited')
+    return accepted()
+  }
+
+  const locale = requestLocale(body)
+  const token = signSubscribeToken({ email, locale }, secret, Date.now())
+  const message = confirmationEmail(
+    await emailCopy(locale),
+    confirmationLink(confirmationOrigin(request.url), token),
+    locale
+  )
 
   try {
-    const { error } = await new Resend(apiKey).contacts.create({
-      segments: [{ id: SEGMENT_ID }],
-      email: result.message.email,
-      firstName,
-      lastName,
-      // Straight add means subscribed from the moment they press the button.
-      unsubscribed: false,
-    })
+    const { error } = await new Resend(apiKey).emails.send({ from: FROM, to: email, ...message })
 
     if (error) {
-      /*
-        EVERY error is a failure the reader is told about, and the first version
-        of this did the opposite.
-
-        It answered success on any error, reasoning that the realistic case is
-        an address already on the list — someone who asked to be subscribed and
-        is subscribed, who should not see an error for doing nothing wrong.
-
-        That was a guess about a signal I had not identified. Resend's error
-        names are `application_error`, `internal_server_error`,
-        `invalid_access`, `missing_api_key`, `not_found`, `rate_limit_exceeded`,
-        `restricted_api_key`, `security_error` and `validation_error` — there is
-        no duplicate code among them, and the SDK reports network failures the
-        same way rather than throwing. So "probably a duplicate" also covered a
-        revoked key, a wrong segment id and an outage, and each of those would
-        have shown a subscriber "you are on the list" while nothing happened.
-
-        Which is precisely the legacy newsletter's failure: a success screen
-        over a dropped submission, unnoticed for years. Telling a returning
-        subscriber to try again costs far less than telling a new one they
-        succeeded when they did not.
-      */
-      console.error(`[subscribe] Resend rejected the contact: ${error.name} — ${error.message}`)
+      // Told to the reader: a form that says "check your inbox" over a send
+      // that failed is the legacy newsletter's failure in a new place.
+      console.error(`[subscribe] Resend refused the confirmation: ${error.name} — ${error.message}`)
       return NextResponse.json({ ok: false }, { status: 502 })
     }
   } catch (cause) {
