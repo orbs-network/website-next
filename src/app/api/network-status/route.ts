@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { readNetworkStatus } from '@/app/components/layout/footer/read-network-status'
+import { readNetworkStatus } from '@/app/lib/network-status/read-network-status'
 
 /**
  * The network's health, reduced to one word.

@@ -8,8 +8,8 @@ import { getTranslations } from 'next-intl/server'
 import { textLang } from '@/i18n/script'
 import { Analytics } from '@/app/components/analytics/analytics'
 import { localeHref } from '@/i18n/availability'
-import { Footer } from './footer/footer'
 import { SiteHeader } from '@/app/components/rebuild/header/site-header'
+import { SiteFooter } from '@/app/components/rebuild/footer/site-footer'
 import { ScrollToTop } from './scroll-to-top'
 import { siteUrl } from '@/app/lib/site'
 import { socialMetadata } from '@/app/lib/social-metadata'
@@ -111,7 +111,7 @@ export async function RootShell({
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <SiteHeader locale={locale} />
             <main id="main">{children}</main>
-            <Footer locale={locale} logoFontClassName={locale === 'ko' ? montserrat.className : undefined} />
+            <SiteFooter locale={locale} />
             <ScrollToTop label={scrollToTopLabel} lang={textLang(scrollToTopLabel, locale)} />
           </ThemeProvider>
         </NextIntlClientProvider>

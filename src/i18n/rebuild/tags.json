@@ -16,7 +16,7 @@
           "ariaHidden": true
         }
       },
-      "_a5fca45add": {
+      "footer.blurb": {
         "t0": {
           "kind": "staking"
         }
@@ -503,7 +503,7 @@
           "ariaHidden": true
         }
       },
-      "_a5fca45add": {
+      "footer.blurb": {
         "t0": {
           "kind": "staking"
         }
@@ -990,7 +990,7 @@
           "ariaHidden": true
         }
       },
-      "_a5fca45add": {
+      "footer.blurb": {
         "t0": {
           "kind": "staking"
         }

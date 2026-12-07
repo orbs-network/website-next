@@ -797,3 +797,226 @@ html:lang(ko) main .uppercase {
     background: var(--rb-line-2);
   }
 }
+
+/*
+  The rebuilt footer (SPEC RB-04), transcribed from the reference's footer
+  rules (styles.css `.site-footer`/`.lf-*`, dark.css, r16a.css, r24.css) so the
+  two compare line by line. Plain CSS rather than utilities: it is one block of
+  nested selectors with four breakpoints, and the markup in
+  src/app/components/rebuild/footer/ stays readable.
+
+  Breakpoints are the reference's pixel widths in em (1023px = 63.9375em at the
+  default text size), so enlarged text gets the narrower layout instead of
+  columns that no longer fit, as in the header.
+*/
+@layer components {
+  .rb-footer {
+    --ft-bg: var(--rb-bg);
+    --ft-fg: #121214;
+    --ft-muted: #59595a;
+    --ft-line: #59595a;
+    --ft-link: var(--rb-accent);
+    --ft-ok: var(--rb-ok);
+    background: var(--ft-bg);
+    color: var(--ft-fg);
+    padding: 90px 0;
+  }
+  .dark .rb-footer {
+    --ft-fg: var(--rb-fg);
+    --ft-muted: var(--rb-muted);
+    --ft-line: var(--rb-line-2);
+    --ft-link: var(--rb-accent-2);
+  }
+  .rb-footer :focus-visible {
+    outline: 2px solid var(--rb-accent);
+    outline-offset: 3px;
+  }
+  .dark .rb-footer :focus-visible {
+    outline-color: var(--rb-peri-300);
+  }
+
+  .rb-ft-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 87px;
+  }
+  .rb-ft-top > a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    line-height: 0;
+  }
+  .rb-ft-top img {
+    height: 34px;
+    width: auto;
+  }
+  .rb-ft-top p {
+    margin: 0;
+    padding: 10px;
+    max-width: 668px;
+    font-size: 15px;
+    line-height: 23px;
+    letter-spacing: -0.033em;
+  }
+
+  .rb-ft-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    margin-top: 20px;
+    border-top: 1px solid var(--ft-line);
+    border-bottom: 1px solid var(--ft-line);
+  }
+  .rb-ft-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 18px;
+    padding: 60px 16px 0 0;
+  }
+  .rb-ft-res {
+    padding: 60px 0 0 24px;
+    border-left: 1px solid var(--ft-line);
+  }
+  .rb-footer h2 {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: -0.0375em;
+  }
+  .rb-footer nav ul {
+    margin-top: 15px;
+  }
+  .rb-footer nav li a,
+  .rb-ft-legal a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .rb-footer nav li a:hover {
+    color: var(--ft-link);
+  }
+  .rb-ft-ext {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+
+  .rb-ft-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    padding: 58px 0 28px;
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .rb-ft-legal a {
+    padding: 0;
+    line-height: 16px;
+    color: var(--ft-muted);
+    text-underline-offset: 4px;
+  }
+  .rb-ft-legal a:hover {
+    color: var(--ft-link);
+    text-decoration: underline;
+  }
+  .rb-ft-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ft-ok);
+    margin-right: 3px;
+  }
+
+  .rb-ft-social {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 58px 0 28px 24px;
+    border-left: 1px solid var(--ft-line);
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .rb-ft-social ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .rb-ft-social a {
+    display: inline-flex;
+    transition: color 0.15s;
+  }
+  .rb-ft-social a:hover {
+    color: var(--ft-link);
+  }
+  .rb-ft-social svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (max-width: 63.9375em) {
+    .rb-footer {
+      padding: 64px 0;
+    }
+    .rb-ft-top {
+      flex-direction: column;
+      gap: 24px;
+    }
+    .rb-ft-top p {
+      padding: 0;
+    }
+    .rb-ft-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rb-ft-cols {
+      padding-right: 0;
+    }
+    .rb-ft-res {
+      padding: 40px 0 0;
+      border-left: 0;
+    }
+    .rb-ft-legal {
+      grid-row: auto;
+      grid-column: auto;
+      padding: 48px 0 28px;
+    }
+    .rb-ft-social {
+      grid-row: auto;
+      grid-column: auto;
+      padding: 0 0 28px;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 47.9375em) {
+    .rb-ft-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Tap targets: 40px rows and 40 x 40 icons on touch widths. */
+  @media (max-width: 47.5em) {
+    .rb-footer nav li a {
+      min-height: 40px;
+      padding: 11px 0;
+    }
+    .rb-ft-legal a {
+      min-height: 40px;
+    }
+    .rb-ft-social a {
+      min-width: 40px;
+      min-height: 40px;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  @media (max-width: 22.5em) {
+    .rb-ft-social ul {
+      gap: 4px;
+    }
+  }
+}
