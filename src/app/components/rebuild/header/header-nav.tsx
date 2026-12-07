@@ -32,13 +32,16 @@ const HOVER_CLOSE_MS = 140
  * One `<nav>` is both the desktop dropdown bar and, at 1200px and below, the
  * mobile panel, as in the reference, so the two cannot list different things.
  *
- * Open state is recorded with the path it was opened on, so a client-side
- * navigation closes everything without an effect: on the new page the
- * recorded path no longer matches.
+ * Any change of path closes everything, including Back to the page a menu
+ * was opened on; following a link to the page already showing closes it too.
  *
  * Keyboard (SPEC RB-03): the group buttons are native buttons, so Enter and
  * Space open them; Escape closes whatever is open and returns focus to the
  * control that opened it.
+ *
+ * The mobile panel covers the page, so while it is open the page behind is
+ * inert and does not scroll, focus starts inside the panel, and Tab from the
+ * burger (last in the bar) wraps back to it.
  */
 export function HeaderNav({
   groups,
@@ -56,17 +59,25 @@ export function HeaderNav({
   utilities: ReactNode
 }) {
   const pathname = usePathname()
-  const [menuAt, setMenuAt] = useState<string | null>(null)
-  const [group, setGroup] = useState<{ key: string; at: string } | null>(null)
-  const menuOpen = menuAt === pathname
-  const openGroup = group?.at === pathname ? group.key : null
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroup, showGroup] = useState<string | null>(null)
+  const [path, setPath] = useState(pathname)
+  if (path !== pathname) {
+    // Reset during render, not in an effect, so the new page never paints with a menu open.
+    setPath(pathname)
+    setMenuOpen(false)
+    showGroup(null)
+  }
   const nav = useRef<HTMLElement>(null)
   const burger = useRef<HTMLButtonElement>(null)
   const hover = useRef<ReturnType<typeof setTimeout>>(undefined)
   const id = useId()
 
   const currentGroup = groups.find((g) => g.links.some((l) => isCurrentPage(pathname, l.match)))?.key ?? null
-  const showGroup = (key: string | null) => setGroup(key ? { key, at: pathname } : null)
+  const closeAll = () => {
+    setMenuOpen(false)
+    showGroup(null)
+  }
 
   // Escape closes everything; a click outside closes a desktop dropdown; going
   // to desktop width closes the mobile panel.
@@ -76,16 +87,15 @@ export function HeaderNav({
       if (e.key !== 'Escape') return
       const active = document.activeElement
       const item = openGroup ? nav.current?.querySelector(`[data-group="${openGroup}"]`) : null
-      setGroup(null)
-      setMenuAt(null)
+      closeAll()
       if (menuOpen && !isDesktop()) burger.current?.focus()
       else if (item?.contains(active)) item.querySelector('button')?.focus()
     }
     const onPointerDown = (e: PointerEvent) => {
-      if (isDesktop() && !nav.current?.contains(e.target as Node)) setGroup(null)
+      if (isDesktop() && !nav.current?.contains(e.target as Node)) showGroup(null)
     }
     const desktop = window.matchMedia(DESKTOP)
-    const onWidth = () => desktop.matches && setMenuAt(null)
+    const onWidth = () => desktop.matches && setMenuOpen(false)
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener('pointerdown', onPointerDown)
     desktop.addEventListener('change', onWidth)
@@ -98,6 +108,23 @@ export function HeaderNav({
 
   useEffect(() => () => clearTimeout(hover.current), [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const header = nav.current?.closest('header')
+    const behind = Array.from(header?.parentElement?.children ?? []).filter(
+      (el): el is HTMLElement => el !== header && el instanceof HTMLElement && !el.inert
+    )
+    behind.forEach((el) => (el.inert = true))
+    const root = document.documentElement
+    const overflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    nav.current?.querySelector<HTMLElement>('[aria-expanded="true"], button, a')?.focus()
+    return () => {
+      behind.forEach((el) => (el.inert = false))
+      root.style.overflow = overflow
+    }
+  }, [menuOpen])
+
   const onHover = (key: string | null) => {
     if (!isDesktop()) return
     clearTimeout(hover.current)
@@ -105,8 +132,8 @@ export function HeaderNav({
   }
 
   const toggleMenu = () => {
-    if (menuOpen) return setMenuAt(null)
-    setMenuAt(pathname)
+    if (menuOpen) return setMenuOpen(false)
+    setMenuOpen(true)
     // The panel opens on the section holding the current page (reference r16a).
     showGroup(currentGroup)
   }
@@ -172,7 +199,7 @@ export function HeaderNav({
                   <ul className="grid min-[1201px]:p-2 max-[1200px]:px-3 max-[1200px]:pb-4 max-[1200px]:pt-1">
                     {g.links.map((l) => (
                       <li key={l.href}>
-                        <MenuLink link={l} current={isCurrentPage(pathname, l.match)} />
+                        <MenuLink link={l} current={isCurrentPage(pathname, l.match)} onNavigate={closeAll} />
                       </li>
                     ))}
                   </ul>
@@ -185,6 +212,7 @@ export function HeaderNav({
               href={ecosystem.href}
               lang={ecosystem.lang}
               aria-current={isCurrentPage(pathname, ecosystem.match) ? 'page' : undefined}
+              onClick={closeAll}
               className={navLinkClass(isCurrentPage(pathname, ecosystem.match))}
             >
               {ecosystem.label}
@@ -223,6 +251,11 @@ export function HeaderNav({
             aria-expanded={menuOpen}
             aria-controls={`${id}-nav`}
             onClick={toggleMenu}
+            onKeyDown={(e) => {
+              if (!menuOpen || e.key !== 'Tab' || e.shiftKey) return
+              e.preventDefault()
+              nav.current?.querySelector<HTMLElement>('button, a')?.focus()
+            }}
             className="group relative -mr-[10px] hidden size-11 shrink-0 items-center justify-center max-[1200px]:flex"
           >
             <span
@@ -250,7 +283,7 @@ function navLinkClass(active: boolean) {
   )
 }
 
-function MenuLink({ link, current }: { link: HeaderLink; current: boolean }) {
+function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: boolean; onNavigate: () => void }) {
   const className = cn(
     'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] duration-[120ms]',
     'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent dark:hover:bg-[#22222a] dark:focus-visible:bg-[#22222a]',
@@ -260,7 +293,13 @@ function MenuLink({ link, current }: { link: HeaderLink; current: boolean }) {
   )
   if (!link.external) {
     return (
-      <Link href={link.href} lang={link.lang} aria-current={current ? 'page' : undefined} className={className}>
+      <Link
+        href={link.href}
+        lang={link.lang}
+        aria-current={current ? 'page' : undefined}
+        onClick={onNavigate}
+        className={className}
+      >
         {link.label}
       </Link>
     )

@@ -47,9 +47,14 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <header className="rb rb-header">
-        <Story />
-      </header>
+      <>
+        <header className="rb rb-header">
+          <Story />
+        </header>
+        <main style={{ height: '200vh' }}>
+          <a href="#behind">Behind the panel</a>
+        </main>
+      </>
     ),
   ],
   parameters: {
@@ -139,5 +144,36 @@ export const BurgerOpensOnTheCurrentSection: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(burger).toHaveAttribute('aria-expanded', 'false'))
     await expect(document.activeElement).toBe(burger)
+  },
+}
+
+/** The open panel owns focus and scrolling; the page behind it is inert until it closes. */
+export const OpenPanelHoldsFocusAndScroll: Story = {
+  globals: { viewport: { value: 'phone390' } },
+  play: async ({ canvasElement }) => {
+    const burger = within(canvasElement).getByRole('button', { name: 'Open menu' })
+    const main = canvasElement.querySelector('main')!
+    await userEvent.click(burger)
+    await expect(document.activeElement).toBe(groupButton(canvasElement, 'Products'))
+    await expect(main.inert).toBe(true)
+    await expect(getComputedStyle(document.documentElement).overflow).toBe('hidden')
+    burger.focus()
+    await userEvent.tab()
+    await expect(document.activeElement).toBe(groupButton(canvasElement, 'Products'))
+    await userEvent.click(burger)
+    await expect(main.inert).toBe(false)
+    await expect(document.documentElement.style.overflow).toBe('')
+  },
+}
+
+/** Following a link closes the panel, even to the page already showing. */
+export const FollowingALinkClosesThePanel: Story = {
+  globals: { viewport: { value: 'phone390' } },
+  play: async ({ canvasElement }) => {
+    const burger = within(canvasElement).getByRole('button', { name: 'Open menu' })
+    await userEvent.click(burger)
+    await userEvent.click(within(canvasElement).getByRole('link', { name: 'dPERPS' }))
+    await expect(burger).toHaveAttribute('aria-expanded', 'false')
+    await expect(canvasElement.querySelector('main')!.inert).toBe(false)
   },
 }
