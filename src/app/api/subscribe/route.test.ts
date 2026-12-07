@@ -219,4 +219,18 @@ describe('POST /api/subscribe', () => {
 
     expect(fetchResend).toHaveBeenCalledTimes(5)
   })
+
+  it('counts plus-tag and Gmail dot variants of one inbox against the same limit', async () => {
+    const { POST } = await import('./route')
+    const variants = ['victim@gmail.com', 'victim+1@gmail.com', 'v.ictim@gmail.com', 'Victim+x@googlemail.com']
+    for (let i = 0; i < 7; i += 1) {
+      const request = post({ email: variants[i % variants.length] })
+      request.headers.set('x-forwarded-for', `10.0.1.${i}`)
+      expect((await POST(request)).status).toBe(200)
+    }
+
+    expect(fetchResend).toHaveBeenCalledTimes(5)
+    // The limit is keyed by inbox; delivery still goes to the address given.
+    expect(JSON.parse(fetchResend.mock.calls[1][1].body).to).toBe('victim+1@gmail.com')
+  })
 })

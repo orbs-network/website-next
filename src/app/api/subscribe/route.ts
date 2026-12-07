@@ -10,7 +10,7 @@ import {
   setting,
   type ConfirmationCopy,
 } from '@/lib/subscribe-confirmation'
-import { looksAutomated, validateSubscribeMessage } from '@/lib/subscribe-message'
+import { looksAutomated, mailboxKey, validateSubscribeMessage } from '@/lib/subscribe-message'
 import { signSubscribeToken, subscribeTokenSecret } from '@/lib/subscribe-token'
 
 /**
@@ -136,7 +136,8 @@ export async function POST(request: Request) {
   // Per recipient as well as per client: the client limit alone lets a script
   // that rotates addresses send one inbox as many confirmations as it likes.
   // Silent like the rest: the answer must not differ by address.
-  const recipient = withinRateLimit('subscribe-recipient', email.toLowerCase(), Date.now())
+  // Keyed by inbox, not address, so `+tag` and Gmail dot variants share it.
+  const recipient = withinRateLimit('subscribe-recipient', mailboxKey(email), Date.now())
   if (!recipient.allowed) {
     if (recipient.firstBlock) console.warn('[subscribe] recipient rate limited')
     return accepted()

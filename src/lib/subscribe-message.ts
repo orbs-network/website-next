@@ -97,6 +97,27 @@ export function splitName(name: string): { firstName: string; lastName: string }
   return { firstName: trimmed.slice(0, at), lastName: trimmed.slice(at + 1).trim() }
 }
 
+/** Providers that ignore dots in the local part. */
+const DOTLESS_DOMAINS = new Set(['gmail.com', 'googlemail.com'])
+
+/**
+ * The inbox an address delivers to, as far as we can tell, for throttling only:
+ * `Ada+1@x.com` and `ada+2@x.com` share one recipient limit, as do Gmail's dot
+ * variants. Merging two real inboxes only makes the limit stricter, so this
+ * errs that way. Never use it as the delivery address.
+ */
+export function mailboxKey(email: string): string {
+  const lower = email.toLowerCase()
+  const at = lower.lastIndexOf('@')
+  if (at <= 0) return lower
+  const domain = lower.slice(at + 1)
+  let local = lower.slice(0, at)
+  const plus = local.indexOf('+')
+  if (plus > 0) local = local.slice(0, plus)
+  if (DOTLESS_DOMAINS.has(domain)) local = local.replaceAll('.', '') || local
+  return `${local}@${domain === 'googlemail.com' ? 'gmail.com' : domain}`
+}
+
 /**
  * How `/api/subscribe/confirm/` tells the home page what happened: it lands
  * the reader on `/?newsletter=<outcome>#newsletter`, and the form shows the
