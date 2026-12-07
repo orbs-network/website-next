@@ -196,7 +196,17 @@ export function namespaceFor(file: string): string {
   return page
 }
 
-export function compile(sources: Record<string, SourceFile>, keys: Record<string, Record<string, string>>): Compiled {
+/**
+ * Post-processes one locale's compiled message, e.g. adding Japanese line-break
+ * hints (`linebreak.ts`). Passed in so this module stays dependency-free.
+ */
+export type MessageTransform = (message: string, ns: string, hash: string, segment: Segment) => string
+
+export function compile(
+  sources: Record<string, SourceFile>,
+  keys: Record<string, Record<string, string>>,
+  transforms: Partial<Record<RbLocale, MessageTransform>> = {}
+): Compiled {
   const messages = { en: {}, ko: {}, ja: {} } as Compiled['messages']
   const tags = { en: {}, ko: {}, ja: {} } as Compiled['tags']
   for (const [file, source] of Object.entries(sources)) {
@@ -212,7 +222,8 @@ export function compile(sources: Record<string, SourceFile>, keys: Record<string
       seen.add(key)
       for (const locale of LOCALES) {
         const { message, tags: specs } = compileFragment(segment[locale])
-        ;(messages[locale][ns] ??= {})[key] = message
+        const transform = transforms[locale]
+        ;(messages[locale][ns] ??= {})[key] = transform ? transform(message, ns, hash, segment) : message
         if (Object.keys(specs).length) (tags[locale][ns] ??= {})[key] = specs
       }
     }

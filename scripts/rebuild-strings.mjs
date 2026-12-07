@@ -7,6 +7,7 @@
  *
  * Inputs:  src/i18n/rebuild/source/*.json   (the hand-off catalogs, verbatim)
  *          src/i18n/rebuild/keys.json       (hash -> semantic key, per page)
+ *          src/i18n/rebuild/linebreaks.json (Japanese line-break corrections)
  * Outputs: src/i18n/messages/rebuild/{en,ko,ja}.json
  *          src/i18n/rebuild/tags.json      (attributes for numbered rich-text tags)
  *
@@ -17,6 +18,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compile, nest, LOCALES } from '../src/i18n/rebuild/compile.ts'
+import { breakJapanese } from '../src/i18n/rebuild/linebreak.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const sourceDir = join(root, 'src/i18n/rebuild/source')
@@ -28,7 +30,10 @@ for (const file of readdirSync(sourceDir).sort()) {
   sources[file] = JSON.parse(readFileSync(join(sourceDir, file), 'utf8'))
 }
 const keys = JSON.parse(readFileSync(join(root, 'src/i18n/rebuild/keys.json'), 'utf8'))
-const { messages, tags } = compile(sources, keys)
+const rules = JSON.parse(readFileSync(join(root, 'src/i18n/rebuild/linebreaks.json'), 'utf8'))
+const { messages, tags } = compile(sources, keys, {
+  ja: (m, ns, hash, segment) => breakJapanese(m, ns, hash, segment.where, rules),
+})
 
 const outputs = { [join(root, 'src/i18n/rebuild/tags.json')]: tags }
 for (const locale of LOCALES) {

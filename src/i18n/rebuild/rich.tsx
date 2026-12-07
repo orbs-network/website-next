@@ -92,3 +92,23 @@ export function richTagsFromSpecs(locale: Locale, specs: Record<string, TagSpec>
 export function richTags(locale: Locale, page: string, key: string): Record<string, Renderer> {
   return richTagsFromSpecs(locale, SPECS[locale][page]?.[key] ?? {})
 }
+
+type TextRenderer = (chunks: string) => string
+
+/**
+ * Handlers for `t.markup` where only text can go: metadata, `alt`,
+ * `aria-label`. Keeps the words and drops every tag, including the `<wbr>`
+ * break hints in the Japanese messages (`linebreak.ts`), which `t()` alone
+ * would refuse to format.
+ */
+export function textTags(locale: Locale, page: string, key: string): Record<string, TextRenderer> {
+  const map: Record<string, TextRenderer> = {
+    b: (c) => c,
+    em: (c) => c,
+    span: (c) => c,
+    br: () => ' ',
+    wbr: () => '',
+  }
+  for (const name of Object.keys(SPECS[locale][page]?.[key] ?? {})) map[name] = (c) => c
+  return map
+}
