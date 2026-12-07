@@ -44,7 +44,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/news': { en: 'translated', ko: 'placeholder' },
   '/liquidity-hub-terms-of-use': { en: 'translated', ko: 'translated' },
   '/institutional': { en: 'translated', ko: 'translated' },
-  '/dspot': { en: 'translated', ko: 'translated' },
+  '/dspot': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/cookies': { en: 'translated', ko: 'placeholder' },
   '/accessibility-declaration': { en: 'translated', ko: 'placeholder' },
   '/challenge': { en: 'translated', ja: 'translated', ko: 'translated' },

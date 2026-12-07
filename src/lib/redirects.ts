@@ -211,7 +211,8 @@ export const TEMPORARY_REDIRECTS: readonly Redirect[] = [
   ...['/liquidity-hub', '/dtwap', '/dlimit', '/dsltp'].map((from) => ({
     from,
     to: '/dspot',
-    locales: ['en', 'ko'] as const,
+    // All three since the rebuilt dSPOT page added `/jp/dspot/` (RB-07).
+    locales: ['en', 'ja', 'ko'] as const,
     reason: 'Individual product pages are being refreshed; use the main dSPOT page for now.',
   })),
   {

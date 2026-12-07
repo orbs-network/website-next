@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
+import { RebuildDspot } from '@/app/components/rebuild/dspot/rebuild-dspot'
 import { marketingMetadata } from '@/app/marketing/metadata'
-import { DspotPage } from '@/app/marketing/dspot'
 
 const PATH = '/dspot'
 
-/** English only — see `AVAILABILITY`. */
+/** Same helper as the Korean and Japanese routes, which resolve through the marketing registry. */
 export async function generateMetadata(): Promise<Metadata> {
   return marketingMetadata(PATH, 'en')
 }
 
 export default function Page() {
-  return <DspotPage locale="en" />
+  return <RebuildDspot locale="en" />
 }

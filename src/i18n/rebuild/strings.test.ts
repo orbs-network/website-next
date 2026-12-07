@@ -153,9 +153,15 @@ describe('richTags', () => {
   it('sends readers to the English page where their locale has none', () => {
     expect(html('ko', '<a href="https://www.orbs.com/blog/">x</a>')).toContain('href="/blog/"')
     expect(html('ja', '<a href="https://www.orbs.com/governance-blog/">x</a>')).toContain('href="/governance-blog/"')
-    // No Japanese dSPOT page until RB-07 ports it; the fragment survives either way.
-    expect(html('ja', '<a href="dspot.html#faq">x</a>')).toContain('href="/dspot/#faq"')
-    expect(html('ko', '<a href="dspot.html#faq">x</a>')).toContain('href="/ko/dspot/#faq"')
+    // No Japanese security page (yet); the fragment survives either way.
+    expect(html('ja', '<a href="security-and-audits.html#reports">x</a>')).toContain(
+      'href="/security-and-audits/#reports"'
+    )
+    expect(html('ko', '<a href="security-and-audits.html#reports">x</a>')).toContain(
+      'href="/ko/security-and-audits/#reports"'
+    )
+    // dSPOT has had a Japanese page since RB-07.
+    expect(html('ja', '<a href="dspot.html#faq">x</a>')).toContain('href="/jp/dspot/#faq"')
   })
 
   it('produces only internal links that resolve in the reader locale or in English', () => {

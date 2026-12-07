@@ -7,15 +7,16 @@ import type { Locale } from '@/i18n/locales'
 import { richTags, textTags } from '@/i18n/rebuild/rich'
 import { textLang } from '@/i18n/script'
 import type { CopyLabels } from '../copy-button'
+import { RebuildFaq } from '../faq'
 import { KO_POSITIONS_MARKET } from '../home/home-model'
+import { Icon, PerpsMark, type IconName } from '../line-icons'
+import type { StringProps } from '../string-props'
 import { SwipeRow } from '../swipe-row'
 import { CodeTabs } from './code-tabs'
-import { DperpsFaq } from './dperps-faq'
-import { Icon, PerpsMark, type IconName } from './dperps-icons'
 import { DPERPS_DOCS, DPERPS_ROUTES, JA_OVERRIDES, LIVE_VENUE_URL, PERPS_VENUES, dexsHeading } from './dperps-model'
 import { PerpsHero } from './perps-hero'
 import type { PerpsHeroText } from './perps-hero-engine'
-import { PerpsHeroScreen, type StringProps } from './perps-hero-screen'
+import { PerpsHeroScreen } from './perps-hero-screen'
 import './dperps.css'
 
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
@@ -385,7 +386,7 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
             <h2 {...s('faq.title')} />
             <div className="risk" style={{ marginTop: '28px' }} {...s('faq.risk')} />
           </div>
-          <DperpsFaq items={FAQ.map((k) => ({ id: k, q: s(`faq.${k}.q`), a: s(`faq.${k}.a`) }))} />
+          <RebuildFaq items={FAQ.map((k) => ({ id: k, q: s(`faq.${k}.q`), a: s(`faq.${k}.a`) }))} />
         </div>
       </section>
 
