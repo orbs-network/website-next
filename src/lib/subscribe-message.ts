@@ -29,14 +29,19 @@ export type SubscribeMessage = {
 export type SubscribeValidation = { ok: true; message: SubscribeMessage } | { ok: false; errors: SubscribeErrors }
 
 /**
- * Permissive on purpose, and the same expression the contact form uses.
+ * Permissive on purpose: the contact form's expression, less the specials below.
  *
  * The authority on whether an address exists is the mail server, not a regular
  * expression — every stricter pattern rejects somebody's real address, and the
  * failure is silent on our side and baffling on theirs. This catches a missing
  * `@` or a missing dot, which is what a typo actually looks like.
+ *
+ * The one exception is RFC 5322's specials (`<>()[]\,;:"`), legal only inside
+ * a quoted local part nobody uses. The address goes into a `to` header, where
+ * `Name<victim@x.com>` or `a@x.com,b@y.com` is a display name or a second
+ * recipient, not one mailbox, and would slip past the per-inbox rate limit.
  */
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/
 
 /** 254 is the maximum length of an address per RFC 5321. */
 function field(value: unknown): string {

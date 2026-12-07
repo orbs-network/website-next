@@ -61,6 +61,21 @@ describe('validateSubscribeMessage', () => {
     }
   })
 
+  it('rejects anything a mail header reads as more than one bare mailbox', () => {
+    for (const email of [
+      'n1<victim@example.com>',
+      'a@example.com,victim@example.com',
+      'a@example.com;victim@example.com',
+      '"a b"@example.com',
+      'victim@example.com (comment)',
+      'a@[127.0.0.1]',
+      'a\\b@example.com',
+      'group:victim@example.com',
+    ]) {
+      expect(validateSubscribeMessage({ email }), email).toEqual({ ok: false, errors: { email: 'invalid' } })
+    }
+  })
+
   it('accepts addresses a stricter pattern would wrongly refuse', () => {
     // The authority on whether an address exists is the mail server. Every
     // stricter expression rejects somebody's real address, silently on our

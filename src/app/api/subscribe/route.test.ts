@@ -220,6 +220,13 @@ describe('POST /api/subscribe', () => {
     expect(fetchResend).toHaveBeenCalledTimes(5)
   })
 
+  it('sends nothing to a display-name or multi-recipient address', async () => {
+    for (const email of ['n1<victim@example.com>', 'a@example.com,victim@example.com']) {
+      expect((await handle({ email })).status).toBe(200)
+    }
+    expect(fetchResend).not.toHaveBeenCalled()
+  })
+
   it('counts plus-tag and Gmail dot variants of one inbox against the same limit', async () => {
     const { POST } = await import('./route')
     const variants = ['victim@gmail.com', 'victim+1@gmail.com', 'v.ictim@gmail.com', 'Victim+x@googlemail.com']
