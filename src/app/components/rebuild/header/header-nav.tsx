@@ -224,7 +224,7 @@ export function HeaderNav({
                     '[@media_not_all_and_(max-width:75em)]:absolute [@media_not_all_and_(max-width:75em)]:left-[-8px] [@media_not_all_and_(max-width:75em)]:top-[57px] [@media_not_all_and_(max-width:75em)]:w-max [@media_not_all_and_(max-width:75em)]:min-w-[214px]',
                     '[@media_not_all_and_(max-width:75em)]:rounded-[6px] [@media_not_all_and_(max-width:75em)]:border [@media_not_all_and_(max-width:75em)]:border-rb-line [@media_not_all_and_(max-width:75em)]:bg-rb-surface dark:[@media_not_all_and_(max-width:75em)]:border-rb-line-2',
                     '[@media_not_all_and_(max-width:75em)]:shadow-[0_16px_40px_-18px_rgba(18,18,20,.28),0_2px_6px_rgba(18,18,20,.05)] dark:[@media_not_all_and_(max-width:75em)]:shadow-[0_18px_44px_-16px_rgba(0,0,0,.75)]',
-                    '[@media_not_all_and_(max-width:75em)]:transition-[opacity,transform,visibility] [@media_not_all_and_(max-width:75em)]:duration-[160ms] motion-reduce:transition-none',
+                    '[@media_not_all_and_(max-width:75em)]:transition-[opacity,transform,visibility] [@media_not_all_and_(max-width:75em)]:[transition-duration:160ms] motion-reduce:transition-none',
                     '[@media(max-width:75em)]:bg-rb-bg',
                     // Visible the instant it opens, so a Tab straight after Enter lands
                     // inside; on close, visibility waits for the fade.
@@ -319,7 +319,7 @@ function navLinkClass(active: boolean) {
 
 function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: boolean; onNavigate: () => void }) {
   const className = cn(
-    'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] duration-[120ms]',
+    'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] [transition-duration:120ms]',
     'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent dark:hover:bg-[#22222a] dark:focus-visible:bg-[#22222a]',
     '[@media(max-width:75em)]:py-[10px] [@media(max-width:75em)]:text-[15px]',
     current &&
