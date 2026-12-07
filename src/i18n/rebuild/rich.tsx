@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { LiveStat } from '@/app/components/rebuild/live-stat'
 import { OrbsMark } from '@/components/icons'
 import { docsUrl, PORTAL_URL } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
@@ -75,7 +76,11 @@ function renderSpec(locale: Locale, spec: TagSpec, chunks: ReactNode): ReactNode
     // The fallback figure stays in the markup; the live value replaces it
     // client-side without a layout shift (SPEC RB-22).
     case 'staking':
-      return <span data-staking="total">{chunks}</span>
+      return (
+        <LiveStat kind="total" locale={locale}>
+          {chunks}
+        </LiveStat>
+      )
     case 'img':
       if (spec.src === 'assets/orbs-mark.svg') return <OrbsMark aria-hidden="true" />
       throw new Error(`No renderer for image ${spec.src} in the rebuild copy`)
