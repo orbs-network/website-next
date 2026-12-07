@@ -55,6 +55,10 @@ export const CHAINS: readonly { name: string; src: string }[] = [
 export const HOME_DOCS = {
   perpsApi: '/dperps/api',
   spotQuickstart: '/quickstart/limit-order',
+  /** The coding-agents band (the skill link is in the catalog string itself). */
+  ai: '/ai',
+  llms: '/llms.txt',
+  perpsApiMd: '/dperps/api.md',
 } as const
 
 /**

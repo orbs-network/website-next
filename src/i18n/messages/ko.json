@@ -2054,5 +2054,14 @@
     "skill": "SPOT 스킬",
     "startBuilding": "Start building"
   },
-  "_note": "Existing Korean page translations are preserved. Missing copy uses English placeholders. Header/footer menu labels follow English; the Korean blog remains external and Governance is not offered in Korean."
+  "_note": "Existing Korean page translations are preserved. Missing copy uses English placeholders. Header/footer menu labels follow English; the Korean blog remains external and Governance is not offered in Korean.",
+  "needsOrbsCopy": {
+    "newsletter": {
+      "checkInbox": "구독이 완료되었습니다. 다음 출시 소식을 이메일로 받아보세요.",
+      "confirmFailed": "처리하지 못했습니다. 다시 시도해 주세요.",
+      "emailSubject": "Orbs 소식을 이메일로",
+      "emailIntro": "제품 출시와 파트너 소식을 전해 드립니다. 스팸은 보내지 않습니다.",
+      "emailAction": "구독하기"
+    }
+  }
 }

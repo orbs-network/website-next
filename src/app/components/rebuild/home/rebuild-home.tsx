@@ -7,10 +7,13 @@ import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { richTags, textTags } from '@/i18n/rebuild/rich'
 import { textLang } from '@/i18n/script'
+import type { CopyLabels } from './agent-tabs'
+import { AgentsBand } from './agents-band'
 import { BrandCycle } from './brand-cycle'
 import { HeroScreen } from './hero-screen'
 import { CHAINS, HOME_DOCS, HOME_ROUTES, KO_POSITIONS_MARKET, VENUES, type Venue } from './home-model'
 import { SpotWidget, type Copy, type SpotWidgetCopy } from './spot-widget'
+import { NewsletterSignup, type NewsletterCopy } from './newsletter-signup'
 import { SwipeRow } from './swipe-row'
 import './home.css'
 
@@ -40,7 +43,8 @@ function Arrow() {
  * A server component. The moving parts are small client islands that receive
  * finished strings: the hero's trading screen (`HeroExchange`), the brand
  * card (`BrandCycle`), the dSPOT widget (`SpotWidget`), the swipe cue under
- * the cards (`SwipeRow`) and the two live network figures (`LiveStat`).
+ * the cards (`SwipeRow`), the two live network figures (`LiveStat`), the
+ * coding-agents tabs (`AgentTabs`) and the newsletter form (`NewsletterSignup`).
  *
  * Layout is home.css, transcribed from the reference. It relies on this
  * element sitting directly in `<main>` and on the sections being its direct
@@ -63,6 +67,54 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
     size: '{size}',
   })
   const swipe = common.markup('script.swipe', textTags(locale, 'common', 'script.swipe'))
+  /** A plain string and its language, from the shared catalog. */
+  const commonText = (key: string) => {
+    const value = common.markup(key, textTags(locale, 'common', key))
+    return { text: value, lang: textLang(value, locale) }
+  }
+  /** As above, from the home catalog. */
+  const homeText = (key: string) => ({ text: text(key), lang: lang(key) })
+  /** Legacy-catalog strings: the newsletter states the rebuild catalog has no words for. */
+  const legacy = await getTranslations({ locale, namespace: 'pages.home.newsletter' })
+  const pending = await getTranslations({ locale, namespace: 'needsOrbsCopy.newsletter' })
+  const plain = (value: string) => ({ text: value, lang: textLang(value, locale) })
+
+  const copied = commonText('script.copied')
+  const pressCtrlC = commonText('script.pressCtrlC')
+  const copiedToClipboard = commonText('script.copiedToClipboard')
+  const copyNotAvailable = commonText('script.copyNotAvailable')
+  const copyLabels: CopyLabels = {
+    copy: text('agents.copy'),
+    label: text('agents.copyLabel'),
+    copied: copied.text,
+    failed: pressCtrlC.text,
+    announceCopied: copiedToClipboard.text,
+    announceFailed: copyNotAvailable.text,
+    langs: {
+      copy: lang('agents.copy'),
+      label: lang('agents.copyLabel'),
+      copied: copied.lang,
+      failed: pressCtrlC.lang,
+      announceCopied: copiedToClipboard.lang,
+      announceFailed: copyNotAvailable.lang,
+    },
+  }
+
+  const newsletter: NewsletterCopy = {
+    title: rich('newsletter.title'),
+    titleLang: lang('newsletter.title'),
+    description: rich('newsletter.description'),
+    descriptionLang: lang('newsletter.description'),
+    emailLabel: homeText('newsletter.emailLabel'),
+    subscribe: homeText('newsletter.subscribe'),
+    sending: plain(legacy('sending')),
+    pending: plain(pending('checkInbox')),
+    confirmed: homeText('newsletter.success'),
+    failed: plain(legacy('failed')),
+    confirmFailed: plain(pending('confirmFailed')),
+    emailRequired: commonText('script.emailRequired'),
+    emailInvalid: commonText('script.emailInvalid'),
+  }
   const screenLabel = text('hero.screen.label')
 
   const spot: SpotWidgetCopy = {
@@ -370,6 +422,8 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <AgentsBand locale={locale} s={s} text={text} copyLabels={copyLabels} />
+
       <section className="section line-top net-band">
         <div className="rb-wrap net">
           <div>
@@ -423,6 +477,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
             </a>
             <Link className="btn btn-ghost" href={route(HOME_ROUTES.contact)} {...s('closing.talk')} />
           </div>
+          <NewsletterSignup copy={newsletter} locale={locale} />
           <p className="nl-meta">
             <Link href={route(HOME_ROUTES.faq)} {...s('closing.faq')} />
           </p>

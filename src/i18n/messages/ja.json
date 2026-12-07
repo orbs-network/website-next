@@ -1345,5 +1345,14 @@
     "sdk": "Start building",
     "api": "API",
     "skill": "Skill"
+  },
+  "needsOrbsCopy": {
+    "newsletter": {
+      "checkInbox": "登録が完了しました。次のローンチのお知らせをお待ちください。",
+      "confirmFailed": "送信できませんでした。もう一度お試しください。",
+      "emailSubject": "Orbsの最新情報をメールで",
+      "emailIntro": "新製品のリリースやパートナー関連の最新情報をお届けします。迷惑メールは配信しません。",
+      "emailAction": "登録する"
+    }
   }
 }

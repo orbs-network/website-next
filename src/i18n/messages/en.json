@@ -1910,5 +1910,14 @@
     "api": "API",
     "skill": "Skill",
     "startBuilding": "Start building"
+  },
+  "needsOrbsCopy": {
+    "newsletter": {
+      "checkInbox": "Subscribed. Watch your inbox for the next launch.",
+      "confirmFailed": "That did not go through. Please try again.",
+      "emailSubject": "Orbs in your inbox",
+      "emailIntro": "Product launches and partner news. No spam.",
+      "emailAction": "Subscribe"
+    }
   }
 }

@@ -3,6 +3,7 @@ import {
   SUBSCRIBE_HONEYPOT_FIELD,
   SUBSCRIBE_LIMITS,
   looksAutomated,
+  mailboxKey,
   splitName,
   validateSubscribeMessage,
 } from './subscribe-message'
@@ -13,10 +14,24 @@ import {
  * form that accepts what the server then rejects, with the reader told nothing
  * useful.
  *
- * The signup is a STRAIGHT ADD — no confirmation email (#145) — so anything
- * that gets past here is on a mailing list immediately. That raises the cost of
- * being wrong in the permissive direction.
+ * The signup is double opt-in: anything that gets past here is sent a
+ * confirmation email, so being wrong in the permissive direction means mail to
+ * an address that never asked for it.
  */
+
+describe('mailboxKey', () => {
+  it.each([
+    ['Ada@Example.com', 'ada@example.com'],
+    ['ada+news@example.com', 'ada@example.com'],
+    ['a.da@example.com', 'a.da@example.com'],
+    ['A.Da+1@Gmail.com', 'ada@gmail.com'],
+    ['ada@googlemail.com', 'ada@gmail.com'],
+    ['+tag@example.com', '+tag@example.com'],
+    ['...@gmail.com', '...@gmail.com'],
+  ])('keys %s as %s', (email, key) => {
+    expect(mailboxKey(email)).toBe(key)
+  })
+})
 
 describe('validateSubscribeMessage', () => {
   it('accepts an address with no name', () => {
@@ -42,6 +57,21 @@ describe('validateSubscribeMessage', () => {
 
   it('rejects the shapes a typo actually makes', () => {
     for (const email of ['ada', 'ada@', '@example.com', 'ada@example', 'ada example.com', 'a@b@c.com']) {
+      expect(validateSubscribeMessage({ email }), email).toEqual({ ok: false, errors: { email: 'invalid' } })
+    }
+  })
+
+  it('rejects anything a mail header reads as more than one bare mailbox', () => {
+    for (const email of [
+      'n1<victim@example.com>',
+      'a@example.com,victim@example.com',
+      'a@example.com;victim@example.com',
+      '"a b"@example.com',
+      'victim@example.com (comment)',
+      'a@[127.0.0.1]',
+      'a\\b@example.com',
+      'group:victim@example.com',
+    ]) {
       expect(validateSubscribeMessage({ email }), email).toEqual({ ok: false, errors: { email: 'invalid' } })
     }
   })

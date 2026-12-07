@@ -2282,6 +2282,12 @@ html.dark .rb-home .proof-band .lg-ic:hover img.mono {
     display: none;
   }
 }
+/* Not in the reference: its copy button eased colour even under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .rb-home .ag-copy {
+    transition: none;
+  }
+}
 .rb-home .hero {
   padding-top: clamp(28px, 3.6vw, 56px);
 }
@@ -3777,6 +3783,24 @@ html:not(.dark) .rb-home .closing .btn:not(.btn-primary) {
   transition: transform 0.15s;
 }
 .rb-home a.x-link:hover::after {
+  transform: translate(1px, -1px);
+}
+/*
+ * The agents note's skill link comes from the catalog, which keeps the href
+ * but not the reference's `x-link` class; same mark, same rule.
+ */
+.rb-home .ag-note a[target='_blank']::after {
+  content: '\2197';
+  display: inline-block;
+  margin-left: 0.28em;
+  font-size: 0.82em;
+  line-height: 1;
+  font-weight: 400;
+  opacity: 0.72;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.rb-home .ag-note a[target='_blank']:hover::after {
   transform: translate(1px, -1px);
 }
 .rb-home a.x-link.link-arrow::after,
