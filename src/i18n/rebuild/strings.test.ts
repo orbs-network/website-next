@@ -12,6 +12,8 @@ import {
   LOCALES,
   namespaceFor,
   nest,
+  allSegments,
+  compileScript,
   type SourceFile,
   type TagSpec,
 } from './compile'
@@ -58,13 +60,15 @@ describe('rebuild strings', () => {
     for (const locale of LOCALES) {
       for (const [file, source] of Object.entries(sources)) {
         const ns = namespaceFor(file)
-        for (const [hash, segment] of Object.entries(source.segments)) {
+        for (const [hash, segment] of allSegments(source)) {
           const key = keys[ns]?.[hash] ?? `_${hash}`
           const m = compiled.messages[locale][ns][key]
           const tagNames = [...m.matchAll(/<([a-z0-9]+)>/gi)].map((x) => x[1])
           const passthrough = Object.fromEntries(tagNames.map((n) => [n, (chunks: string) => chunks]))
+          // Script strings carry placeholders ({amount}); each renders as itself.
+          const args = Object.fromEntries([...m.matchAll(/\{(\w+)\}/g)].map(([whole, name]) => [name, whole]))
           const text = createTranslator({ locale, messages: { m } })
-            .markup('m', passthrough)
+            .markup('m', { ...args, ...passthrough })
             .replace(/\s+/g, ' ')
             .trim()
           if (text !== visible(segment[locale])) mismatches.push(`${locale} ${ns}.${key}: ${text}`)
@@ -182,10 +186,14 @@ describe('richTags', () => {
     for (const locale of LOCALES) {
       for (const [file, source] of Object.entries(sources)) {
         const ns = namespaceFor(file)
-        for (const [hash, segment] of Object.entries(source.segments)) {
+        for (const [hash, segment] of allSegments(source)) {
           const key = keys[ns]?.[hash] ?? `_${hash}`
           const m = compiled.messages[locale][ns][key]
-          const text = createTranslator({ locale, messages: { m } }).markup('m', textTags(locale, ns, key))
+          const args = Object.fromEntries([...m.matchAll(/\{(\w+)\}/g)].map(([whole, name]) => [name, whole]))
+          const text = createTranslator({ locale, messages: { m } }).markup('m', {
+            ...args,
+            ...textTags(locale, ns, key),
+          })
           if (text.replace(/\s+/g, '') !== visible(segment[locale]).replace(/\s+/g, ''))
             bad.push(`${locale} ${ns}.${key}`)
         }
@@ -200,5 +208,31 @@ describe('richTags', () => {
     )!
     const key = Object.keys(byKey)[0]
     expect(Object.keys(richTags('ko', ns, key))).toEqual(expect.arrayContaining(Object.keys(byKey[key])))
+  })
+})
+
+describe('script and CSS text', () => {
+  it('keeps placeholders as arguments and escapes the rest as copy', () => {
+    expect(compileScript('{amount} / month')).toBe('{amount} / month')
+    expect(compileScript("Fill 5,982 USDC &lt; 6,000, it's {k} of {n}")).toBe(
+      "Fill 5,982 USDC < 6,000, it''s {k} of {n}"
+    )
+    expect(() => compileScript('Copy <b>now</b>')).toThrow(/Markup/)
+    expect(() => compileScript('{ amount }')).toThrow(/Braces/)
+  })
+
+  it('formats with its arguments in every locale', () => {
+    for (const locale of LOCALES) {
+      const m = compiled.messages[locale].common._a71a6e2965
+      expect(createTranslator({ locale, messages: { m } })('m', { amount: '$5' })).toContain('$5')
+    }
+  })
+
+  it('gives each catalog hash one text across sections', () => {
+    const same = { en: 'A', ko: 'A', ja: 'A', where: 'p' }
+    expect(allSegments({ segments: { h: same }, js: { h: { ...same, where: 'script' } } })).toHaveLength(1)
+    expect(() => allSegments({ segments: { h: same }, js: { h: { ...same, ko: 'B', where: 'script' } } })).toThrow(
+      /different text/
+    )
   })
 })
