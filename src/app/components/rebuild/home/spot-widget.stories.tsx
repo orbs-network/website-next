@@ -123,6 +123,18 @@ export const FocusHoldsTheCycle: Story = {
   },
 }
 
+/** The pointer leaving does not release a hold that keyboard focus still has. */
+export const FocusOutlastsThePointer: Story = {
+  play: async ({ canvasElement }) => {
+    const widget = canvasElement.querySelector<HTMLElement>('.sw')!
+    within(canvasElement).getByRole('button', { name: 'TWAP' }).focus()
+    await userEvent.hover(widget)
+    await userEvent.unhover(widget)
+    await sleep(SPOT_CYCLE_MS + 600)
+    await expect(widget).toHaveAttribute('data-k', 'twap')
+  },
+}
+
 /** Reduced motion: the widget never moves on its own, and the tabs still work. */
 export const StillUnderReducedMotion: Story = {
   beforeEach: preferReducedMotion,

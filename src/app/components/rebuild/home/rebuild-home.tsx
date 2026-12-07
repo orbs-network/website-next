@@ -112,9 +112,10 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
         <img
           src={v.src}
           alt={hidden || v.icon ? '' : v.name}
+          lang={hidden || v.icon ? undefined : textLang(v.name, locale)}
           className={[v.icon && 'mono', v.keep && 'r17-keep'].filter(Boolean).join(' ') || undefined}
         />
-        {v.icon && <b>{v.name}</b>}
+        {v.icon && <b lang={textLang(v.name, locale)}>{v.name}</b>}
         {v.perps && <em {...s('hero.screen.tabPerps')} />}
       </span>
     )
@@ -166,7 +167,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
               {rich('proof.liveOn')}
             </span>
             {CHAINS.map((c) => (
-              <span key={c.name} className="pb-chain">
+              <span key={c.name} className="pb-chain" lang={textLang(c.name, locale)}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 16px decorative icon; the name follows as text */}
                 <img className="ci mono" src={c.src} alt="" />
                 {c.name}

@@ -55,7 +55,9 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
   const ref = useRef<HTMLDivElement>(null)
   const [k, setK] = useState<SpotKey>('twap')
   const [user, setUser] = useState(false)
-  const [held, setHeld] = useState(false)
+  // Hover and focus each hold the cycle; leaving one must not release the other.
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -67,10 +69,10 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
   }, [])
 
   useEffect(() => {
-    if (user || held || !visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (user || hovered || focused || !visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = setTimeout(() => setK((cur) => SPOT_KEYS[(SPOT_KEYS.indexOf(cur) + 1) % SPOT_KEYS.length]), SPOT_CYCLE_MS)
     return () => clearTimeout(t)
-  }, [k, user, held, visible])
+  }, [k, user, hovered, focused, visible])
 
   const panel = (key: SpotKey, children: ReactNode) => (
     <div className={key === k ? 'sw-p on' : 'sw-p'} data-k={key}>
@@ -88,11 +90,11 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
       role="group"
       aria-label={c.label}
       lang={c.labelLang}
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false)
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
       }}
     >
       <div className="lx-bar">

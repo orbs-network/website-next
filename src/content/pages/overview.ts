@@ -38,7 +38,8 @@ export const OVERVIEW_BENEFITS = ['access', 'pricing', 'decentralization'] as co
 export const OVERVIEW_LINKS = {
   /** Legacy locale heroes scroll to the protocol cards on this page. */
   protocols: '#protocols',
-  products: '/#products',
+  /** The rebuilt home's product sections open at "Why Orbs" (dPERPS), then dSPOT. */
+  products: '/#why',
   staking: '/pos',
   contact: '/contact',
 } as const

@@ -6,6 +6,7 @@ import en from '@/i18n/messages/rebuild/en.json'
 import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
+import { OVERVIEW_LINKS } from '@/content/pages/overview'
 import keys from '@/i18n/rebuild/keys.json'
 import { initialChart } from './hero-chart'
 import { homeMetadata } from './home-metadata'
@@ -85,6 +86,12 @@ describe('rebuilt home', () => {
       const strings = [...usedKeys].map((k) => String(lookup(messages.home, k)))
       expect(strings.filter((v) => v.includes('—'))).toEqual([])
     }
+  })
+
+  it('keeps the section that Overview links to as the products', () => {
+    const fragment = OVERVIEW_LINKS.products.split('#')[1]
+    expect(OVERVIEW_LINKS.products).toBe(`/#${fragment}`)
+    expect(source).toContain(`id="${fragment}"`)
   })
 
   it("applies the reference's Korean positions-column override to the catalog's own string", () => {
