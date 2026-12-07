@@ -1,0 +1,143 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { HeaderNav, type HeaderGroup } from './header-nav'
+
+const GROUPS: HeaderGroup[] = [
+  {
+    key: 'products',
+    label: 'Products',
+    links: [
+      { href: '/dperps/', label: 'dPERPS', external: false, match: '/dperps' },
+      { href: '/dspot/', label: 'dSPOT', external: false, match: '/dspot' },
+    ],
+  },
+  {
+    key: 'network',
+    label: 'Network',
+    links: [
+      { href: '/pos/', label: 'Proof of Stake', external: false, match: '/pos' },
+      {
+        href: 'https://status.orbs.network/',
+        label: (
+          <>
+            Network status{' '}
+            <span className="ext" aria-hidden="true">
+              ↗
+            </span>
+          </>
+        ),
+        external: true,
+        arrowInCopy: true,
+      },
+      { href: 'https://github.com/orbs-network', label: 'GitHub', external: true },
+    ],
+  },
+]
+
+const meta = {
+  title: 'Rebuild/HeaderNav',
+  component: HeaderNav,
+  args: {
+    groups: GROUPS,
+    ecosystem: { href: '/ecosystem/', label: 'Ecosystem', external: false, match: '/ecosystem' },
+    cta: { href: 'https://launch.orbs.network/', label: 'Set up perps' },
+    labels: { main: 'Main', openMenu: 'Open menu' },
+    logo: <span>Orbs</span>,
+    utilities: null,
+  },
+  decorators: [
+    (Story) => (
+      <header className="rb rb-header">
+        <Story />
+      </header>
+    ),
+  ],
+  parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: '/dperps/' } },
+    // The bar is a burger at 1200px and below, so the menus are only in the
+    // accessibility tree on a desktop-width canvas.
+    viewport: {
+      options: {
+        desktop1440: { name: 'Desktop 1440', styles: { width: '1440px', height: '900px' } },
+        phone390: { name: 'Phone 390', styles: { width: '390px', height: '844px' } },
+      },
+    },
+  },
+  globals: { viewport: { value: 'desktop1440' } },
+} satisfies Meta<typeof HeaderNav>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+const groupButton = (el: HTMLElement, name: string) => within(el).getByRole('button', { name: new RegExp(`^${name}`) })
+
+/** SPEC RB-03: the current page carries `aria-current="page"`; its section is marked too. */
+export const MarksTheCurrentPage: Story = {
+  play: async ({ canvasElement }) => {
+    const current = canvasElement.querySelectorAll('a[aria-current="page"]')
+    await expect([...current].map((a) => a.textContent)).toEqual(['dPERPS'])
+    await expect(groupButton(canvasElement, 'Products').classList.contains('text-rb-accent')).toBe(true)
+    await expect(groupButton(canvasElement, 'Network').classList.contains('text-rb-accent')).toBe(false)
+  },
+}
+
+/** SPEC RB-03: Enter or Space opens a menu; Escape closes it and returns focus. */
+export const KeyboardOpensAndEscapeReturnsFocus: Story = {
+  play: async ({ canvasElement }) => {
+    const network = groupButton(canvasElement, 'Network')
+    await expect(network).toHaveAttribute('aria-expanded', 'false')
+    network.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(network).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.tab()
+    await expect(document.activeElement).toHaveTextContent('Proof of Stake')
+    await userEvent.keyboard('{Escape}')
+    await expect(network).toHaveAttribute('aria-expanded', 'false')
+    await expect(document.activeElement).toBe(network)
+    await userEvent.keyboard(' ')
+    await expect(network).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.keyboard('{Escape}')
+  },
+}
+
+/** Opening one menu closes the other. */
+export const OneMenuAtATime: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(groupButton(canvasElement, 'Products'))
+    await userEvent.click(groupButton(canvasElement, 'Network'))
+    await expect(groupButton(canvasElement, 'Products')).toHaveAttribute('aria-expanded', 'false')
+    await expect(groupButton(canvasElement, 'Network')).toHaveAttribute('aria-expanded', 'true')
+  },
+}
+
+/** SPEC RB-03: external links open in a new tab with `rel=noopener` and show the arrow, once. */
+export const ExternalLinksOpenInANewTabWithOneArrow: Story = {
+  play: async ({ canvasElement }) => {
+    const external = [...canvasElement.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')]
+    await expect(external.length).toBe(4)
+    for (const a of external) {
+      await expect(a).toHaveAttribute('target', '_blank')
+      await expect(a).toHaveAttribute('rel', 'noopener')
+    }
+    const arrows = (href: string) => canvasElement.querySelectorAll(`a[href="${href}"] .ext`).length
+    await expect(arrows('https://status.orbs.network/')).toBe(1)
+    await expect(arrows('https://github.com/orbs-network')).toBe(1)
+    const internal = canvasElement.querySelector('a[href="/pos/"]')!
+    await expect(internal).not.toHaveAttribute('target')
+  },
+}
+
+/** At 1200px and below: the burger opens the panel on the current section; Escape closes it. */
+export const BurgerOpensOnTheCurrentSection: Story = {
+  globals: { viewport: { value: 'phone390' } },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBeLessThanOrEqual(1200)
+    const burger = within(canvasElement).getByRole('button', { name: 'Open menu' })
+    await userEvent.click(burger)
+    await expect(burger).toHaveAttribute('aria-expanded', 'true')
+    await expect(groupButton(canvasElement, 'Products')).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(burger).toHaveAttribute('aria-expanded', 'false'))
+    await expect(document.activeElement).toBe(burger)
+  },
+}

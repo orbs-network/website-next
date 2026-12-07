@@ -1,14 +1,14 @@
 {
   "en": {
     "common": {
-      "_5b92162ce3": {
+      "nav.dspotSdk": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "dd-tag"
         }
       },
-      "_62cb837471": {
+      "nav.networkStatus": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -488,14 +488,14 @@
   },
   "ko": {
     "common": {
-      "_5b92162ce3": {
+      "nav.dspotSdk": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "dd-tag"
         }
       },
-      "_62cb837471": {
+      "nav.networkStatus": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -975,14 +975,14 @@
   },
   "ja": {
     "common": {
-      "_5b92162ce3": {
+      "nav.dspotSdk": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "dd-tag"
         }
       },
-      "_62cb837471": {
+      "nav.networkStatus": {
         "t0": {
           "kind": "el",
           "el": "span",

@@ -1,1 +1,34 @@
-{}
+{
+  "common": {
+    "0a4470d64e": "header.skipToContent",
+    "f129c0dfc9": "header.homeLabel",
+    "62bce9422f": "header.mainLabel",
+    "3705ecb9b5": "header.utilitiesLabel",
+    "89b86ab0e6": "header.language",
+    "c29220f958": "header.toDark",
+    "fc45091249": "header.toLight",
+    "197101e9db": "header.openMenu",
+    "13f7fa6b55": "cta.setUpPerps",
+    "fe0a091fdb": "nav.products",
+    "b369566dc1": "nav.builders",
+    "53ebc572b4": "nav.network",
+    "87df60de33": "nav.resources",
+    "c8d8de39be": "nav.institutional",
+    "68a4194227": "nav.docs",
+    "5b92162ce3": "nav.dspotSdk",
+    "d80d1fa8d1": "nav.buildWithAi",
+    "a68eb23082": "nav.playground",
+    "0efc2e6be4": "nav.overview",
+    "4ef2df6c2a": "nav.securityAndAudits",
+    "62cb837471": "nav.networkStatus",
+    "4998e8537b": "nav.proofOfStake",
+    "823619e079": "nav.governance",
+    "b51950f974": "nav.burnTracker",
+    "6c2dfe2312": "nav.newsroom",
+    "0c77aeece8": "nav.media",
+    "adbac5cdf9": "nav.brandAssets",
+    "03688ba6aa": "nav.faq",
+    "b37456c453": "nav.contact",
+    "9f12cdfc54": "nav.ecosystem"
+  }
+}
