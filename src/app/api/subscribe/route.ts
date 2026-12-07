@@ -46,11 +46,12 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * Who the confirmation email is from. Required, no default, for the reason
+ * Who the confirmation email is from: `NEWSLETTER_FROM_EMAIL`, else the contact
+ * form's verified orbs.com sender. No sandbox default, for the reason
  * `CONTACT_FROM_EMAIL` has none (see .env.example): a sandbox sender passes
  * every smoke test and fails every real address.
  */
-const FROM = setting(process.env.NEWSLETTER_FROM_EMAIL)
+const FROM = setting(process.env.NEWSLETTER_FROM_EMAIL) ?? setting(process.env.CONTACT_FROM_EMAIL)
 
 /**
  * A plain 200 whatever the reason.
@@ -126,7 +127,11 @@ export async function POST(request: Request) {
   // works while every address is dropped is the exact state the legacy one has
   // been in for years. Names the variable, never its value.
   if (!apiKey || !FROM || !secret) {
-    const missing = !apiKey ? 'RESEND_API_KEY' : !FROM ? 'NEWSLETTER_FROM_EMAIL' : 'SUBSCRIBE_TOKEN_SECRET'
+    const missing = !apiKey
+      ? 'RESEND_API_KEY'
+      : !FROM
+        ? 'NEWSLETTER_FROM_EMAIL or CONTACT_FROM_EMAIL'
+        : 'SUBSCRIBE_TOKEN_SECRET'
     console.error(`[subscribe] misconfigured (${missing} is not set, or too short) — no confirmation was sent`)
     return NextResponse.json({ ok: false }, { status: 500 })
   }

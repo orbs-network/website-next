@@ -54,6 +54,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchResend)
   vi.stubEnv('RESEND_API_KEY', 'test-key')
   vi.stubEnv('NEWSLETTER_FROM_EMAIL', '  Orbs <news@example.com>  ')
+  vi.stubEnv('CONTACT_FROM_EMAIL', '')
   vi.stubEnv('SUBSCRIBE_TOKEN_SECRET', SECRET)
   vi.stubEnv('VERCEL', '')
   vi.stubEnv('VERCEL_URL', '')
@@ -132,6 +133,14 @@ describe('POST /api/subscribe', () => {
     fetchResend.mockResolvedValue(Response.json({ name: 'validation_error', message: 'nope' }, { status: 422 }))
 
     expect((await handle({ email: 'ada@example.com' })).status).toBe(502)
+  })
+
+  it('sends from the contact form sender when NEWSLETTER_FROM_EMAIL is unset', async () => {
+    vi.stubEnv('NEWSLETTER_FROM_EMAIL', '')
+    vi.stubEnv('CONTACT_FROM_EMAIL', 'Orbs <noreply@example.com>')
+
+    expect((await handle({ email: 'ada@example.com' })).status).toBe(200)
+    expect(sent().from).toBe('Orbs <noreply@example.com>')
   })
 
   it('does not claim success when the SDK throws', async () => {
