@@ -234,9 +234,9 @@ describe('expandedRedirects', () => {
 
     expect(sources).toContain('/perpetual-hub/')
     expect(sources).toContain('/ko/perpetual-hub/')
-    // NOT Japanese. There is no `/jp/dperps/`, so a rule pointing at it would
-    // be a redirect to a 404 — see the note on `Redirect.locales`.
-    expect(sources).not.toContain('/jp/perpetual-hub/')
+    // Japanese since RB-06 built `/jp/dperps/`: `Redirect.locales` must match
+    // where the destination exists, and now it exists in all three.
+    expect(sources).toContain('/jp/perpetual-hub/')
 
     expect(expandedRedirects().find(({ source }) => source === '/perpetual-hub/')?.destination).toBe('/dperps/')
   })

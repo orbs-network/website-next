@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { DOCS_ORIGIN, docsUrl } from '@/app/lib/site'
 import type { Locale } from '@/i18n/locales'
 import { textLang } from '@/i18n/script'
-import { AgentTabs, CopyButton, type AgentTab, type CopyLabels } from './agent-tabs'
+import { CopyButton, type CopyLabels } from '../copy-button'
+import { AgentTabs, type AgentTab } from './agent-tabs'
 import { HOME_DOCS } from './home-model'
 
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const

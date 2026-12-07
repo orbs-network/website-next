@@ -54,9 +54,10 @@ export const REDIRECTS: readonly Redirect[] = [
   {
     from: '/perpetual-hub',
     to: '/dperps',
-    // English and Korean only. There is no Japanese Perpetual Hub page and
-    // never was; see the note on `locales`.
-    locales: ['en', 'ko'],
+    // All three since the rebuilt dPERPS page added `/jp/dperps/` (RB-06).
+    // There was never a Japanese Perpetual Hub, but an old `/jp/` link to it
+    // now has a real page to land on; see the note on `locales`.
+    locales: ['en', 'ja', 'ko'],
     reason: 'Renamed to dPERPS in design 3.4. Same product, same page — see #149.',
   },
   /*

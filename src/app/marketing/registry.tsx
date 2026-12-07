@@ -1,3 +1,6 @@
+import type { Metadata } from 'next'
+import { RebuildDperps } from '@/app/components/rebuild/dperps/rebuild-dperps'
+import { dperpsMetadata } from '@/app/components/rebuild/dperps/dperps-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -20,7 +23,6 @@ import { WhitePapersPage } from './white-papers'
 import { DlimitPage } from './dlimit'
 import { DsltpPage } from './dsltp'
 import { LiquidityHubPage } from './liquidity-hub'
-import { DperpsPage } from './dperps'
 import { SpotOrdersPage } from './spot-orders'
 import { DtwapPage } from './dtwap'
 import { DspotPage } from './dspot'
@@ -52,6 +54,13 @@ export type MarketingPageEntry = {
    * indexable translated page, and invisible unless you read the built HTML.
    */
   namespace: string
+  /**
+   * The page's own metadata, for the rebuilt pages (SPEC RB-06 on). Their
+   * catalog titles carry markup and already include the brand, so the generic
+   * `t('title')` plus the root `%s | Orbs` template would fail on the first and
+   * repeat the second.
+   */
+  metadata?: (locale: Locale) => Promise<Metadata>
 }
 
 /**
@@ -99,8 +108,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.liquidityHub',
   },
   '/dperps': {
-    render: (locale) => <DperpsPage locale={locale} />,
-    namespace: 'pages.dperps',
+    render: (locale) => <RebuildDperps locale={locale} />,
+    namespace: 'rb.dperps',
+    metadata: dperpsMetadata,
   },
 
   // Legal pages share one renderer — they differ only in which document they
