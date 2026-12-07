@@ -31,6 +31,7 @@ const BOTH = { [ETH_COMMITTEE]: ETHEREUM, '0x33ce52a7b67cf55781bd3d99e4e234db270
 
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 
 afterEach(() => {
@@ -83,6 +84,10 @@ describe('readNetworkStats', () => {
     expect(hosts.filter((h) => h === 'rpcman.orbs.network')).toHaveLength(2)
     expect(hosts).toContain('ethereum-rpc.publicnode.com')
     expect(hosts).toContain('polygon-bor-rpc.publicnode.com')
+    // Which provider answered is in the logs, without the key.
+    const warned = JSON.stringify(vi.mocked(console.warn).mock.calls)
+    expect(warned).toContain('chain 137 read via polygon-bor-rpc.publicnode.com; rpcman.orbs.network: HTTP 403')
+    expect(warned).not.toContain('secret-key')
   })
 
   it('gives nothing, never a partial sum, when one chain cannot be read', async () => {

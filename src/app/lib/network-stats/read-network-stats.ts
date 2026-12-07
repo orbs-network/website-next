@@ -105,7 +105,11 @@ async function readCommittee(chain: Chain): Promise<{ size: number; weight: bigi
   const failures: string[] = []
   for (const url of rpcUrls(chain)) {
     try {
-      return decodeCommittee(await call(url, chain.committee, GET_COMMITTEE))
+      const committee = decodeCommittee(await call(url, chain.committee, GET_COMMITTEE))
+      // Worth seeing in the logs: a provider that keeps failing costs 4s per read.
+      if (failures.length)
+        console.warn(`[network-stats] chain ${chain.id} read via ${hostOf(url)}; ${failures.join('; ')}`)
+      return committee
     } catch (err) {
       failures.push(`${hostOf(url)}: ${err instanceof Error ? err.message : String(err)}`)
     }
