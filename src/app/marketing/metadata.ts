@@ -30,6 +30,9 @@ export async function marketingMetadata(path: string, locale: Locale): Promise<M
   if (!entry) {
     return {}
   }
+  if (entry.metadata) {
+    return entry.metadata(locale)
+  }
 
   const t = await getTranslations({ locale, namespace: `${entry.namespace}.meta` })
   const title = t('title')

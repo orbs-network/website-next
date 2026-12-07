@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
-import { AgentTabs, CopyButton, type CopyLabels } from './agent-tabs'
+import { CopyButton, type CopyLabels } from '../copy-button'
+import { AgentTabs } from './agent-tabs'
 import './home.css'
 
 const LABELS: CopyLabels = {

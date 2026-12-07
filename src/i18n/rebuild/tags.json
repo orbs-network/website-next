@@ -44,7 +44,7 @@
       }
     },
     "dperps": {
-      "_30c3b4faf6": {
+      "hero.subNote": {
         "t0": {
           "kind": "link",
           "to": {
@@ -53,20 +53,20 @@
           "className": "link-quiet"
         }
       },
-      "_0b1061cb46": {
+      "screen.chart.volume": {
         "t0": {
           "kind": "el",
           "el": "i",
           "className": "u"
         }
       },
-      "_29122aabad": {
+      "screen.status.poweredBy": {
         "t0": {
           "kind": "img",
           "src": "assets/orbs-mark.svg"
         }
       },
-      "_0f008ce2e1": {
+      "faq.spot.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -531,7 +531,7 @@
       }
     },
     "dperps": {
-      "_30c3b4faf6": {
+      "hero.subNote": {
         "t0": {
           "kind": "link",
           "to": {
@@ -540,20 +540,20 @@
           "className": "link-quiet"
         }
       },
-      "_0b1061cb46": {
+      "screen.chart.volume": {
         "t0": {
           "kind": "el",
           "el": "i",
           "className": "u"
         }
       },
-      "_29122aabad": {
+      "screen.status.poweredBy": {
         "t0": {
           "kind": "img",
           "src": "assets/orbs-mark.svg"
         }
       },
-      "_0f008ce2e1": {
+      "faq.spot.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1018,7 +1018,7 @@
       }
     },
     "dperps": {
-      "_30c3b4faf6": {
+      "hero.subNote": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1027,20 +1027,20 @@
           "className": "link-quiet"
         }
       },
-      "_0b1061cb46": {
+      "screen.chart.volume": {
         "t0": {
           "kind": "el",
           "el": "i",
           "className": "u"
         }
       },
-      "_29122aabad": {
+      "screen.status.poweredBy": {
         "t0": {
           "kind": "img",
           "src": "assets/orbs-mark.svg"
         }
       },
-      "_0f008ce2e1": {
+      "faq.spot.a": {
         "t0": {
           "kind": "link",
           "to": {

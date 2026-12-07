@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 /**
  * A row of cards that becomes a horizontal swipe strip on narrow screens
- * (home.css, at 37.5em), with the reference's cue under it: "Swipe →", a
+ * (the page's CSS, at 37.5em), with the reference's cue under it: "Swipe →", a
  * progress bar and "2 / 4" (reference `r16a.js`). The cue shows only while the
  * row actually overflows, so on wide screens it is absent.
  *
@@ -13,11 +13,14 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
  */
 export function SwipeRow({
   className,
+  style,
   swipeLabel,
   swipeLang,
   children,
 }: {
   className: string
+  /** The row's inline style, kept as the reference wrote it (CSS may match on it). */
+  style?: CSSProperties
   swipeLabel: string
   swipeLang?: 'en'
   children: ReactNode
@@ -72,7 +75,7 @@ export function SwipeRow({
   const cueClass = ['r16-swipe-cue', state.on && 'on', moved && 'moved'].filter(Boolean).join(' ')
   return (
     <>
-      <div ref={ref} className={className}>
+      <div ref={ref} className={className} style={style}>
         {children}
       </div>
       <div className={cueClass} aria-hidden="true">

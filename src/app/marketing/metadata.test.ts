@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest'
 import en from '@/i18n/messages/en.json'
 import ja from '@/i18n/messages/ja.json'
 import ko from '@/i18n/messages/ko.json'
+import rbEn from '@/i18n/messages/rebuild/en.json'
+import rbJa from '@/i18n/messages/rebuild/ja.json'
+import rbKo from '@/i18n/messages/rebuild/ko.json'
 import { MARKETING_PAGE_PATHS } from '@/content/pages'
 import { localeAlternates, localesFor, placeholderRobots } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -14,7 +17,8 @@ vi.mock('next-intl/server', () => ({
     createTranslator({
       locale,
       namespace,
-      messages: { en, ja, ko }[locale] as AbstractIntlMessages,
+      // As `i18n/request.ts` assembles them: the rebuild catalogs under `rb`.
+      messages: { ...{ en, ja, ko }[locale], rb: { en: rbEn, ja: rbJa, ko: rbKo }[locale] } as AbstractIntlMessages,
       onError: (error) => {
         throw error
       },
@@ -28,12 +32,18 @@ describe('marketing social metadata coverage', () => {
     '$locale $path retains its SEO policy and emits its own sharing metadata',
     async ({ path, locale }) => {
       const metadata = await marketingMetadata(path, locale)
+      // A rebuilt page's catalog title already names the brand, so it is absolute
+      // and shared as it is; the others go through the root `%s | Orbs` template.
+      const shareTitle =
+        typeof metadata.title === 'object' && metadata.title && 'absolute' in metadata.title
+          ? metadata.title.absolute
+          : `${metadata.title} | Orbs`
       expect(metadata.title).toBeTruthy()
       expect(metadata.description).toBeTruthy()
       expect(metadata.alternates).toEqual(localeAlternates(path, locale))
       expect(metadata.robots).toEqual(placeholderRobots(path, locale))
       expect(metadata.openGraph).toMatchObject({
-        title: `${metadata.title} | Orbs`,
+        title: shareTitle,
         description: metadata.description,
         url: metadata.alternates?.canonical,
         siteName: 'Orbs',
@@ -41,7 +51,7 @@ describe('marketing social metadata coverage', () => {
       })
       expect(metadata.twitter).toMatchObject({
         card: 'summary_large_image',
-        title: `${metadata.title} | Orbs`,
+        title: shareTitle,
         description: metadata.description,
       })
     }
