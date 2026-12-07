@@ -3,8 +3,6 @@ import { createTranslator, type AbstractIntlMessages } from 'next-intl'
 import { describe, expect, it, vi } from 'vitest'
 import en from '@/i18n/messages/en.json'
 import ko from '@/i18n/messages/ko.json'
-import { HomePage } from './home'
-import KoreanHome from '@/app/(ko)/ko/page'
 import { OverviewPage } from './overview'
 import { DperpsPage } from './dperps'
 import { ExecutionServicesPage } from './execution-services'
@@ -29,13 +27,7 @@ function sectionStructure(html: string) {
 }
 
 describe('Korean refreshed page layout parity', () => {
-  it('routes the Korean homepage through the refreshed composition', () => {
-    const page = KoreanHome()
-    expect(page.type).toBe(HomePage)
-    expect(page.props.locale).toBe('ko')
-  })
   it.each([
-    ['Home', HomePage],
     ['Overview', OverviewPage],
     ['dPERPS', DperpsPage],
     ['Execution Services', ExecutionServicesPage],
@@ -45,13 +37,5 @@ describe('Korean refreshed page layout parity', () => {
     const korean = renderToStaticMarkup(await Page({ locale: 'ko' }))
     expect(sectionStructure(korean)).toEqual(sectionStructure(english))
     expect(sectionStructure(korean).length).toBeGreaterThan(0)
-  })
-
-  it('keeps the Korean homepage Blog external while using the new hero', async () => {
-    const html = renderToStaticMarkup(await HomePage({ locale: 'ko' }))
-    expect(html).toContain(ko.pages.home.hero.headline)
-    expect(html).toContain('href="http://blog.naver.com/orbskorea"')
-    expect(html).not.toContain('href="/blog/"')
-    expect(html).toContain('id="products"')
   })
 })

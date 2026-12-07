@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import { Montserrat } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import '../../globals.css'
@@ -91,12 +92,19 @@ export async function RootShell({
     policyHref: localeHref('/privacy-policy', locale),
   }
 
+  const fontFamily = fallbackFontFamily
+    ? `${montserrat.style.fontFamily}, ${fallbackFontFamily}`
+    : montserrat.style.fontFamily
+  // `--rb-sans` names the same family for the rebuilt pages' CSS, whose `font:`
+  // shorthands need a family rather than `inherit`.
+  const bodyStyle = {
+    '--rb-sans': fontFamily,
+    ...(fallbackFontFamily ? { fontFamily } : {}),
+  } as CSSProperties
+
   return (
     <html lang={LOCALE_HTML_LANG[locale]} suppressHydrationWarning>
-      <body
-        className={fontClassName ?? montserrat.className}
-        style={fallbackFontFamily ? { fontFamily: `${montserrat.style.fontFamily}, ${fallbackFontFamily}` } : undefined}
-      >
+      <body className={fontClassName ?? montserrat.className} style={bodyStyle}>
         {/*
           No messages are handed to the provider: no client component reads the
           catalog. Whatever goes in here is serialized into the RSC payload of

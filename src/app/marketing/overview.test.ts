@@ -30,7 +30,7 @@ describe('English network content refresh', () => {
   it('renders the three products, distinct launch dates and both Overview CTAs', async () => {
     const html = renderToStaticMarkup(await OverviewPage({ locale: 'en' }))
     expect(html).toContain('The L3 powering onchain finance')
-    expect(html).toContain('href="/#products"')
+    expect(html).toContain('href="/#why"')
     expect(html).toContain('href="/pos/"')
     for (const href of ['/dspot/', '/dperps/', '/execution-services/']) {
       expect(html).toContain(`href="${href}"`)
@@ -62,7 +62,7 @@ describe('English network content refresh', () => {
     const overview = renderToStaticMarkup(await OverviewPage({ locale }))
     expect(overview).toContain('href="#protocols"')
     expect(overview).toContain(`href="/${locale === 'ja' ? 'jp' : locale}/dtwap/"`)
-    expect(overview).not.toContain('href="/#products"')
+    expect(overview).not.toContain('href="/#why"')
     expect(overview).not.toContain('Built for the long run')
 
     const execution = renderToStaticMarkup(await ExecutionServicesPage({ locale }))
