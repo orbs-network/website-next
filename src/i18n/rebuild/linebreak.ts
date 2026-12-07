@@ -103,9 +103,10 @@ export function insertBreaks(message: string, breaks: number[]): string {
 
 /**
  * Where the copy is not laid out as text: attributes (`aria-label`, `alt`),
- * and the page title and description, which go into metadata.
+ * the page title and description, which go into metadata, and script strings,
+ * which are mostly labels and announcements and are short where they are seen.
  */
-const NOT_WRAPPED = /^(attr:.*|title|desc)$/
+const NOT_WRAPPED = /^(attr:.*|title|desc|script|css)$/
 
 /** Adds the Japanese break hints to one compiled message. */
 export function breakJapanese(message: string, ns: string, hash: string, where: string, rules: LineBreakRules): string {

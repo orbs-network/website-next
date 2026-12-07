@@ -27,7 +27,33 @@ export const LOCALES = ['en', 'ko', 'ja'] as const
 export type RbLocale = (typeof LOCALES)[number]
 
 export type Segment = { en: string; ko: string; ja: string; where: string; selector?: string }
-export type SourceFile = { segments: Record<string, Segment> }
+export type SourceFile = {
+  segments: Record<string, Segment>
+  /** Text the reference builds in script: toasts, toggled labels, widget states. */
+  js?: Record<string, Segment>
+  /** Text the reference injects with CSS `content:`; the port moves it into markup. */
+  css?: Record<string, Segment>
+}
+
+/**
+ * Every string in a catalog file: markup segments, then script and CSS text.
+ * They share one hash space, so a string in two sections must say the same
+ * thing in each ("Switch to dark mode" is both an attribute and a script
+ * label); anything else would make one key mean two texts.
+ */
+export function allSegments(source: SourceFile): [string, Segment][] {
+  const all = new Map(Object.entries(source.segments))
+  for (const section of [source.js, source.css]) {
+    for (const [hash, segment] of Object.entries(section ?? {})) {
+      const seen = all.get(hash)
+      if (seen && LOCALES.some((l) => seen[l] !== segment[l])) {
+        throw new Error(`Catalog hash ${hash} has different text in two sections`)
+      }
+      if (!seen) all.set(hash, segment)
+    }
+  }
+  return [...all]
+}
 
 export type LinkTarget = { route: string } | { docs: string } | { portal: true } | { href: string }
 
@@ -88,6 +114,20 @@ export function decodeEntities(text: string): string {
 function escapeIcu(text: string): string {
   if (/[{}]/.test(text)) throw new Error(`Braces in copy need an ICU quoting rule: ${text}`)
   return text.replace(/'/g, "''")
+}
+
+/**
+ * Script text (`where: "script"`): plain text whose `{name}` placeholders the
+ * reference fills in at run time. They become ICU arguments; everything else
+ * is escaped as copy.
+ */
+export function compileScript(text: string): string {
+  const plain = decodeEntities(text)
+  if (/<[a-z/]/i.test(plain)) throw new Error(`Markup in script text: ${text}`)
+  return plain
+    .split(/(\{\w+\})/)
+    .map((part, i) => (i % 2 ? part : escapeIcu(part)))
+    .join('')
 }
 
 function parseAttrs(raw: string): Record<string, string | true> {
@@ -212,16 +252,21 @@ export function compile(
   for (const [file, source] of Object.entries(sources)) {
     const ns = namespaceFor(file)
     const named = keys[ns] ?? {}
+    const segments = allSegments(source)
+    const hashes = new Set(segments.map(([hash]) => hash))
     for (const hash of Object.keys(named)) {
-      if (!source.segments[hash]) throw new Error(`keys.json names ${ns}.${hash}, which is not in the catalog`)
+      if (!hashes.has(hash)) throw new Error(`keys.json names ${ns}.${hash}, which is not in the catalog`)
     }
     const seen = new Set<string>()
-    for (const [hash, segment] of Object.entries(source.segments)) {
+    for (const [hash, segment] of segments) {
       const key = named[hash] ?? `_${hash}`
       if (seen.has(key)) throw new Error(`Duplicate message key ${ns}.${key}`)
       seen.add(key)
       for (const locale of LOCALES) {
-        const { message, tags: specs } = compileFragment(segment[locale])
+        const { message, tags: specs } =
+          segment.where === 'script'
+            ? { message: compileScript(segment[locale]), tags: {} }
+            : compileFragment(segment[locale])
         const transform = transforms[locale]
         ;(messages[locale][ns] ??= {})[key] = transform ? transform(message, ns, hash, segment) : message
         if (Object.keys(specs).length) (tags[locale][ns] ??= {})[key] = specs
