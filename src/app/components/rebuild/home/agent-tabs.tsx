@@ -134,6 +134,8 @@ const RESET_MS = 1800
 
 /** For a page served without a secure context, or a browser that refuses the async API. */
 function legacyCopy(text: string): boolean {
+  // `select()` moves focus into the textarea; put it back, or the next Tab starts from the top.
+  const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null
   const area = document.createElement('textarea')
   area.value = text
   area.setAttribute('readonly', '')
@@ -148,6 +150,7 @@ function legacyCopy(text: string): boolean {
     console.warn('[copy] execCommand failed', error)
   }
   area.remove()
+  focused?.focus({ preventScroll: true })
   return ok
 }
 

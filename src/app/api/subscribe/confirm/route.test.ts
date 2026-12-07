@@ -70,16 +70,30 @@ describe('GET /api/subscribe/confirm', () => {
     )
   })
 
-  it('treats an address already on the list as subscribed', async () => {
+  it('treats an address already on the list as subscribed, clearing an old unsubscribe', async () => {
     // Create refused (Resend has no duplicate code), adding the existing contact works.
     fetchResend
       .mockResolvedValueOnce(Response.json({ name: 'validation_error', message: 'exists' }, { status: 422 }))
       .mockResolvedValueOnce(Response.json({ id: 'test-segment' }))
+      .mockResolvedValueOnce(Response.json({ id: 'c_1', object: 'contact' }))
 
     const response = await handle(confirm(withToken(token())))
 
     expect(response.headers.get('location')).toContain('newsletter=confirmed')
     expect(fetchResend.mock.calls[1][0]).toBe('https://api.resend.com/contacts/ada@example.com/segments/test-segment')
+    const [url, options] = fetchResend.mock.calls[2]
+    expect(url).toBe('https://api.resend.com/contacts/ada@example.com')
+    expect(options.method).toBe('PATCH')
+    expect(JSON.parse(options.body)).toMatchObject({ unsubscribed: false })
+  })
+
+  it('says it failed when an existing contact cannot be resubscribed', async () => {
+    fetchResend
+      .mockResolvedValueOnce(Response.json({ name: 'validation_error', message: 'exists' }, { status: 422 }))
+      .mockResolvedValueOnce(Response.json({ id: 'test-segment' }))
+      .mockResolvedValueOnce(Response.json({ name: 'restricted_api_key', message: 'no' }, { status: 401 }))
+
+    expect((await handle(confirm(withToken(token())))).headers.get('location')).toContain('newsletter=failed')
   })
 
   it('says it failed when Resend refuses both ways', async () => {

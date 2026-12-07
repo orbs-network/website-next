@@ -167,6 +167,8 @@ export const CopyButtonRefused: Story = {
     await userEvent.click(button)
     await waitFor(() => expect(button).toHaveTextContent('Press Ctrl+C'))
     await expect(button).not.toHaveClass('done')
+    // The fallback's temporary textarea took focus; it is handed back.
+    await expect(button).toHaveFocus()
     await expect(canvasElement.querySelector('[role="tabpanel"]:not([hidden]) [aria-live="polite"]')).toHaveTextContent(
       'Copy not available'
     )

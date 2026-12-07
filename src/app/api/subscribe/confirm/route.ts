@@ -67,10 +67,20 @@ async function subscribe(apiKey: string, segmentId: string, email: string): Prom
   }
 
   const added = await resend.contacts.segments.add({ email, segmentId })
-  if (!added.error) return true
+  if (added.error) {
+    console.error(`${refused}; then ${added.error.name} — ${added.error.message}`)
+    return false
+  }
 
-  console.error(`${refused}; then ${added.error.name} — ${added.error.message}`)
-  return false
+  // Segment membership leaves the contact's global `unsubscribed` flag alone,
+  // and broadcasts skip a contact with it set. A signed confirm click is fresh
+  // consent, so clear it; if that fails, the reader is not really subscribed.
+  const resubscribed = await resend.contacts.update({ email, unsubscribed: false })
+  if (resubscribed.error) {
+    console.error(`${refused}; added to the segment, then ${resubscribed.error.name} — ${resubscribed.error.message}`)
+    return false
+  }
+  return true
 }
 
 export async function GET(request: NextRequest) {
