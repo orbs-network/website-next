@@ -754,3 +754,46 @@ html:lang(ko) main .uppercase {
     text-wrap: balance;
   }
 }
+
+/*
+  The rebuilt header (SPEC RB-03). Most of it is utility classes in
+  src/app/components/rebuild/header/; these are the parts utilities cannot
+  reach: classes that arrive inside catalog copy (`dd-tag`, `ext`) and the
+  hairline that exists only when the language button sits beside the toggle.
+*/
+@layer components {
+  .rb-header :focus-visible {
+    outline: 2px solid var(--rb-accent);
+    outline-offset: 3px;
+  }
+  .rb-header .dd-tag {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid var(--rb-line);
+    border-radius: 4px;
+    color: var(--rb-muted);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .dark .rb-header .dd-tag {
+    border-color: var(--rb-line-2);
+  }
+  .rb-header .ext {
+    font-size: 12.6px;
+    opacity: 0.6;
+  }
+  /* 1 x 16px between language and theme, on the toggle's leading edge. */
+  .rb-header .rb-lang + .rb-theme::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1px;
+    height: 16px;
+    margin-top: -8px;
+    background: var(--rb-line-2);
+  }
+}
