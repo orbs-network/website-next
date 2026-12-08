@@ -213,10 +213,18 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
         <div className="rb-wrap r21-venues">
           <div className="ip-words-cap" {...s('forged.venuesCaption')} />
           <div className="ip-words lg-row">
+            {/* The name sits on the wordmark, not on an image: the theme hides one of the two with display: none. */}
             {INSTITUTIONAL_VENUES.map((v) => (
-              <span key={v.name} className="wordmark lg" style={{ '--h': `${v.height}px` } as CSSProperties}>
+              <span
+                key={v.name}
+                className="wordmark lg"
+                role="img"
+                aria-label={v.name}
+                lang={textLang(v.name, locale)}
+                style={{ '--h': `${v.height}px` } as CSSProperties}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element -- wordmark; next/image would not optimise the SVGs */}
-                <img className={v.mono ? 'thm-l mw' : 'thm-l'} src={v.light} alt={v.name} loading="lazy" />
+                <img className={v.mono ? 'thm-l mw' : 'thm-l'} src={v.light} alt="" loading="lazy" />
                 {/* eslint-disable-next-line @next/next/no-img-element -- the same wordmark for the dark theme */}
                 <img className="thm-d" src={v.dark} alt="" loading="lazy" />
               </span>

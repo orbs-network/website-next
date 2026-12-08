@@ -213,6 +213,17 @@ describe('rebuilt Institutional page', () => {
     expect(offenders).toEqual([])
   })
 
+  it('names each venue in either theme', async () => {
+    const html = await render('en')
+    for (const v of INSTITUTIONAL_VENUES) {
+      expect(html).toContain(`role="img" aria-label="${v.name}"`)
+    }
+    // On a Korean page the Latin names are marked English (#103).
+    expect(await render('ko')).toContain(`role="img" aria-label="THENA" lang="en"`)
+    // Both images are decoration under the named wordmark: one of them is always display: none.
+    expect(html.match(/<img class="thm-[ld][^"]*"[^>]*alt=""/g)).toHaveLength(INSTITUTIONAL_VENUES.length * 2)
+  })
+
   it('serves every venue wordmark it names', () => {
     const pub = join(process.cwd(), 'public')
     const files = INSTITUTIONAL_VENUES.flatMap((v) => [v.light, v.dark]).filter((src) => !existsSync(join(pub, src)))
