@@ -3,7 +3,6 @@
     "_1d3411a7c6": "執行中",
     "_1f5a1abf2f": "完了",
     "_207bf8d625": "グラデーションCSSをコピーしました",
-    "_20c7c5522f": "準備完了",
     "_2895019111": "テキストを選択してコピーしてください",
     "_31d6503bb5": " · 一時停止中",
     "_369b32a172": " · コピー済み",
@@ -11,11 +10,8 @@
     "_3fd467fecd": "約定 5,982 USDC < 署名済み最低額 6,000",
     "_4335c5edc9": "コピーはページ公開後に利用できます。現在はダウンロードをご利用ください",
     "_569bbd757e": "マーケット",
-    "_5a92e376d2": "実行完了",
     "_5d12bd5355": "再生",
-    "_65fd020037": "イベントを受信",
     "_735ec50d7d": "拒否",
-    "_73989d9c59": "実行中",
     "_781961bc81": "一時停止",
     "_7b0cbe3540": "約定 6,018 USDC ≥ 署名済み最低額 6,000",
     "_8b47e9bd1a": "{k} / {n}",
@@ -31,9 +27,7 @@
     "_bd5acbff63": "コピーに失敗しました",
     "_c2e98476ef": "リンクをコピーしました",
     "_ca43d465ca": "買い / ロング",
-    "_cbe7f71432": "オンチェーンイベントを待機中",
     "_d9c883a905": "ページトップへ",
-    "_dad36e0134": "関数を実行中",
     "_e41594bc87": "売り / ショート",
     "_e7475230da": "最新5件を表示",
     "_fb8ce076b7": "Orbs ブランドアセット",
@@ -99,6 +93,7 @@
       "copyNotAvailable": "コピーを利用できません",
       "emailInvalid": "有効なメールアドレスを入力してください。",
       "emailRequired": "メールアドレスを入力してください。",
+      "eventReceived": "イベントを受信",
       "long": "ロング",
       "nextStep": "次のステップ",
       "notAvailable": "N/A",
@@ -109,9 +104,14 @@
       "positionClosedDetail": "{market} {side} {lev}x、損益 {pnl} USDC",
       "pressCtrlC": "Ctrl+Cを押してください",
       "previousStep": "前のステップ",
+      "ready": "準備完了",
+      "runCompleted": "実行完了",
+      "running": "実行中",
+      "runningFunction": "関数を実行中",
       "short": "ショート",
       "swipe": "スワイプ",
-      "swipeToCompare": "スワイプして比較"
+      "swipeToCompare": "スワイプして比較",
+      "waitingForEvent": "オンチェーンイベントを待機中"
     }
   },
   "agentic": {
@@ -831,48 +831,68 @@
     "_fde68155d3": "ソルバー"
   },
   "execution-services": {
-    "_034cc669f1": "オンチェーンイベント",
-    "_05ad9c1542": "[ Orbs L3 ]",
-    "_08c860fa1d": "オンチェーンイベントに<wbr></wbr>応答する<wbr></wbr>関数。",
-    "_20c7c5522f": "準備完了",
-    "_242641d372": "関数から<wbr></wbr>始めて、サービスへと<wbr></wbr>拡張。",
-    "_27c968e669": "ライブラリ",
-    "_2a7f345730": "Dockerコンテナ",
-    "_2dc76b127f": "ネットワーク概要",
-    "_329cb8b6ba": "サービス",
-    "_4839715bc1": "Node.jsライブラリ",
-    "_49185d9a50": "オンチェーンイベントが<wbr></wbr>発生した<wbr></wbr>ときに<wbr></wbr>アプリケーションが<wbr></wbr>何を<wbr></wbr>すべきかを、JavaScript関数で<wbr></wbr>記述します。Orbsに<wbr></wbr>デプロイすれば、使い慣れた<wbr></wbr>Node.jsライブラリや<wbr></wbr>外部データを<wbr></wbr>使って<wbr></wbr>自動的に<wbr></wbr>実行されます。",
-    "_5158b884cf": "[ イベントドリブン関数 ]",
-    "_528bd52e89": "dPERPS・dSPOTと<wbr></wbr>同じ<wbr></wbr>ネットワーク",
-    "_531e456560": "常時稼働",
-    "_5b6d2f7a74": "お好みの<wbr></wbr>プログラミング言語と<wbr></wbr>ライブラリを<wbr></wbr>使えます。サービスを<wbr></wbr>Dockerコンテナに<wbr></wbr>パッケージして<wbr></wbr>Orbsに<wbr></wbr>デプロイすれば、稼働し続けて<wbr></wbr>データを<wbr></wbr>監視し、アプリケーションを<wbr></wbr>支えます。",
-    "_70f8bb9a8a": "ホーム",
-    "_730ebc470d": "[ ネットワーク / コンピュート ]",
-    "_73989d9c59": "稼働中",
-    "_767417402f": "[ 常駐サービス ]",
-    "_7ce32ad208": "Orbs VMサービスの例：言語を選び、ライブラリを追加し、常時稼働するDockerコンテナで実行する",
-    "_80786d0ebb": "スマートコントラクトの<wbr></wbr>先に<wbr></wbr>ある<wbr></wbr>ロジックを<wbr></wbr>実行",
-    "_867dd44171": "あらゆる<wbr></wbr>言語",
-    "_9274a363ae": "<b>✓</b>実行完了",
-    "_a0682b9104": "ロジックを<wbr></wbr>Orbsへ",
-    "_a9ad9ad96b": "ネットワークに<wbr></wbr>ついて",
-    "_b55bbc4f27": "Execution Servicesは<wbr></wbr>Orbs L3上で<wbr></wbr>動作します。Orbs L3は<wbr></wbr>独立した<wbr></wbr>ガーディアンが<wbr></wbr>運用し、Proof of Stakeで<wbr></wbr>保護されています。",
-    "_b931f94a77": "ツールは<wbr></wbr>自由に。サービスは<wbr></wbr>止めずに。",
-    "_ba4cd92e39": "Dockerコンテナ",
-    "_bace43eb7c": "JavaScript関数",
-    "_c607f51df1": "機関投資家向けの<wbr></wbr>トレーディングアプリケーションには、個々の<wbr></wbr>トランザクションを<wbr></wbr>超えて<wbr></wbr>動き続ける<wbr></wbr>実行ロジックが<wbr></wbr>必要です。Orbs Lambdaと<wbr></wbr>Orbs VMは、使い慣れた<wbr></wbr>開発ツールで、イベントドリブンな<wbr></wbr>自動化と<wbr></wbr>常駐サービスを<wbr></wbr>支える<wbr></wbr>分散型コンピュートを<wbr></wbr>提供します。",
-    "_c6c43044ff": "+ 独自の<wbr></wbr>ライブラリ",
-    "_c766e66518": "パンくずリスト",
-    "_ce34e0a4d7": "Execution Services：Orbs LambdaとOrbs VM | Orbs",
-    "_d397645c14": "関数を<wbr></wbr>実行",
-    "_d3f06a581b": "トリガー",
-    "_dfcd2c791e": "常時稼働サービス",
-    "_e18244e665": "外部データ",
-    "_eab0445475": "Orbs Lambda関数の例：オンチェーンイベントがJavaScript関数をトリガーし、関数が最後まで実行される",
-    "_f1e410ad14": "関数",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f3fb91e710": "スマートコントラクトの外側でロジックを実行。Orbs LambdaはイベントドリブンなJavaScript関数を、Orbs VMはDockerコンテナで常駐サービスを、分散型のOrbsネットワーク上で実行します。",
-    "_f6d3b6fe8f": "オンチェーントリガー"
+    "closing": {
+      "lead": "関数から<wbr></wbr>始めて、サービスへと<wbr></wbr>拡張。",
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "ロジックを<wbr></wbr>Orbsへ"
+    },
+    "hero": {
+      "aboutNetwork": "ネットワークに<wbr></wbr>ついて",
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ ネットワーク / コンピュート ]",
+      "lead": "機関投資家向けの<wbr></wbr>トレーディングアプリケーションには、個々の<wbr></wbr>トランザクションを<wbr></wbr>超えて<wbr></wbr>動き続ける<wbr></wbr>実行ロジックが<wbr></wbr>必要です。Orbs Lambdaと<wbr></wbr>Orbs VMは、使い慣れた<wbr></wbr>開発ツールで、イベントドリブンな<wbr></wbr>自動化と<wbr></wbr>常駐サービスを<wbr></wbr>支える<wbr></wbr>分散型コンピュートを<wbr></wbr>提供します。",
+      "title": "スマート<wbr></wbr>コントラクトの<wbr></wbr>先にある<wbr></wbr>ロジックを<wbr></wbr>実行"
+    },
+    "lambda": {
+      "app": {
+        "function": "関数",
+        "label": "Orbs Lambda関数の例：オンチェーンイベントがJavaScript関数をトリガーし、関数が最後まで実行される",
+        "onchainEvent": "オンチェーンイベント",
+        "ready": "準備完了",
+        "runCompleted": "<b>✓</b>実行完了",
+        "runFunction": "関数を<wbr></wbr>実行",
+        "title": "JavaScript関数",
+        "trigger": "トリガー"
+      },
+      "chips": {
+        "externalData": "外部データ",
+        "libraries": "Node.jsライブラリ",
+        "triggers": "オンチェーントリガー"
+      },
+      "desc": "オンチェーンイベントが<wbr></wbr>発生した<wbr></wbr>ときに<wbr></wbr>アプリケーションが<wbr></wbr>何を<wbr></wbr>すべきかを、JavaScript関数で<wbr></wbr>記述します。Orbsに<wbr></wbr>デプロイすれば、使い慣れた<wbr></wbr>Node.jsライブラリや<wbr></wbr>外部データを<wbr></wbr>使って<wbr></wbr>自動的に<wbr></wbr>実行されます。",
+      "eyebrow": "[ イベントドリブン関数 ]",
+      "sub": "オンチェーンイベントに<wbr></wbr>応答する<wbr></wbr>関数。"
+    },
+    "meta": {
+      "description": "スマートコントラクトの外側でロジックを実行。Orbs LambdaはイベントドリブンなJavaScript関数を、Orbs VMはDockerコンテナで常駐サービスを、分散型のOrbsネットワーク上で実行します。",
+      "title": "Execution Services：Orbs LambdaとOrbs VM | Orbs"
+    },
+    "network": {
+      "body": "Execution Servicesは<wbr></wbr>Orbs L3上で<wbr></wbr>動作します。Orbs L3は<wbr></wbr>独立した<wbr></wbr>ガーディアンが<wbr></wbr>運用し、Proof of Stakeで<wbr></wbr>保護されています。",
+      "eyebrow": "[ Orbs L3 ]",
+      "overview": "ネットワーク概要",
+      "title": "dPERPS・dSPOTと<wbr></wbr>同じ<wbr></wbr>ネットワーク"
+    },
+    "vm": {
+      "app": {
+        "alwaysOnService": "常時稼働サービス",
+        "docker": "Dockerコンテナ",
+        "label": "Orbs VMサービスの例：言語を選び、ライブラリを追加し、常時稼働するDockerコンテナで実行する",
+        "libraries": "ライブラリ",
+        "running": "稼働中",
+        "title": "サービス",
+        "yourLibraries": "+ 独自の<wbr></wbr>ライブラリ"
+      },
+      "chips": {
+        "alwaysOn": "常時稼働",
+        "anyLanguage": "あらゆる<wbr></wbr>言語",
+        "docker": "Dockerコンテナ"
+      },
+      "desc": "お好みの<wbr></wbr>プログラミング言語と<wbr></wbr>ライブラリを<wbr></wbr>使えます。サービスを<wbr></wbr>Dockerコンテナに<wbr></wbr>パッケージして<wbr></wbr>Orbsに<wbr></wbr>デプロイすれば、稼働し続けて<wbr></wbr>データを<wbr></wbr>監視し、アプリケーションを<wbr></wbr>支えます。",
+      "eyebrow": "[ 常駐サービス ]",
+      "sub": "ツールは<wbr></wbr>自由に。サービスは<wbr></wbr>止めずに。"
+    }
   },
   "faq": {
     "_0284d9a3eb": "[ セキュリティと<wbr></wbr>始め方 ]",

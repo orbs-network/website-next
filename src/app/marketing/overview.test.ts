@@ -6,7 +6,6 @@ import ja from '@/i18n/messages/ja.json'
 import ko from '@/i18n/messages/ko.json'
 import type { Locale } from '@/i18n/locales'
 import { OverviewPage } from './overview'
-import { ExecutionServicesPage } from './execution-services'
 
 const catalogs = { en, ja, ko }
 
@@ -41,38 +40,11 @@ describe('English network content refresh', () => {
     expect(html).not.toContain('On-chain Trading Challenges')
   })
 
-  it('renders Lambda/VM models and the network docs, without the legacy graphs', async () => {
-    const html = renderToStaticMarkup(await ExecutionServicesPage({ locale: 'en' }))
-    expect(html).toContain('Run the logic beyond your smart contracts.')
-    expect(html).toContain('/marketing/execution-services/hero.svg')
-    expect(html).toContain('/marketing/execution-services/hero-light.svg')
-    expect(html).toContain('href="https://docs.orbs.network/v3"')
-    expect(html).toContain('Functions that respond to onchain events.')
-    expect(html).toContain('Choose your tools. Keep your service running.')
-    expect(html).toContain('data-product-graphic="lambda"')
-    expect(html).toContain('data-product-graphic="vm"')
-    expect(html).not.toContain('Choose the execution model that fits')
-    expect(html).not.toContain('/marketing/execution-services/lambda-dark.svg')
-    expect(html).not.toContain('/marketing/execution-services/vm-dark.svg')
-    expect(html).not.toContain('graph-1.png')
-    expect(html).not.toContain('graph-2.png')
-  })
-
-  it.each(['ja'] as const)('keeps the existing %s sections and uses only that catalog', async (locale) => {
+  it.each(['ja'] as const)('keeps the existing %s Overview sections and uses only that catalog', async (locale) => {
     const overview = renderToStaticMarkup(await OverviewPage({ locale }))
     expect(overview).toContain('href="#protocols"')
     expect(overview).toContain(`href="/${locale === 'ja' ? 'jp' : locale}/dtwap/"`)
     expect(overview).not.toContain('href="/#why"')
     expect(overview).not.toContain('Built for the long run')
-
-    const execution = renderToStaticMarkup(await ExecutionServicesPage({ locale }))
-    expect(execution).not.toContain('/marketing/execution-services/hero')
-    expect(execution).toContain('/marketing/execution-services/lambda-dark.svg')
-    expect(execution).toContain('/marketing/execution-services/vm-dark.svg')
-    expect(execution).not.toContain('-illustration.svg')
-    expect(execution).toContain('graph-1.png')
-    expect(execution).toContain('graph-2.png')
-    expect(execution).not.toContain('Choose the execution model that fits')
-    expect(execution).not.toContain('href="https://docs.orbs.network/v3"')
   })
 })

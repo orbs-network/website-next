@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ExecutionServicesPage } from '@/app/marketing/execution-services'
+import { RebuildExecutionServices } from '@/app/components/rebuild/execution-services/rebuild-execution-services'
 import { marketingMetadata } from '@/app/marketing/metadata'
 
 const PATH = '/execution-services'
@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <ExecutionServicesPage locale="en" />
+  return <RebuildExecutionServices locale="en" />
 }

@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from 'vitest'
 import en from '@/i18n/messages/en.json'
 import ko from '@/i18n/messages/ko.json'
 import { OverviewPage } from './overview'
-import { ExecutionServicesPage } from './execution-services'
 import { EcosystemPage } from './ecosystem'
 
 vi.mock('next-intl/server', () => ({
@@ -28,7 +27,6 @@ function sectionStructure(html: string) {
 describe('Korean refreshed page layout parity', () => {
   it.each([
     ['Overview', OverviewPage],
-    ['Execution Services', ExecutionServicesPage],
     ['Ecosystem', EcosystemPage],
   ] as const)('%s uses the English section layout without missing Korean catalog keys', async (_name, Page) => {
     const english = renderToStaticMarkup(await Page({ locale: 'en' }))
