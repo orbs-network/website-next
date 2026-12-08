@@ -27,7 +27,6 @@
     "_bd5acbff63": "コピーに失敗しました",
     "_c2e98476ef": "リンクをコピーしました",
     "_ca43d465ca": "買い / ロング",
-    "_d9c883a905": "ページトップへ",
     "_e41594bc87": "売り / ショート",
     "_e7475230da": "最新5件を表示",
     "_fb8ce076b7": "Orbs ブランドアセット",
@@ -37,6 +36,7 @@
     "footer": {
       "accessibility": "アクセシビリティ宣言",
       "audits": "セキュリティ監査",
+      "backToTop": "ページトップへ",
       "blog": "ブログ",
       "blurb": "Orbsは、オンチェーン金融向けの<wbr></wbr>取引インフラを<wbr></wbr>提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支えています。Orbsの<wbr></wbr>各プロダクトを<wbr></wbr>通じて、30以上の<wbr></wbr>取引所が<wbr></wbr>10以上の<wbr></wbr>ブロックチェーン上で<wbr></wbr>稼働しています。<t0>11億</t0>ORBSの<wbr></wbr>ステーキングに<wbr></wbr>よって、ネットワークの<wbr></wbr>セキュリティが<wbr></wbr>確保されています。プロジェクトは<wbr></wbr>2017年に<wbr></wbr>始動し、メインネットは<wbr></wbr>2019年から<wbr></wbr>稼働しています。",
       "brandAssets": "ブランドアセット",

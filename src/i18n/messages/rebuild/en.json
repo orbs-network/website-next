@@ -27,7 +27,6 @@
     "_bd5acbff63": "Copy failed",
     "_c2e98476ef": "Link copied",
     "_ca43d465ca": "Buy / Long",
-    "_d9c883a905": "Back to top",
     "_e41594bc87": "Sell / Short",
     "_e7475230da": "Show latest 5",
     "_fb8ce076b7": "Orbs brand assets",
@@ -37,6 +36,7 @@
     "footer": {
       "accessibility": "Accessibility Declaration",
       "audits": "Audits",
+      "backToTop": "Back to top",
       "blog": "Blog",
       "blurb": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, 30+ venues operate on 10+ chains. The network is secured by <t0>1.1B</t0> ORBS staked. Project live since 2017. Mainnet live since 2019.",
       "brandAssets": "Brand Assets",

@@ -9,6 +9,7 @@ import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { linkHref, richTags, textTags } from '@/i18n/rebuild/rich'
 import { textLang } from '@/i18n/script'
+import { BackToTop } from './back-to-top'
 import { ExternalIcon } from './external-icon'
 import {
   FOOTER_COLUMNS,
@@ -84,60 +85,64 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
   const blurb = text('footer.blurb')
   const homeLabel = text('header.homeLabel')
   const live = text('footer.networkLive')
+  const backToTop = text('footer.backToTop')
 
   return (
-    <footer className="rb rb-footer">
-      <div className="mx-auto w-full max-w-rb-container px-6">
-        <div className="rb-ft-top">
-          <Link href={localeHref('/', locale)} aria-label={homeLabel} lang={textLang(homeLabel, locale)}>
-            {/* The link carries the name, so both lockups are decorative; one per theme, as in the header. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG: next/image would not optimise it */}
-            <img src="/rebuild/brand/orbs-logo-on-light.svg" alt="" width={114} height={34} className="dark:hidden" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-            <img
-              src="/rebuild/brand/orbs-logo-on-dark.svg"
-              alt=""
-              width={114}
-              height={34}
-              className="hidden dark:block"
-            />
-          </Link>
-          <p lang={textLang(blurb, locale)}>{t.rich('footer.blurb', richTags(locale, 'common', 'footer.blurb'))}</p>
-        </div>
+    <>
+      <BackToTop label={backToTop} lang={textLang(backToTop, locale)} />
+      <footer className="rb rb-footer">
+        <div className="mx-auto w-full max-w-rb-container px-6">
+          <div className="rb-ft-top">
+            <Link href={localeHref('/', locale)} aria-label={homeLabel} lang={textLang(homeLabel, locale)}>
+              {/* The link carries the name, so both lockups are decorative; one per theme, as in the header. */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG: next/image would not optimise it */}
+              <img src="/rebuild/brand/orbs-logo-on-light.svg" alt="" width={114} height={34} className="dark:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
+              <img
+                src="/rebuild/brand/orbs-logo-on-dark.svg"
+                alt=""
+                width={114}
+                height={34}
+                className="hidden dark:block"
+              />
+            </Link>
+            <p lang={textLang(blurb, locale)}>{t.rich('footer.blurb', richTags(locale, 'common', 'footer.blurb'))}</p>
+          </div>
 
-        <div className="rb-ft-grid">
-          <div className="rb-ft-cols">{FOOTER_COLUMNS.filter((c) => c.key !== 'resources').map(column)}</div>
-          <div className="rb-ft-res">{column(FOOTER_COLUMNS.find((c) => c.key === 'resources')!)}</div>
+          <div className="rb-ft-grid">
+            <div className="rb-ft-cols">{FOOTER_COLUMNS.filter((c) => c.key !== 'resources').map(column)}</div>
+            <div className="rb-ft-res">{column(FOOTER_COLUMNS.find((c) => c.key === 'resources')!)}</div>
 
-          <ul className="rb-ft-legal">
-            <FooterStatus href={NETWORK_STATUS_URL} label={live} lang={textLang(live, locale)} />
-            {FOOTER_LEGAL.map((def, i) => (
-              <li key={i}>{link(def)}</li>
-            ))}
-          </ul>
-
-          <div className="rb-ft-social">
-            <ul>
-              {FOOTER_SOCIALS.map((social) => {
-                const Icon = SOCIAL_ICONS[social.key]
-                return (
-                  <li key={social.key}>
-                    <a
-                      href={socialHrefForLocale(social.key, social.href, locale)}
-                      aria-label={social.name}
-                      title={social.name}
-                      lang="en"
-                      {...EXTERNAL}
-                    >
-                      <Icon aria-hidden="true" />
-                    </a>
-                  </li>
-                )
-              })}
+            <ul className="rb-ft-legal">
+              <FooterStatus href={NETWORK_STATUS_URL} label={live} lang={textLang(live, locale)} />
+              {FOOTER_LEGAL.map((def, i) => (
+                <li key={i}>{link(def)}</li>
+              ))}
             </ul>
+
+            <div className="rb-ft-social">
+              <ul>
+                {FOOTER_SOCIALS.map((social) => {
+                  const Icon = SOCIAL_ICONS[social.key]
+                  return (
+                    <li key={social.key}>
+                      <a
+                        href={socialHrefForLocale(social.key, social.href, locale)}
+                        aria-label={social.name}
+                        title={social.name}
+                        lang="en"
+                        {...EXTERNAL}
+                      >
+                        <Icon aria-hidden="true" />
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }
