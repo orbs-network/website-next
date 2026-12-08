@@ -23,14 +23,14 @@
       }
     },
     "agentic": {
-      "_463fe77447": {
+      "terminal.status": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "cc-live"
         }
       },
-      "_f1a857dab5": {
+      "terminal.live": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -510,14 +510,14 @@
       }
     },
     "agentic": {
-      "_463fe77447": {
+      "terminal.status": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "cc-live"
         }
       },
-      "_f1a857dab5": {
+      "terminal.live": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -997,14 +997,14 @@
       }
     },
     "agentic": {
-      "_463fe77447": {
+      "terminal.status": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "cc-live"
         }
       },
-      "_f1a857dab5": {
+      "terminal.live": {
         "t0": {
           "kind": "el",
           "el": "span",

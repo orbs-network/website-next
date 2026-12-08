@@ -15,7 +15,7 @@ import { DSPOT_DOCS, DSPOT_ROUTES, FULL_ROWS, KEY_ROWS, MARQUEE, SOLVERS } from 
 import { wavePaths } from './hero-waves'
 import { RebuildDspot } from './rebuild-dspot'
 import { signWindowClass, walkIndex } from './sign-walk'
-import { SPHERE_EDGE_COUNT, SPHERE_POINT_COUNT, SPHERE_START_ANGLE, sphereFrame } from './sphere-geometry'
+import { SPHERE_EDGE_COUNT, SPHERE_POINT_COUNT, SPHERE_START_ANGLE, sphereFrame } from '../sphere-geometry'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS

@@ -4,7 +4,6 @@
     "_1f5a1abf2f": "Complete",
     "_207bf8d625": "Gradient CSS copied",
     "_2895019111": "Select the text to copy",
-    "_31d6503bb5": " · paused",
     "_369b32a172": " · copied",
     "_395c18e56d": "SVG copied",
     "_3fd467fecd": "Fill 5,982 USDC < 6,000 signed minimum",
@@ -31,6 +30,9 @@
     "_e41594bc87": "Sell / Short",
     "_e7475230da": "Show latest 5",
     "_fb8ce076b7": "Orbs brand assets",
+    "css": {
+      "paused": " · paused"
+    },
     "cta": {
       "setUpPerps": "Set up perps"
     },
@@ -115,115 +117,167 @@
     }
   },
   "agentic": {
-    "_00fd5bcafa": "Limit orders with onchain execution guarantees. Set a price and walk away.",
-    "_029c309813": "Auto Swap",
-    "_04841d4fdb": "SWAP",
-    "_065d040879": "Spread large trades over time to reduce price impact, with configurable duration and slicing.",
-    "_07b8e7c645": "Higher stakes",
-    "_08cfa38d37": "TARGET PRICE",
-    "_0a6947965f": "Filled repermit.template.json, swapper 0x3b9c...e41a",
-    "_0cb277847a": "Smart contracts",
-    "_0ece5421f9": "decides",
-    "_11987239f8": "[ Track record ]",
-    "_140839cc2a": "enforces",
-    "_17862a7621": "Auto Limit",
-    "_18033318c0": "Not a wallet. Not a custodial layer. Not AI trading. The verification layer that lets agents execute DeFi safely.",
-    "_1bd5f3ab2a": "✓ Order signed (EIP-712)",
-    "_1c3b3986b2": "Where agents can trade",
-    "_1eea4b4b5e": "Mainnet since",
-    "_1ef73ab59c": "The oracle provides signed input and output token prices. Contracts check slippage and price conditions to protect the user.",
-    "_2002055295": "SMART CONTRACTS",
-    "_20275d9e49": "Read 58 lines",
-    "_22f89ce756": "Approve 5,000 USDC (exact amount), then sign the order in your wallet.",
-    "_24084a96b7": "Submits",
-    "_2a97132d9a": "Connect the order MCP server: describe, prepare, submit and query orders.",
-    "_312ee76b8a": "I''ll place this with the Orbs spot skill.",
-    "_3197de50cf": "Install the agent skill",
-    "_366f97439c": "Understand the tools and integration patterns.",
-    "_37c4aa89bd": "One tool, four ways to execute",
-    "_37f85b3edb": "Docs: Build with AI",
-    "_3a1347cb7c": "500 USDC each, 5,000 USDC total → 10",
-    "_4284d4ae4a": "Orbs Agentic is a beta product under active development. All underlying digital assets, blockchain networks and DeFi platforms are subject to ongoing development and various risks. Use at your own risk.",
-    "_463fe77447": "status <t0>eligible</t0> · 0 of 10 slices filled",
-    "_467b13b2b6": "Agent skill on GitHub",
-    "_4711b6e7d3": "Cosigned oracle verification",
-    "_4cfad967ba": "[ Orbs Agentic · Beta ]",
-    "_4fc8158ada": "Agent driven token swaps with smart routing and slippage protection.",
-    "_5098dd1999": "Checks",
-    "_5242495b38": "If the checks pass, the oracle cosigns, and the transaction is verified and enforced onchain.",
-    "_5491e5e9d0": "SLIPPAGE GUARD",
-    "_54c2236f64": "Elected Guardians on Ethereum",
-    "_5566a18c42": "The agent decides what to do based on its policy and market inputs.",
-    "_5b9fd86ad3": "The default for most trades",
-    "_5ce2e6f402": "Agent",
-    "_5fb0fcde90": "submits",
-    "_635643b676": "AGENT",
-    "_648a2e4a65": "Every execution is independently verified. No single agent, wallet or operator can push a trade through without the oracle''s cosignature.",
-    "_65533a072e": "One tool for swaps, limit orders and TWAP, verified before anything moves.",
-    "_665e7f32f7": "Arbitrum One (42161) is supported. That''s a TWAP with a price limit:",
-    "_6780c75034": "Reliability",
-    "_67d3027f92": "Decides",
-    "_70f8bb9a8a": "Home",
-    "_713fa87111": "Give your agent a safe way to trade",
-    "_721dedb434": "Example session in a coding agent: the user asks to buy ETH with 5,000 USDC on Arbitrum over an hour, never above 3,400 USDC per ETH. The agent reads the Orbs agent skill and its params reference, maps the request to a TWAP order with a price limit in 10 slices, asks the user to approve USDC and sign the order in their wallet, submits it to the Orbs relay and reports the order live.",
-    "_7354fb826f": "checks",
-    "_78ebaff7d0": "[ Supported chains ]",
-    "_7991fedb12": "✓ USDC approved",
-    "_7c083c99a7": "Read 26 lines",
-    "_7e31cbb950": "Autonomous DeFi isn''t held back by reasoning. It''s trust, safety and execution.",
-    "_80c7845c66": "Enforces",
-    "_848963bfcd": "[ Verification ]",
-    "_86b48940b8": "1 of 4",
-    "_87a3afe6f1": "Retries, partial fills, native balance approvals and RPC failures are handled, so the agent doesn''t have to.",
-    "_8a045bd4cf": "Orbs Agentic: the execution layer for AI agents | Orbs",
-    "_8a5cf57c99": "SMART ROUTE",
-    "_90e40d5043": "Get started",
-    "_91a95d323c": "Large orders",
-    "_9495d2801d": "Orbs Agentic lets AI agents swap, place limit orders and run TWAP through one tool, with cosigned oracle verification and onchain enforcement. Not a wallet, not custodial, not AI trading.",
-    "_94cbffb24e": "MCP server",
-    "_95f6177698": "[ Get started ]",
-    "_98f60a0244": "[ Execution tool ]",
-    "_9b90b5ab1b": "2 of 4",
-    "_9df1f815cc": "3 of 4",
-    "_9ec9d7464a": "FILLED",
-    "_a37fa0eba2": "COSIGNED ORACLE",
-    "_aa4814de17": "It submits execution parameters through an Orbs Agentic tool.",
-    "_af6722a7bf": "Execution quality",
-    "_af6891fa13": "Wallet 0x3b9c...e41a",
-    "_b2b0424f01": "Cosigned oracle",
-    "_b5cc64a981": "ONE LARGE ORDER, FOUR SLICES",
-    "_b6cdd206dd": "ORACLE",
-    "_bec1b723cd": "Every trade is cosigned by an independent oracle before execution, so an agent can''t go rogue.",
-    "_bf077c9676": "Agent skill",
-    "_c23ae6adc4": "Every trade is independently verified onchain.",
-    "_c766e66518": "Breadcrumb",
-    "_c9b5ec3753": "Price targets",
-    "_d4a74b503a": "Read the docs",
-    "_d7f8acfb14": "The execution layer for AI agents",
-    "_da4eb9e955": "at least 0.1470 ETH a slice (3,400 USDC per ETH)",
-    "_db6e7e4104": "Safety",
-    "_de3831e293": "When an agent needs to swap, place a limit order or run a TWAP strategy, it calls an Orbs Agentic tool. The Orbs Network handles execution, routing and cosigned oracle verification.",
-    "_de96e996f3": "[ The bottleneck ]",
-    "_df3ac3e203": "Not a new protocol. The same L3 infrastructure that has executed $2.2B+ in DeFi volume across limit orders, TWAP and DCA strategies since 2022, with live integrations at PancakeSwap, SushiSwap, THENA, QuickSwap, SpookySwap and more.",
-    "_e02bfb182c": "0x6F10...1ae9 (Arbitrum One)",
-    "_e0ba43513f": "Example session. Amounts, wallet and order are illustrative.",
-    "_e1c1a0cf8a": "A single execution tool with flexible, composable parameters. The agent defines the order, and Orbs handles the execution flow.",
-    "_e1e5ad5975": "Give your coding agent autoswap, autolimit and TWAP in one step.",
-    "_ebde40170a": "Additional cosigned oracle verification for higher stakes trades. Extra checks before anything moves.",
-    "_eca7ae93fe": "Chain details in the docs",
-    "_f141861b1f": "Secure Swap",
-    "_f148f502a8": "360 s, about one slice every 6 min",
-    "_f1931aafeb": "Smart routing across DEXs with slippage protection, from the same engine behind $2.2B+ in executed volume since 2022.",
-    "_f1a857dab5": "Your TWAP is live on Arbitrum: 10 slices of 500 USDC<t0>, about one every 6 minutes</t0>, each filling only at 3,400 USDC per ETH or better.<t1> I''ll keep checking the relay and report each fill.</t1>",
-    "_f1c3ee8a5a": "COSIGNED",
-    "_f1f85a2b37": "Make your first call",
-    "_f33465c2fa": "Talk to the team",
-    "_f72c15594f": "ORBS staked",
-    "_f757f2dd9b": "4 of 4",
-    "_f9c4d3e034": "Example session",
-    "_fddd92cc7f": "Buy ETH with 5,000 USDC on Arbitrum over the next hour. Never pay more than 3,400 USDC per ETH.",
-    "_fe6628ffee": "Start trading in five minutes",
-    "_fedf730f1f": "Powered by the Orbs Network"
+    "bottleneck": {
+      "eyebrow": "[ The bottleneck ]",
+      "kicker": "Not a wallet. Not a custodial layer. Not AI trading. The verification layer that lets agents execute DeFi safely.",
+      "lead": "Every trade is independently verified onchain.",
+      "quality": {
+        "body": "Smart routing across DEXs with slippage protection, from the same engine behind $2.2B+ in executed volume since 2022.",
+        "title": "Execution quality"
+      },
+      "reliability": {
+        "body": "Retries, partial fills, native balance approvals and RPC failures are handled, so the agent doesn''t have to.",
+        "title": "Reliability"
+      },
+      "safety": {
+        "body": "Every trade is cosigned by an independent oracle before execution, so an agent can''t go rogue.",
+        "title": "Safety"
+      },
+      "title": "Autonomous DeFi isn''t held back by reasoning. It''s trust, safety and execution."
+    },
+    "chains": {
+      "docs": "Chain details in the docs",
+      "eyebrow": "[ Supported chains ]",
+      "title": "Where agents can trade"
+    },
+    "closing": {
+      "lead": "One tool for swaps, limit orders and TWAP, verified before anything moves.",
+      "talk": "Talk to the team",
+      "title": "Give your agent a safe way to trade"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Orbs Agentic · Beta ]",
+      "getStarted": "Get started",
+      "lead": "When an agent needs to swap, place a limit order or run a TWAP strategy, it calls an Orbs Agentic tool. The Orbs Network handles execution, routing and cosigned oracle verification.",
+      "skillOnGithub": "Agent skill on GitHub",
+      "title": "The execution layer for AI agents"
+    },
+    "label": {
+      "agent": "AGENT"
+    },
+    "meta": {
+      "description": "Orbs Agentic lets AI agents swap, place limit orders and run TWAP through one tool, with cosigned oracle verification and onchain enforcement. Not a wallet, not custodial, not AI trading.",
+      "title": "Orbs Agentic: the execution layer for AI agents | Orbs"
+    },
+    "network": {
+      "eyebrow": "[ Track record ]",
+      "guardians": "Elected Guardians on Ethereum",
+      "lead": "Not a new protocol. The same L3 infrastructure that has executed $2.2B+ in DeFi volume across limit orders, TWAP and DCA strategies since 2022, with live integrations at PancakeSwap, SushiSwap, THENA, QuickSwap, SpookySwap and more.",
+      "mainnet": "Mainnet since",
+      "staked": "ORBS staked",
+      "title": "Powered by the Orbs Network"
+    },
+    "start": {
+      "disclaimer": "Orbs Agentic is a beta product under active development. All underlying digital assets, blockchain networks and DeFi platforms are subject to ongoing development and various risks. Use at your own risk.",
+      "docs": {
+        "body": "Understand the tools and integration patterns.",
+        "title": "Read the docs",
+        "url": "Docs: Build with AI"
+      },
+      "eyebrow": "[ Get started ]",
+      "mcp": {
+        "body": "Connect the order MCP server: describe, prepare, submit and query orders.",
+        "kicker": "MCP server",
+        "title": "Make your first call"
+      },
+      "skill": {
+        "body": "Give your coding agent autoswap, autolimit and TWAP in one step.",
+        "kicker": "Agent skill",
+        "title": "Install the agent skill"
+      },
+      "title": "Start trading in five minutes"
+    },
+    "terminal": {
+      "adapter": "0x6F10...1ae9 (Arbitrum One)",
+      "approve": "Approve 5,000 USDC (exact amount), then sign the order in your wallet.",
+      "approved": "✓ USDC approved",
+      "caption": "Example session. Amounts, wallet and order are illustrative.",
+      "epoch": "360 s, about one slice every 6 min",
+      "example": "Example session",
+      "filled": "Filled repermit.template.json, swapper 0x3b9c...e41a",
+      "label": "Example session in a coding agent: the user asks to buy ETH with 5,000 USDC on Arbitrum over an hour, never above 3,400 USDC per ETH. The agent reads the Orbs agent skill and its params reference, maps the request to a TWAP order with a price limit in 10 slices, asks the user to approve USDC and sign the order in their wallet, submits it to the Orbs relay and reports the order live.",
+      "limit": "at least 0.1470 ETH a slice (3,400 USDC per ETH)",
+      "live": "Your TWAP is live on Arbitrum: 10 slices of 500 USDC<t0>, about one every 6 minutes</t0>, each filling only at 3,400 USDC per ETH or better.<t1> I''ll keep checking the relay and report each fill.</t1>",
+      "plan": "I''ll place this with the Orbs spot skill.",
+      "prompt": "Buy ETH with 5,000 USDC on Arbitrum over the next hour. Never pay more than 3,400 USDC per ETH.",
+      "readParams": "Read 26 lines",
+      "readSkill": "Read 58 lines",
+      "signed": "✓ Order signed (EIP-712)",
+      "slices": "500 USDC each, 5,000 USDC total → 10",
+      "status": "status <t0>eligible</t0> · 0 of 10 slices filled",
+      "supported": "Arbitrum One (42161) is supported. That''s a TWAP with a price limit:",
+      "wallet": "Wallet 0x3b9c...e41a"
+    },
+    "tools": {
+      "autoLimit": {
+        "body": "Limit orders with onchain execution guarantees. Set a price and walk away.",
+        "filled": "FILLED",
+        "tag": "Price targets",
+        "target": "TARGET PRICE",
+        "title": "Auto Limit"
+      },
+      "autoSwap": {
+        "body": "Agent driven token swaps with smart routing and slippage protection.",
+        "guard": "SLIPPAGE GUARD",
+        "route": "SMART ROUTE",
+        "tag": "The default for most trades",
+        "title": "Auto Swap"
+      },
+      "eyebrow": "[ Execution tool ]",
+      "lead": "A single execution tool with flexible, composable parameters. The agent defines the order, and Orbs handles the execution flow.",
+      "secureSwap": {
+        "body": "Additional cosigned oracle verification for higher stakes trades. Extra checks before anything moves.",
+        "cosigned": "COSIGNED",
+        "oracle": "ORACLE",
+        "swap": "SWAP",
+        "tag": "Higher stakes",
+        "title": "Secure Swap"
+      },
+      "title": "One tool, four ways to execute",
+      "twap": {
+        "body": "Spread large trades over time to reduce price impact, with configurable duration and slicing.",
+        "label": "ONE LARGE ORDER, FOUR SLICES",
+        "slice1": "1 of 4",
+        "slice2": "2 of 4",
+        "slice3": "3 of 4",
+        "slice4": "4 of 4",
+        "tag": "Large orders"
+      }
+    },
+    "verify": {
+      "agent": {
+        "body": "The agent decides what to do based on its policy and market inputs.",
+        "title": "Decides",
+        "who": "Agent"
+      },
+      "contracts": {
+        "body": "If the checks pass, the oracle cosigns, and the transaction is verified and enforced onchain.",
+        "title": "Enforces",
+        "who": "Smart contracts"
+      },
+      "diagram": {
+        "checks": "checks",
+        "contracts": "SMART CONTRACTS",
+        "decides": "decides",
+        "enforces": "enforces",
+        "oracle": "COSIGNED ORACLE",
+        "submits": "submits"
+      },
+      "eyebrow": "[ Verification ]",
+      "lead": "Every execution is independently verified. No single agent, wallet or operator can push a trade through without the oracle''s cosignature.",
+      "oracle": {
+        "body": "The oracle provides signed input and output token prices. Contracts check slippage and price conditions to protect the user.",
+        "title": "Checks",
+        "who": "Cosigned oracle"
+      },
+      "title": "Cosigned oracle verification",
+      "tool": {
+        "body": "It submits execution parameters through an Orbs Agentic tool.",
+        "title": "Submits"
+      }
+    }
   },
   "brand-assets": {
     "_0014e43e71": "Launch a perps exchange under your own brand.",

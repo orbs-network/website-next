@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { SPHERE_MAX_STEP, SPHERE_SPEED, SPHERE_START_ANGLE, sphereFrame } from './sphere-geometry'
-import { watchVisible } from '../watch-visible'
+import { useRef } from 'react'
+import { SPHERE_SPEED, SPHERE_START_ANGLE, sphereFrame } from '../sphere-geometry'
+import { useTurningSphere } from '../use-turning-sphere'
 
 const FIRST = sphereFrame(SPHERE_START_ANGLE)
 
@@ -16,61 +16,7 @@ const FIRST = sphereFrame(SPHERE_START_ANGLE)
 export function DspotSphere() {
   const ref = useRef<SVGGElement>(null)
 
-  useEffect(() => {
-    const g = ref.current
-    if (!g || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lines = Array.from(g.querySelectorAll('line'))
-    const dots = Array.from(g.querySelectorAll('circle'))
-    let angle = SPHERE_START_ANGLE
-    let visible = false
-    let last = 0
-    let raf = 0
-    const draw = () => {
-      const frame = sphereFrame(angle)
-      frame.lines.forEach((l, i) => {
-        const el = lines[i]
-        el.setAttribute('x1', l.x1)
-        el.setAttribute('y1', l.y1)
-        el.setAttribute('x2', l.x2)
-        el.setAttribute('y2', l.y2)
-        el.setAttribute('stroke-opacity', l.strokeOpacity)
-      })
-      frame.points.forEach((p, i) => {
-        const el = dots[i]
-        el.setAttribute('cx', p.cx)
-        el.setAttribute('cy', p.cy)
-        el.setAttribute('r', p.r)
-        el.setAttribute('opacity', p.opacity)
-      })
-    }
-    const tick = (t: number) => {
-      raf = 0
-      if (!visible || document.hidden) {
-        last = 0
-        return
-      }
-      if (last) angle += Math.min(t - last, SPHERE_MAX_STEP) * SPHERE_SPEED
-      last = t
-      draw()
-      raf = requestAnimationFrame(tick)
-    }
-    const start = () => {
-      if (!raf) raf = requestAnimationFrame(tick)
-    }
-    const stopWatching = watchVisible(g.ownerSVGElement ?? g, (v) => {
-      visible = v
-      if (v) start()
-    })
-    const onVisibility = () => {
-      if (!document.hidden && visible) start()
-    }
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => {
-      stopWatching()
-      document.removeEventListener('visibilitychange', onVisibility)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
+  useTurningSphere(ref, sphereFrame, SPHERE_SPEED)
 
   return (
     <svg data-rvb-sphere="" viewBox="0 0 460 420" aria-hidden="true">

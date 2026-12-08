@@ -5,10 +5,11 @@ import { RebuildDspot } from '@/app/components/rebuild/dspot/rebuild-dspot'
 import { dspotMetadata } from '@/app/components/rebuild/dspot/dspot-metadata'
 import { RebuildExecutionServices } from '@/app/components/rebuild/execution-services/rebuild-execution-services'
 import { esMetadata } from '@/app/components/rebuild/execution-services/es-metadata'
+import { RebuildAgentic } from '@/app/components/rebuild/agentic/rebuild-agentic'
+import { agenticMetadata } from '@/app/components/rebuild/agentic/agentic-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
-import { AgenticPage } from './agentic'
 import { AiSkillsPage } from './ai-skills'
 import { InstitutionalPage } from './institutional'
 import { FaqPage } from './faq'
@@ -95,7 +96,11 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
   '/dtwap': { render: (locale) => <DtwapPage locale={locale} />, namespace: 'pages.dtwap' },
   '/dlimit': { render: (locale) => <DlimitPage locale={locale} />, namespace: 'pages.dlimit' },
   '/dsltp': { render: (locale) => <DsltpPage locale={locale} />, namespace: 'pages.dsltp' },
-  '/agentic': { render: (locale) => <AgenticPage locale={locale} />, namespace: 'pages.agentic' },
+  '/agentic': {
+    render: (locale) => <RebuildAgentic locale={locale} />,
+    namespace: 'rb.agentic',
+    metadata: agenticMetadata,
+  },
   '/ai/skills': { render: (locale) => <AiSkillsPage locale={locale} />, namespace: 'pages.aiSkills' },
   '/ai/skills/spot-advanced-swap-orders': {
     render: (locale) => <SpotOrdersPage locale={locale} />,
