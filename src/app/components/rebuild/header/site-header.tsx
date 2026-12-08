@@ -73,6 +73,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
             aria-label={homeLabel}
             lang={textLang(homeLabel, locale)}
             className="flex shrink-0 items-center"
+            data-home-link=""
           >
             {/*
               Two files, one per theme, as Orbs supplies the lockup: the
