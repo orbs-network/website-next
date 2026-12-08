@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
 import { preferReducedMotion, sleep } from '../home/home-story-utils'
-import { AgenticTerminal } from './agentic-terminal'
+import { AgenticTerminal, SESSION_REST_MS } from './agentic-terminal'
 import { VerifyDiagram, type VerifyLabels } from './agentic-illustrations'
 import { VerifyWalk } from './verify-walk'
 import './agentic.css'
@@ -95,8 +95,8 @@ export const SessionPausesOnHover: Story = {
     fireEvent.mouseEnter(cc)
     await expect(cc).toHaveClass('cc-paused')
     await expect(pausedLabel(canvasElement)).toBe(`"${PAUSED}"`)
-    // Give any beat already scheduled time to land, then nothing moves.
-    await sleep(400)
+    // Nothing moves, not even a beat that was already waiting (Codex review: the rest's
+    // restart used to clear the paused session).
     const held = cc.innerHTML
     await sleep(1200)
     await expect(cc.innerHTML).toBe(held)
@@ -108,6 +108,25 @@ export const SessionPausesOnHover: Story = {
     // It reaches the end: every step shows, the pending one resolved.
     await waitFor(() => expect(cc.querySelectorAll('.cc-h')).toHaveLength(0), { timeout: 5000 })
     await expect(typed(canvasElement)).toBe('buy ETH')
+  },
+}
+
+/**
+ * Paused during the rest after the session ends, it stays finished on screen
+ * however long the pointer stays, instead of restarting under it (Codex review).
+ */
+export const SessionPausedAtRestStaysFinished: Story = {
+  render: () => session,
+  play: async ({ canvasElement }) => {
+    const cc = terminal(canvasElement)
+    await waitFor(() => expect(cc).toHaveClass('cc-run'))
+    await waitFor(() => expect(cc.querySelectorAll('.cc-h')).toHaveLength(0), { timeout: 6000 })
+    await waitFor(() => expect(typed(canvasElement)).toBe('buy ETH'))
+    fireEvent.mouseEnter(cc)
+    await sleep(SESSION_REST_MS + 500)
+    await expect(typed(canvasElement)).toBe('buy ETH')
+    await expect(cc.querySelectorAll('.cc-h')).toHaveLength(0)
+    fireEvent.mouseLeave(cc)
   },
 }
 

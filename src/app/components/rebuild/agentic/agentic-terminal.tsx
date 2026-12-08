@@ -81,10 +81,21 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
     let inView = true
     let timer: ReturnType<typeof setTimeout> | undefined
     let queue: SessionBeat[] = []
+    /** The beat waiting on `timer`, and when it is due. */
+    let pending: { beat: SessionBeat; due: number } | undefined
 
+    /** Holds the beat already waiting, with the time it had left, so a pause freezes what is on screen. */
+    const suspend = () => {
+      if (!pending) return
+      clearTimeout(timer)
+      queue.unshift({ ...pending.beat, ms: Math.max(0, pending.due - Date.now()) })
+      pending = undefined
+      tick()
+    }
     const onEnter = () => {
       hover = true
       term.classList.add('cc-paused')
+      suspend()
     }
     const onLeave = () => {
       hover = false
@@ -144,8 +155,12 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
       }
       const beat = queue.shift()
       if (!beat) return
+      pending = { beat, due: Date.now() + beat.ms }
       timer = setTimeout(() => {
-        apply(beat)
+        pending = undefined
+        // Held since it was scheduled (scrolled away, tab hidden): keep it for later.
+        if (held()) queue.unshift({ ...beat, ms: 0 })
+        else apply(beat)
         tick()
       }, beat.ms)
     }
@@ -154,6 +169,7 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
     term.addEventListener('mouseleave', onLeave)
     const stopWatching = watchVisible(term, (v) => {
       inView = v
+      if (!v) suspend()
     })
     reset()
     plan()
