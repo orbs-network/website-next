@@ -3,7 +3,6 @@
     "_1d3411a7c6": "Executing",
     "_1f5a1abf2f": "Complete",
     "_207bf8d625": "Gradient CSS copied",
-    "_20c7c5522f": "Ready",
     "_2895019111": "Select the text to copy",
     "_31d6503bb5": " · paused",
     "_369b32a172": " · copied",
@@ -11,11 +10,8 @@
     "_3fd467fecd": "Fill 5,982 USDC < 6,000 signed minimum",
     "_4335c5edc9": "Copy works once the page is hosted. Use Download for now",
     "_569bbd757e": "Market",
-    "_5a92e376d2": "Run completed",
     "_5d12bd5355": "Play",
-    "_65fd020037": "Event received",
     "_735ec50d7d": "Refused",
-    "_73989d9c59": "Running",
     "_781961bc81": "Pause",
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
     "_8b47e9bd1a": "{k} of {n}",
@@ -31,9 +27,7 @@
     "_bd5acbff63": "Copy failed",
     "_c2e98476ef": "Link copied",
     "_ca43d465ca": "Buy / Long",
-    "_cbe7f71432": "Waiting for an onchain event",
     "_d9c883a905": "Back to top",
-    "_dad36e0134": "Running your function",
     "_e41594bc87": "Sell / Short",
     "_e7475230da": "Show latest 5",
     "_fb8ce076b7": "Orbs brand assets",
@@ -99,6 +93,7 @@
       "copyNotAvailable": "Copy not available",
       "emailInvalid": "Enter a valid email address.",
       "emailRequired": "Enter your email address.",
+      "eventReceived": "Event received",
       "long": "Long",
       "nextStep": "Next step",
       "notAvailable": "N/A",
@@ -109,9 +104,14 @@
       "positionClosedDetail": "{market} {side} {lev}x, PnL {pnl} USDC",
       "pressCtrlC": "Press Ctrl+C",
       "previousStep": "Previous step",
+      "ready": "Ready",
+      "runCompleted": "Run completed",
+      "running": "Running",
+      "runningFunction": "Running your function",
       "short": "Short",
       "swipe": "Swipe",
-      "swipeToCompare": "Swipe to compare"
+      "swipeToCompare": "Swipe to compare",
+      "waitingForEvent": "Waiting for an onchain event"
     }
   },
   "agentic": {
@@ -831,48 +831,68 @@
     "_fde68155d3": "Solvers"
   },
   "execution-services": {
-    "_034cc669f1": "Onchain event",
-    "_05ad9c1542": "[ Orbs L3 ]",
-    "_08c860fa1d": "Functions that respond to onchain events.",
-    "_20c7c5522f": "Ready",
-    "_242641d372": "Start with a function, grow into a service.",
-    "_27c968e669": "Libraries",
-    "_2a7f345730": "Docker container",
-    "_2dc76b127f": "Network overview",
-    "_329cb8b6ba": "Service",
-    "_4839715bc1": "Node.js libraries",
-    "_49185d9a50": "Write a JavaScript function that tells your application what to do when an onchain event occurs. Deploy it to Orbs and it runs automatically, using familiar Node.js libraries and external data.",
-    "_5158b884cf": "[ Event driven functions ]",
-    "_528bd52e89": "Same network as dPERPS and dSPOT",
-    "_531e456560": "Always on",
-    "_5b6d2f7a74": "Use your preferred programming language and libraries. Package your service in a Docker container and deploy it to Orbs, where it keeps running to monitor data and support your application.",
-    "_70f8bb9a8a": "Home",
-    "_730ebc470d": "[ Network / Compute ]",
-    "_73989d9c59": "Running",
-    "_767417402f": "[ Persistent services ]",
-    "_7ce32ad208": "Example Orbs VM service: pick a language, add your libraries, run it in a Docker container that stays on",
-    "_80786d0ebb": "Run the logic beyond your smart contracts",
-    "_867dd44171": "Any language",
-    "_9274a363ae": "<b>✓</b>Run completed",
-    "_a0682b9104": "Put your logic on Orbs",
-    "_a9ad9ad96b": "About the network",
-    "_b55bbc4f27": "Execution Services run on Orbs L3, operated by independent Guardians and secured by Proof of Stake.",
-    "_b931f94a77": "Choose your tools. Keep your service running.",
-    "_ba4cd92e39": "Docker containers",
-    "_bace43eb7c": "JavaScript function",
-    "_c607f51df1": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event driven automation and persistent services, using familiar development tools.",
-    "_c6c43044ff": "+ Your libraries",
-    "_c766e66518": "Breadcrumb",
-    "_ce34e0a4d7": "Execution Services: Orbs Lambda and Orbs VM | Orbs",
-    "_d397645c14": "Run function",
-    "_d3f06a581b": "Trigger",
-    "_dfcd2c791e": "Always on service",
-    "_e18244e665": "External data",
-    "_eab0445475": "Example Orbs Lambda function: an onchain event triggers a JavaScript function, which runs to completion",
-    "_f1e410ad14": "Function",
-    "_f33465c2fa": "Talk to the team",
-    "_f3fb91e710": "Run the logic beyond your smart contracts. Orbs Lambda runs event driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
-    "_f6d3b6fe8f": "Onchain triggers"
+    "closing": {
+      "lead": "Start with a function, grow into a service.",
+      "talk": "Talk to the team",
+      "title": "Put your logic on Orbs"
+    },
+    "hero": {
+      "aboutNetwork": "About the network",
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Network / Compute ]",
+      "lead": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event driven automation and persistent services, using familiar development tools.",
+      "title": "Run the logic beyond your smart contracts"
+    },
+    "lambda": {
+      "app": {
+        "function": "Function",
+        "label": "Example Orbs Lambda function: an onchain event triggers a JavaScript function, which runs to completion",
+        "onchainEvent": "Onchain event",
+        "ready": "Ready",
+        "runCompleted": "<b>✓</b>Run completed",
+        "runFunction": "Run function",
+        "title": "JavaScript function",
+        "trigger": "Trigger"
+      },
+      "chips": {
+        "externalData": "External data",
+        "libraries": "Node.js libraries",
+        "triggers": "Onchain triggers"
+      },
+      "desc": "Write a JavaScript function that tells your application what to do when an onchain event occurs. Deploy it to Orbs and it runs automatically, using familiar Node.js libraries and external data.",
+      "eyebrow": "[ Event driven functions ]",
+      "sub": "Functions that respond to onchain events."
+    },
+    "meta": {
+      "description": "Run the logic beyond your smart contracts. Orbs Lambda runs event driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
+      "title": "Execution Services: Orbs Lambda and Orbs VM | Orbs"
+    },
+    "network": {
+      "body": "Execution Services run on Orbs L3, operated by independent Guardians and secured by Proof of Stake.",
+      "eyebrow": "[ Orbs L3 ]",
+      "overview": "Network overview",
+      "title": "Same network as dPERPS and dSPOT"
+    },
+    "vm": {
+      "app": {
+        "alwaysOnService": "Always on service",
+        "docker": "Docker container",
+        "label": "Example Orbs VM service: pick a language, add your libraries, run it in a Docker container that stays on",
+        "libraries": "Libraries",
+        "running": "Running",
+        "title": "Service",
+        "yourLibraries": "+ Your libraries"
+      },
+      "chips": {
+        "alwaysOn": "Always on",
+        "anyLanguage": "Any language",
+        "docker": "Docker containers"
+      },
+      "desc": "Use your preferred programming language and libraries. Package your service in a Docker container and deploy it to Orbs, where it keeps running to monitor data and support your application.",
+      "eyebrow": "[ Persistent services ]",
+      "sub": "Choose your tools. Keep your service running."
+    }
   },
   "faq": {
     "_0284d9a3eb": "[ Security and getting started ]",

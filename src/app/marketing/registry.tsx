@@ -3,6 +3,8 @@ import { RebuildDperps } from '@/app/components/rebuild/dperps/rebuild-dperps'
 import { dperpsMetadata } from '@/app/components/rebuild/dperps/dperps-metadata'
 import { RebuildDspot } from '@/app/components/rebuild/dspot/rebuild-dspot'
 import { dspotMetadata } from '@/app/components/rebuild/dspot/dspot-metadata'
+import { RebuildExecutionServices } from '@/app/components/rebuild/execution-services/rebuild-execution-services'
+import { esMetadata } from '@/app/components/rebuild/execution-services/es-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -16,7 +18,6 @@ import { ContactPage } from './contact'
 import { TonAccessPage } from './ton-access'
 import { TonVotePage } from './ton-vote'
 import { EcosystemPage } from './ecosystem'
-import { ExecutionServicesPage } from './execution-services'
 import { NotificationsPage } from './notifications'
 import { OverviewPage } from './overview'
 import { PosPage } from './pos'
@@ -188,8 +189,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.ecosystem',
   },
   '/execution-services': {
-    render: (locale) => <ExecutionServicesPage locale={locale} />,
-    namespace: 'pages.executionServices',
+    render: (locale) => <RebuildExecutionServices locale={locale} />,
+    namespace: 'rb.execution-services',
+    metadata: esMetadata,
   },
   '/pos': {
     render: (locale) => <PosPage locale={locale} />,

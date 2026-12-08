@@ -1,4 +1,8 @@
 {
   "keepTogether": ["機関投資家", "取引所"],
-  "segments": {}
+  "segments": {
+    "execution-services": {
+      "80786d0ebb": "スマート|コントラクトの|先にある|ロジックを|実行"
+    }
+  }
 }

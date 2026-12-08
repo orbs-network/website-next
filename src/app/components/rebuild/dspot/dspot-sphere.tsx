@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { SPHERE_MAX_STEP, SPHERE_SPEED, SPHERE_START_ANGLE, sphereFrame } from './sphere-geometry'
-import { watchVisible } from './watch-visible'
+import { watchVisible } from '../watch-visible'
 
 const FIRST = sphereFrame(SPHERE_START_ANGLE)
 
