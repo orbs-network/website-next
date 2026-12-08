@@ -218,7 +218,8 @@ export const TEMPORARY_REDIRECTS: readonly Redirect[] = [
   {
     from: '/ai/skills',
     to: '/agentic',
-    locales: ['en', 'ko'],
+    // All three since the rebuilt Agentic page added `/jp/agentic/` (RB-09).
+    locales: ['en', 'ja', 'ko'],
     reason: 'Consolidate the AI Skills landing page into Orbs Agentic.',
   },
 ]

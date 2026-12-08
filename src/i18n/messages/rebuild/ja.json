@@ -4,7 +4,6 @@
     "_1f5a1abf2f": "完了",
     "_207bf8d625": "グラデーションCSSをコピーしました",
     "_2895019111": "テキストを選択してコピーしてください",
-    "_31d6503bb5": " · 一時停止中",
     "_369b32a172": " · コピー済み",
     "_395c18e56d": "SVGをコピーしました",
     "_3fd467fecd": "約定 5,982 USDC < 署名済み最低額 6,000",
@@ -30,6 +29,9 @@
     "_e41594bc87": "売り / ショート",
     "_e7475230da": "最新5件を表示",
     "_fb8ce076b7": "Orbs ブランドアセット",
+    "css": {
+      "paused": " · 一時停止中"
+    },
     "cta": {
       "setUpPerps": "無期限先物取引所を<wbr></wbr>開設する"
     },
@@ -115,115 +117,167 @@
     }
   },
   "agentic": {
-    "_00fd5bcafa": "オンチェーンでの<wbr></wbr>執行が<wbr></wbr>保証された<wbr></wbr>指値注文。価格を<wbr></wbr>設定したら、あとは<wbr></wbr>任せるだけ。",
-    "_029c309813": "Auto Swap",
-    "_04841d4fdb": "スワップ",
-    "_065d040879": "大口の<wbr></wbr>取引を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>分散し、価格インパクトを<wbr></wbr>低減。期間と<wbr></wbr>分割数は<wbr></wbr>設定可能です。",
-    "_07b8e7c645": "高額取引",
-    "_08cfa38d37": "目標価格",
-    "_0a6947965f": "repermit.template.jsonを<wbr></wbr>作成、swapper 0x3b9c...e41a",
-    "_0cb277847a": "スマートコントラクト",
-    "_0ece5421f9": "判断",
-    "_11987239f8": "[ 実績 ]",
-    "_140839cc2a": "強制",
-    "_17862a7621": "Auto Limit",
-    "_18033318c0": "ウォレットではありません。カストディレイヤーでもありません。AIトレーディングでもありません。エージェントが<wbr></wbr>安全に<wbr></wbr>DeFiを<wbr></wbr>執行する<wbr></wbr>ための<wbr></wbr>検証レイヤーです。",
-    "_1bd5f3ab2a": "✓ 注文署名済み (EIP-712)",
-    "_1c3b3986b2": "エージェントが<wbr></wbr>取引できる<wbr></wbr>チェーン",
-    "_1eea4b4b5e": "メインネット稼働開始",
-    "_1ef73ab59c": "オラクルが<wbr></wbr>入力・出力トークンの<wbr></wbr>署名付き価格を<wbr></wbr>提供します。コントラクトは<wbr></wbr>スリッページと<wbr></wbr>価格条件を<wbr></wbr>検証し、ユーザーを<wbr></wbr>保護します。",
-    "_2002055295": "スマートコントラクト",
-    "_20275d9e49": "58行を<wbr></wbr>読み込みました",
-    "_22f89ce756": "5,000 USDCを<wbr></wbr>承認<wbr></wbr>（金額ちょうど）してから、ウォレットで<wbr></wbr>注文に<wbr></wbr>署名してください。",
-    "_24084a96b7": "送信",
-    "_2a97132d9a": "注文用MCPサーバーに<wbr></wbr>接続：注文の<wbr></wbr>記述、準備、送信、照会。",
-    "_312ee76b8a": "Orbsの<wbr></wbr>spotスキルで<wbr></wbr>発注します。",
-    "_3197de50cf": "エージェントスキルを<wbr></wbr>インストール",
-    "_366f97439c": "ツールと<wbr></wbr>統合パターンを<wbr></wbr>理解する。",
-    "_37c4aa89bd": "1つの<wbr></wbr>ツール、4つの<wbr></wbr>執行方法",
-    "_37f85b3edb": "ドキュメント：Build with AI",
-    "_3a1347cb7c": "各500 USDC、合計5,000 USDC → 10",
-    "_4284d4ae4a": "Orbs Agenticは<wbr></wbr>現在開発中の<wbr></wbr>ベータ版プロダクトです。基盤と<wbr></wbr>なる<wbr></wbr>すべての<wbr></wbr>デジタル資産、ブロックチェーンネットワーク、DeFiプラットフォームは<wbr></wbr>継続的な<wbr></wbr>開発の<wbr></wbr>途上に<wbr></wbr>あり、さまざまな<wbr></wbr>リスクを<wbr></wbr>伴います。ご利用は<wbr></wbr>自己責任で<wbr></wbr>お願いします。",
-    "_463fe77447": "ステータス <t0>eligible</t0> · 10回中0回約定",
-    "_467b13b2b6": "GitHubの<wbr></wbr>エージェントスキル",
-    "_4711b6e7d3": "共同署名オラクルに<wbr></wbr>よる<wbr></wbr>検証",
-    "_4cfad967ba": "[ Orbs Agentic · ベータ ]",
-    "_4fc8158ada": "スマートルーティングと<wbr></wbr>スリッページ保護を<wbr></wbr>備えた、エージェント主導の<wbr></wbr>トークンスワップ。",
-    "_5098dd1999": "検証",
-    "_5242495b38": "検証を<wbr></wbr>通過すると<wbr></wbr>オラクルが<wbr></wbr>共同署名し、トランザクションは<wbr></wbr>オンチェーンで<wbr></wbr>検証・強制執行されます。",
-    "_5491e5e9d0": "スリッページガード",
-    "_54c2236f64": "Ethereum上の<wbr></wbr>選出済みガーディアン",
-    "_5566a18c42": "エージェントは<wbr></wbr>自身の<wbr></wbr>ポリシーと<wbr></wbr>市場の<wbr></wbr>入力に<wbr></wbr>基づいて、何を<wbr></wbr>するかを<wbr></wbr>判断します。",
-    "_5b9fd86ad3": "ほとんどの<wbr></wbr>取引の<wbr></wbr>標準",
-    "_5ce2e6f402": "エージェント",
-    "_5fb0fcde90": "送信",
-    "_635643b676": "エージェント",
-    "_648a2e4a65": "すべての<wbr></wbr>執行は<wbr></wbr>独立して<wbr></wbr>検証されます。エージェント、ウォレット、運用者の<wbr></wbr>いずれも、オラクルの<wbr></wbr>共同署名なしに<wbr></wbr>取引を<wbr></wbr>通す<wbr></wbr>ことは<wbr></wbr>できません。",
-    "_65533a072e": "スワップ、指値注文、TWAPを<wbr></wbr>1つの<wbr></wbr>ツールで。資金が<wbr></wbr>動く<wbr></wbr>前に<wbr></wbr>検証します。",
-    "_665e7f32f7": "Arbitrum One (42161) は<wbr></wbr>サポートされています。指値付きの<wbr></wbr>TWAPに<wbr></wbr>なります：",
-    "_6780c75034": "信頼性",
-    "_67d3027f92": "判断",
-    "_70f8bb9a8a": "ホーム",
-    "_713fa87111": "エージェントに<wbr></wbr>安全な<wbr></wbr>取引手段を",
-    "_721dedb434": "コーディングエージェントでのセッション例：ユーザーが、Arbitrum上で5,000 USDCを使い1時間かけてETHを購入し、1 ETHあたり3,400 USDCを超えては支払わないよう依頼する。エージェントはOrbsのエージェントスキルとそのパラメータリファレンスを読み、依頼を10分割の指値付きTWAP注文に変換し、ユーザーにUSDCの承認とウォレットでの注文署名を求め、Orbsリレーに送信して注文が有効になったことを報告する。",
-    "_7354fb826f": "検証",
-    "_78ebaff7d0": "[ 対応チェーン ]",
-    "_7991fedb12": "✓ USDC承認済み",
-    "_7c083c99a7": "26行を<wbr></wbr>読み込みました",
-    "_7e31cbb950": "自律型DeFiを<wbr></wbr>阻んでいるのは<wbr></wbr>推論ではありません。信頼、安全性、そして<wbr></wbr>執行です。",
-    "_80c7845c66": "強制",
-    "_848963bfcd": "[ 検証 ]",
-    "_86b48940b8": "1 / 4",
-    "_87a3afe6f1": "リトライ、部分約定、ネイティブ残高の<wbr></wbr>承認、RPCエラーまで<wbr></wbr>処理する<wbr></wbr>ため、エージェント側で<wbr></wbr>対応する<wbr></wbr>必要は<wbr></wbr>ありません。",
-    "_8a045bd4cf": "Orbs Agentic：AIエージェントのための執行レイヤー | Orbs",
-    "_8a5cf57c99": "スマートルート",
-    "_90e40d5043": "はじめる",
-    "_91a95d323c": "大口注文",
-    "_9495d2801d": "Orbs Agenticは、AIエージェントが1つのツールでスワップ、指値注文、TWAPを実行できるようにします。共同署名オラクルによる検証とオンチェーンでの強制執行付き。ウォレットでも、カストディでも、AIトレーディングでもありません。",
-    "_94cbffb24e": "MCPサーバー",
-    "_95f6177698": "[ はじめる ]",
-    "_98f60a0244": "[ 執行ツール ]",
-    "_9b90b5ab1b": "2 / 4",
-    "_9df1f815cc": "3 / 4",
-    "_9ec9d7464a": "約定済み",
-    "_a37fa0eba2": "共同署名オラクル",
-    "_aa4814de17": "Orbs Agenticの<wbr></wbr>ツールを<wbr></wbr>通じて<wbr></wbr>執行パラメータを<wbr></wbr>送信します。",
-    "_af6722a7bf": "執行品質",
-    "_af6891fa13": "ウォレット 0x3b9c...e41a",
-    "_b2b0424f01": "共同署名オラクル",
-    "_b5cc64a981": "1つの<wbr></wbr>大口注文を<wbr></wbr>4分割",
-    "_b6cdd206dd": "オラクル",
-    "_bec1b723cd": "すべての<wbr></wbr>取引は<wbr></wbr>執行前に<wbr></wbr>独立した<wbr></wbr>オラクルが<wbr></wbr>共同署名する<wbr></wbr>ため、エージェントが<wbr></wbr>暴走する<wbr></wbr>ことは<wbr></wbr>ありません。",
-    "_bf077c9676": "エージェントスキル",
-    "_c23ae6adc4": "すべての<wbr></wbr>取引は<wbr></wbr>オンチェーンで<wbr></wbr>独立して<wbr></wbr>検証されます。",
-    "_c766e66518": "パンくずリスト",
-    "_c9b5ec3753": "目標価格",
-    "_d4a74b503a": "ドキュメントを<wbr></wbr>読む",
-    "_d7f8acfb14": "AIエージェントの<wbr></wbr>ための<wbr></wbr>執行レイヤー",
-    "_da4eb9e955": "1回あたり<wbr></wbr>最低0.1470 ETH<wbr></wbr>（1 ETHあたり3,400 USDC）",
-    "_db6e7e4104": "安全性",
-    "_de3831e293": "エージェントが<wbr></wbr>スワップ、指値注文、TWAP戦略を<wbr></wbr>実行する<wbr></wbr>必要が<wbr></wbr>ある<wbr></wbr>とき、Orbs Agenticの<wbr></wbr>ツールを<wbr></wbr>呼び出します。執行、ルーティング、共同署名オラクルに<wbr></wbr>よる<wbr></wbr>検証は<wbr></wbr>Orbs Networkが<wbr></wbr>担います。",
-    "_de96e996f3": "[ ボトルネック ]",
-    "_df3ac3e203": "新しい<wbr></wbr>プロトコルではありません。2022年以降、指値注文、TWAP、DCA戦略で<wbr></wbr>22億ドル以上の<wbr></wbr>DeFi取引量を<wbr></wbr>執行してきたのと<wbr></wbr>同じ<wbr></wbr>L3インフラです。PancakeSwap、SushiSwap、THENA、QuickSwap、SpookySwapなどで<wbr></wbr>稼働中の<wbr></wbr>統合が<wbr></wbr>あります。",
-    "_e02bfb182c": "0x6F10...1ae9 (Arbitrum One)",
-    "_e0ba43513f": "セッション例です。金額、ウォレット、注文は<wbr></wbr>イメージです。",
-    "_e1c1a0cf8a": "柔軟で<wbr></wbr>組み合わせ可能な<wbr></wbr>パラメータを<wbr></wbr>持つ、単一の<wbr></wbr>執行ツール。エージェントが<wbr></wbr>注文を<wbr></wbr>定義し、Orbsが<wbr></wbr>執行フローを<wbr></wbr>処理します。",
-    "_e1e5ad5975": "コーディングエージェントに、autoswap、autolimit、TWAPを<wbr></wbr>一度に<wbr></wbr>追加。",
-    "_ebde40170a": "高額な<wbr></wbr>取引の<wbr></wbr>ための、共同署名オラクルに<wbr></wbr>よる<wbr></wbr>追加検証。資金が<wbr></wbr>動く<wbr></wbr>前に<wbr></wbr>追加の<wbr></wbr>チェックを<wbr></wbr>行います。",
-    "_eca7ae93fe": "チェーンの<wbr></wbr>詳細は<wbr></wbr>ドキュメントへ",
-    "_f141861b1f": "Secure Swap",
-    "_f148f502a8": "360秒、約6分ごとに<wbr></wbr>1回",
-    "_f1931aafeb": "スリッページ保護付きで<wbr></wbr>DEXを<wbr></wbr>またぐ<wbr></wbr>スマートルーティング。2022年以降、22億ドル以上の<wbr></wbr>執行実績を<wbr></wbr>持つ<wbr></wbr>エンジンと<wbr></wbr>同じ<wbr></wbr>基盤です。",
-    "_f1a857dab5": "Arbitrumで<wbr></wbr>TWAPが<wbr></wbr>有効に<wbr></wbr>なりました<wbr></wbr>：500 USDC×10回<t0>、約6分ごとに<wbr></wbr>1回</t0>、いずれも<wbr></wbr>1 ETHあたり3,400 USDC以下でのみ<wbr></wbr>約定します。<t1>リレーを<wbr></wbr>引き続き確認し、約定ごとに<wbr></wbr>報告します。</t1>",
-    "_f1c3ee8a5a": "共同署名済み",
-    "_f1f85a2b37": "最初の<wbr></wbr>呼び出しを<wbr></wbr>実行",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f72c15594f": "ステーク済みORBS",
-    "_f757f2dd9b": "4 / 4",
-    "_f9c4d3e034": "セッション例",
-    "_fddd92cc7f": "Arbitrumで<wbr></wbr>5,000 USDCを<wbr></wbr>使って、今後1時間かけて<wbr></wbr>ETHを<wbr></wbr>買って。1 ETHあたり3,400 USDCより<wbr></wbr>高くは<wbr></wbr>払わないで。",
-    "_fe6628ffee": "5分で<wbr></wbr>取引を<wbr></wbr>開始",
-    "_fedf730f1f": "Orbs Networkが<wbr></wbr>支える"
+    "bottleneck": {
+      "eyebrow": "[ ボトルネック ]",
+      "kicker": "ウォレットではありません。カストディレイヤーでもありません。AIトレーディングでもありません。エージェントが<wbr></wbr>安全に<wbr></wbr>DeFiを<wbr></wbr>執行する<wbr></wbr>ための<wbr></wbr>検証レイヤーです。",
+      "lead": "すべての<wbr></wbr>取引は<wbr></wbr>オンチェーンで<wbr></wbr>独立して<wbr></wbr>検証されます。",
+      "quality": {
+        "body": "スリッページ保護付きで<wbr></wbr>DEXを<wbr></wbr>またぐ<wbr></wbr>スマートルーティング。2022年以降、22億ドル以上の<wbr></wbr>執行実績を<wbr></wbr>持つ<wbr></wbr>エンジンと<wbr></wbr>同じ<wbr></wbr>基盤です。",
+        "title": "執行品質"
+      },
+      "reliability": {
+        "body": "リトライ、部分約定、ネイティブ残高の<wbr></wbr>承認、RPCエラーまで<wbr></wbr>処理する<wbr></wbr>ため、エージェント側で<wbr></wbr>対応する<wbr></wbr>必要は<wbr></wbr>ありません。",
+        "title": "信頼性"
+      },
+      "safety": {
+        "body": "すべての<wbr></wbr>取引は<wbr></wbr>執行前に<wbr></wbr>独立した<wbr></wbr>オラクルが<wbr></wbr>共同署名する<wbr></wbr>ため、エージェントが<wbr></wbr>暴走する<wbr></wbr>ことは<wbr></wbr>ありません。",
+        "title": "安全性"
+      },
+      "title": "自律型DeFiを<wbr></wbr>阻んでいるのは<wbr></wbr>推論ではありません。信頼、安全性、そして<wbr></wbr>執行です。"
+    },
+    "chains": {
+      "docs": "チェーンの<wbr></wbr>詳細は<wbr></wbr>ドキュメントへ",
+      "eyebrow": "[ 対応チェーン ]",
+      "title": "エージェントが<wbr></wbr>取引できる<wbr></wbr>チェーン"
+    },
+    "closing": {
+      "lead": "スワップ、指値注文、TWAPを<wbr></wbr>1つの<wbr></wbr>ツールで。資金が<wbr></wbr>動く<wbr></wbr>前に<wbr></wbr>検証します。",
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "エージェントに<wbr></wbr>安全な<wbr></wbr>取引手段を"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ Orbs Agentic · ベータ ]",
+      "getStarted": "はじめる",
+      "lead": "エージェントが<wbr></wbr>スワップ、指値注文、TWAP戦略を<wbr></wbr>実行する<wbr></wbr>必要が<wbr></wbr>ある<wbr></wbr>とき、Orbs Agenticの<wbr></wbr>ツールを<wbr></wbr>呼び出します。執行、ルーティング、共同署名オラクルに<wbr></wbr>よる<wbr></wbr>検証は<wbr></wbr>Orbs Networkが<wbr></wbr>担います。",
+      "skillOnGithub": "GitHubの<wbr></wbr>エージェントスキル",
+      "title": "AIエージェントの<wbr></wbr>ための<wbr></wbr>執行レイヤー"
+    },
+    "label": {
+      "agent": "エージェント"
+    },
+    "meta": {
+      "description": "Orbs Agenticは、AIエージェントが1つのツールでスワップ、指値注文、TWAPを実行できるようにします。共同署名オラクルによる検証とオンチェーンでの強制執行付き。ウォレットでも、カストディでも、AIトレーディングでもありません。",
+      "title": "Orbs Agentic：AIエージェントのための執行レイヤー | Orbs"
+    },
+    "network": {
+      "eyebrow": "[ 実績 ]",
+      "guardians": "Ethereum上の<wbr></wbr>選出済みガーディアン",
+      "lead": "新しい<wbr></wbr>プロトコルではありません。2022年以降、指値注文、TWAP、DCA戦略で<wbr></wbr>22億ドル以上の<wbr></wbr>DeFi取引量を<wbr></wbr>執行してきたのと<wbr></wbr>同じ<wbr></wbr>L3インフラです。PancakeSwap、SushiSwap、THENA、QuickSwap、SpookySwapなどで<wbr></wbr>稼働中の<wbr></wbr>統合が<wbr></wbr>あります。",
+      "mainnet": "メインネット稼働開始",
+      "staked": "ステーク済みORBS",
+      "title": "Orbs Networkが<wbr></wbr>支える"
+    },
+    "start": {
+      "disclaimer": "Orbs Agenticは<wbr></wbr>現在開発中の<wbr></wbr>ベータ版プロダクトです。基盤と<wbr></wbr>なる<wbr></wbr>すべての<wbr></wbr>デジタル資産、ブロックチェーンネットワーク、DeFiプラットフォームは<wbr></wbr>継続的な<wbr></wbr>開発の<wbr></wbr>途上に<wbr></wbr>あり、さまざまな<wbr></wbr>リスクを<wbr></wbr>伴います。ご利用は<wbr></wbr>自己責任で<wbr></wbr>お願いします。",
+      "docs": {
+        "body": "ツールと<wbr></wbr>統合パターンを<wbr></wbr>理解する。",
+        "title": "ドキュメントを<wbr></wbr>読む",
+        "url": "ドキュメント：Build with AI"
+      },
+      "eyebrow": "[ はじめる ]",
+      "mcp": {
+        "body": "注文用MCPサーバーに<wbr></wbr>接続：注文の<wbr></wbr>記述、準備、送信、照会。",
+        "kicker": "MCPサーバー",
+        "title": "最初の<wbr></wbr>呼び出しを<wbr></wbr>実行"
+      },
+      "skill": {
+        "body": "コーディングエージェントに、autoswap、autolimit、TWAPを<wbr></wbr>一度に<wbr></wbr>追加。",
+        "kicker": "エージェントスキル",
+        "title": "エージェントスキルを<wbr></wbr>インストール"
+      },
+      "title": "5分で<wbr></wbr>取引を<wbr></wbr>開始"
+    },
+    "terminal": {
+      "adapter": "0x6F10...1ae9 (Arbitrum One)",
+      "approve": "5,000 USDCを<wbr></wbr>承認<wbr></wbr>（金額ちょうど）してから、ウォレットで<wbr></wbr>注文に<wbr></wbr>署名してください。",
+      "approved": "✓ USDC承認済み",
+      "caption": "セッション例です。金額、ウォレット、注文は<wbr></wbr>イメージです。",
+      "epoch": "360秒、約6分ごとに<wbr></wbr>1回",
+      "example": "セッション例",
+      "filled": "repermit.template.jsonを<wbr></wbr>作成、swapper 0x3b9c...e41a",
+      "label": "コーディングエージェントでのセッション例：ユーザーが、Arbitrum上で5,000 USDCを使い1時間かけてETHを購入し、1 ETHあたり3,400 USDCを超えては支払わないよう依頼する。エージェントはOrbsのエージェントスキルとそのパラメータリファレンスを読み、依頼を10分割の指値付きTWAP注文に変換し、ユーザーにUSDCの承認とウォレットでの注文署名を求め、Orbsリレーに送信して注文が有効になったことを報告する。",
+      "limit": "1回あたり<wbr></wbr>最低0.1470 ETH<wbr></wbr>（1 ETHあたり3,400 USDC）",
+      "live": "Arbitrumで<wbr></wbr>TWAPが<wbr></wbr>有効に<wbr></wbr>なりました<wbr></wbr>：500 USDC×10回<t0>、約6分ごとに<wbr></wbr>1回</t0>、いずれも<wbr></wbr>1 ETHあたり3,400 USDC以下でのみ<wbr></wbr>約定します。<t1>リレーを<wbr></wbr>引き続き確認し、約定ごとに<wbr></wbr>報告します。</t1>",
+      "plan": "Orbsの<wbr></wbr>spotスキルで<wbr></wbr>発注します。",
+      "prompt": "Arbitrumで<wbr></wbr>5,000 USDCを<wbr></wbr>使って、今後1時間かけて<wbr></wbr>ETHを<wbr></wbr>買って。1 ETHあたり3,400 USDCより<wbr></wbr>高くは<wbr></wbr>払わないで。",
+      "readParams": "26行を<wbr></wbr>読み込みました",
+      "readSkill": "58行を<wbr></wbr>読み込みました",
+      "signed": "✓ 注文署名済み (EIP-712)",
+      "slices": "各500 USDC、合計5,000 USDC → 10",
+      "status": "ステータス <t0>eligible</t0> · 10回中0回約定",
+      "supported": "Arbitrum One (42161) は<wbr></wbr>サポートされています。指値付きの<wbr></wbr>TWAPに<wbr></wbr>なります：",
+      "wallet": "ウォレット 0x3b9c...e41a"
+    },
+    "tools": {
+      "autoLimit": {
+        "body": "オンチェーンでの<wbr></wbr>執行が<wbr></wbr>保証された<wbr></wbr>指値注文。価格を<wbr></wbr>設定したら、あとは<wbr></wbr>任せるだけ。",
+        "filled": "約定済み",
+        "tag": "目標価格",
+        "target": "目標価格",
+        "title": "Auto Limit"
+      },
+      "autoSwap": {
+        "body": "スマートルーティングと<wbr></wbr>スリッページ保護を<wbr></wbr>備えた、エージェント主導の<wbr></wbr>トークンスワップ。",
+        "guard": "スリッページガード",
+        "route": "スマートルート",
+        "tag": "ほとんどの<wbr></wbr>取引の<wbr></wbr>標準",
+        "title": "Auto Swap"
+      },
+      "eyebrow": "[ 執行ツール ]",
+      "lead": "柔軟で<wbr></wbr>組み合わせ可能な<wbr></wbr>パラメータを<wbr></wbr>持つ、単一の<wbr></wbr>執行ツール。エージェントが<wbr></wbr>注文を<wbr></wbr>定義し、Orbsが<wbr></wbr>執行フローを<wbr></wbr>処理します。",
+      "secureSwap": {
+        "body": "高額な<wbr></wbr>取引の<wbr></wbr>ための、共同署名オラクルに<wbr></wbr>よる<wbr></wbr>追加検証。資金が<wbr></wbr>動く<wbr></wbr>前に<wbr></wbr>追加の<wbr></wbr>チェックを<wbr></wbr>行います。",
+        "cosigned": "共同署名済み",
+        "oracle": "オラクル",
+        "swap": "スワップ",
+        "tag": "高額取引",
+        "title": "Secure Swap"
+      },
+      "title": "1つの<wbr></wbr>ツール、4つの<wbr></wbr>執行方法",
+      "twap": {
+        "body": "大口の<wbr></wbr>取引を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>分散し、価格インパクトを<wbr></wbr>低減。期間と<wbr></wbr>分割数は<wbr></wbr>設定可能です。",
+        "label": "1つの<wbr></wbr>大口注文を<wbr></wbr>4分割",
+        "slice1": "1 / 4",
+        "slice2": "2 / 4",
+        "slice3": "3 / 4",
+        "slice4": "4 / 4",
+        "tag": "大口注文"
+      }
+    },
+    "verify": {
+      "agent": {
+        "body": "エージェントは<wbr></wbr>自身の<wbr></wbr>ポリシーと<wbr></wbr>市場の<wbr></wbr>入力に<wbr></wbr>基づいて、何を<wbr></wbr>するかを<wbr></wbr>判断します。",
+        "title": "判断",
+        "who": "エージェント"
+      },
+      "contracts": {
+        "body": "検証を<wbr></wbr>通過すると<wbr></wbr>オラクルが<wbr></wbr>共同署名し、トランザクションは<wbr></wbr>オンチェーンで<wbr></wbr>検証・強制執行されます。",
+        "title": "強制",
+        "who": "スマートコントラクト"
+      },
+      "diagram": {
+        "checks": "検証",
+        "contracts": "スマートコントラクト",
+        "decides": "判断",
+        "enforces": "強制",
+        "oracle": "共同署名オラクル",
+        "submits": "送信"
+      },
+      "eyebrow": "[ 検証 ]",
+      "lead": "すべての<wbr></wbr>執行は<wbr></wbr>独立して<wbr></wbr>検証されます。エージェント、ウォレット、運用者の<wbr></wbr>いずれも、オラクルの<wbr></wbr>共同署名なしに<wbr></wbr>取引を<wbr></wbr>通す<wbr></wbr>ことは<wbr></wbr>できません。",
+      "oracle": {
+        "body": "オラクルが<wbr></wbr>入力・出力トークンの<wbr></wbr>署名付き価格を<wbr></wbr>提供します。コントラクトは<wbr></wbr>スリッページと<wbr></wbr>価格条件を<wbr></wbr>検証し、ユーザーを<wbr></wbr>保護します。",
+        "title": "検証",
+        "who": "共同署名オラクル"
+      },
+      "title": "共同署名オラクルに<wbr></wbr>よる<wbr></wbr>検証",
+      "tool": {
+        "body": "Orbs Agenticの<wbr></wbr>ツールを<wbr></wbr>通じて<wbr></wbr>執行パラメータを<wbr></wbr>送信します。",
+        "title": "送信"
+      }
+    }
   },
   "brand-assets": {
     "_0014e43e71": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げ。",

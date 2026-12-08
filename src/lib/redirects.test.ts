@@ -48,11 +48,12 @@ describe('temporary inner-page consolidation', () => {
     }
   })
 
-  it('consolidates AI Skills into Agentic, retaining Korean and falling back to English for Japanese', () => {
+  it('consolidates AI Skills into Agentic in every language', () => {
     const rules = expandedTemporaryRedirects()
     for (const [prefix, destination] of [
       ['', '/agentic/'],
-      ['/jp', '/agentic/'],
+      // Japanese lands on `/jp/agentic/` since RB-09 built it.
+      ['/jp', '/jp/agentic/'],
       ['/ko', '/ko/agentic/'],
     ]) {
       expect(rules).toContainEqual({ source: `${prefix}/ai/skills/`, destination, permanent: false })
