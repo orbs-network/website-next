@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { RebuildDperps } from '@/app/components/rebuild/dperps/rebuild-dperps'
 import { dperpsMetadata } from '@/app/components/rebuild/dperps/dperps-metadata'
+import { RebuildDspot } from '@/app/components/rebuild/dspot/rebuild-dspot'
+import { dspotMetadata } from '@/app/components/rebuild/dspot/dspot-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -25,7 +27,6 @@ import { DsltpPage } from './dsltp'
 import { LiquidityHubPage } from './liquidity-hub'
 import { SpotOrdersPage } from './spot-orders'
 import { DtwapPage } from './dtwap'
-import { DspotPage } from './dspot'
 import { VenuesPage } from './venues'
 import { SecurityAndAuditsPage } from './security-and-audits'
 import { TetraArchivePage } from './tetra-archive'
@@ -218,7 +219,11 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     render: (locale) => <TonVotePage locale={locale} />,
     namespace: 'pages.tonVote',
   },
-  '/dspot': { render: (locale) => <DspotPage locale={locale} />, namespace: 'pages.dspot' },
+  '/dspot': {
+    render: (locale) => <RebuildDspot locale={locale} />,
+    namespace: 'rb.dspot',
+    metadata: dspotMetadata,
+  },
   '/venues': { render: (locale) => <VenuesPage locale={locale} />, namespace: 'pages.venues' },
   '/security-and-audits': {
     render: (locale) => <SecurityAndAuditsPage locale={locale} />,

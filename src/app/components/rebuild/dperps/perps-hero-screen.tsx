@@ -1,9 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
+import type { StringProps } from '../string-props'
 import { initialChart } from './perps-chart'
 import { ASKS, BIDS, CANDLES, TRADES, type BookRow } from './perps-hero-data'
-
-/** Props for an element holding one catalog string: the words and their language (#103). */
-export type StringProps = { lang?: 'en'; children: ReactNode }
 
 /** One order-book line: price, size, running total, with its depth bar. */
 function BookLine({ side, row }: { side: 'a' | 'b'; row: BookRow }) {

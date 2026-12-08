@@ -1,11 +1,12 @@
-import type { StringProps } from './perps-hero-screen'
+import type { StringProps } from './string-props'
 
 /**
- * The dPERPS FAQ: native disclosures, the first one open, as in the reference.
+ * A rebuilt page's FAQ (dPERPS, dSPOT): native disclosures, the first one
+ * open, as in the reference.
  * No script: `<details>` toggles on click, Enter and Space by itself. Plain
  * (not async) so a story can render it with fixture strings.
  */
-export function DperpsFaq({ items }: { items: readonly { id: string; q: StringProps; a: StringProps }[] }) {
+export function RebuildFaq({ items }: { items: readonly { id: string; q: StringProps; a: StringProps }[] }) {
   return (
     <div className="faq">
       {items.map(({ id, q, a }, i) => (

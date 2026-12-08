@@ -40,7 +40,8 @@ describe('temporary inner-page consolidation', () => {
       for (const product of ['liquidity-hub', 'dtwap', 'dlimit', 'dsltp']) {
         expect(expandedTemporaryRedirects()).toContainEqual({
           source: `${prefix}/${product}/`,
-          destination: prefix === '/ko' ? '/ko/dspot/' : '/dspot/',
+          // Japanese lands on `/jp/dspot/` since RB-07 built it.
+          destination: `${prefix}/dspot/`,
           permanent: false,
         })
       }

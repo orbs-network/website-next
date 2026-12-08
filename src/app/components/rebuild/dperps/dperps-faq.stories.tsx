@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
-import { DperpsFaq } from './dperps-faq'
+import { RebuildFaq } from '../faq'
 import './dperps.css'
 
 const IDS = ['launch', 'kol', 'leverage', 'spot'] as const
 
 const meta = {
   title: 'Rebuild/dPERPS/Faq',
-  component: DperpsFaq,
+  component: RebuildFaq,
   args: {
     items: IDS.map((id) => ({ id, q: { children: en.dperps.faq[id].q }, a: { children: en.dperps.faq[id].a } })),
   },
@@ -24,7 +24,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof DperpsFaq>
+} satisfies Meta<typeof RebuildFaq>
 
 export default meta
 type Story = StoryObj<typeof meta>
