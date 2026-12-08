@@ -162,3 +162,25 @@ export const LanguagesStillUnderReducedMotion: Story = {
     await expect(lit(canvasElement, '.rvb-lang span')).toEqual([true, false, false])
   },
 }
+
+/**
+ * The VM heartbeat draws its line at full width inside the 120px window, so
+ * the loop scrolls rather than sliding out and snapping back. The reference
+ * squeezes it to 120px with its blanket `svg { max-width: 100% }`.
+ */
+export const HeartbeatDrawsAtFullWidth: Story = {
+  render: () => (
+    <div className="rvb-docker">
+      <span className="rvb-beat">
+        <svg viewBox="0 0 240 26" aria-hidden="true">
+          <path d="M0 13 H30 L36 4 L42 22 L48 13 H150 L156 4 L162 22 L168 13 H240" />
+        </svg>
+      </span>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const beat = canvasElement.querySelector('.rvb-beat') as HTMLElement
+    await expect(beat.getBoundingClientRect().width).toBe(120)
+    await expect(beat.querySelector('svg')!.getBoundingClientRect().width).toBe(240)
+  },
+}

@@ -937,6 +937,9 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
   flex: 0 0 120px;
 }
 .rb-es .rvb-beat svg {
+  /* Not in the reference: its `svg { max-width: 100% }` squeezes this to the
+     120px window, so the loop slid out and snapped back instead of scrolling. */
+  max-width: none;
   width: 240px;
   height: 26px;
   animation: rbe-rvbBeat 2.4s linear infinite;
