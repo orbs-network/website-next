@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { createTranslator } from 'next-intl'
 import { expect } from 'storybook/test'
 import ja from '@/i18n/messages/rebuild/ja.json'
+import keys from '@/i18n/rebuild/keys.json'
 import rules from '@/i18n/rebuild/linebreaks.json'
 import type { SourceFile } from '@/i18n/rebuild/compile'
 import { namespaceFor } from '@/i18n/rebuild/compile'
@@ -48,11 +49,15 @@ const SOURCES = import.meta.glob('/src/i18n/rebuild/source/*.json', { eager: tru
   string,
   SourceFile
 >
+const NAMES = keys as Record<string, Record<string, string>>
 const WHERE = new Map<string, string>()
 for (const [path, source] of Object.entries(SOURCES)) {
   if (path.includes('_locale-overrides')) continue
   const ns = namespaceFor(path.split('/').pop()!)
-  for (const [hash, segment] of Object.entries(source.segments)) WHERE.set(`${ns}._${hash}`, segment.where)
+  for (const [hash, segment] of Object.entries(source.segments)) {
+    // A ported page's messages are named by keys.json; the rest keep their hash.
+    WHERE.set(`${ns}.${NAMES[ns]?.[hash] ?? `_${hash}`}`, segment.where)
+  }
 }
 
 /**

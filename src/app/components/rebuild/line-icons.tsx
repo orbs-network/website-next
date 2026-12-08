@@ -129,6 +129,7 @@ const ICONS = {
     ),
   },
   swap: { attrs: { ...round, ...join }, body: <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" /> },
+  bank: { attrs: { ...round, ...join }, body: <path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20.5h18" /> },
   ai: {
     attrs: { ...join, strokeWidth: 1.5 },
     body: (

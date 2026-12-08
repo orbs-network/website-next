@@ -12,7 +12,7 @@ describe('localeHref with fragments and queries', () => {
 
   it('uses the page availability before appending the suffix', () => {
     expect(localeHref('/pos#guardians', 'ko')).toBe('/ko/pos/#guardians')
-    expect(localeHref('/institutional#products', 'ja')).toBe('/institutional/#products')
+    expect(localeHref('/security-and-audits#reports', 'ja')).toBe('/security-and-audits/#reports')
     expect(localeHref('/overview/?ref=home#protocols', 'ko')).toBe('/ko/overview/?ref=home#protocols')
   })
 
