@@ -985,6 +985,8 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Not in the reference, whose running status blinks forever even here. */
+  .rb-es .rvb-st::before,
   .rb-es .rvb-beat svg,
   .rb-es .rvb-moving {
     animation: none !important;

@@ -179,6 +179,15 @@ describe('rebuilt Execution Services page', () => {
     expect(offenders).toEqual([])
   })
 
+  it('stills every endless CSS animation under reduced motion', () => {
+    const css = readFileSync(join(dir, 'execution-services.css'), 'utf8')
+    const reduced = css.match(/@media \(prefers-reduced-motion: reduce\) \{([^]*?)\n\}/)?.[1] ?? ''
+    for (const sel of ['.rb-es .rvb-st::before', '.rb-es .rvb-beat svg', '.rb-es .rvb-moving']) {
+      expect(reduced).toContain(sel)
+    }
+    expect(reduced).toMatch(/animation: none !important/)
+  })
+
   it('draws the hero around the Orbs mark the site serves', async () => {
     const html = await render('en')
     expect(html).toContain('<image href="/rebuild/brand/orbs-mark.svg" x="188" y="198" width="44" height="44">')
