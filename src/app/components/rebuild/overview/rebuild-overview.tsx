@@ -120,7 +120,7 @@ export async function RebuildOverview({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="rvc-map" role="img" {...label('map.label')}>
+          <div className="rvc-map" role="group" {...label('map.label')}>
             <div className="tier t-apps">
               {tierLabel(s('map.apps.title'), 'map.apps.body')}
               <div className="row">
@@ -293,20 +293,11 @@ export async function RebuildOverview({ locale }: { locale: Locale }) {
               </div>
             </li>
           </ol>
+          {/* The reference also pins these links to peri-300 inline, which fails contrast on the light band;
+              the CSS gives them peri-300 in dark mode only. */}
           <div className="net-links" style={{ marginTop: '34px' }}>
-            <a
-              className="x-link link-arrow"
-              href={NETWORK_STATUS}
-              {...EXTERNAL}
-              style={{ color: 'var(--rb-peri-300)' }}
-              {...s('record.status')}
-            />
-            <Link
-              className="link-arrow"
-              href={route(OVERVIEW_ROUTES.governance)}
-              style={{ color: 'var(--rb-peri-300)' }}
-              {...commonS('nav.governance')}
-            />
+            <a className="x-link link-arrow" href={NETWORK_STATUS} {...EXTERNAL} {...s('record.status')} />
+            <Link className="link-arrow" href={route(OVERVIEW_ROUTES.governance)} {...commonS('nav.governance')} />
           </div>
         </div>
       </section>

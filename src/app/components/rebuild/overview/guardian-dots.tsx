@@ -14,8 +14,7 @@ const initial = () => Array.from({ length: GUARD_DOTS }, (_, i) => GUARD_LIT(i))
  * Server-rendered with every fourth dot lit. Under reduced motion it never
  * starts; ticks are skipped while the tab is hidden, as in the reference, and
  * while the strip is off screen, which the reference does not check but
- * nobody can see. The map is one `role="img"` with a label, so the dots are
- * not announced.
+ * nobody can see. The dots are empty, so nothing is announced.
  */
 export function GuardianDots() {
   const ref = useRef<HTMLSpanElement>(null)

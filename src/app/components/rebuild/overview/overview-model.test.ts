@@ -93,9 +93,9 @@ describe('rebuilt Network overview page', () => {
     expect(decode(html)).not.toMatch(/aria-label="[^"]*—/)
   })
 
-  it('draws the map as one labelled image, with the Guardians strip lit every fourth dot', async () => {
+  it('draws the map as one labelled group, its product links reachable, with the Guardians strip lit every fourth dot', async () => {
     const html = await render('en')
-    expect(html).toContain(`<div class="rvc-map" role="img" aria-label="${en.overview.map.label}"`)
+    expect(html).toContain(`<div class="rvc-map" role="group" aria-label="${en.overview.map.label}"`)
     expect(html.match(/<div class="wire" aria-hidden="true">(<i><\/i>){6}<\/div>/g)).toHaveLength(2)
     const dots = html.match(/<span class="gd">([^]*?)<\/span>/)?.[1] ?? ''
     expect(dots.match(/<i/g)).toHaveLength(GUARD_DOTS)
@@ -190,6 +190,13 @@ describe('rebuilt Network overview page', () => {
     // Security and audits has no Japanese page yet, so Japanese readers get the English one.
     expect(await render('ja')).toContain('href="/security-and-audits/"')
     expect(await render('ja')).toContain('href="/jp/contact/"')
+  })
+
+  it('colours the track-record links by theme, not inline, so they stay legible in light mode', async () => {
+    const html = await render('en')
+    expect(html).not.toContain('--rb-peri-300')
+    const css = readFileSync(join(dir, 'overview.css'), 'utf8')
+    expect(css).toContain('html.dark .rb-overview .band-dark .link-arrow {\n  color: var(--rb-peri-300);')
   })
 
   it('links no preview hosts directly', () => {
