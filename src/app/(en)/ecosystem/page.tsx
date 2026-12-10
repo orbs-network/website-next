@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { EcosystemPage } from '@/app/marketing/ecosystem'
+import { RebuildEcosystem } from '@/app/components/rebuild/ecosystem/rebuild-ecosystem'
 import { marketingMetadata } from '@/app/marketing/metadata'
 
 const PATH = '/ecosystem'
@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <EcosystemPage locale="en" />
+  return <RebuildEcosystem locale="en" />
 }

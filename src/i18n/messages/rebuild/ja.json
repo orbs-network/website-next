@@ -867,22 +867,32 @@
     }
   },
   "ecosystem": {
-    "_10017cae5b": "[ エコシステム ]",
-    "_2212b12df6": "ソルバー",
-    "_2b786105df": "Orbs上に<wbr></wbr>構築",
-    "_2b81308032": "チェーン",
-    "_459a08e4a2": "カテゴリーで絞り込み",
-    "_4a04f797eb": "損切り・利確注文",
-    "_6a72085653": "すべて",
-    "_70f8bb9a8a": "ホーム",
-    "_9745387dfe": "エコシステム：Orbs上で稼働する取引所、ソルバー、チェーン | Orbs",
-    "_b77ebae323": "Orbs上でdPERPS、dSPOT、損切り・利確注文を稼働させているDEX、ソルバー、チェーンをご紹介します。",
-    "_c766e66518": "パンくずリスト",
-    "_d3502c3b75": "Orbsネットワーク上で<wbr></wbr>dPERPS、dSPOT、損切り・利確注文を<wbr></wbr>稼働させている<wbr></wbr>取引所、ソルバー、チェーンです。",
-    "_d81f3692d7": "チェーン",
-    "_e2905bbc35": "<b>貴社の<wbr></wbr>取引所も<wbr></wbr>掲載しませんか？</b> 自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げることも、DEXや<wbr></wbr>アプリに<wbr></wbr>現物取引と<wbr></wbr>高度な<wbr></wbr>注文機能を<wbr></wbr>追加する<wbr></wbr>こともできます。",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_fde68155d3": "ソルバー"
+    "callout": {
+      "body": "<b>貴社の<wbr></wbr>取引所も<wbr></wbr>掲載しませんか？</b> 自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げることも、DEXや<wbr></wbr>アプリに<wbr></wbr>現物取引と<wbr></wbr>高度な注文機能を<wbr></wbr>追加することもできます。",
+      "talk": "チームに<wbr></wbr>相談する"
+    },
+    "card": {
+      "chain": "チェーン",
+      "solver": "ソルバー"
+    },
+    "filter": {
+      "all": "すべて",
+      "chains": "チェーン",
+      "dsltp": "損切り・利確注文",
+      "label": "カテゴリーで絞り込み",
+      "solvers": "ソルバー"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ エコシステム ]",
+      "lead": "Orbsネットワーク上で<wbr></wbr>dPERPS、dSPOT、損切り・利確注文を<wbr></wbr>稼働させている<wbr></wbr>取引所、ソルバー、チェーンです。",
+      "title": "Orbs上に<wbr></wbr>構築"
+    },
+    "meta": {
+      "description": "Orbs上でdPERPS、dSPOT、損切り・利確注文を稼働させているDEX、ソルバー、チェーンをご紹介します。",
+      "title": "エコシステム：Orbs上で稼働する取引所、ソルバー、チェーン | Orbs"
+    }
   },
   "execution-services": {
     "closing": {

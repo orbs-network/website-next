@@ -1116,5 +1116,23 @@
     "a9e9dd867f": "closing.lead",
     "f33465c2fa": "closing.talk",
     "d4a74b503a": "closing.docs"
+  },
+  "ecosystem": {
+    "9745387dfe": "meta.title",
+    "b77ebae323": "meta.description",
+    "c766e66518": "hero.breadcrumbLabel",
+    "70f8bb9a8a": "hero.breadcrumbHome",
+    "10017cae5b": "hero.eyebrow",
+    "2b786105df": "hero.title",
+    "d3502c3b75": "hero.lead",
+    "459a08e4a2": "filter.label",
+    "6a72085653": "filter.all",
+    "4a04f797eb": "filter.dsltp",
+    "fde68155d3": "filter.solvers",
+    "2b81308032": "filter.chains",
+    "2212b12df6": "card.solver",
+    "d81f3692d7": "card.chain",
+    "e2905bbc35": "callout.body",
+    "f33465c2fa": "callout.talk"
   }
 }

@@ -14,13 +14,15 @@ export type EcosystemCategory = Exclude<EcosystemFilter, 'all'>
 export type EcosystemCard = {
   id: string
   name: string
-  xUrl: string
-  logo: IntegrationLogo & { onDark?: string; invertOnDark?: boolean }
+  /** The project's X profile; absent where the card links nowhere (DragonSwap, DEC-5). */
+  xUrl?: string
+  /** A square mark, shown on a light tile in both themes (SPEC RB-15). */
+  logo: IntegrationLogo
   categories: readonly EcosystemCategory[]
 }
 
 /** Publication inventory stays in integrations.ts; this adds presentation and social destinations. */
-const PARTNER_BRANDING: Record<IntegrationPartnerId, { logo: EcosystemCard['logo']; xUrl: string }> = {
+const PARTNER_BRANDING: Record<IntegrationPartnerId, Pick<EcosystemCard, 'logo' | 'xUrl'>> = {
   pancakeswap: {
     logo: { src: '/marketing/ecosystem/cards/pancakeswap-colour.png', width: 256, height: 256 },
     xUrl: 'https://x.com/pancakeswap',
@@ -46,12 +48,7 @@ const PARTNER_BRANDING: Record<IntegrationPartnerId, { logo: EcosystemCard['logo
     xUrl: 'https://x.com/SwapXfi',
   },
   carbon: {
-    logo: {
-      src: '/marketing/home/venues/carbon-on-light.svg',
-      onDark: '/marketing/home/venues/carbon.svg',
-      width: 149,
-      height: 32,
-    },
+    logo: { src: '/marketing/ecosystem/marks/carbon-mark-on-light.svg', width: 34, height: 32 },
     xUrl: 'https://x.com/CarbonTerminal',
   },
   trebleswap: {
@@ -59,7 +56,7 @@ const PARTNER_BRANDING: Record<IntegrationPartnerId, { logo: EcosystemCard['logo
     xUrl: 'https://x.com/TrebleSwap',
   },
   gryps: {
-    logo: { src: '/marketing/ecosystem/cards/gryps.svg', invertOnDark: true, width: 145, height: 37 },
+    logo: { src: '/marketing/ecosystem/marks/gryps-mark-on-light.svg', width: 37, height: 37 },
     xUrl: 'https://x.com/gryps_finance',
   },
   atlantis: {
@@ -78,9 +75,9 @@ const PARTNER_BRANDING: Record<IntegrationPartnerId, { logo: EcosystemCard['logo
     logo: { src: '/marketing/ecosystem/cards/kodiak.svg', width: 47, height: 30 },
     xUrl: 'https://x.com/KodiakFi',
   },
+  // No link: the profile the reference points at is not DragonSwap's (DEC-5).
   dragonswap: {
     logo: { src: '/marketing/ecosystem/cards/dragonswap.png', width: 48, height: 48 },
-    xUrl: 'https://x.com/saphyre_xyz',
   },
   sparkdex: {
     logo: { src: '/marketing/ecosystem/cards/sparkdex.svg', width: 28, height: 28 },
@@ -140,10 +137,9 @@ const SOLVER_CARDS: EcosystemCard[] = [
     name: 'OpenOcean',
     xUrl: 'https://x.com/de1_ai',
     logo: {
-      src: '/marketing/ecosystem/cards/openocean.svg',
-      invertOnDark: true,
-      width: 140,
-      height: 28,
+      src: '/marketing/ecosystem/marks/openocean-mark.svg',
+      width: 31,
+      height: 31,
     },
     categories: ['solvers'],
   },
@@ -218,7 +214,7 @@ const CHAIN_PROFILES: Record<IntegrationChainId, string> = {
   katana: 'katana',
   monad: 'monad',
 }
-/** Original brand colours; inherent monochrome marks retain their theme treatment. */
+/** Original brand colours, as square marks; monochrome marks stay monochrome. */
 const CHAIN_LOGOS: Record<IntegrationChainId, EcosystemCard['logo']> = {
   ethereum: { src: '/marketing/ecosystem/cards/ethereum-colour.png', width: 250, height: 250 },
   bnb: { src: '/marketing/ecosystem/cards/bnb-colour.png', width: 256, height: 256 },
@@ -227,20 +223,10 @@ const CHAIN_LOGOS: Record<IntegrationChainId, EcosystemCard['logo']> = {
   arbitrum: { src: '/marketing/ecosystem/cards/arbitrum-colour.jpg', width: 250, height: 250 },
   linea: { src: '/marketing/ecosystem/cards/linea-colour.png', width: 250, height: 250 },
   avalanche: { src: '/marketing/ecosystem/cards/avalanche-colour.png', width: 250, height: 250 },
-  sei: {
-    src: '/marketing/ecosystem/cards/sei-colour-on-light.svg',
-    onDark: '/marketing/ecosystem/cards/sei-colour.svg',
-    width: 178,
-    height: 24,
-  },
+  sei: { src: '/marketing/ecosystem/marks/sei-mark.svg', width: 24, height: 24 },
   flare: { src: '/marketing/ecosystem/cards/flare-colour.svg', width: 29, height: 30 },
-  katana: {
-    src: '/marketing/ecosystem/chains/katana.svg',
-    onDark: '/marketing/ecosystem/cards/katana-colour.svg',
-    width: 27,
-    height: 32,
-  },
-  sonic: { ...INTEGRATION_CHAINS.sonic.logo, invertOnDark: true },
+  katana: { src: '/marketing/ecosystem/chains/katana.svg', width: 27, height: 32 },
+  sonic: INTEGRATION_CHAINS.sonic.logo,
   berachain: INTEGRATION_CHAINS.berachain.logo,
   monad: INTEGRATION_CHAINS.monad.logo,
 }
