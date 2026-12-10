@@ -1,15 +1,9 @@
 {
   "common": {
-    "_207bf8d625": "グラデーションCSSをコピーしました",
-    "_2895019111": "テキストを選択してコピーしてください",
-    "_369b32a172": " · コピー済み",
-    "_395c18e56d": "SVGをコピーしました",
     "_3fd467fecd": "約定 5,982 USDC < 署名済み最低額 6,000",
-    "_4335c5edc9": "コピーはページ公開後に利用できます。現在はダウンロードをご利用ください",
     "_569bbd757e": "マーケット",
     "_735ec50d7d": "拒否",
     "_7b0cbe3540": "約定 6,018 USDC ≥ 署名済み最低額 6,000",
-    "_9101834c65": "{hex} をコピーしました",
     "_92cf0e73b9": "ここではコピーできません",
     "_a432696f05": "スライス {i} / {n}",
     "_a6ef943eca": "全{n}件のバーンを表示",
@@ -17,13 +11,11 @@
     "_a7419509e7": "約定",
     "_ad16a6589b": "Orbsのスフィア",
     "_af74f7c536": "コピー",
-    "_bd5acbff63": "コピーに失敗しました",
-    "_c2e98476ef": "リンクをコピーしました",
     "_ca43d465ca": "買い / ロング",
     "_e41594bc87": "売り / ショート",
     "_e7475230da": "最新5件を表示",
-    "_fb8ce076b7": "Orbs ブランドアセット",
     "css": {
+      "copiedSuffix": " · コピー済み",
       "paused": " · 一時停止中",
       "pausedPrefix": "一時停止中 · "
     },
@@ -85,14 +77,19 @@
       "securityAndAudits": "セキュリティと<wbr></wbr>監査"
     },
     "script": {
+      "brandShareTitle": "Orbs ブランドアセット",
       "complete": "完了",
       "copied": "コピーしました",
       "copiedToClipboard": "クリップボードにコピーしました",
+      "copyFailed": "コピーに失敗しました",
       "copyNotAvailable": "コピーを利用できません",
       "emailInvalid": "有効なメールアドレスを入力してください。",
       "emailRequired": "メールアドレスを入力してください。",
       "eventReceived": "イベントを受信",
       "executing": "執行中",
+      "gradientCopied": "グラデーションCSSをコピーしました",
+      "hexCopied": "{hex} をコピーしました",
+      "linkCopied": "リンクをコピーしました",
       "long": "ロング",
       "nextStep": "次のステップ",
       "notAvailable": "N/A",
@@ -109,8 +106,11 @@
       "runCompleted": "実行完了",
       "running": "実行中",
       "runningFunction": "関数を実行中",
+      "selectToCopy": "テキストを選択してコピーしてください",
       "short": "ショート",
       "sliceCount": "{k} / {n}",
+      "svgCopied": "SVGをコピーしました",
+      "svgCopyNeedsHost": "コピーはページ公開後に利用できます。現在はダウンロードをご利用ください",
       "swipe": "スワイプ",
       "swipeToCompare": "スワイプして比較",
       "waitingForEvent": "オンチェーンイベントを待機中"
@@ -280,169 +280,269 @@
     }
   },
   "brand-assets": {
-    "_0014e43e71": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げ。",
-    "_0266b0296c": "Orbsブランドの<wbr></wbr>使用に<wbr></wbr>ついて",
-    "_0446c38835": "球体",
-    "_070e5dc51f": "Orbs公式の<wbr></wbr>ロゴ、カラー、タイポグラフィ、メッセージングと、その<wbr></wbr>使用ガイドラインです。パートナー、メディア、Orbs上で<wbr></wbr>稼働する<wbr></wbr>すべての<wbr></wbr>取引所が<wbr></wbr>無料で<wbr></wbr>ダウンロードできます。",
-    "_073225483d": "マーク · SVG",
-    "_0744907169": "横組み · 最小サイズ",
-    "_0874b88c8f": "スローガン",
-    "_08b1ba4a76": "<b>提供ファイルを<wbr></wbr>使う<wbr></wbr></b>SVGまたは<wbr></wbr>PNGを<wbr></wbr>ダウンロードしてください。トレースや<wbr></wbr>再作成は<wbr></wbr>しないでください。",
-    "_09ca55ca52": "共有",
-    "_09d4730de8": "クリックしてCSSをコピー",
-    "_0b91825e50": "ブランドバリュー",
-    "_0bb18642b7": "使用方法",
-    "_0bf4076a6a": "Orbsの<wbr></wbr>語り口",
-    "_0d66dcc281": "目次を表示",
-    "_0e543ba3c8": "サポートライン",
-    "_0f3b042bfc": "あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>高度な<wbr></wbr>注文と<wbr></wbr>集約された<wbr></wbr>流動性を。",
-    "_0f56f9144b": "マークの<wbr></wbr>高さの<wbr></wbr>¼",
-    "_11ae5e133f": "ビジュアル言語",
-    "_18c436da80": "目次を隠す",
-    "_19e07430ee": "Bold",
-    "_1a1b155e92": "Orbsロゴのプレビュー",
-    "_1aeb84dfd6": "事前の<wbr></wbr>確認が<wbr></wbr>必要な<wbr></wbr>ケース",
-    "_1d0c8304ba": "カラー",
-    "_20559fe93c": "Periwinkle",
-    "_20c438bb3d": "プロダクトに<wbr></wbr>語らせる。誇張は<wbr></wbr>せず、大規模に<wbr></wbr>機能する<wbr></wbr>執行を<wbr></wbr>示します。",
-    "_211d6410f1": "Periwinkle 7A89E9をコピー",
-    "_21ada33bc1": "Indigo 3346F2をコピー",
-    "_22862fd30b": "提供ファイルの<wbr></wbr>範囲を<wbr></wbr>超えて、ロゴを<wbr></wbr>改変、再作成、アニメーション化する<wbr></wbr>こと。",
-    "_22bdf47be3": "推奨",
-    "_23fc668979": "すべての<wbr></wbr>ロゴを<wbr></wbr>ダウンロード",
-    "_24abf27cef": "SemiBold",
-    "_2b51b10f65": "AIエージェント",
-    "_2bab90d7d1": "縦組み · 最小サイズ",
-    "_2ed69684c0": "自社ブランドを<wbr></wbr>前面に · ノーコードでも<wbr></wbr>フルAPIでも · 無期限先物と<wbr></wbr>高度な<wbr></wbr>現物注文を<wbr></wbr>1つの<wbr></wbr>プロバイダーで · dSPOTの<wbr></wbr>注文が<wbr></wbr>約定するまで<wbr></wbr>ユーザーが<wbr></wbr>資産を<wbr></wbr>自己管理 · 注文は<wbr></wbr>ガスレス · 監査済みコントラクト · 2019年から<wbr></wbr>稼働する<wbr></wbr>分散型ネットワーク。",
-    "_2ffbf16ad9": "Cyan · Periwinkle · Pink",
-    "_31e9697d43": "マーク",
-    "_333d0f88c4": "中心にOrbs、その軌道上でパートナープラットフォームを支える様子",
-    "_334fefe9ca": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789",
-    "_33f7a09d00": "サブ書体",
-    "_355b7a4c94": "率直",
-    "_356bdfd24e": "使用と<wbr></wbr>許可",
-    "_3646bfefa0": "<b>使う<wbr></wbr>言葉</b>オンチェーン取引 · ホワイトラベル · あなたの<wbr></wbr>ブランド · 取引インフラ · 高度な<wbr></wbr>注文 · 無期限先物取引所",
-    "_3701ee958e": "<b>避ける<wbr></wbr>言葉</b>Orbsを<wbr></wbr>「私たち」「当社」と<wbr></wbr>表現する<wbr></wbr>こと · degen、ape、moon · 革命的、破壊的、ゲームチェンジャー · 取引所を<wbr></wbr>流動性の<wbr></wbr>供給源と<wbr></wbr>して<wbr></wbr>名指しする<wbr></wbr>こと · 手数料の<wbr></wbr>数値 · 投資助言や<wbr></wbr>利回りの<wbr></wbr>約束",
-    "_3a5b83a1a0": "<b>伸縮・圧縮・傾斜</b>ロゴの<wbr></wbr>縦横比を<wbr></wbr>変えたり、傾けたりしないでください。",
-    "_3a7bb91392": "下図のように、ロゴの<wbr></wbr>上下左右すべてに<wbr></wbr>xの<wbr></wbr>余白を<wbr></wbr>確保してください。この<wbr></wbr>領域には<wbr></wbr>何も<wbr></wbr>配置しないでください。",
-    "_3b4e294693": "Indigo",
-    "_4cc2d3648b": "ボイラープレート",
-    "_4f57a1ce99": "横組み",
-    "_50c64e3397": "マーク：測地線ドーム状の<wbr></wbr>球体",
-    "_53277a61da": "KOL、トレーディンググループ、DEX、ウォレット、アプリ：自社ブランドで、独自の<wbr></wbr>無期限先物取引所や<wbr></wbr>高度な<wbr></wbr>注文を。",
-    "_53c8382da1": "Montserratに<wbr></wbr>寄り添う<wbr></wbr>控えめな<wbr></wbr>サブ書体です。SNSや<wbr></wbr>デジタル制作物で、小さな<wbr></wbr>ラベル、タグ、数値、技術的な<wbr></wbr>詳細にのみ<wbr></wbr>控えめに<wbr></wbr>使用してください。見出しと<wbr></wbr>本文は<wbr></wbr>Montserratを<wbr></wbr>使用します。",
-    "_53e60a9170": "プロダクトアイコン",
-    "_54076359fd": "Pink",
-    "_54458ea192": "DM Mono",
-    "_545a574883": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げる。あるいは、運営中の<wbr></wbr>DEXに<wbr></wbr>指値、TWAP、ストップロス、テイクプロフィット注文を<wbr></wbr>追加する。ノーコードでも、フルAPIでも。その<wbr></wbr>裏側の<wbr></wbr>エンジンは<wbr></wbr>Orbsが<wbr></wbr>動かします。",
-    "_557e6cea01": "方向を<wbr></wbr>指し示す三角形",
-    "_58897d02fb": "Light 300",
-    "_59eddf2677": "自社プロダクトが<wbr></wbr>Orbsで<wbr></wbr>稼働している<wbr></wbr>ことを<wbr></wbr>示すために<wbr></wbr>ロゴを<wbr></wbr>表示する。",
-    "_5a4516fb31": "あなたの<wbr></wbr>ブランド、あなたの<wbr></wbr>取引所。その<wbr></wbr>裏側の<wbr></wbr>エンジンは<wbr></wbr>Orbsが<wbr></wbr>動かします。",
-    "_5b215340eb": "エージェントは<wbr></wbr>1つの<wbr></wbr>統合で<wbr></wbr>注文の<wbr></wbr>準備、署名、管理を<wbr></wbr>行い、すべての<wbr></wbr>取引は<wbr></wbr>独立した<wbr></wbr>オラクルに<wbr></wbr>よって<wbr></wbr>共同署名されます。",
-    "_6016b32374": "トレーディングデスク、トレジャリー、アセットマネージャー：自社の<wbr></wbr>カストディと<wbr></wbr>署名者のもとで<wbr></wbr>機能する<wbr></wbr>執行。",
-    "_6076cc5db9": "Cyan 2CEDFCをコピー",
-    "_61713d45db": "[ カラー ]",
-    "_618b0bab39": "<b>dPERPS</b>：常に<wbr></wbr>動き続ける<wbr></wbr>無期限先物市場",
-    "_620f0ff229": "Cyan · Pink",
-    "_635dc2710f": "Bold 700",
-    "_64c1d4f3e7": "Pink DC8AE0をコピー",
-    "_64dd60fe1a": "背景",
-    "_67611493bf": "Google Fontsで<wbr></wbr>DM Monoを<wbr></wbr>入手",
-    "_689e0428e8": "Orbs公式のロゴ、カラー、タイポグラフィ、メッセージングと、その使用ガイドライン。パートナー、メディア、Orbs上で稼働するすべての取引所が無料でダウンロードできます。",
-    "_695403d798": "マークの<wbr></wbr>高さを<wbr></wbr><b>4等分</b>します。その<wbr></wbr>1つ分が<wbr></wbr><b>x</b>です。",
-    "_6d6865bca8": "スマートコントラクトの<wbr></wbr>枠を<wbr></wbr>超えた<wbr></wbr>ロジックを<wbr></wbr>実行：Orbsネットワーク上の<wbr></wbr>イベント駆動型関数と<wbr></wbr>常駐サービス。",
-    "_6df3351478": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789 · [ ] / → +",
-    "_7525996a15": "Light 見出し",
-    "_762a3e5f99": "余白を<wbr></wbr>確保する",
-    "_77ec6be2d2": "<b>回転</b>ロゴは<wbr></wbr>水平に<wbr></wbr>保ってください。",
-    "_7a1775f21b": "SVGを<wbr></wbr>コピー",
-    "_7a6c1b78de": "禁止されている<wbr></wbr>ケース",
-    "_7c81d029f2": "セカンダリーカラー",
-    "_7e8a5c8876": "短い文で、見せかけの<wbr></wbr>専門用語は<wbr></wbr>使わない。自信を<wbr></wbr>持ち、堅苦しくならず、ときには<wbr></wbr>ドライな<wbr></wbr>ひと言も。",
-    "_7f1d562d6e": "[ アイソレーション ]",
-    "_80401dd88d": "グラデーション",
-    "_808dc1366b": "Orbs上で<wbr></wbr>稼働する<wbr></wbr>プロダクトに<wbr></wbr>Powered by Orbsバッジを<wbr></wbr>使用する。",
-    "_82ec128955": "Orbsは、オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラを<wbr></wbr>構築しています。dPERPSを<wbr></wbr>使えば、誰でも<wbr></wbr>自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げられます。dSPOTは、あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>注文<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>追加します。同じ<wbr></wbr>スタックが、Orbs Agenticを<wbr></wbr>通じて<wbr></wbr>AIエージェントに、Orbs Institutionalを<wbr></wbr>通じて<wbr></wbr>機関投資家にも<wbr></wbr>提供されています。Orbsは<wbr></wbr>ステークされた<wbr></wbr>ORBSに<wbr></wbr>よって<wbr></wbr>保護された<wbr></wbr>独自の<wbr></wbr>分散型L3ネットワーク上で<wbr></wbr>稼働し、10以上の<wbr></wbr>チェーンに<wbr></wbr>またがる<wbr></wbr>30以上の<wbr></wbr>取引所で<wbr></wbr>利用されています。2019年から<wbr></wbr>メインネット稼働。",
-    "_83fce83274": "ロゴ",
-    "_8511b89ce1": "Orbs Dark 121214をコピー",
-    "_85d3e0e45e": "xの<wbr></wbr>求め方",
-    "_866057dc16": "名称、ドメイン、SNSの<wbr></wbr>ハンドル名に<wbr></wbr>ロゴを<wbr></wbr>使用する<wbr></wbr>こと。",
-    "_87ca6239eb": "ロゴ · SVG",
-    "_8855ee0dd9": "[ 使用方法 ]",
-    "_8913853036": "ブランド<br></br>アセット",
-    "_892361fbed": "推奨例と<wbr></wbr>禁止例",
-    "_8d4e4ef3ea": "Regular",
-    "_8e1fe2d505": "Cyan",
-    "_8fd8e67af6": "グラデーションは<wbr></wbr>光、エネルギー、動きを<wbr></wbr>表します。細い<wbr></wbr>線や<wbr></wbr>アクセントと<wbr></wbr>して<wbr></wbr>控えめに、この<wbr></wbr>セットからのみ<wbr></wbr>使用してください。クリックすると<wbr></wbr>CSSを<wbr></wbr>コピーできます。",
-    "_90b4ffcf21": "正確",
-    "_952bc9ea3e": "[ プロダクト ]",
-    "_9646913dad": "[ ロゴ ]",
-    "_96a1fc975b": "プライマリカラー",
-    "_972ad8d8a5": "レイアウト",
-    "_98f2d7b7e3": "Orbs Dark",
-    "_994ea2559d": "確信",
-    "_99c8dee138": "使用できる<wbr></wbr>ケース",
-    "_9af537519c": "Regular 400",
-    "_9c51b33601": "禁止",
-    "_9c99b287db": "[ メッセージング ]",
-    "_9eafca4643": "縦組み",
-    "_a36ef8aba2": "ライト",
-    "_a3e41d036f": "共同ブランドや<wbr></wbr>パートナーシップの<wbr></wbr>発表。",
-    "_a49bc87db2": "<b>判断に<wbr></wbr>迷う<wbr></wbr>場合や、ほかに<wbr></wbr>必要な<wbr></wbr>ものが<wbr></wbr>ある<wbr></wbr>場合は？</b>制作物の<wbr></wbr>内容を<wbr></wbr>Orbsチームに<wbr></wbr>お伝えいただければ、適切な<wbr></wbr>アセットの<wbr></wbr>ご案内や<wbr></wbr>承認を<wbr></wbr>行います。",
-    "_a742758d95": "Lilac",
-    "_a74f1882f7": "Cyan · Periwinkle",
-    "_a9238be9ba": "[ タイポグラフィ ]",
-    "_ab772c4da0": "対象",
-    "_abeca02f35": "<b>縦横比を<wbr></wbr>保って<wbr></wbr>拡大縮小する<wbr></wbr></b>Shiftキーを<wbr></wbr>押しながら<wbr></wbr>角から<wbr></wbr>サイズを<wbr></wbr>変更してください。最小サイズを<wbr></wbr>守ってください。",
-    "_ad209ca489": "Pink · Periwinkle",
-    "_ae1ef01432": "ダーク",
-    "_af74f7c536": "コピー",
-    "_b17dfa11d5": "ロゴ · PNG",
-    "_b1d6fe2a28": "アイソレーション",
-    "_b2598d6b0f": "[ 使用と<wbr></wbr>許可 ]",
-    "_b26d7c2617": "ロゴを<wbr></wbr>掲載した<wbr></wbr>広告、スポンサーシップ、イベント用の<wbr></wbr>資料。",
-    "_b31dc2fabc": "形容詞より<wbr></wbr>数字を。何が<wbr></wbr>できるのか、どの<wbr></wbr>チェーンで、どの<wbr></wbr>規模でかを<wbr></wbr>伝えます。",
-    "_b356299862": "Orbsスペクトラム",
-    "_b36c04c0b4": "マークの<wbr></wbr>高さ = 4x",
-    "_b7c4853d48": "ブランドアセット | Orbs",
-    "_b8936b6142": "<b>効果の<wbr></wbr>追加</b>影、光彩、輪郭線、グラデーションは<wbr></wbr>加えないでください。",
-    "_bd44f3ffee": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げ。価格設定、執行、ヘッジ、清算、決済は<wbr></wbr>Orbsが<wbr></wbr>担います。",
-    "_bea9d932de": "Orbsロゴ",
-    "_bf8289c91c": "Orbs Light",
-    "_c29c7edba8": "<b>dSPOT</b>：指値、TWAP、ストップロス、流動性を<wbr></wbr>ひとつに<wbr></wbr>束ね、内側を<wbr></wbr>指し示す",
-    "_c3efea8376": "Orbs Light F6F6F6をコピー",
-    "_c5c5533844": "モノクロ",
-    "_c6146a7de1": "<b>適切な<wbr></wbr>バージョンを<wbr></wbr>選ぶ<wbr></wbr></b>ライトまたは<wbr></wbr>ダーク背景には<wbr></wbr>カラー版を、カラーが<wbr></wbr>使えない<wbr></wbr>場合は<wbr></wbr>黒または<wbr></wbr>白を<wbr></wbr>使用します。",
-    "_c6c553ea37": "メイン書体",
-    "_caef62a004": "メッセージング",
-    "_ccce0543b7": "Orbsを<wbr></wbr>選ぶ<wbr></wbr>理由",
-    "_cef7025e6e": "存在しない<wbr></wbr>推奨、パートナーシップ、提携関係を<wbr></wbr>ほの<wbr></wbr>めかす<wbr></wbr>こと。",
-    "_d26d55c7f8": "言葉づかい",
-    "_d27ca6c0da": "Coral",
-    "_d4f0b3c651": "DEX、ウォレット、アプリに、TWAP、指値、ストップロス、テイクプロフィット注文と<wbr></wbr>Swap Aggregatorを<wbr></wbr>追加します。",
-    "_d79fcabb82": "Lilac A17AE9をコピー",
-    "_d7d0130ae2": "マーク · 最小サイズ",
-    "_da4bba7cbc": "<b>配置や<wbr></wbr>書体の<wbr></wbr>変更</b>要素の<wbr></wbr>順序を<wbr></wbr>入れ替えたり、別の<wbr></wbr>書体で<wbr></wbr>組んだりしないでください。",
-    "_db127a6d9e": "<b>色の<wbr></wbr>変更</b>ロゴスイートに<wbr></wbr>含まれる<wbr></wbr>色のみを<wbr></wbr>使用してください。",
-    "_dc812752b7": "動き",
-    "_dcd439a732": "機関投資家",
-    "_df2a382ce1": "マーク · PNG",
-    "_e3f0ce8551": "Coral FFADAEをコピー",
-    "_e4698d4cea": "ミッション",
-    "_e6b7c1fd01": "[ ビジュアル言語 ]",
-    "_e947ae4fbf": "SemiBold 600",
-    "_ed56eb6e45": "Orbsに<wbr></wbr>関する<wbr></wbr>プレス、記事、プレゼンテーションで<wbr></wbr>使用する。",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f4beb9af58": "タイポグラフィ",
-    "_f5cbdf6bfb": "目次",
-    "_f7ed7e8b6f": "Orbsは、オンチェーン取引が<wbr></wbr>その<wbr></wbr>周りを<wbr></wbr>巡る<wbr></wbr>太陽と<wbr></wbr>して<wbr></wbr>描かれます。アイデンティティは<wbr></wbr>銀河、旅、地図帳から<wbr></wbr>着想を<wbr></wbr>得ており、球体、軌道、そして<wbr></wbr>常に<wbr></wbr>どこかを<wbr></wbr>指し示す三角形で<wbr></wbr>構成されています。三角形は<wbr></wbr>マーク、プロダクトアイコン、Orbsの<wbr></wbr>SNSや<wbr></wbr>ウェブサイトの<wbr></wbr>ビジュアル全体に<wbr></wbr>繰り返し登場し、それぞれが<wbr></wbr>進む道を<wbr></wbr>示しています。",
-    "_f9b117c3b9": "Light 200–300",
-    "_f9bd45c8b7": "グッズや<wbr></wbr>物理的な<wbr></wbr>製品。",
-    "_fa57d66189": "オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラ。",
-    "_fcdcd9b1b4": "Google Fontsで<wbr></wbr>Montserratを<wbr></wbr>入手",
-    "_fd8e45bac7": "方向",
-    "_fe4b9cf345": "<b>図形で<wbr></wbr>囲む</b>ピル型、バッジ、枠で<wbr></wbr>囲まないでください<wbr></wbr>（Powered byバッジのみ<wbr></wbr>例外です）。"
+    "clearspace": {
+      "label": "[ アイソレーション ]",
+      "markHeight": "マークの<wbr></wbr>高さ = 4x",
+      "minHorizontal": "横組み · 最小サイズ",
+      "minMark": "マーク · 最小サイズ",
+      "minStacked": "縦組み · 最小サイズ",
+      "title": "余白を<wbr></wbr>確保する",
+      "xFraction": "マークの<wbr></wbr>高さの<wbr></wbr>¼",
+      "xMargin": "下図のように、ロゴの<wbr></wbr>上下左右すべてに<wbr></wbr>xの<wbr></wbr>余白を<wbr></wbr>確保してください。この<wbr></wbr>領域には<wbr></wbr>何も<wbr></wbr>配置しないでください。",
+      "xSplit": "マークの<wbr></wbr>高さを<wbr></wbr><b>4等分</b>します。その<wbr></wbr>1つ分が<wbr></wbr><b>x</b>です。",
+      "xTitle": "xの<wbr></wbr>求め方"
+    },
+    "colour": {
+      "gradients": {
+        "copyTitle": "クリックしてCSSをコピー",
+        "items": {
+          "cyanPeriwinkle": "Cyan · Periwinkle",
+          "cyanPeriwinklePink": "Cyan · Periwinkle · Pink",
+          "cyanPink": "Cyan · Pink",
+          "pinkPeriwinkle": "Pink · Periwinkle"
+        },
+        "note": "グラデーションは<wbr></wbr>光、エネルギー、動きを<wbr></wbr>表します。細い<wbr></wbr>線や<wbr></wbr>アクセントと<wbr></wbr>して<wbr></wbr>控えめに、この<wbr></wbr>セットからのみ<wbr></wbr>使用してください。クリックすると<wbr></wbr>CSSを<wbr></wbr>コピーできます。",
+        "title": "グラデーション"
+      },
+      "label": "[ カラー ]",
+      "primary": "プライマリカラー",
+      "secondary": "セカンダリーカラー",
+      "swatches": {
+        "coral": {
+          "copy": "Coral FFADAEをコピー",
+          "name": "Coral"
+        },
+        "cyan": {
+          "copy": "Cyan 2CEDFCをコピー",
+          "name": "Cyan"
+        },
+        "dark": {
+          "copy": "Orbs Dark 121214をコピー",
+          "name": "Orbs Dark"
+        },
+        "indigo": {
+          "copy": "Indigo 3346F2をコピー",
+          "name": "Indigo"
+        },
+        "light": {
+          "copy": "Orbs Light F6F6F6をコピー",
+          "name": "Orbs Light"
+        },
+        "lilac": {
+          "copy": "Lilac A17AE9をコピー",
+          "name": "Lilac"
+        },
+        "periwinkle": {
+          "copy": "Periwinkle 7A89E9をコピー",
+          "name": "Periwinkle"
+        },
+        "pink": {
+          "copy": "Pink DC8AE0をコピー",
+          "name": "Pink"
+        }
+      },
+      "title": "Orbsスペクトラム"
+    },
+    "hero": {
+      "lead": "Orbs公式の<wbr></wbr>ロゴ、カラー、タイポグラフィ、メッセージングと、その<wbr></wbr>使用ガイドラインです。パートナー、メディア、Orbs上で<wbr></wbr>稼働する<wbr></wbr>すべての<wbr></wbr>取引所が<wbr></wbr>無料で<wbr></wbr>ダウンロードできます。",
+      "orbitLabel": "中心にOrbs、その軌道上でパートナープラットフォームを支える様子",
+      "title": "ブランド<br></br>アセット"
+    },
+    "logo": {
+      "background": "背景",
+      "color": "カラー",
+      "copySvg": "SVGを<wbr></wbr>コピー",
+      "dark": "ダーク",
+      "downloadAll": "すべての<wbr></wbr>ロゴを<wbr></wbr>ダウンロード",
+      "horizontal": "横組み",
+      "label": "[ ロゴ ]",
+      "layout": "レイアウト",
+      "light": "ライト",
+      "mark": "マーク",
+      "mono": "モノクロ",
+      "previewAlt": "Orbsロゴのプレビュー",
+      "stacked": "縦組み",
+      "title": "Orbsロゴ"
+    },
+    "messaging": {
+      "audience": {
+        "agents": {
+          "name": "AIエージェント",
+          "text": "エージェントは<wbr></wbr>1つの<wbr></wbr>統合で<wbr></wbr>注文の<wbr></wbr>準備、署名、管理を<wbr></wbr>行い、すべての<wbr></wbr>取引は<wbr></wbr>独立した<wbr></wbr>オラクルに<wbr></wbr>よって<wbr></wbr>共同署名されます。"
+        },
+        "builders": "KOL、トレーディンググループ、DEX、ウォレット、アプリ：自社ブランドで、独自の<wbr></wbr>無期限先物取引所や<wbr></wbr>高度な<wbr></wbr>注文を。",
+        "institutions": {
+          "name": "機関投資家",
+          "text": "トレーディングデスク、トレジャリー、アセットマネージャー：自社の<wbr></wbr>カストディと<wbr></wbr>署名者のもとで<wbr></wbr>機能する<wbr></wbr>執行。"
+        },
+        "title": "対象"
+      },
+      "boilerplate": {
+        "text": "Orbsは、オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラを<wbr></wbr>構築しています。dPERPSを<wbr></wbr>使えば、誰でも<wbr></wbr>自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げられます。dSPOTは、あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>注文<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>追加します。同じ<wbr></wbr>スタックが、Orbs Agenticを<wbr></wbr>通じて<wbr></wbr>AIエージェントに、Orbs Institutionalを<wbr></wbr>通じて<wbr></wbr>機関投資家にも<wbr></wbr>提供されています。Orbsは<wbr></wbr>ステークされた<wbr></wbr>ORBSに<wbr></wbr>よって<wbr></wbr>保護された<wbr></wbr>独自の<wbr></wbr>分散型L3ネットワーク上で<wbr></wbr>稼働し、10以上の<wbr></wbr>チェーンに<wbr></wbr>またがる<wbr></wbr>30以上の<wbr></wbr>取引所で<wbr></wbr>利用されています。2019年から<wbr></wbr>メインネット稼働。",
+        "title": "ボイラープレート"
+      },
+      "copy": "コピー",
+      "label": "[ メッセージング ]",
+      "mission": {
+        "text": "あなたの<wbr></wbr>ブランド、あなたの<wbr></wbr>取引所。その<wbr></wbr>裏側の<wbr></wbr>エンジンは<wbr></wbr>Orbsが<wbr></wbr>動かします。",
+        "title": "ミッション"
+      },
+      "products": {
+        "execution": "スマートコントラクトの<wbr></wbr>枠を<wbr></wbr>超えた<wbr></wbr>ロジックを<wbr></wbr>実行：Orbsネットワーク上の<wbr></wbr>イベント駆動型関数と<wbr></wbr>常駐サービス。",
+        "perps": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げ。価格設定、執行、ヘッジ、清算、決済は<wbr></wbr>Orbsが<wbr></wbr>担います。",
+        "spot": "DEX、ウォレット、アプリに、TWAP、指値、ストップロス、テイクプロフィット注文と<wbr></wbr>Swap Aggregatorを<wbr></wbr>追加します。"
+      },
+      "slogan": {
+        "text": "オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラ。",
+        "title": "スローガン"
+      },
+      "supporting": {
+        "text": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げる。あるいは、運営中の<wbr></wbr>DEXに<wbr></wbr>指値、TWAP、ストップロス、テイクプロフィット注文を<wbr></wbr>追加する。ノーコードでも、フルAPIでも。その<wbr></wbr>裏側の<wbr></wbr>エンジンは<wbr></wbr>Orbsが<wbr></wbr>動かします。",
+        "title": "サポートライン"
+      },
+      "title": "Orbsの<wbr></wbr>語り口",
+      "values": {
+        "assured": {
+          "name": "確信",
+          "text": "プロダクトに<wbr></wbr>語らせる。誇張は<wbr></wbr>せず、大規模に<wbr></wbr>機能する<wbr></wbr>執行を<wbr></wbr>示します。"
+        },
+        "plain": {
+          "name": "率直",
+          "text": "短い文で、見せかけの<wbr></wbr>専門用語は<wbr></wbr>使わない。自信を<wbr></wbr>持ち、堅苦しくならず、ときには<wbr></wbr>ドライな<wbr></wbr>ひと言も。"
+        },
+        "precise": {
+          "name": "正確",
+          "text": "形容詞より<wbr></wbr>数字を。何が<wbr></wbr>できるのか、どの<wbr></wbr>チェーンで、どの<wbr></wbr>規模でかを<wbr></wbr>伝えます。"
+        },
+        "title": "ブランドバリュー"
+      },
+      "why": {
+        "text": "自社ブランドを<wbr></wbr>前面に · ノーコードでも<wbr></wbr>フルAPIでも · 無期限先物と<wbr></wbr>高度な<wbr></wbr>現物注文を<wbr></wbr>1つの<wbr></wbr>プロバイダーで · dSPOTの<wbr></wbr>注文が<wbr></wbr>約定するまで<wbr></wbr>ユーザーが<wbr></wbr>資産を<wbr></wbr>自己管理 · 注文は<wbr></wbr>ガスレス · 監査済みコントラクト · 2019年から<wbr></wbr>稼働する<wbr></wbr>分散型ネットワーク。",
+        "title": "Orbsを<wbr></wbr>選ぶ<wbr></wbr>理由"
+      },
+      "words": {
+        "avoid": "<b>避ける<wbr></wbr>言葉</b>Orbsを<wbr></wbr>「私たち」「当社」と<wbr></wbr>表現する<wbr></wbr>こと · degen、ape、moon · 革命的、破壊的、ゲームチェンジャー · 取引所を<wbr></wbr>流動性の<wbr></wbr>供給源と<wbr></wbr>して<wbr></wbr>名指しする<wbr></wbr>こと · 手数料の<wbr></wbr>数値 · 投資助言や<wbr></wbr>利回りの<wbr></wbr>約束",
+        "say": "<b>使う<wbr></wbr>言葉</b>オンチェーン取引 · ホワイトラベル · あなたの<wbr></wbr>ブランド · 取引インフラ · 高度な<wbr></wbr>注文 · 無期限先物取引所",
+        "title": "言葉づかい"
+      }
+    },
+    "meta": {
+      "description": "Orbs公式のロゴ、カラー、タイポグラフィ、メッセージングと、その使用ガイドライン。パートナー、メディア、Orbs上で稼働するすべての取引所が無料でダウンロードできます。",
+      "title": "ブランドアセット | Orbs"
+    },
+    "permission": {
+      "ask": {
+        "items": {
+          "advertising": "ロゴを<wbr></wbr>掲載した<wbr></wbr>広告、スポンサーシップ、イベント用の<wbr></wbr>資料。",
+          "cobranding": "共同ブランドや<wbr></wbr>パートナーシップの<wbr></wbr>発表。",
+          "merchandise": "グッズや<wbr></wbr>物理的な<wbr></wbr>製品。"
+        },
+        "title": "事前の<wbr></wbr>確認が<wbr></wbr>必要な<wbr></wbr>ケース"
+      },
+      "contact": "<b>判断に<wbr></wbr>迷う<wbr></wbr>場合や、ほかに<wbr></wbr>必要な<wbr></wbr>ものが<wbr></wbr>ある<wbr></wbr>場合は？</b>制作物の<wbr></wbr>内容を<wbr></wbr>Orbsチームに<wbr></wbr>お伝えいただければ、適切な<wbr></wbr>アセットの<wbr></wbr>ご案内や<wbr></wbr>承認を<wbr></wbr>行います。",
+      "label": "[ 使用と<wbr></wbr>許可 ]",
+      "may": {
+        "items": {
+          "badge": "Orbs上で<wbr></wbr>稼働する<wbr></wbr>プロダクトに<wbr></wbr>Powered by Orbsバッジを<wbr></wbr>使用する。",
+          "press": "Orbsに<wbr></wbr>関する<wbr></wbr>プレス、記事、プレゼンテーションで<wbr></wbr>使用する。",
+          "show": "自社プロダクトが<wbr></wbr>Orbsで<wbr></wbr>稼働している<wbr></wbr>ことを<wbr></wbr>示すために<wbr></wbr>ロゴを<wbr></wbr>表示する。"
+        },
+        "title": "使用できる<wbr></wbr>ケース"
+      },
+      "mayNot": {
+        "items": {
+          "endorsement": "存在しない<wbr></wbr>推奨、パートナーシップ、提携関係を<wbr></wbr>ほの<wbr></wbr>めかす<wbr></wbr>こと。",
+          "modifying": "提供ファイルの<wbr></wbr>範囲を<wbr></wbr>超えて、ロゴを<wbr></wbr>改変、再作成、アニメーション化する<wbr></wbr>こと。",
+          "naming": "名称、ドメイン、SNSの<wbr></wbr>ハンドル名に<wbr></wbr>ロゴを<wbr></wbr>使用する<wbr></wbr>こと。"
+        },
+        "title": "禁止されている<wbr></wbr>ケース"
+      },
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "Orbsブランドの<wbr></wbr>使用に<wbr></wbr>ついて"
+    },
+    "products": {
+      "label": "[ プロダクト ]",
+      "logoPng": "ロゴ · PNG",
+      "logoSvg": "ロゴ · SVG",
+      "markPng": "マーク · PNG",
+      "markSvg": "マーク · SVG",
+      "perps": "自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げ。",
+      "spot": "あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>高度な<wbr></wbr>注文と<wbr></wbr>集約された<wbr></wbr>流動性を。",
+      "title": "プロダクトアイコン"
+    },
+    "rail": {
+      "contents": "目次",
+      "hide": "目次を隠す",
+      "share": "共有",
+      "show": "目次を表示"
+    },
+    "toc": {
+      "clearspace": "アイソレーション",
+      "logo": "ロゴ",
+      "messaging": "メッセージング",
+      "permission": "使用と<wbr></wbr>許可",
+      "typography": "タイポグラフィ",
+      "usage": "使用方法",
+      "visual": "ビジュアル言語"
+    },
+    "type": {
+      "getDmMono": "Google Fontsで<wbr></wbr>DM Monoを<wbr></wbr>入手",
+      "getMontserrat": "Google Fontsで<wbr></wbr>Montserratを<wbr></wbr>入手",
+      "glyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789",
+      "label": "[ タイポグラフィ ]",
+      "monoGlyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789 · [ ] / → +",
+      "monoNote": "Montserratに<wbr></wbr>寄り添う<wbr></wbr>控えめな<wbr></wbr>サブ書体です。SNSや<wbr></wbr>デジタル制作物で、小さな<wbr></wbr>ラベル、タグ、数値、技術的な<wbr></wbr>詳細にのみ<wbr></wbr>控えめに<wbr></wbr>使用してください。見出しと<wbr></wbr>本文は<wbr></wbr>Montserratを<wbr></wbr>使用します。",
+      "monoSample": "DM Mono",
+      "primary": "メイン書体",
+      "secondary": "サブ書体",
+      "weights": {
+        "bold": "Bold 700",
+        "boldSample": "Bold",
+        "light": "Light 200–300",
+        "lightSample": "Light 見出し",
+        "monoLight": "Light 300",
+        "regular": "Regular 400",
+        "regularSample": "Regular",
+        "semibold": "SemiBold 600",
+        "semiboldSample": "SemiBold"
+      }
+    },
+    "usage": {
+      "do": "推奨",
+      "doItems": {
+        "files": "<b>提供ファイルを<wbr></wbr>使う<wbr></wbr></b>SVGまたは<wbr></wbr>PNGを<wbr></wbr>ダウンロードしてください。トレースや<wbr></wbr>再作成は<wbr></wbr>しないでください。",
+        "scale": "<b>縦横比を<wbr></wbr>保って<wbr></wbr>拡大縮小する<wbr></wbr></b>Shiftキーを<wbr></wbr>押しながら<wbr></wbr>角から<wbr></wbr>サイズを<wbr></wbr>変更してください。最小サイズを<wbr></wbr>守ってください。",
+        "version": "<b>適切な<wbr></wbr>バージョンを<wbr></wbr>選ぶ<wbr></wbr></b>ライトまたは<wbr></wbr>ダーク背景には<wbr></wbr>カラー版を、カラーが<wbr></wbr>使えない<wbr></wbr>場合は<wbr></wbr>黒または<wbr></wbr>白を<wbr></wbr>使用します。"
+      },
+      "dont": "禁止",
+      "dontItems": {
+        "effects": "<b>効果の<wbr></wbr>追加</b>影、光彩、輪郭線、グラデーションは<wbr></wbr>加えないでください。",
+        "recolor": "<b>色の<wbr></wbr>変更</b>ロゴスイートに<wbr></wbr>含まれる<wbr></wbr>色のみを<wbr></wbr>使用してください。",
+        "retype": "<b>配置や<wbr></wbr>書体の<wbr></wbr>変更</b>要素の<wbr></wbr>順序を<wbr></wbr>入れ替えたり、別の<wbr></wbr>書体で<wbr></wbr>組んだりしないでください。",
+        "rotate": "<b>回転</b>ロゴは<wbr></wbr>水平に<wbr></wbr>保ってください。",
+        "shape": "<b>図形で<wbr></wbr>囲む</b>ピル型、バッジ、枠で<wbr></wbr>囲まないでください<wbr></wbr>（Powered byバッジのみ<wbr></wbr>例外です）。",
+        "stretch": "<b>伸縮・圧縮・傾斜</b>ロゴの<wbr></wbr>縦横比を<wbr></wbr>変えたり、傾けたりしないでください。"
+      },
+      "label": "[ 使用方法 ]",
+      "title": "推奨例と<wbr></wbr>禁止例"
+    },
+    "visual": {
+      "direction": {
+        "caption": "<b>dSPOT</b>：指値、TWAP、ストップロス、流動性を<wbr></wbr>ひとつに<wbr></wbr>束ね、内側を<wbr></wbr>指し示す",
+        "name": "方向"
+      },
+      "label": "[ ビジュアル言語 ]",
+      "lead": "Orbsは、オンチェーン取引が<wbr></wbr>その<wbr></wbr>周りを<wbr></wbr>巡る<wbr></wbr>太陽と<wbr></wbr>して<wbr></wbr>描かれます。アイデンティティは<wbr></wbr>銀河、旅、地図帳から<wbr></wbr>着想を<wbr></wbr>得ており、球体、軌道、そして<wbr></wbr>常に<wbr></wbr>どこかを<wbr></wbr>指し示す三角形で<wbr></wbr>構成されています。三角形は<wbr></wbr>マーク、プロダクトアイコン、Orbsの<wbr></wbr>SNSや<wbr></wbr>ウェブサイトの<wbr></wbr>ビジュアル全体に<wbr></wbr>繰り返し登場し、それぞれが<wbr></wbr>進む道を<wbr></wbr>示しています。",
+      "movement": {
+        "caption": "<b>dPERPS</b>：常に<wbr></wbr>動き続ける<wbr></wbr>無期限先物市場",
+        "name": "動き"
+      },
+      "sphere": {
+        "caption": "マーク：測地線ドーム状の<wbr></wbr>球体",
+        "name": "球体"
+      },
+      "title": "方向を<wbr></wbr>指し示す三角形"
+    }
   },
   "dperps": {
     "api": {

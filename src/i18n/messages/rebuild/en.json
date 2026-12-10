@@ -1,15 +1,9 @@
 {
   "common": {
-    "_207bf8d625": "Gradient CSS copied",
-    "_2895019111": "Select the text to copy",
-    "_369b32a172": " · copied",
-    "_395c18e56d": "SVG copied",
     "_3fd467fecd": "Fill 5,982 USDC < 6,000 signed minimum",
-    "_4335c5edc9": "Copy works once the page is hosted. Use Download for now",
     "_569bbd757e": "Market",
     "_735ec50d7d": "Refused",
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
-    "_9101834c65": "{hex} copied",
     "_92cf0e73b9": "Copy not allowed here",
     "_a432696f05": "Slice {i} of {n}",
     "_a6ef943eca": "Show all {n} burns",
@@ -17,13 +11,11 @@
     "_a7419509e7": "Filled",
     "_ad16a6589b": "The Orbs sphere",
     "_af74f7c536": "Copy",
-    "_bd5acbff63": "Copy failed",
-    "_c2e98476ef": "Link copied",
     "_ca43d465ca": "Buy / Long",
     "_e41594bc87": "Sell / Short",
     "_e7475230da": "Show latest 5",
-    "_fb8ce076b7": "Orbs brand assets",
     "css": {
+      "copiedSuffix": " · copied",
       "paused": " · paused",
       "pausedPrefix": "Paused · "
     },
@@ -85,14 +77,19 @@
       "securityAndAudits": "Security and audits"
     },
     "script": {
+      "brandShareTitle": "Orbs brand assets",
       "complete": "Complete",
       "copied": "Copied",
       "copiedToClipboard": "Copied to clipboard",
+      "copyFailed": "Copy failed",
       "copyNotAvailable": "Copy not available",
       "emailInvalid": "Enter a valid email address.",
       "emailRequired": "Enter your email address.",
       "eventReceived": "Event received",
       "executing": "Executing",
+      "gradientCopied": "Gradient CSS copied",
+      "hexCopied": "{hex} copied",
+      "linkCopied": "Link copied",
       "long": "Long",
       "nextStep": "Next step",
       "notAvailable": "N/A",
@@ -109,8 +106,11 @@
       "runCompleted": "Run completed",
       "running": "Running",
       "runningFunction": "Running your function",
+      "selectToCopy": "Select the text to copy",
       "short": "Short",
       "sliceCount": "{k} of {n}",
+      "svgCopied": "SVG copied",
+      "svgCopyNeedsHost": "Copy works once the page is hosted. Use Download for now",
       "swipe": "Swipe",
       "swipeToCompare": "Swipe to compare",
       "waitingForEvent": "Waiting for an onchain event"
@@ -280,169 +280,269 @@
     }
   },
   "brand-assets": {
-    "_0014e43e71": "Launch a perps exchange under your own brand.",
-    "_0266b0296c": "Using the Orbs brand",
-    "_0446c38835": "Sphere",
-    "_070e5dc51f": "Official logos, colors, typography and messaging for Orbs, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
-    "_073225483d": "Mark · SVG",
-    "_0744907169": "Horizontal · minimum",
-    "_0874b88c8f": "Slogan",
-    "_08b1ba4a76": "<b>Use the supplied files</b>Download the SVG or PNG. Don’t trace or recreate it.",
-    "_09ca55ca52": "Share",
-    "_09d4730de8": "Click to copy CSS",
-    "_0b91825e50": "Brand values",
-    "_0bb18642b7": "Usage",
-    "_0bf4076a6a": "How Orbs talks",
-    "_0d66dcc281": "Show contents",
-    "_0e543ba3c8": "Supporting line",
-    "_0f3b042bfc": "Advanced orders and aggregated liquidity for any DEX, wallet or app.",
-    "_0f56f9144b": "¼ of the mark’s height",
-    "_11ae5e133f": "Visual language",
-    "_18c436da80": "Hide contents",
-    "_19e07430ee": "Bold",
-    "_1a1b155e92": "Orbs logo preview",
-    "_1aeb84dfd6": "Ask first",
-    "_1d0c8304ba": "Color",
-    "_20559fe93c": "Periwinkle",
-    "_20c438bb3d": "Let the product speak for itself. No hype, just execution that works at scale.",
-    "_211d6410f1": "Copy Periwinkle 7A89E9",
-    "_21ada33bc1": "Copy Indigo 3346F2",
-    "_22862fd30b": "Modify, recreate or animate the logo beyond the supplied files.",
-    "_22bdf47be3": "Do",
-    "_23fc668979": "Download all logos",
-    "_24abf27cef": "SemiBold",
-    "_2b51b10f65": "AI agents",
-    "_2bab90d7d1": "Stacked · minimum",
-    "_2ed69684c0": "Your brand up front · no code or the full API · perps and advanced spot orders from one provider · users keep custody until a dSPOT order fills · placing an order is gasless · audited contracts · a decentralized network, live since 2019.",
-    "_2ffbf16ad9": "Cyan · Periwinkle · Pink",
-    "_31e9697d43": "Mark",
-    "_333d0f88c4": "Orbs at the center, powering partner platforms in orbit",
-    "_334fefe9ca": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789",
-    "_33f7a09d00": "Secondary typeface",
-    "_355b7a4c94": "Plain-spoken",
-    "_356bdfd24e": "Use & permission",
-    "_3646bfefa0": "<b>Say</b>Onchain trading · white label · your brand · trading infrastructure · advanced orders · perps exchange",
-    "_3701ee958e": "<b>Avoid</b>“We” or “our” for Orbs · degen, ape, moon · revolutionizing, disrupting, game changing · naming exchanges as liquidity sources · fee figures · financial advice or yield promises",
-    "_3a5b83a1a0": "<b>Stretch, squash or skew</b>Never change the proportions or slant the logo.",
-    "_3a7bb91392": "Leave a margin of x on all four sides of the logo, as shown below. Nothing else enters that space.",
-    "_3b4e294693": "Indigo",
-    "_4cc2d3648b": "Boilerplate",
-    "_4f57a1ce99": "Horizontal",
-    "_50c64e3397": "The mark: a geodesic sphere",
-    "_53277a61da": "KOLs, trading groups, DEXs, wallets and apps: your own perps venue or advanced orders, under your brand.",
-    "_53c8382da1": "A quiet companion to Montserrat. Use it sparingly for small labels, tags, figures and technical details in social and digital work. Headlines and body copy stay in Montserrat.",
-    "_53e60a9170": "Product icons",
-    "_54076359fd": "Pink",
-    "_54458ea192": "DM Mono",
-    "_545a574883": "Launch a perps exchange under your own brand, or add limit, TWAP, stop loss and take profit orders to the DEX you already run. No code, or the full API. Orbs runs the engine behind it.",
-    "_557e6cea01": "Triangles that point somewhere",
-    "_58897d02fb": "Light 300",
-    "_59eddf2677": "Show the logo to say your product is powered by Orbs.",
-    "_5a4516fb31": "Your brand, your venue. Orbs runs the engine behind it.",
-    "_5b215340eb": "Agents prepare, sign and manage orders through one integration, and every trade is cosigned by an independent oracle.",
-    "_6016b32374": "Desks, treasuries and asset managers: execution that works with your own custody and signers.",
-    "_6076cc5db9": "Copy Cyan 2CEDFC",
-    "_61713d45db": "[ Color ]",
-    "_618b0bab39": "<b>dPERPS</b>: perpetual markets, always moving",
-    "_620f0ff229": "Cyan · Pink",
-    "_635dc2710f": "Bold 700",
-    "_64c1d4f3e7": "Copy Pink DC8AE0",
-    "_64dd60fe1a": "Background",
-    "_67611493bf": "Get DM Mono on Google Fonts",
-    "_689e0428e8": "Official Orbs logos, colors, typography and messaging, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
-    "_695403d798": "Split the height of the mark into <b>four equal parts</b>. One part is <b>x</b>.",
-    "_6d6865bca8": "Run the logic beyond your smart contracts: event-driven functions and persistent services on the Orbs network.",
-    "_6df3351478": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789 · [ ] / → +",
-    "_7525996a15": "Light headline",
-    "_762a3e5f99": "Room to breathe",
-    "_77ec6be2d2": "<b>Rotate</b>Keep the logo level.",
-    "_7a1775f21b": "Copy SVG",
-    "_7a6c1b78de": "You may not",
-    "_7c81d029f2": "Secondary colors",
-    "_7e8a5c8876": "Short sentences, no jargon for show. Confident, never corporate, with the odd dry line.",
-    "_7f1d562d6e": "[ Clearspace ]",
-    "_80401dd88d": "Gradients",
-    "_808dc1366b": "Use the Powered by Orbs badge on products running on Orbs.",
-    "_82ec128955": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on 30+ venues across 10+ chains. Mainnet since 2019.",
-    "_83fce83274": "Logo",
-    "_8511b89ce1": "Copy Orbs Dark 121214",
-    "_85d3e0e45e": "Where x comes from",
-    "_866057dc16": "Use the logo in a name, domain or social handle.",
-    "_87ca6239eb": "Logo · SVG",
-    "_8855ee0dd9": "[ Usage ]",
-    "_8913853036": "Brand<br></br>assets",
-    "_892361fbed": "Do and don’t",
-    "_8d4e4ef3ea": "Regular",
-    "_8e1fe2d505": "Cyan",
-    "_8fd8e67af6": "Gradients stand for light, energy and movement. Use them sparingly, as fine lines and accents, and only from this set. Click one to copy its CSS.",
-    "_90b4ffcf21": "Precise",
-    "_952bc9ea3e": "[ Products ]",
-    "_9646913dad": "[ Logo ]",
-    "_96a1fc975b": "Primary colors",
-    "_972ad8d8a5": "Layout",
-    "_98f2d7b7e3": "Orbs Dark",
-    "_994ea2559d": "Assured",
-    "_99c8dee138": "You may",
-    "_9af537519c": "Regular 400",
-    "_9c51b33601": "Don’t",
-    "_9c99b287db": "[ Messaging ]",
-    "_9eafca4643": "Stacked",
-    "_a36ef8aba2": "Light",
-    "_a3e41d036f": "Co-branded or partnership announcements.",
-    "_a49bc87db2": "<b>Not sure, or need something else?</b> Tell the Orbs team what you’re making to get the right assets or an approval.",
-    "_a742758d95": "Lilac",
-    "_a74f1882f7": "Cyan · Periwinkle",
-    "_a9238be9ba": "[ Typography ]",
-    "_ab772c4da0": "Who it’s for",
-    "_abeca02f35": "<b>Scale proportionally</b>Hold Shift and resize from a corner. Respect the minimum size.",
-    "_ad209ca489": "Pink · Periwinkle",
-    "_ae1ef01432": "Dark",
-    "_af74f7c536": "Copy",
-    "_b17dfa11d5": "Logo · PNG",
-    "_b1d6fe2a28": "Clearspace",
-    "_b2598d6b0f": "[ Use & permission ]",
-    "_b26d7c2617": "Advertising, sponsorship or event materials featuring the logo.",
-    "_b31dc2fabc": "Numbers over adjectives. Say what it does, on which chains, at what scale.",
-    "_b356299862": "Orbs spectrum",
-    "_b36c04c0b4": "mark height = 4x",
-    "_b7c4853d48": "Brand assets | Orbs",
-    "_b8936b6142": "<b>Add effects</b>No shadows, glows, outlines or gradients.",
-    "_bd44f3ffee": "Launch a perps exchange under your own brand. Orbs runs pricing, execution, hedging, liquidations and settlement.",
-    "_bea9d932de": "The Orbs logo",
-    "_bf8289c91c": "Orbs Light",
-    "_c29c7edba8": "<b>dSPOT</b>: limit, TWAP, stop loss and liquidity, drawn together and pointing in",
-    "_c3efea8376": "Copy Orbs Light F6F6F6",
-    "_c5c5533844": "Mono",
-    "_c6146a7de1": "<b>Pick the right version</b>Color on light or dark, black or white when color won’t work.",
-    "_c6c553ea37": "Primary typeface",
-    "_caef62a004": "Messaging",
-    "_ccce0543b7": "Why Orbs",
-    "_cef7025e6e": "Imply endorsement, partnership or affiliation that doesn’t exist.",
-    "_d26d55c7f8": "Words",
-    "_d27ca6c0da": "Coral",
-    "_d4f0b3c651": "Add TWAP, limit, stop loss and take profit orders plus the Swap Aggregator to your DEX, wallet or app.",
-    "_d79fcabb82": "Copy Lilac A17AE9",
-    "_d7d0130ae2": "Mark · minimum",
-    "_da4bba7cbc": "<b>Rearrange or retype</b>Don’t swap the order or set it in another typeface.",
-    "_db127a6d9e": "<b>Recolor</b>Only use the colors in the logo suite.",
-    "_dc812752b7": "Movement",
-    "_dcd439a732": "Institutions",
-    "_df2a382ce1": "Mark · PNG",
-    "_e3f0ce8551": "Copy Coral FFADAE",
-    "_e4698d4cea": "Mission",
-    "_e6b7c1fd01": "[ Visual language ]",
-    "_e947ae4fbf": "SemiBold 600",
-    "_ed56eb6e45": "Use it in press, articles and presentations about Orbs.",
-    "_f33465c2fa": "Talk to the team",
-    "_f4beb9af58": "Typography",
-    "_f5cbdf6bfb": "Contents",
-    "_f7ed7e8b6f": "Orbs is drawn as the sun that onchain trading revolves around. The identity borrows from galaxies, travel and the atlas: a sphere, orbits and triangles that always point somewhere. You’ll see the triangle repeated across the mark, the product icons and Orbs social and website visuals, each one guiding the way.",
-    "_f9b117c3b9": "Light 200–300",
-    "_f9bd45c8b7": "Merchandise or physical goods.",
-    "_fa57d66189": "White label trading infrastructure for onchain finance.",
-    "_fcdcd9b1b4": "Get Montserrat on Google Fonts",
-    "_fd8e45bac7": "Direction",
-    "_fe4b9cf345": "<b>Enclose in a shape</b>No pills, badges or containers. (The Powered by badge is the one exception.)"
+    "clearspace": {
+      "label": "[ Clearspace ]",
+      "markHeight": "mark height = 4x",
+      "minHorizontal": "Horizontal · minimum",
+      "minMark": "Mark · minimum",
+      "minStacked": "Stacked · minimum",
+      "title": "Room to breathe",
+      "xFraction": "¼ of the mark’s height",
+      "xMargin": "Leave a margin of x on all four sides of the logo, as shown below. Nothing else enters that space.",
+      "xSplit": "Split the height of the mark into <b>four equal parts</b>. One part is <b>x</b>.",
+      "xTitle": "Where x comes from"
+    },
+    "colour": {
+      "gradients": {
+        "copyTitle": "Click to copy CSS",
+        "items": {
+          "cyanPeriwinkle": "Cyan · Periwinkle",
+          "cyanPeriwinklePink": "Cyan · Periwinkle · Pink",
+          "cyanPink": "Cyan · Pink",
+          "pinkPeriwinkle": "Pink · Periwinkle"
+        },
+        "note": "Gradients stand for light, energy and movement. Use them sparingly, as fine lines and accents, and only from this set. Click one to copy its CSS.",
+        "title": "Gradients"
+      },
+      "label": "[ Color ]",
+      "primary": "Primary colors",
+      "secondary": "Secondary colors",
+      "swatches": {
+        "coral": {
+          "copy": "Copy Coral FFADAE",
+          "name": "Coral"
+        },
+        "cyan": {
+          "copy": "Copy Cyan 2CEDFC",
+          "name": "Cyan"
+        },
+        "dark": {
+          "copy": "Copy Orbs Dark 121214",
+          "name": "Orbs Dark"
+        },
+        "indigo": {
+          "copy": "Copy Indigo 3346F2",
+          "name": "Indigo"
+        },
+        "light": {
+          "copy": "Copy Orbs Light F6F6F6",
+          "name": "Orbs Light"
+        },
+        "lilac": {
+          "copy": "Copy Lilac A17AE9",
+          "name": "Lilac"
+        },
+        "periwinkle": {
+          "copy": "Copy Periwinkle 7A89E9",
+          "name": "Periwinkle"
+        },
+        "pink": {
+          "copy": "Copy Pink DC8AE0",
+          "name": "Pink"
+        }
+      },
+      "title": "Orbs spectrum"
+    },
+    "hero": {
+      "lead": "Official logos, colors, typography and messaging for Orbs, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
+      "orbitLabel": "Orbs at the center, powering partner platforms in orbit",
+      "title": "Brand<br></br>assets"
+    },
+    "logo": {
+      "background": "Background",
+      "color": "Color",
+      "copySvg": "Copy SVG",
+      "dark": "Dark",
+      "downloadAll": "Download all logos",
+      "horizontal": "Horizontal",
+      "label": "[ Logo ]",
+      "layout": "Layout",
+      "light": "Light",
+      "mark": "Mark",
+      "mono": "Mono",
+      "previewAlt": "Orbs logo preview",
+      "stacked": "Stacked",
+      "title": "The Orbs logo"
+    },
+    "messaging": {
+      "audience": {
+        "agents": {
+          "name": "AI agents",
+          "text": "Agents prepare, sign and manage orders through one integration, and every trade is cosigned by an independent oracle."
+        },
+        "builders": "KOLs, trading groups, DEXs, wallets and apps: your own perps venue or advanced orders, under your brand.",
+        "institutions": {
+          "name": "Institutions",
+          "text": "Desks, treasuries and asset managers: execution that works with your own custody and signers."
+        },
+        "title": "Who it’s for"
+      },
+      "boilerplate": {
+        "text": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on 30+ venues across 10+ chains. Mainnet since 2019.",
+        "title": "Boilerplate"
+      },
+      "copy": "Copy",
+      "label": "[ Messaging ]",
+      "mission": {
+        "text": "Your brand, your venue. Orbs runs the engine behind it.",
+        "title": "Mission"
+      },
+      "products": {
+        "execution": "Run the logic beyond your smart contracts: event-driven functions and persistent services on the Orbs network.",
+        "perps": "Launch a perps exchange under your own brand. Orbs runs pricing, execution, hedging, liquidations and settlement.",
+        "spot": "Add TWAP, limit, stop loss and take profit orders plus the Swap Aggregator to your DEX, wallet or app."
+      },
+      "slogan": {
+        "text": "White label trading infrastructure for onchain finance.",
+        "title": "Slogan"
+      },
+      "supporting": {
+        "text": "Launch a perps exchange under your own brand, or add limit, TWAP, stop loss and take profit orders to the DEX you already run. No code, or the full API. Orbs runs the engine behind it.",
+        "title": "Supporting line"
+      },
+      "title": "How Orbs talks",
+      "values": {
+        "assured": {
+          "name": "Assured",
+          "text": "Let the product speak for itself. No hype, just execution that works at scale."
+        },
+        "plain": {
+          "name": "Plain-spoken",
+          "text": "Short sentences, no jargon for show. Confident, never corporate, with the odd dry line."
+        },
+        "precise": {
+          "name": "Precise",
+          "text": "Numbers over adjectives. Say what it does, on which chains, at what scale."
+        },
+        "title": "Brand values"
+      },
+      "why": {
+        "text": "Your brand up front · no code or the full API · perps and advanced spot orders from one provider · users keep custody until a dSPOT order fills · placing an order is gasless · audited contracts · a decentralized network, live since 2019.",
+        "title": "Why Orbs"
+      },
+      "words": {
+        "avoid": "<b>Avoid</b>“We” or “our” for Orbs · degen, ape, moon · revolutionizing, disrupting, game changing · naming exchanges as liquidity sources · fee figures · financial advice or yield promises",
+        "say": "<b>Say</b>Onchain trading · white label · your brand · trading infrastructure · advanced orders · perps exchange",
+        "title": "Words"
+      }
+    },
+    "meta": {
+      "description": "Official Orbs logos, colors, typography and messaging, with the guidelines for using them. Free to download for partners, press and every venue running on Orbs.",
+      "title": "Brand assets | Orbs"
+    },
+    "permission": {
+      "ask": {
+        "items": {
+          "advertising": "Advertising, sponsorship or event materials featuring the logo.",
+          "cobranding": "Co-branded or partnership announcements.",
+          "merchandise": "Merchandise or physical goods."
+        },
+        "title": "Ask first"
+      },
+      "contact": "<b>Not sure, or need something else?</b> Tell the Orbs team what you’re making to get the right assets or an approval.",
+      "label": "[ Use & permission ]",
+      "may": {
+        "items": {
+          "badge": "Use the Powered by Orbs badge on products running on Orbs.",
+          "press": "Use it in press, articles and presentations about Orbs.",
+          "show": "Show the logo to say your product is powered by Orbs."
+        },
+        "title": "You may"
+      },
+      "mayNot": {
+        "items": {
+          "endorsement": "Imply endorsement, partnership or affiliation that doesn’t exist.",
+          "modifying": "Modify, recreate or animate the logo beyond the supplied files.",
+          "naming": "Use the logo in a name, domain or social handle."
+        },
+        "title": "You may not"
+      },
+      "talk": "Talk to the team",
+      "title": "Using the Orbs brand"
+    },
+    "products": {
+      "label": "[ Products ]",
+      "logoPng": "Logo · PNG",
+      "logoSvg": "Logo · SVG",
+      "markPng": "Mark · PNG",
+      "markSvg": "Mark · SVG",
+      "perps": "Launch a perps exchange under your own brand.",
+      "spot": "Advanced orders and aggregated liquidity for any DEX, wallet or app.",
+      "title": "Product icons"
+    },
+    "rail": {
+      "contents": "Contents",
+      "hide": "Hide contents",
+      "share": "Share",
+      "show": "Show contents"
+    },
+    "toc": {
+      "clearspace": "Clearspace",
+      "logo": "Logo",
+      "messaging": "Messaging",
+      "permission": "Use & permission",
+      "typography": "Typography",
+      "usage": "Usage",
+      "visual": "Visual language"
+    },
+    "type": {
+      "getDmMono": "Get DM Mono on Google Fonts",
+      "getMontserrat": "Get Montserrat on Google Fonts",
+      "glyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789",
+      "label": "[ Typography ]",
+      "monoGlyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br></br>abcdefghijklmnopqrstuvwxyz<br></br>0123456789 · [ ] / → +",
+      "monoNote": "A quiet companion to Montserrat. Use it sparingly for small labels, tags, figures and technical details in social and digital work. Headlines and body copy stay in Montserrat.",
+      "monoSample": "DM Mono",
+      "primary": "Primary typeface",
+      "secondary": "Secondary typeface",
+      "weights": {
+        "bold": "Bold 700",
+        "boldSample": "Bold",
+        "light": "Light 200–300",
+        "lightSample": "Light headline",
+        "monoLight": "Light 300",
+        "regular": "Regular 400",
+        "regularSample": "Regular",
+        "semibold": "SemiBold 600",
+        "semiboldSample": "SemiBold"
+      }
+    },
+    "usage": {
+      "do": "Do",
+      "doItems": {
+        "files": "<b>Use the supplied files</b>Download the SVG or PNG. Don’t trace or recreate it.",
+        "scale": "<b>Scale proportionally</b>Hold Shift and resize from a corner. Respect the minimum size.",
+        "version": "<b>Pick the right version</b>Color on light or dark, black or white when color won’t work."
+      },
+      "dont": "Don’t",
+      "dontItems": {
+        "effects": "<b>Add effects</b>No shadows, glows, outlines or gradients.",
+        "recolor": "<b>Recolor</b>Only use the colors in the logo suite.",
+        "retype": "<b>Rearrange or retype</b>Don’t swap the order or set it in another typeface.",
+        "rotate": "<b>Rotate</b>Keep the logo level.",
+        "shape": "<b>Enclose in a shape</b>No pills, badges or containers. (The Powered by badge is the one exception.)",
+        "stretch": "<b>Stretch, squash or skew</b>Never change the proportions or slant the logo."
+      },
+      "label": "[ Usage ]",
+      "title": "Do and don’t"
+    },
+    "visual": {
+      "direction": {
+        "caption": "<b>dSPOT</b>: limit, TWAP, stop loss and liquidity, drawn together and pointing in",
+        "name": "Direction"
+      },
+      "label": "[ Visual language ]",
+      "lead": "Orbs is drawn as the sun that onchain trading revolves around. The identity borrows from galaxies, travel and the atlas: a sphere, orbits and triangles that always point somewhere. You’ll see the triangle repeated across the mark, the product icons and Orbs social and website visuals, each one guiding the way.",
+      "movement": {
+        "caption": "<b>dPERPS</b>: perpetual markets, always moving",
+        "name": "Movement"
+      },
+      "sphere": {
+        "caption": "The mark: a geodesic sphere",
+        "name": "Sphere"
+      },
+      "title": "Triangles that point somewhere"
+    }
   },
   "dperps": {
     "api": {

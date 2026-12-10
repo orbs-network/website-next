@@ -72,7 +72,7 @@ export const MARKETING_PAGE_PATHS = [
   '/smart-contracts',
   // The Open DeFi Notification Protocol.
   '/notifications',
-  // Brand asset downloads.
+  // Logos, colour, type and messaging, with the downloads (rebuilt, RB-18).
   '/brand-assets',
   // The contact form, posting to `/api/contact`. The only marketing page with a
   // server-side dependency beyond the catalog.

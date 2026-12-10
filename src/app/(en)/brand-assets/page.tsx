@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { BrandAssetsPage } from '@/app/marketing/brand-assets'
+import { RebuildBrandAssets } from '@/app/components/rebuild/brand-assets/rebuild-brand-assets'
 import { marketingMetadata } from '@/app/marketing/metadata'
 
 const PATH = '/brand-assets'
@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <BrandAssetsPage locale="en" />
+  return <RebuildBrandAssets locale="en" />
 }

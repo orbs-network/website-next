@@ -21,13 +21,14 @@ import { RebuildFaqPage } from '@/app/components/rebuild/faq/rebuild-faq-page'
 import { faqMetadata } from '@/app/components/rebuild/faq/faq-metadata'
 import { RebuildEcosystem } from '@/app/components/rebuild/ecosystem/rebuild-ecosystem'
 import { ecosystemMetadata } from '@/app/components/rebuild/ecosystem/ecosystem-metadata'
+import { RebuildBrandAssets } from '@/app/components/rebuild/brand-assets/rebuild-brand-assets'
+import { brandAssetsMetadata } from '@/app/components/rebuild/brand-assets/brand-assets-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
 import { AiSkillsPage } from './ai-skills'
 import { FaqPage } from './faq'
 import { LegalPage } from './legal'
-import { BrandAssetsPage } from './brand-assets'
 import { ContactPage } from './contact'
 import { TonAccessPage } from './ton-access'
 import { TonVotePage } from './ton-vote'
@@ -229,8 +230,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.notifications',
   },
   '/brand-assets': {
-    render: (locale) => <BrandAssetsPage locale={locale} />,
-    namespace: 'pages.brandAssets',
+    render: (locale) => <RebuildBrandAssets locale={locale} />,
+    namespace: 'rb.brand-assets',
+    metadata: brandAssetsMetadata,
   },
   '/contact': {
     render: (locale) => <ContactPage locale={locale} />,

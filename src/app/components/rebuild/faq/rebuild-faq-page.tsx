@@ -16,7 +16,6 @@ import './faq.css'
 const NS = 'faq'
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
 
-/** The footer's Telegram, so the closing button and the footer cannot point at different channels. */
 /**
  * The community chat in every language, as in the reference: the line above
  * says the team answers there, and the Korean and Japanese channels the
