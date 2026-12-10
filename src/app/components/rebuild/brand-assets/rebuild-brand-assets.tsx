@@ -593,9 +593,19 @@ export async function RebuildBrandAssets({ locale }: { locale: Locale }) {
                       </div>
                       <p {...s(`products.${p.id}`)} />
                       <div className="prod-dl">
-                        {p.downloads.map((d) => (
-                          <a key={d.key} className="btn sm" href={d.href} download {...s(`products.${d.key}`)} />
-                        ))}
+                        {/* The product's name, unseen, so each link says whose file it is: the
+                            visible labels repeat across the two cards. */}
+                        {p.downloads.map((d) => {
+                          const label = s(`products.${d.key}`)
+                          return (
+                            <a key={d.key} className="btn sm" href={d.href} download lang={label.lang}>
+                              <span className="sr-only" lang={textLang(p.name, locale)}>
+                                {`${p.name} `}
+                              </span>
+                              {label.children}
+                            </a>
+                          )
+                        })}
                       </div>
                     </div>
                   ))}

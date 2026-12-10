@@ -21,6 +21,7 @@ import {
   ORBIT_RINGS,
   PARTNER_DIR,
   PRIMARY_SWATCHES,
+  PRODUCTS,
   SECONDARY_SWATCHES,
   SECTIONS,
   turnSeconds,
@@ -117,6 +118,17 @@ describe('downloads', () => {
     const partners = ORBIT_RINGS.flatMap((r) => r.partners)
     expect(partners).toHaveLength(9)
     expect(partners.filter((p) => !existsSync(join(publicDir, PARTNER_DIR, `${p}.svg`)))).toEqual([])
+  })
+
+  it.each(LOCALES)('names the product in each of its download links, in %s', async (locale) => {
+    const html = await render(locale)
+    for (const p of PRODUCTS)
+      for (const d of p.downloads) {
+        const link = html.match(new RegExp(`<a [^>]*href="${d.href}"[^>]*>([^]*?)</a>`))?.[1] ?? ''
+        expect(pageText(link), d.href).toContain(
+          `${p.name} ${plain(lookup(CATALOGS[locale][NS], `products.${d.key}`))}`
+        )
+      }
   })
 
   it('marks every download as one, so a click saves the file', async () => {
