@@ -6,7 +6,10 @@
  * - `--sans` takes the site's Montserrat from `--rb-sans` (set on <body> by the
  *   root shell, inherited through the shadow boundary): the face `next/font`
  *   self-hosts, with its metric-matched fallback, where the reference loaded
- *   Google Fonts.
+ *   Google Fonts. Korean takes it too, so the tracker's Hangul is the site's
+ *   Pretendard like the header and footer around it, not the reference's
+ *   system list (operator's call); Japanese keeps the reference's list, as the
+ *   site self-hosts no Japanese face.
  * - The `:host` rules at the top carry the line breaking the reference's page
  *   sets on <body> for Korean and Japanese (`r19.css`, `r25ja.css`), which its
  *   shadow root inherited. This site's body does not set it.
@@ -1261,7 +1264,7 @@ code {
   }
 }
 .bt-root:lang(ko) {
-  --sans:"Montserrat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  --sans:var(--rb-sans,"Montserrat","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif);
 }
 .bt-root:lang(ja) {
   --sans:"Montserrat","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
