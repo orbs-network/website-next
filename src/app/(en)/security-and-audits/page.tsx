@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
+import { RebuildSecurity } from '@/app/components/rebuild/security/rebuild-security'
 import { marketingMetadata } from '@/app/marketing/metadata'
-import { SecurityAndAuditsPage } from '@/app/marketing/security-and-audits'
 
+const PATH = '/security-and-audits'
+
+/** Same helper as the Korean and Japanese routes. */
 export async function generateMetadata(): Promise<Metadata> {
-  return marketingMetadata('/security-and-audits', 'en')
+  return marketingMetadata(PATH, 'en')
 }
 
-export default function SecurityAndAudits() {
-  return <SecurityAndAuditsPage locale="en" />
+export default function Page() {
+  return <RebuildSecurity locale="en" />
 }

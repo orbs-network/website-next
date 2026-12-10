@@ -15,6 +15,8 @@ import { RebuildPos } from '@/app/components/rebuild/pos/rebuild-pos'
 import { posMetadata } from '@/app/components/rebuild/pos/pos-metadata'
 import { RebuildGovernance } from '@/app/components/rebuild/governance/rebuild-governance'
 import { governanceMetadata } from '@/app/components/rebuild/governance/governance-metadata'
+import { RebuildSecurity } from '@/app/components/rebuild/security/rebuild-security'
+import { securityMetadata } from '@/app/components/rebuild/security/security-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -35,7 +37,6 @@ import { LiquidityHubPage } from './liquidity-hub'
 import { SpotOrdersPage } from './spot-orders'
 import { DtwapPage } from './dtwap'
 import { VenuesPage } from './venues'
-import { SecurityAndAuditsPage } from './security-and-audits'
 import { TetraArchivePage } from './tetra-archive'
 
 /**
@@ -246,8 +247,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
   },
   '/venues': { render: (locale) => <VenuesPage locale={locale} />, namespace: 'pages.venues' },
   '/security-and-audits': {
-    render: (locale) => <SecurityAndAuditsPage locale={locale} />,
-    namespace: 'pages.securityAndAudits',
+    render: (locale) => <RebuildSecurity locale={locale} />,
+    namespace: 'rb.security-and-audits',
+    metadata: securityMetadata,
   },
 }
 

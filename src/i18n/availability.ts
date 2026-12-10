@@ -39,7 +39,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/venues': { en: 'translated', ko: 'translated' },
   '/tetra-orbs-staking-wallet-tutorial': { en: 'translated', ko: 'translated' },
   '/terms-of-use': { en: 'translated', ko: 'placeholder' },
-  '/security-and-audits': { en: 'translated', ko: 'translated' },
+  '/security-and-audits': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/orbs-ecosystem-grant-program-terms-and-conditions': { en: 'translated', ko: 'translated' },
   '/news': { en: 'translated', ko: 'placeholder' },
   '/liquidity-hub-terms-of-use': { en: 'translated', ko: 'translated' },

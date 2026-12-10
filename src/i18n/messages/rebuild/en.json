@@ -1792,61 +1792,101 @@
     }
   },
   "security-and-audits": {
-    "_05ad9c1542": "[ Orbs L3 ]",
-    "_090dbeb5cc": "Bounded by the order settings",
-    "_09d1d7527b": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
-    "_12c92a58d4": "Staking, delegation, election and rewards contracts.",
-    "_13b98804c9": "dSPOT contracts: AstraSec updated audit",
-    "_1b5a571459": "Staking",
-    "_21980ee359": "How Proof of Stake works",
-    "_2c456f4cc2": "PeckShield report",
-    "_34156ca66c": "Each audit applies to the code and version described in its report.",
-    "_37f4bdf11e": "Reports on the earlier generation of Orbs spot contracts.",
-    "_38037ed761": "Nothing fills after the deadline",
-    "_4f8b4b16ae": "RD Auditors report",
-    "_51b1907f17": "With dSPOT, trading teams define execution permissions through signed orders. Price limits, slippage settings and expiry constrain how an order can be filled, while funds remain in the wallet until execution. This separates order authorization from asset movement.",
-    "_54c2236f64": "Elected Guardians on Ethereum",
-    "_5b2d2c5ec4": "Security and audits | Orbs",
-    "_6133591a70": "Proof of Stake contracts",
-    "_62c83a0182": "Stay in the wallet until execution",
-    "_677625daea": "[ Execution controls ]",
-    "_6fb153b992": "[ Earlier spot contracts ]",
-    "_707a85a258": "Price limit",
-    "_70f8bb9a8a": "Home",
-    "_73c3abcdb7": "AstraSec · Updated audit",
-    "_742504e0e7": "Contracts, audit reports and integration docs.",
-    "_7c9969de91": "dPERPS uses a different collateral and settlement model.",
-    "_7e439c353e": "On this page",
-    "_81e15d7564": "Published smart contract audits for dSPOT and earlier spot contracts, how signed orders constrain execution, how the Orbs L3 network is secured, and where to read the source code.",
-    "_86a5e9e8c9": "orbs-network/twap / Audit-Report-PeckShield.pdf",
-    "_86b0138744": "Funds",
-    "_872f0b20e4": "dSPOT contracts: AstraSec initial audit",
-    "_877817723e": "Earlier spot contract audits",
-    "_8f2404c8de": "Order authorization and execution",
-    "_901fbb09ae": "Orbs network repositories",
-    "_9566d69561": "AstraSec has audited the dSPOT contracts. The initial and updated reports are below, with the scope and findings documented in each report.",
-    "_98bc091b28": "Slippage",
-    "_993d1929ec": "Read the report",
-    "_9a0e1741db": "Institutional adoption depends on understanding how assets are authorized, how orders are constrained and which components have been reviewed. Orbs combines decentralized infrastructure with product specific execution controls, published smart contract audits and source code to support that due diligence.",
-    "_9e47e4ecd5": "orbs-network/spot / Audit-AstraSec.pdf",
-    "_a9e9dd867f": "The team can walk through the reports, the contracts and how execution is constrained for your setup.",
-    "_aa6b5ba2da": "dSPOT contracts and documentation",
-    "_b8ecd1ca84": "orbs-network/spot / Audit2-AstraSec.pdf",
-    "_ba8f571e0f": "Expiry",
-    "_bc471be21f": "Independent validators, known as Guardians, operate Orbs L3. The network uses Proof of Stake, with ORBS holders delegating stake to Guardians. <t0>1.1B</t0> ORBS is staked in the network, supporting the infrastructure that runs Orbs services.",
-    "_c5308e6694": "Network status",
-    "_c766e66518": "Breadcrumb",
-    "_cbdc8626a8": "dSPOT smart contract audits",
-    "_cde6569124": "[ Source code ]",
-    "_d30fbc1b3b": "Network security",
-    "_d4a74b503a": "Read the docs",
-    "_d853f71c61": "AstraSec · Initial audit",
-    "_de5697de42": "Fills only at the signed price or better",
-    "_e54ff4b7b9": "Source code and technical documentation",
-    "_e8c3c67e1c": "[ Security and audits ]",
-    "_f33465c2fa": "Talk to the team",
-    "_f72c15594f": "ORBS staked",
-    "_f828d94b40": "Running due diligence?",
-    "_f9630cc81e": "Node, protocol and tooling repositories."
+    "closing": {
+      "docs": "Read the docs",
+      "lead": "The team can walk through the reports, the contracts and how execution is constrained for your setup.",
+      "talk": "Talk to the team",
+      "title": "Running due diligence?"
+    },
+    "controls": {
+      "body": "With dSPOT, trading teams define execution permissions through signed orders. Price limits, slippage settings and expiry constrain how an order can be filled, while funds remain in the wallet until execution. This separates order authorization from asset movement.",
+      "expiry": {
+        "detail": "Nothing fills after the deadline",
+        "term": "Expiry"
+      },
+      "eyebrow": "[ Execution controls ]",
+      "funds": {
+        "detail": "Stay in the wallet until execution",
+        "term": "Funds"
+      },
+      "note": "dPERPS uses a different collateral and settlement model.",
+      "price": {
+        "detail": "Fills only at the signed price or better",
+        "term": "Price limit"
+      },
+      "slippage": {
+        "detail": "Bounded by the order settings",
+        "term": "Slippage"
+      },
+      "title": "Order authorization and execution"
+    },
+    "earlierAudits": {
+      "body": "Reports on the earlier generation of Orbs spot contracts.",
+      "eyebrow": "[ Earlier spot contracts ]",
+      "peckShield": {
+        "file": "orbs-network/twap / Audit-Report-PeckShield.pdf",
+        "title": "PeckShield report"
+      },
+      "rdAuditors": {
+        "file": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
+        "title": "RD Auditors report"
+      },
+      "title": "Earlier spot contract audits"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Security and audits ]",
+      "jumpLabel": "On this page",
+      "lead": "Institutional adoption depends on understanding how assets are authorized, how orders are constrained and which components have been reviewed. Orbs combines decentralized infrastructure with product specific execution controls, published smart contract audits and source code to support that due diligence.",
+      "scope": "Each audit applies to the code and version described in its report."
+    },
+    "meta": {
+      "description": "Published smart contract audits for dSPOT and earlier spot contracts, how signed orders constrain execution, how the Orbs L3 network is secured, and where to read the source code.",
+      "title": "Security and audits | Orbs"
+    },
+    "network": {
+      "body": "Independent validators, known as Guardians, operate Orbs L3. The network uses Proof of Stake, with ORBS holders delegating stake to Guardians. <t0>1.1B</t0> ORBS is staked in the network, supporting the infrastructure that runs Orbs services.",
+      "eyebrow": "[ Orbs L3 ]",
+      "guardians": "Elected Guardians on Ethereum",
+      "pos": "How Proof of Stake works",
+      "staked": "ORBS staked",
+      "status": "Network status",
+      "title": "Network security"
+    },
+    "reports": {
+      "read": "Read the report"
+    },
+    "sources": {
+      "contracts": {
+        "body": "Staking, delegation, election and rewards contracts.",
+        "title": "Proof of Stake contracts",
+        "who": "Staking"
+      },
+      "eyebrow": "[ Source code ]",
+      "network": {
+        "body": "Node, protocol and tooling repositories.",
+        "title": "Orbs network repositories"
+      },
+      "spot": {
+        "body": "Contracts, audit reports and integration docs.",
+        "title": "dSPOT contracts and documentation"
+      },
+      "title": "Source code and technical documentation"
+    },
+    "spotAudits": {
+      "body": "AstraSec has audited the dSPOT contracts. The initial and updated reports are below, with the scope and findings documented in each report.",
+      "initial": {
+        "file": "orbs-network/spot / Audit-AstraSec.pdf",
+        "title": "dSPOT contracts: AstraSec initial audit",
+        "who": "AstraSec · Initial audit"
+      },
+      "title": "dSPOT smart contract audits",
+      "updated": {
+        "file": "orbs-network/spot / Audit2-AstraSec.pdf",
+        "title": "dSPOT contracts: AstraSec updated audit",
+        "who": "AstraSec · Updated audit"
+      }
+    }
   }
 }

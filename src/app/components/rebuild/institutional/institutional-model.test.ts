@@ -202,8 +202,8 @@ describe('rebuilt Institutional page', () => {
     const external = [...html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)].map(([a]) => a)
     expect(external).toHaveLength(5)
     for (const a of external) expect(a).toMatch(/target="_blank" rel="noopener"/)
-    // Security and audits has no Japanese page yet, so Japanese readers get the English one.
-    expect(await render('ja')).toContain('href="/security-and-audits/"')
+    // Security and audits has had a Japanese page since RB-14.
+    expect(await render('ja')).toContain('href="/jp/security-and-audits/"')
     expect(await render('ja')).toContain('href="/jp/contact/"')
   })
 
