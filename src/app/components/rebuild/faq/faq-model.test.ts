@@ -146,11 +146,12 @@ describe('rebuilt FAQ page', () => {
     for (const a of external) expect(a).toMatch(/target="_blank" rel="noopener"/)
   })
 
-  it('sends Telegram to the channel the footer uses in each language', async () => {
+  it('sends Telegram to the community chat in every language, not the read-only announcement channels', async () => {
     const telegram = (html: string) => html.match(/<a class="x-link btn btn-ghost" href="([^"]+)"/)?.[1]
-    expect(telegram(await render('en'))).toBe('https://t.me/OrbsNetwork')
-    expect(telegram(await render('ko'))).toBe(KOREAN_SOCIAL_LINKS.telegram)
-    expect(telegram(await render('ja'))).toBe(JAPANESE_SOCIAL_LINKS.telegram)
+    for (const locale of ['en', 'ko', 'ja'] as const)
+      expect(telegram(await render(locale))).toBe('https://t.me/OrbsNetwork')
+    expect(telegram(await render('ko'))).not.toBe(KOREAN_SOCIAL_LINKS.telegram)
+    expect(telegram(await render('ja'))).not.toBe(JAPANESE_SOCIAL_LINKS.telegram)
     // A brand name in a Korean or Japanese page says it is English (#103).
     expect(await render('ja')).toMatch(/lang="en">Telegram<\/a>/)
   })

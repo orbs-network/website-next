@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
-import { socialHrefForLocale } from '@/content/shared/socials'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { richTags, textTags } from '@/i18n/rebuild/rich'
@@ -18,6 +17,11 @@ const NS = 'faq'
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
 
 /** The footer's Telegram, so the closing button and the footer cannot point at different channels. */
+/**
+ * The community chat in every language, as in the reference: the line above
+ * says the team answers there, and the Korean and Japanese channels the
+ * footer links are read-only announcements (operator's call).
+ */
 const TELEGRAM = FOOTER_SOCIALS.find(({ key }) => key === 'telegram')!.href
 
 /**
@@ -94,12 +98,7 @@ export async function RebuildFaqPage({ locale }: { locale: Locale }) {
             <Link className="btn btn-primary" href={route(FAQ_ROUTES.contact)} lang={lang('closing.talk')}>
               {rich('closing.talk')} <Icon name="arrow" />
             </Link>
-            <a
-              className="x-link btn btn-ghost"
-              href={socialHrefForLocale('telegram', TELEGRAM, locale)}
-              {...EXTERNAL}
-              lang={textLang('Telegram', locale)}
-            >
+            <a className="x-link btn btn-ghost" href={TELEGRAM} {...EXTERNAL} lang={textLang('Telegram', locale)}>
               Telegram
             </a>
           </div>
