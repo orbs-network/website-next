@@ -103,16 +103,18 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  // Media mention pages. The mentions themselves are NOT listed: each links
-  // out to a publisher and has no URL of ours to index.
-  const newsPages: MetadataRoute.Sitemap = Array.from(
-    { length: Math.max(1, Math.ceil(mediaTotal / MEDIA_PER_PAGE)) },
-    (_, index) => ({
-      url: absoluteUrl(newsPagePath(index + 1)),
+  // Media mention pages, in each locale the archive is translated into (all
+  // three since RB-17: the chrome is translated, the headlines stay as
+  // published). The mentions themselves are NOT listed: each links out to a
+  // publisher and has no URL of ours to index.
+  const newsPageCount = Math.max(1, Math.ceil(mediaTotal / MEDIA_PER_PAGE))
+  const newsPages: MetadataRoute.Sitemap = translatedLocalesFor(newsPagePath(1)).flatMap((locale) =>
+    Array.from({ length: newsPageCount }, (_, index) => ({
+      url: absoluteUrl(localePath(locale, newsPagePath(index + 1))),
       lastModified: lastMediaChange ?? lastArchiveChange,
       changeFrequency: 'weekly' as const,
       priority: index === 0 ? 0.7 : 0.3,
-    })
+    }))
   )
 
   // `/governance/` is a marketing page, listed above in each locale. The

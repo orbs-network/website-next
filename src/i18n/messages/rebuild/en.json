@@ -1569,35 +1569,49 @@
     }
   },
   "news": {
-    "_16adffe320": "Oct 20, 2026 ↗",
-    "_23e08376dd": "Articles and publications featuring Orbs: interviews, opinion pieces and announcements.",
-    "_246c69b904": "Orbs in the news | Orbs",
-    "_2c4ad78449": "Nov 5, 2026 ↗",
-    "_3f595ee229": "Financial services'' next shake up may come from an unlikely place",
-    "_3f99e3b27c": "Why DeFi Trading Is Starting to Look More Like Traditional Finance",
-    "_418851e83a": "Orbs Appoints Ran Hammer CEO to Lead Its Next Stage of Growth",
-    "_55a5516ab4": "Sep 10, 2026 ↗",
-    "_55d84e6d11": "From the Inside Out: What Eight Years of DeFi Business Development Taught Me About Building Infrastructure That Lasts",
-    "_6937bd49d2": "Oct 15, 2026 ↗",
-    "_6960bc85ec": "Orbs in the news",
-    "_6ccbe109a9": "Nov 2, 2026 ↗",
-    "_70f8bb9a8a": "Home",
-    "_74a68f4940": "Institutional DeFi Set to Move at the Speed of Its Compliance Stack",
-    "_793787901b": "<b>Press and media requests.</b> Logos and colours are on the brand assets page; for interviews and comment, contact the team.",
-    "_9059209107": "The latest articles and publications featuring Orbs. For company news and product updates, see the <t0>Newsroom</t0>",
-    "_a296b6b78e": "Traders are pricing Anthropic 40% higher ahead of IPO",
-    "_aefa73681d": "Showing the latest 12",
-    "_c6c89a32ea": "Older coverage",
-    "_c766e66518": "Breadcrumb",
-    "_d4c0e352de": "Quantum Safe Blockchain Design Could Cut Fees and Network Bloat",
-    "_d6d1ebd1b4": "Orbs Joins Japan''s Blockchain Consortium to Expand Industry Ties",
-    "_d83623a2ea": "Orbs Joins Japan''s Blockchain Collaborative Consortium (BCCC)",
-    "_d9df2ec973": "Nov 16, 2026 ↗",
-    "_dc12945c2c": "Nov 18, 2026 ↗",
-    "_e134f5aec7": "5 DeFi Projects Tackling The Hidden Costs Of Onchain Trading",
-    "_e3719a3665": "[ Media ]",
-    "_e90fd764c0": "Oct 8, 2026 ↗",
-    "_fe03661115": "Why Netanyahu''s Crypto Sanctions Proposal Harms Israeli Web3 Ecosystem"
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Media ]",
+      "lead": "The latest articles and publications featuring Orbs. For company news and product updates, see the <t0>Newsroom</t0>",
+      "title": "Orbs in the news"
+    },
+    "list": {
+      "latest": "Showing the latest 12",
+      "older": "Older coverage"
+    },
+    "meta": {
+      "description": "Articles and publications featuring Orbs: interviews, opinion pieces and announcements.",
+      "title": "Orbs in the news | Orbs"
+    },
+    "press": {
+      "body": "<b>Press and media requests.</b> Logos and colours are on the brand assets page; for interviews and comment, contact the team."
+    },
+    "sample": {
+      "dates": {
+        "nov16": "Nov 16, 2026 ↗",
+        "nov18": "Nov 18, 2026 ↗",
+        "nov2": "Nov 2, 2026 ↗",
+        "nov5": "Nov 5, 2026 ↗",
+        "oct15": "Oct 15, 2026 ↗",
+        "oct20": "Oct 20, 2026 ↗",
+        "oct8": "Oct 8, 2026 ↗",
+        "sep10": "Sep 10, 2026 ↗"
+      },
+      "headlines": {
+        "h01": "Orbs Joins Japan''s Blockchain Collaborative Consortium (BCCC)",
+        "h02": "Orbs Joins Japan''s Blockchain Consortium to Expand Industry Ties",
+        "h03": "Traders are pricing Anthropic 40% higher ahead of IPO",
+        "h04": "Institutional DeFi Set to Move at the Speed of Its Compliance Stack",
+        "h05": "Financial services'' next shake up may come from an unlikely place",
+        "h06": "Why Netanyahu''s Crypto Sanctions Proposal Harms Israeli Web3 Ecosystem",
+        "h07": "Quantum Safe Blockchain Design Could Cut Fees and Network Bloat",
+        "h08": "Why DeFi Trading Is Starting to Look More Like Traditional Finance",
+        "h09": "5 DeFi Projects Tackling The Hidden Costs Of Onchain Trading",
+        "h10": "From the Inside Out: What Eight Years of DeFi Business Development Taught Me About Building Infrastructure That Lasts",
+        "h11": "Orbs Appoints Ran Hammer CEO to Lead Its Next Stage of Growth"
+      }
+    }
   },
   "oip10-burn": {
     "_2c4a60b12d": "ORBS burn tracker | Orbs",

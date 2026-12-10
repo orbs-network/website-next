@@ -1,18 +1,16 @@
-import { withSocialMetadata } from '@/app/lib/social-metadata'
-import { NewsIndex } from '@/app/(en)/news/news-index'
-import { localeAlternates, placeholderRobots } from '@/i18n/availability'
+import type { Metadata } from 'next'
+import { mediaMetadata } from '@/app/components/rebuild/media/media-metadata'
+import { RebuildMediaPage } from '@/app/components/rebuild/media/rebuild-media-page'
 
+// Time-based fallback. On-demand invalidation via the Contentful webhook is
+// the primary path; this bounds staleness if a webhook is missed.
 export const revalidate = 86400
-export const metadata = withSocialMetadata(
-  {
-    title: '언론 보도',
-    description: 'Orbs를 소개하는 언론 보도와 발행물입니다.',
-    alternates: localeAlternates('/news', 'ko'),
-    robots: placeholderRobots('/news', 'ko'),
-  },
-  { locale: 'ko' }
-)
+
+/** Same helper in every locale, so the routes cannot drift. */
+export async function generateMetadata(): Promise<Metadata> {
+  return mediaMetadata('ko')
+}
 
 export default function NewsPage() {
-  return <NewsIndex currentPage={1} locale="ko" />
+  return <RebuildMediaPage locale="ko" currentPage={1} />
 }

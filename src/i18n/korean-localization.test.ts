@@ -16,12 +16,12 @@ describe('Korean localization coverage', () => {
     expect(localesFor('/blog')).not.toContain('ko')
   })
 
-  it('advertises translated pages while retaining the requested legal and CMS placeholders', () => {
-    for (const path of ['/news', '/terms-of-use', '/cookies', '/privacy-policy', '/accessibility-declaration']) {
+  it('advertises translated pages while retaining the requested legal placeholders', () => {
+    for (const path of ['/terms-of-use', '/cookies', '/privacy-policy', '/accessibility-declaration']) {
       expect(isPlaceholder(path, 'ko'), path).toBe(true)
       expect(translatedLocalesFor(path), path).not.toContain('ko')
     }
-    for (const path of ['/overview', '/dspot', '/venues', '/institutional', '/security-and-audits']) {
+    for (const path of ['/overview', '/dspot', '/venues', '/institutional', '/security-and-audits', '/news']) {
       expect(isPlaceholder(path, 'ko')).toBe(false)
       expect(translatedLocalesFor(path)).toContain('ko')
     }
