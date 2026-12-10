@@ -142,3 +142,16 @@ export const AbortsARequestInFlight: Story = {
     await waitFor(() => expect(api.aborted).toBe(inFlight))
   },
 }
+
+/** The same where `AbortSignal.any` is missing (Safari before 17.4): the app's requests carry their own signal. */
+export const AbortsARequestInFlightWithoutAny: Story = {
+  ...AbortsARequestInFlight,
+  beforeEach: () => {
+    api.hang = true
+    const any = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
+    Reflect.deleteProperty(AbortSignal, 'any')
+    return () => {
+      if (any) Object.defineProperty(AbortSignal, 'any', any)
+    }
+  },
+}

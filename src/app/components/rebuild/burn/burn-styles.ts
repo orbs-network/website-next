@@ -1,7 +1,7 @@
 /**
  * The burn tracker's stylesheet, injected into its shadow root (see
  * `burn-app.js`). Transcribed verbatim from the reference's `#bt-tpl` template
- * in `oip10-burn.html`, with two changes:
+ * in `oip10-burn.html`, with three changes:
  *
  * - `--sans` takes the site's Montserrat from `--rb-sans` (set on <body> by the
  *   root shell, inherited through the shadow boundary): the face `next/font`
@@ -10,6 +10,8 @@
  * - The `:host` rules at the top carry the line breaking the reference's page
  *   sets on <body> for Korean and Japanese (`r19.css`, `r25ja.css`), which its
  *   shadow root inherited. This site's body does not set it.
+ * - `.bt-more[hidden]`: the reference's `display: flex` on the history toggle
+ *   beat the `hidden` its script sets when the history drops to five burns.
  *
  * A string rather than a `.css` import: a stylesheet imported by a component
  * lands in the document, and document styles do not reach into a shadow root.
@@ -1381,6 +1383,9 @@ code {
   display: flex;
   justify-content: center;
   margin-top: 14px;
+}
+.bt-more[hidden] {
+  display: none;
 }
 .bt-more button {
   font: 500 11.5px/1 var(--sans);

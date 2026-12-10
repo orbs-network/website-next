@@ -89,10 +89,22 @@ export function mountBurnTracker(container, signal, labels) {
   var never = function () {
     return new Promise(function () {})
   }
+  /* A signal that aborts with either; by hand where `AbortSignal.any` is missing (Safari before 17.4). */
+  var joined = function (own) {
+    if (AbortSignal.any) return AbortSignal.any([own, signal])
+    var ctl = new AbortController()
+    var stop = function () {
+      ctl.abort()
+    }
+    if (own.aborted || signal.aborted) stop()
+    own.addEventListener('abort', stop)
+    signal.addEventListener('abort', stop)
+    return ctl.signal
+  }
   var fetch = function (input, init) {
     if (!alive()) return never()
     var own = init && init.signal
-    var both = own ? (AbortSignal.any ? AbortSignal.any([own, signal]) : own) : signal
+    var both = own ? joined(own) : signal
     return window.fetch(input, Object.assign({}, init, { signal: both })).then(
       function (res) {
         return alive() ? res : never()
