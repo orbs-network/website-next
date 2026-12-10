@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState, type AnimationEvent, type CSSProperties, type ReactNode } from 'react'
-import { prefersReducedMotion } from '../visible-loop'
 import { watchVisible } from '../watch-visible'
 
 /** A catalog string for an attribute or a button, with its language (#103). */
@@ -9,6 +8,9 @@ export interface ReelText {
   text: string
   lang?: 'en'
 }
+
+/** The query governance.css gates the live layout on (its inverse). */
+const REDUCE = '(prefers-reduced-motion: reduce)'
 
 /** The progress bar's fill, in governance.css; its end moves the reel on. */
 const FILL = 'rbg-fill'
@@ -29,7 +31,8 @@ const FILL = 'rbg-fill'
  * The server renders the live layout with OIP-1 showing; governance.css gates
  * that layout on `prefers-reduced-motion: no-preference`, so it is there from
  * first paint with no shift. Under reduced motion the CSS shows the reference's
- * static list of all ten instead, and this never starts. Changes are announced
+ * static list of all ten instead, and this stands still, following the
+ * preference if it changes while the page is open. Changes are announced
  * only once the reader has moved the reel themselves.
  */
 export function OipReel({
@@ -73,11 +76,20 @@ export function OipReel({
   const [userPaused, setUserPaused] = useState(false)
   const [announce, setAnnounce] = useState(false)
 
+  // Follows the motion preference while the page is open, as the CSS does: the
+  // live layout and the static list swap on a change, so the reel must too.
+  useEffect(() => {
+    const query = window.matchMedia(REDUCE)
+    const sync = () => setMotion(!query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
   useEffect(() => {
     const el = ref.current
     const prog = progRef.current
-    if (!el || !prog || prefersReducedMotion()) return
-    setMotion(true)
+    if (!el || !prog || !motion) return
     const stopWatching = watchVisible(el, setSeen, 0)
     const onVisibility = () => setTabHidden(document.hidden)
     onVisibility()
@@ -93,8 +105,10 @@ export function OipReel({
       document.removeEventListener('visibilitychange', onVisibility)
       prog.removeEventListener('pointerenter', onEnter)
       prog.removeEventListener('pointerleave', onLeave)
+      setHover(false)
+      setSeen(false)
     }
-  }, [])
+  }, [motion])
 
   const go = (k: number) => {
     setAt(((k % n) + n) % n)

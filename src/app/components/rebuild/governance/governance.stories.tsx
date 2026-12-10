@@ -252,3 +252,46 @@ export const StaticUnderReducedMotion: Story = {
     await expect(counter(canvasElement)).toBe('1')
   },
 }
+
+/** A `prefers-reduced-motion: reduce` list whose answer the story flips, telling listeners as the browser does. */
+let flipReduce: (reduce: boolean) => void = () => {}
+
+/**
+ * Turning reduced motion on while the page is open stops the reel and exposes
+ * every proposal again, as the CSS swaps to the static list; turning it off
+ * starts it again.
+ */
+export const FollowsAPreferenceChange: Story = {
+  render: () => reel,
+  beforeEach: () => {
+    const original = window.matchMedia
+    const target = new EventTarget()
+    let reduce = false
+    window.matchMedia = (query: string) => {
+      const list = original.call(window, query)
+      if (!query.includes('prefers-reduced-motion: reduce')) return list
+      return Object.create(list, {
+        matches: { get: () => reduce },
+        addEventListener: { value: target.addEventListener.bind(target) },
+        removeEventListener: { value: target.removeEventListener.bind(target) },
+      })
+    }
+    flipReduce = (value) => {
+      reduce = value
+      target.dispatchEvent(new Event('change'))
+    }
+    return () => {
+      window.matchMedia = original
+    }
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(fillState(canvasElement)).toBe('running'))
+    flipReduce(true)
+    await waitFor(() => expect(runBar(canvasElement)).toBeNull())
+    await expect(canvasElement.querySelectorAll('.reel li[aria-hidden]')).toHaveLength(0)
+    await expect(canvasElement.querySelector('.reel')).toHaveAttribute('aria-live', 'polite')
+    flipReduce(false)
+    await waitFor(() => expect(fillState(canvasElement)).toBe('running'))
+    await expect(canvasElement.querySelectorAll('.reel li[aria-hidden="true"]')).toHaveLength(REEL.length - 1)
+  },
+}

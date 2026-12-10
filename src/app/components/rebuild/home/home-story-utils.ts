@@ -8,7 +8,12 @@ export function preferReducedMotion() {
   window.matchMedia = (query: string) => {
     const list = original.call(window, query)
     if (!query.includes('prefers-reduced-motion')) return list
-    return Object.defineProperty(Object.create(list), 'matches', { value: query.includes('reduce') })
+    // Listeners still go to the real list, which the stub cannot stand in for.
+    return Object.create(list, {
+      matches: { value: query.includes('reduce') },
+      addEventListener: { value: list.addEventListener.bind(list) },
+      removeEventListener: { value: list.removeEventListener.bind(list) },
+    })
   }
   return () => {
     window.matchMedia = original
