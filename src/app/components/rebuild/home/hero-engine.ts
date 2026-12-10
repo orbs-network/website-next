@@ -10,7 +10,16 @@ import {
   renderChart,
   tickStep,
   type Candle,
+  type ChartMarkup,
 } from './hero-chart'
+
+/**
+ * The eased price range counts as settled once what is left would move the
+ * chart by less than this share of its range: about a quarter of a pixel at
+ * the widest layout. The reference chased a fixed 0.5 USD, a few thousandths
+ * of a pixel, for over two seconds after every rescale.
+ */
+export const SETTLE_SHARE = 0.0009
 
 /**
  * The hero's trading-screen animation (SPEC RB-05), a port of the reference's
@@ -77,11 +86,16 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
   let px = ANCHOR
   let vol = 1.28
 
+  // What is on screen, so a frame that would draw the same picture touches
+  // nothing: rewriting the chart costs style, layout and paint for the whole
+  // hero even when no coordinate moved.
+  let shown: ChartMarkup = { svg: '', axis: '', tagTop: '' }
   function render() {
     const m = renderChart({ candles: C, min: smn, max: smx, step, maxVol: MV, extra, slide: sp })
-    svg.innerHTML = m.svg
-    axis.innerHTML = m.axis
-    tag.style.top = m.tagTop
+    if (m.svg !== shown.svg) svg.innerHTML = m.svg
+    if (m.axis !== shown.axis) axis.innerHTML = m.axis
+    if (m.tagTop !== shown.tagTop) tag.style.top = m.tagTop
+    shown = m
   }
 
   const cellText = (r: HTMLElement, which: 'first' | 'last') =>
@@ -198,7 +212,14 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
     const a = Math.min(1, dt / 420)
     smn += (tmn - smn) * a
     smx += (tmx - smx) * a
-    if (Math.abs(tmn - smn) + Math.abs(tmx - smx) > 0.5) busy = true
+    if (Math.abs(tmn - smn) + Math.abs(tmx - smx) > (smx - smn) * SETTLE_SHARE) busy = true
+    else {
+      smn = tmn
+      smx = tmx
+    }
+    // Every display frame while it moves, as the reference does: 30fps read as
+    // less smooth (operator's call). `render` skips a frame that would draw the
+    // same picture, and the settle threshold above ends the move.
     render()
     if (busy && playing) raf = requestAnimationFrame(step2)
     else lastTs = 0

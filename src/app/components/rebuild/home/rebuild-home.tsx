@@ -14,6 +14,7 @@ import { HeroScreen } from './hero-screen'
 import { CHAINS, HOME_DOCS, HOME_ROUTES, KO_POSITIONS_MARKET, VENUES, type Venue } from './home-model'
 import { SpotWidget, type Copy, type SpotWidgetCopy } from './spot-widget'
 import { NewsletterSignup, type NewsletterCopy } from './newsletter-signup'
+import { PauseOffScreen } from './pause-off-screen'
 import { SwipeRow } from '../swipe-row'
 import './home.css'
 
@@ -243,7 +244,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section line-top why-orbs" id="why">
+      <PauseOffScreen className="section line-top why-orbs" id="why">
         <div className="rb-wrap">
           <div className="why-head">
             <span className="eyebrow pink" {...s('why.eyebrow')} />
@@ -268,7 +269,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
                     </div>
                   ))}
                   <div className="ob-mid">
-                    <b>64,218.5</b>
+                    <b data-v="64,218.5">64,218.5</b>
                     <span {...s('hero.screen.mark')} />
                   </div>
                   {BOOK_BIDS.map(([p, q, depth, delay]) => (
@@ -400,7 +401,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
             <Link className="link-arrow" href={route(HOME_ROUTES.dperps)} {...s('why.explore')} />
           </div>
         </div>
-      </section>
+      </PauseOffScreen>
 
       <section className="section line-top" id="spot">
         <div className="rb-wrap two-col spot-cols">
