@@ -173,10 +173,13 @@ export function PerpsMark() {
   )
 }
 
-/** The dSPOT product mark in the eyebrow (the reference's `.pmark`). */
-export function SpotMark() {
+/**
+ * The dSPOT product mark: `.pmark` in the eyebrow, `.pmark.pm-dspot` in the
+ * Overview map, which sizes each mark by its class.
+ */
+export function SpotMark({ className = 'pmark' }: { className?: string }) {
   return (
-    <svg className="pmark" viewBox="22 10.5 126 140.5" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="22 10.5 126 140.5" fill="currentColor" aria-hidden="true" focusable="false">
       <path d="M94.9934 80.8565C95.022 78.2919 96.737 77.4625 98.8367 78.9599L146.176 113.223C148.295 114.737 148.256 117.125 146.147 118.511L98.5493 150.081C96.4396 151.468 94.7468 150.534 94.7419 148.007L94.9934 80.8565Z" />
       <path d="M34.9383 80.8566C34.9668 78.2919 36.6818 77.4625 38.7816 78.9599L86.1213 113.223C88.2398 114.737 88.2012 117.125 86.0915 118.511L38.4941 150.081C36.3844 151.468 34.6916 150.534 34.6868 148.007L34.9383 80.8566Z" />
       <path d="M74.8347 80.6044C74.8061 83.169 73.0911 83.9984 70.9914 82.5011L23.6516 48.2376C21.5331 46.7235 21.5718 44.336 23.6815 42.9495L71.2789 11.3797C73.3885 9.99316 75.0813 10.9267 75.0862 13.4538L74.8347 80.6044Z" />

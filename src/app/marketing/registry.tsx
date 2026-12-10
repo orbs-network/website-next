@@ -9,6 +9,8 @@ import { RebuildAgentic } from '@/app/components/rebuild/agentic/rebuild-agentic
 import { agenticMetadata } from '@/app/components/rebuild/agentic/agentic-metadata'
 import { RebuildInstitutional } from '@/app/components/rebuild/institutional/rebuild-institutional'
 import { institutionalMetadata } from '@/app/components/rebuild/institutional/institutional-metadata'
+import { RebuildOverview } from '@/app/components/rebuild/overview/rebuild-overview'
+import { overviewMetadata } from '@/app/components/rebuild/overview/overview-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -21,7 +23,6 @@ import { TonAccessPage } from './ton-access'
 import { TonVotePage } from './ton-vote'
 import { EcosystemPage } from './ecosystem'
 import { NotificationsPage } from './notifications'
-import { OverviewPage } from './overview'
 import { PosPage } from './pos'
 import { SmartContractsPage } from './smart-contracts'
 import { WhitePapersPage } from './white-papers'
@@ -188,8 +189,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.whitePapers',
   },
   '/overview': {
-    render: (locale) => <OverviewPage locale={locale} />,
-    namespace: 'pages.overview',
+    render: (locale) => <RebuildOverview locale={locale} />,
+    namespace: 'rb.overview',
+    metadata: overviewMetadata,
   },
   '/ecosystem': {
     render: (locale) => <EcosystemPage locale={locale} />,
