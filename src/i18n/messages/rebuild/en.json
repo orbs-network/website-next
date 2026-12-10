@@ -1280,119 +1280,193 @@
     }
   },
   "institutional": {
-    "_0015faad2a": "Asset managers",
-    "_027b8864fc": "Embed Orbs execution under your own brand.",
-    "_0588cd5202": "[ Key features and benefits ]",
-    "_08886b9c9d": "Execution flow",
-    "_08b4abfcb8": "<t0>Institutional-grade</t0> swap infrastructure for onchain execution",
-    "_09d9a88409": "$14B+ processed. Spot products live since 2023. 30+ venues across Orbs products.",
-    "_0c77991f08": "View on GitHub",
-    "_0d87c53720": "Two integration paths",
-    "_0f5754ebf0": "Trading desks",
-    "_11987239f8": "[ Track record ]",
-    "_1295d78c82": "Non custodial by design",
-    "_12bde15113": "Robust infrastructure",
-    "_18d13508ae": "Spot products live since 2023.",
-    "_191a3cb733": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
-    "_1956b0ef0c": "[ Proof of work ]",
-    "_1b1f943227": "Wallets and MPC providers",
-    "_1c350ce7d9": "Signed minimum per slice",
-    "_1d3411a7c6": "Executing",
-    "_1d75774c0f": "Order",
-    "_1d7ec3b906": "Executes only at the target price or better. No manual monitoring.",
-    "_1ed77590e0": "[ Self custody, always ]",
-    "_226ab60725": "STOP LOSS 2,900",
-    "_255f4ad811": "Payment and fintech rails",
-    "_257b9a942d": "Settlement onchain. Custody unchanged.",
-    "_257ea29fbe": "5 of 24",
-    "_2cf9f036e3": "Venue integrations across Orbs products",
-    "_34a26e16bf": "Gasless order placement",
-    "_3533b5abe2": "Slices filled, 24 in total",
-    "_370f3aba26": "Proven onchain",
-    "_373aaafd68": "Chains live",
-    "_385c391e5b": "TWAP over 6 hours",
-    "_3a6c687fe9": "Splits large orders over time to reduce price impact.",
-    "_3d0998ecdb": "OTC desks",
-    "_3deb745651": "Type",
-    "_40be607282": "Best price. Better execution. One stack.",
-    "_4796083312": "Your custody",
-    "_4a04f797eb": "Stop loss and take profit",
-    "_527ee0b52d": "Tell the team about your desk, platform or clients, and get the integration path that fits.",
-    "_553c3424b4": "Trades route through a private RFQ layer that prices offchain and settles onchain.",
-    "_5582f1a5eb": "Who is it for?",
-    "_571af6736c": "Every order leaves a deterministic onchain trail.",
-    "_59126cfa3e": "Where Orbs sits in an institutional stack",
-    "_5b54acae94": "[ Integration ]",
-    "_5b9fcedfdb": "Automated position protection with onchain triggers.",
-    "_5e46793aff": "Routing, order types and settlement on the Orbs L3 network.",
-    "_613b61b035": "SOLVER QUOTE",
-    "_62c07afcf3": "Permissionless integration",
-    "_630365b51a": "Any EVM chain",
-    "_67c2697a87": "Executed onchain",
-    "_68f9b1830e": "Best price swaps",
-    "_6a94c55b49": "Your signer",
-    "_6cc35762a3": "API access for trading desks, OTC desks, treasuries, asset managers and institutional execution teams.",
-    "_6ceef654c1": "Your trading desk or OMS creates the order and checks it against your own policy.",
-    "_6d525b7156": "Execution",
-    "_6e5a2a5522": "[ Orbs Institutional ]",
-    "_6f0d65a7ac": "Example TWAP order, example values",
-    "_7018938f37": "Embed Orbs execution inside the platform your client already uses, with co branded or fully white labeled options.",
-    "_707a85a258": "Price limit",
-    "_70f8bb9a8a": "Home",
-    "_77ab0dfb3c": "Orbs L3, onchain",
-    "_7a4af5f1b5": "Cumulative volume",
-    "_7b46ef715a": "Your stack",
-    "_7ef47a16f9": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
-    "_7f0b4226f5": "Decentralized venues and liquidity",
-    "_816e9a2afe": "Audited, immutable, ownerless contracts",
-    "_82a502527b": "Limits, approvers and rules stay where they are today.",
-    "_85aed3755d": "Orbs Institutional: onchain execution for trading desks and platforms | Orbs",
-    "_8625806b76": "MEV protection",
-    "_86b48940b8": "1 of 4",
-    "_8c956449b1": "Any major custody provider, in house MPC or an EIP-712 compatible signer",
-    "_8cef488ff4": "Policy engine and approval workflows",
-    "_952bc9ea3e": "[ Products ]",
-    "_97db21917e": "Each slice fills onchain at or above the signed minimum. Funds stay in your wallet until each fill.",
-    "_991cf6894f": "Onchain",
-    "_999b79c0ef": "White label ready",
-    "_9aa73e4535": "No admin keys. <t0>Reports</t0>",
-    "_9ae6b4a8be": "Competing quotes from solvers and market makers for the best onchain price.",
-    "_9b90b5ab1b": "2 of 4",
-    "_9df1f815cc": "3 of 4",
-    "_9ec9d7464a": "FILLED",
-    "_a2b4c578bd": "Example execution flow for an institutional TWAP order. Step 1, your stack: the order is placed and checked against your policy. Step 2, your custody: your custody provider signs it. Step 3, Orbs L3: each slice executes onchain at or above the signed minimum, and funds stay in your wallet until each fill. Example values",
-    "_a55af0b5c6": "Exchanges",
-    "_af69136245": "Your policy engine. Your approval workflows. Your signers. <t0>Orbs integrates and executes.</t0>",
-    "_b10fa585d3": "TARGET 4,000",
-    "_b2339d1d68": "Reporting and audit trails",
-    "_b4380f0363": "Custodians",
-    "_b8965c9423": "Prime brokers",
-    "_bb5d68da36": "Order placed",
-    "_bcb2a0c9f2": "Sell 250 ETH for USDC",
-    "_bea62c9476": "On the chains you already use.",
-    "_c58a391953": "Integrated by leading venues, including",
-    "_c766e66518": "Breadcrumb",
-    "_cb7e8ead66": "TAKE PROFIT 4,400",
-    "_cd1885bcd7": "Forged in DeFi. Packaged for institutions",
-    "_cf212a16a6": "Open SDKs, public smart contracts, audited docs.",
-    "_d11df51759": "Aggregated liquidity for the best price, plus the order types trading teams expect, delivered onchain through dSPOT.",
-    "_d64d903ca1": "Built for the institutional stack",
-    "_d82c3d7aeb": "Institutional grade, by default.",
-    "_e12ba67fe8": "Institutional users",
-    "_e24592dacf": "Placing an order costs no gas.",
-    "_e505f105f1": "Execution infrastructure, packaged for institutional workflows.",
-    "_e8cf25d67d": "The execution layer behind leading decentralized trading venues, now available to trading desks, wallets, custodians and institutional platforms.",
-    "_e9b450d14b": "Done",
-    "_ed73d1a1ea": "Your custody provider signs it as EIP-712 typed data, under your existing approvals.",
-    "_ef8721e90e": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
-    "_f0cf2b0e1f": "Treasuries: DAOs, protocols, corporates",
-    "_f33465c2fa": "Talk to the team",
-    "_f6228ffbf7": "Since 2017, Orbs has been building onchain infrastructure and has become the standard powering spot swap execution products across decentralized trading venues.",
-    "_f757f2dd9b": "4 of 4",
-    "_f7b37d0289": "Limit orders",
-    "_f93a418cf9": "Order signed",
-    "_fbfc325760": "Infrastructure and access partners",
-    "_fddc65cfdf": "Institutional grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop loss and take profit, signed from your own custody stack. API access or white label."
+    "closing": {
+      "lead": "Tell the team about your desk, platform or clients, and get the integration path that fits.",
+      "talk": "Talk to the team"
+    },
+    "custody": {
+      "eyebrow": "[ Self custody, always ]",
+      "lead": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
+      "quote": "Your policy engine. Your approval workflows. Your signers. <t0>Orbs integrates and executes.</t0>",
+      "signer": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
+      "stack": {
+        "execution": {
+          "body": "Routing, order types and settlement on the Orbs L3 network.",
+          "title": "Execution"
+        },
+        "label": "Where Orbs sits in an institutional stack",
+        "onchain": {
+          "body": "On the chains you already use.",
+          "kicker": "Onchain",
+          "title": "Decentralized venues and liquidity"
+        },
+        "policy": {
+          "body": "Limits, approvers and rules stay where they are today.",
+          "title": "Policy engine and approval workflows"
+        },
+        "signer": {
+          "kicker": "Your signer",
+          "title": "Any major custody provider, in house MPC or an EIP-712 compatible signer"
+        }
+      },
+      "title": "Built for the institutional stack"
+    },
+    "features": {
+      "audit": {
+        "body": "Every order leaves a deterministic onchain trail.",
+        "title": "Reporting and audit trails"
+      },
+      "contracts": {
+        "body": "No admin keys. <t0>Reports</t0>",
+        "title": "Audited, immutable, ownerless contracts"
+      },
+      "eyebrow": "[ Key features and benefits ]",
+      "gasless": {
+        "body": "Placing an order costs no gas.",
+        "title": "Gasless order placement"
+      },
+      "mev": {
+        "body": "Trades route through a private RFQ layer that prices offchain and settles onchain.",
+        "title": "MEV protection"
+      },
+      "nonCustodial": {
+        "body": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
+        "title": "Non custodial by design"
+      },
+      "permissionless": {
+        "body": "Open SDKs, public smart contracts, audited docs.",
+        "title": "Permissionless integration"
+      },
+      "robust": {
+        "body": "Spot products live since 2023.",
+        "title": "Robust infrastructure"
+      },
+      "title": "Institutional grade, by default.",
+      "whiteLabel": {
+        "body": "Embed Orbs execution under your own brand.",
+        "title": "White label ready"
+      }
+    },
+    "flow": {
+      "count": "5 of 24",
+      "done": "Done",
+      "example": "Example TWAP order, example values",
+      "executed": {
+        "body": "Each slice fills onchain at or above the signed minimum. Funds stay in your wallet until each fill.",
+        "kicker": "Orbs L3, onchain",
+        "title": "Executed onchain"
+      },
+      "executing": "Executing",
+      "footnote": "Settlement onchain. Custody unchanged.",
+      "label": "Example execution flow for an institutional TWAP order. Step 1, your stack: the order is placed and checked against your policy. Step 2, your custody: your custody provider signs it. Step 3, Orbs L3: each slice executes onchain at or above the signed minimum, and funds stay in your wallet until each fill. Example values",
+      "limit": {
+        "label": "Price limit",
+        "value": "Signed minimum per slice"
+      },
+      "order": {
+        "label": "Order",
+        "value": "Sell 250 ETH for USDC"
+      },
+      "placed": {
+        "body": "Your trading desk or OMS creates the order and checks it against your own policy.",
+        "title": "Order placed"
+      },
+      "signed": {
+        "body": "Your custody provider signs it as EIP-712 typed data, under your existing approvals.",
+        "kicker": "Your custody",
+        "title": "Order signed"
+      },
+      "slices": "Slices filled, 24 in total",
+      "title": "Execution flow",
+      "type": {
+        "label": "Type",
+        "value": "TWAP over 6 hours"
+      }
+    },
+    "forged": {
+      "eyebrow": "[ Proof of work ]",
+      "lead": "Since 2017, Orbs has been building onchain infrastructure and has become the standard powering spot swap execution products across decentralized trading venues.",
+      "record": {
+        "body": "Execution infrastructure, packaged for institutional workflows.",
+        "eyebrow": "[ Track record ]",
+        "title": "Proven onchain"
+      },
+      "title": "Forged in DeFi. Packaged for institutions",
+      "venuesCaption": "Integrated by leading venues, including"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Orbs Institutional ]",
+      "github": "View on GitHub",
+      "lead": "The execution layer behind leading decentralized trading venues, now available to trading desks, wallets, custodians and institutional platforms.",
+      "title": "<t0>Institutional-grade</t0> swap infrastructure for onchain execution"
+    },
+    "label": {
+      "yourStack": "Your stack"
+    },
+    "meta": {
+      "description": "Institutional grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop loss and take profit, signed from your own custody stack. API access or white label.",
+      "title": "Orbs Institutional: onchain execution for trading desks and platforms | Orbs"
+    },
+    "paths": {
+      "eyebrow": "[ Integration ]",
+      "partners": {
+        "body": "Embed Orbs execution inside the platform your client already uses, with co branded or fully white labeled options.",
+        "custodians": "Custodians",
+        "exchanges": "Exchanges",
+        "primeBrokers": "Prime brokers",
+        "title": "Infrastructure and access partners",
+        "wallets": "Wallets and MPC providers"
+      },
+      "title": "Two integration paths",
+      "users": {
+        "assetManagers": "Asset managers",
+        "body": "API access for trading desks, OTC desks, treasuries, asset managers and institutional execution teams.",
+        "desks": "Trading desks",
+        "otc": "OTC desks",
+        "payments": "Payment and fintech rails",
+        "title": "Institutional users",
+        "treasuries": "Treasuries: DAOs, protocols, corporates"
+      },
+      "who": "Who is it for?"
+    },
+    "products": {
+      "eyebrow": "[ Products ]",
+      "lead": "Aggregated liquidity for the best price, plus the order types trading teams expect, delivered onchain through dSPOT.",
+      "limit": {
+        "body": "Executes only at the target price or better. No manual monitoring.",
+        "filled": "FILLED",
+        "kicker": "Limit orders",
+        "target": "TARGET 4,000"
+      },
+      "sltp": {
+        "body": "Automated position protection with onchain triggers.",
+        "kicker": "Stop loss and take profit",
+        "stopLoss": "STOP LOSS 2,900",
+        "takeProfit": "TAKE PROFIT 4,400"
+      },
+      "swap": {
+        "body": "Competing quotes from solvers and market makers for the best onchain price.",
+        "kicker": "Best price swaps",
+        "solverQuote": "SOLVER QUOTE"
+      },
+      "title": "Best price. Better execution. One stack.",
+      "twap": {
+        "body": "Splits large orders over time to reduce price impact.",
+        "slice1": "1 of 4",
+        "slice2": "2 of 4",
+        "slice3": "3 of 4",
+        "slice4": "4 of 4"
+      }
+    },
+    "proof": {
+      "chains": "Any EVM chain",
+      "chainsLabel": "Chains live",
+      "line": "$14B+ processed. Spot products live since 2023. 30+ venues across Orbs products.",
+      "venues": "Venue integrations across Orbs products",
+      "volume": "Cumulative volume"
+    }
   },
   "news": {
     "_16adffe320": "Oct 20, 2026 ↗",

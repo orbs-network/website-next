@@ -43,7 +43,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/orbs-ecosystem-grant-program-terms-and-conditions': { en: 'translated', ko: 'translated' },
   '/news': { en: 'translated', ko: 'placeholder' },
   '/liquidity-hub-terms-of-use': { en: 'translated', ko: 'translated' },
-  '/institutional': { en: 'translated', ko: 'translated' },
+  '/institutional': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/dspot': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/cookies': { en: 'translated', ko: 'placeholder' },
   '/accessibility-declaration': { en: 'translated', ko: 'placeholder' },

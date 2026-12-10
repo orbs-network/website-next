@@ -7,11 +7,12 @@ import { RebuildExecutionServices } from '@/app/components/rebuild/execution-ser
 import { esMetadata } from '@/app/components/rebuild/execution-services/es-metadata'
 import { RebuildAgentic } from '@/app/components/rebuild/agentic/rebuild-agentic'
 import { agenticMetadata } from '@/app/components/rebuild/agentic/agentic-metadata'
+import { RebuildInstitutional } from '@/app/components/rebuild/institutional/rebuild-institutional'
+import { institutionalMetadata } from '@/app/components/rebuild/institutional/institutional-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
 import { AiSkillsPage } from './ai-skills'
-import { InstitutionalPage } from './institutional'
 import { FaqPage } from './faq'
 import { LegalPage } from './legal'
 import { BrandAssetsPage } from './brand-assets'
@@ -107,8 +108,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.spotOrders',
   },
   '/institutional': {
-    render: (locale) => <InstitutionalPage locale={locale} />,
-    namespace: 'pages.institutional',
+    render: (locale) => <RebuildInstitutional locale={locale} />,
+    namespace: 'rb.institutional',
+    metadata: institutionalMetadata,
   },
   '/liquidity-hub': {
     render: (locale) => <LiquidityHubPage locale={locale} />,

@@ -1280,119 +1280,193 @@
     }
   },
   "institutional": {
-    "_0015faad2a": "資産運用会社",
-    "_027b8864fc": "Orbsの<wbr></wbr>執行機能を<wbr></wbr>自社ブランドで<wbr></wbr>組み込めます。",
-    "_0588cd5202": "[ 主な<wbr></wbr>機能と<wbr></wbr>メリット ]",
-    "_08886b9c9d": "執行フロー",
-    "_08b4abfcb8": "オンチェーン執行の<wbr></wbr>ための<wbr></wbr><t0>機関投資家グレード</t0>の<wbr></wbr>スワップインフラ",
-    "_09d9a88409": "累計処理額140億ドル以上。現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働。Orbsの<wbr></wbr>全プロダクトで<wbr></wbr>30以上の<wbr></wbr>取引所に<wbr></wbr>導入。",
-    "_0c77991f08": "GitHubで<wbr></wbr>見る",
-    "_0d87c53720": "2つの<wbr></wbr>導入パス",
-    "_0f5754ebf0": "トレーディングデスク",
-    "_11987239f8": "[ トラックレコード ]",
-    "_1295d78c82": "ノンカストディアル設計",
-    "_12bde15113": "堅牢な<wbr></wbr>インフラ",
-    "_18d13508ae": "現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働しています。",
-    "_191a3cb733": "主要な<wbr></wbr>カストディプロバイダー、自社運用の<wbr></wbr>MPC、または<wbr></wbr>EIP-712対応の<wbr></wbr>署名者に<wbr></wbr>対応します。",
-    "_1956b0ef0c": "[ 実績 ]",
-    "_1b1f943227": "ウォレット・MPCプロバイダー",
-    "_1c350ce7d9": "スライスごとの<wbr></wbr>署名済み最低額",
-    "_1d3411a7c6": "執行中",
-    "_1d75774c0f": "注文",
-    "_1d7ec3b906": "目標価格または<wbr></wbr>それより<wbr></wbr>有利な<wbr></wbr>価格でのみ<wbr></wbr>執行します。手動での<wbr></wbr>監視は<wbr></wbr>不要です。",
-    "_1ed77590e0": "[ 常に<wbr></wbr>セルフカストディ ]",
-    "_226ab60725": "ストップロス 2,900",
-    "_255f4ad811": "決済・フィンテック基盤",
-    "_257b9a942d": "決済は<wbr></wbr>オンチェーン。カストディは<wbr></wbr>変わりません。",
-    "_257ea29fbe": "5 / 24",
-    "_2cf9f036e3": "Orbs全プロダクトでの<wbr></wbr>取引所導入数",
-    "_34a26e16bf": "ガスレスな<wbr></wbr>注文",
-    "_3533b5abe2": "約定済みスライス<wbr></wbr>（全24件）",
-    "_370f3aba26": "オンチェーンで<wbr></wbr>実証済み",
-    "_373aaafd68": "稼働チェーン数",
-    "_385c391e5b": "6時間の<wbr></wbr>TWAP",
-    "_3a6c687fe9": "大口注文を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>分割し、価格インパクトを<wbr></wbr>抑えます。",
-    "_3d0998ecdb": "OTCデスク",
-    "_3deb745651": "種類",
-    "_40be607282": "最良価格。優れた<wbr></wbr>執行。ひとつの<wbr></wbr>スタックで。",
-    "_4796083312": "自社カストディ",
-    "_4a04f797eb": "損切り・利確注文",
-    "_527ee0b52d": "デスク、プラットフォーム、クライアントに<wbr></wbr>ついて<wbr></wbr>お聞かせ<wbr></wbr>ください。最適な<wbr></wbr>導入パスを<wbr></wbr>ご提案します。",
-    "_553c3424b4": "取引は<wbr></wbr>プライベートな<wbr></wbr>RFQレイヤーを<wbr></wbr>経由し、オフチェーンで<wbr></wbr>価格を<wbr></wbr>決定して<wbr></wbr>オンチェーンで<wbr></wbr>決済されます。",
-    "_5582f1a5eb": "対象",
-    "_571af6736c": "すべての<wbr></wbr>注文が、確定的な<wbr></wbr>オンチェーンの<wbr></wbr>記録を<wbr></wbr>残します。",
-    "_59126cfa3e": "機関投資家のスタックにおけるOrbsの位置づけ",
-    "_5b54acae94": "[ 導入方法 ]",
-    "_5b9fcedfdb": "オンチェーンの<wbr></wbr>トリガーに<wbr></wbr>よる、ポジションの<wbr></wbr>自動保護。",
-    "_5e46793aff": "Orbs L3ネットワーク上での<wbr></wbr>ルーティング、注文タイプ、決済。",
-    "_613b61b035": "ソルバー見積もり",
-    "_62c07afcf3": "パーミッションレスな<wbr></wbr>導入",
-    "_630365b51a": "あらゆる<wbr></wbr>EVMチェーンに<wbr></wbr>対応",
-    "_67c2697a87": "オンチェーン執行",
-    "_68f9b1830e": "最良価格スワップ",
-    "_6a94c55b49": "自社の<wbr></wbr>署名者",
-    "_6cc35762a3": "トレーディングデスク、OTCデスク、トレジャリー、資産運用会社、機関投資家の<wbr></wbr>執行チーム向けの<wbr></wbr>API連携。",
-    "_6ceef654c1": "自社の<wbr></wbr>トレーディングデスクまたは<wbr></wbr>OMSが<wbr></wbr>注文を<wbr></wbr>作成し、自社ポリシーに<wbr></wbr>照らして<wbr></wbr>チェックします。",
-    "_6d525b7156": "執行",
-    "_6e5a2a5522": "[ Orbs Institutional ]",
-    "_6f0d65a7ac": "TWAP注文の<wbr></wbr>例<wbr></wbr>（表示値は<wbr></wbr>例です）",
-    "_7018938f37": "クライアントが<wbr></wbr>すでに<wbr></wbr>利用している<wbr></wbr>プラットフォームに<wbr></wbr>Orbsの<wbr></wbr>執行機能を<wbr></wbr>組み込めます。共同ブランドと<wbr></wbr>完全ホワイトラベルから<wbr></wbr>選べます。",
-    "_707a85a258": "価格制限",
-    "_70f8bb9a8a": "ホーム",
-    "_77ab0dfb3c": "Orbs L3、オンチェーン",
-    "_7a4af5f1b5": "累計取引量",
-    "_7b46ef715a": "自社システム",
-    "_7ef47a16f9": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。",
-    "_7f0b4226f5": "分散型取引所と<wbr></wbr>流動性",
-    "_816e9a2afe": "監査済み、変更不可、オーナー不在の<wbr></wbr>コントラクト",
-    "_82a502527b": "上限、承認者、ルールは<wbr></wbr>現在の<wbr></wbr>まま<wbr></wbr>維持されます。",
-    "_85aed3755d": "Orbs Institutional：トレーディングデスクとプラットフォームのためのオンチェーン執行 | Orbs",
-    "_8625806b76": "MEV保護",
-    "_86b48940b8": "1 / 4",
-    "_8c956449b1": "主要な<wbr></wbr>カストディプロバイダー、自社運用の<wbr></wbr>MPC、または<wbr></wbr>EIP-712対応の<wbr></wbr>署名者",
-    "_8cef488ff4": "ポリシーエンジンと<wbr></wbr>承認フロー",
-    "_952bc9ea3e": "[ プロダクト ]",
-    "_97db21917e": "各スライスは<wbr></wbr>署名済み最低額以上で<wbr></wbr>オンチェーン約定します。資金は<wbr></wbr>各約定まで<wbr></wbr>自社ウォレットに<wbr></wbr>残ります。",
-    "_991cf6894f": "オンチェーン",
-    "_999b79c0ef": "ホワイトラベル対応",
-    "_9aa73e4535": "管理者キーは<wbr></wbr>ありません。<t0>レポート</t0>",
-    "_9ae6b4a8be": "ソルバーや<wbr></wbr>マーケットメイカーが<wbr></wbr>競って<wbr></wbr>見積もりを<wbr></wbr>提示し、オンチェーンで<wbr></wbr>最良の<wbr></wbr>価格を<wbr></wbr>実現します。",
-    "_9b90b5ab1b": "2 / 4",
-    "_9df1f815cc": "3 / 4",
-    "_9ec9d7464a": "約定",
-    "_a2b4c578bd": "機関投資家によるTWAP注文の執行フロー例。ステップ1、自社システム：注文が作成され、自社ポリシーに照らしてチェックされます。ステップ2、自社カストディ：カストディプロバイダーが署名します。ステップ3、Orbs L3：各スライスが署名済み最低額以上でオンチェーン執行され、資金は各約定まで自社ウォレットに残ります。表示値は例です",
-    "_a55af0b5c6": "取引所",
-    "_af69136245": "ポリシーエンジンも、承認フローも、署名者も<wbr></wbr>自社の<wbr></wbr>まま。<t0>連携と<wbr></wbr>執行は<wbr></wbr>Orbsが<wbr></wbr>担います。</t0>",
-    "_b10fa585d3": "目標 4,000",
-    "_b2339d1d68": "レポートと<wbr></wbr>監査証跡",
-    "_b4380f0363": "カストディアン",
-    "_b8965c9423": "プライムブローカー",
-    "_bb5d68da36": "注文作成",
-    "_bcb2a0c9f2": "250 ETHを<wbr></wbr>売却して<wbr></wbr>USDCに",
-    "_bea62c9476": "すでに<wbr></wbr>利用している<wbr></wbr>チェーン上で。",
-    "_c58a391953": "主要な<wbr></wbr>取引所が<wbr></wbr>導入<wbr></wbr>（一部）",
-    "_c766e66518": "パンくずリスト",
-    "_cb7e8ead66": "テイクプロフィット 4,400",
-    "_cd1885bcd7": "DeFiで<wbr></wbr>鍛えられ、機関投資家向けに",
-    "_cf212a16a6": "オープンな<wbr></wbr>SDK、公開された<wbr></wbr>スマートコントラクト、監査済みの<wbr></wbr>ドキュメント。",
-    "_d11df51759": "最良価格を<wbr></wbr>実現する<wbr></wbr>集約された<wbr></wbr>流動性と、トレーディングチームが<wbr></wbr>求める<wbr></wbr>注文タイプを、dSPOTを<wbr></wbr>通じて<wbr></wbr>オンチェーンで<wbr></wbr>提供します。",
-    "_d64d903ca1": "機関投資家の<wbr></wbr>スタックの<wbr></wbr>ために<wbr></wbr>設計",
-    "_d82c3d7aeb": "標準で、機関投資家グレード。",
-    "_e12ba67fe8": "機関投資家ユーザー",
-    "_e24592dacf": "注文の<wbr></wbr>発注に<wbr></wbr>ガス代は<wbr></wbr>かかりません。",
-    "_e505f105f1": "執行インフラを、機関投資家の<wbr></wbr>ワークフローに<wbr></wbr>合わせて<wbr></wbr>パッケージ化。",
-    "_e8cf25d67d": "主要な<wbr></wbr>分散型取引所を<wbr></wbr>支える<wbr></wbr>執行レイヤーを、トレーディングデスク、ウォレット、カストディアン、機関投資家向けプラットフォームにも<wbr></wbr>提供します。",
-    "_e9b450d14b": "完了",
-    "_ed73d1a1ea": "既存の<wbr></wbr>承認フローのもとで、カストディプロバイダーが<wbr></wbr>EIP-712型付きデータと<wbr></wbr>して<wbr></wbr>署名します。",
-    "_ef8721e90e": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。dPERPSは<wbr></wbr>セルフカストディ型の<wbr></wbr>スマートコントラクト取引モデルを<wbr></wbr>採用しており、担保は<wbr></wbr>該当する<wbr></wbr>コントラクトで<wbr></wbr>管理されます。資金の<wbr></wbr>流れは<wbr></wbr>プロダクトごとに<wbr></wbr>異なります。",
-    "_f0cf2b0e1f": "トレジャリー：DAO、プロトコル、企業",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f6228ffbf7": "Orbsは<wbr></wbr>2017年から<wbr></wbr>オンチェーンインフラを<wbr></wbr>構築しており、分散型取引所に<wbr></wbr>おける<wbr></wbr>現物スワップ執行プロダクトを<wbr></wbr>支える<wbr></wbr>標準と<wbr></wbr>なっています。",
-    "_f757f2dd9b": "4 / 4",
-    "_f7b37d0289": "指値注文",
-    "_f93a418cf9": "注文署名",
-    "_fbfc325760": "インフラ・アクセスパートナー",
-    "_fddc65cfdf": "オンチェーン執行のための機関投資家グレードのスワップインフラ。集約された流動性、指値、TWAP、損切り・利確注文を、自社のカストディ環境から署名。API連携またはホワイトラベルで提供します。"
+    "closing": {
+      "lead": "デスク、プラットフォーム、クライアントに<wbr></wbr>ついて<wbr></wbr>お聞かせ<wbr></wbr>ください。最適な<wbr></wbr>導入パスを<wbr></wbr>ご提案します。",
+      "talk": "チームに<wbr></wbr>相談する"
+    },
+    "custody": {
+      "eyebrow": "[ 常に<wbr></wbr>セルフカストディ ]",
+      "lead": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。dPERPSは<wbr></wbr>セルフカストディ型の<wbr></wbr>スマートコントラクト取引モデルを<wbr></wbr>採用しており、担保は<wbr></wbr>該当する<wbr></wbr>コントラクトで<wbr></wbr>管理されます。資金の<wbr></wbr>流れは<wbr></wbr>プロダクトごとに<wbr></wbr>異なります。",
+      "quote": "ポリシーエンジンも、承認フローも、署名者も<wbr></wbr>自社の<wbr></wbr>まま。<t0>連携と<wbr></wbr>執行は<wbr></wbr>Orbsが<wbr></wbr>担います。</t0>",
+      "signer": "主要な<wbr></wbr>カストディプロバイダー、自社運用の<wbr></wbr>MPC、または<wbr></wbr>EIP-712対応の<wbr></wbr>署名者に<wbr></wbr>対応します。",
+      "stack": {
+        "execution": {
+          "body": "Orbs L3ネットワーク上での<wbr></wbr>ルーティング、注文タイプ、決済。",
+          "title": "執行"
+        },
+        "label": "機関投資家のスタックにおけるOrbsの位置づけ",
+        "onchain": {
+          "body": "すでに<wbr></wbr>利用している<wbr></wbr>チェーン上で。",
+          "kicker": "オンチェーン",
+          "title": "分散型取引所と<wbr></wbr>流動性"
+        },
+        "policy": {
+          "body": "上限、承認者、ルールは<wbr></wbr>現在の<wbr></wbr>まま<wbr></wbr>維持されます。",
+          "title": "ポリシーエンジンと<wbr></wbr>承認フロー"
+        },
+        "signer": {
+          "kicker": "自社の<wbr></wbr>署名者",
+          "title": "主要な<wbr></wbr>カストディプロバイダー、自社運用の<wbr></wbr>MPC、または<wbr></wbr>EIP-712対応の<wbr></wbr>署名者"
+        }
+      },
+      "title": "機関投資家の<wbr></wbr>スタックの<wbr></wbr>ために<wbr></wbr>設計"
+    },
+    "features": {
+      "audit": {
+        "body": "すべての<wbr></wbr>注文が、確定的な<wbr></wbr>オンチェーンの<wbr></wbr>記録を<wbr></wbr>残します。",
+        "title": "レポートと<wbr></wbr>監査証跡"
+      },
+      "contracts": {
+        "body": "管理者キーは<wbr></wbr>ありません。<t0>レポート</t0>",
+        "title": "監査済み、変更不可、オーナー不在の<wbr></wbr>コントラクト"
+      },
+      "eyebrow": "[ 主な<wbr></wbr>機能と<wbr></wbr>メリット ]",
+      "gasless": {
+        "body": "注文の<wbr></wbr>発注に<wbr></wbr>ガス代は<wbr></wbr>かかりません。",
+        "title": "ガスレスな<wbr></wbr>注文"
+      },
+      "mev": {
+        "body": "取引は<wbr></wbr>プライベートな<wbr></wbr>RFQレイヤーを<wbr></wbr>経由し、オフチェーンで<wbr></wbr>価格を<wbr></wbr>決定して<wbr></wbr>オンチェーンで<wbr></wbr>決済されます。",
+        "title": "MEV保護"
+      },
+      "nonCustodial": {
+        "body": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。",
+        "title": "ノンカストディアル設計"
+      },
+      "permissionless": {
+        "body": "オープンな<wbr></wbr>SDK、公開された<wbr></wbr>スマートコントラクト、監査済みの<wbr></wbr>ドキュメント。",
+        "title": "パーミッションレスな<wbr></wbr>導入"
+      },
+      "robust": {
+        "body": "現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働しています。",
+        "title": "堅牢な<wbr></wbr>インフラ"
+      },
+      "title": "標準で、機関投資家グレード。",
+      "whiteLabel": {
+        "body": "Orbsの<wbr></wbr>執行機能を<wbr></wbr>自社ブランドで<wbr></wbr>組み込めます。",
+        "title": "ホワイトラベル対応"
+      }
+    },
+    "flow": {
+      "count": "5 / 24",
+      "done": "完了",
+      "example": "TWAP注文の<wbr></wbr>例<wbr></wbr>（表示値は<wbr></wbr>例です）",
+      "executed": {
+        "body": "各スライスは<wbr></wbr>署名済み最低額以上で<wbr></wbr>オンチェーン約定します。資金は<wbr></wbr>各約定まで<wbr></wbr>自社ウォレットに<wbr></wbr>残ります。",
+        "kicker": "Orbs L3、オンチェーン",
+        "title": "オンチェーン執行"
+      },
+      "executing": "執行中",
+      "footnote": "決済は<wbr></wbr>オンチェーン。カストディは<wbr></wbr>変わりません。",
+      "label": "機関投資家によるTWAP注文の執行フロー例。ステップ1、自社システム：注文が作成され、自社ポリシーに照らしてチェックされます。ステップ2、自社カストディ：カストディプロバイダーが署名します。ステップ3、Orbs L3：各スライスが署名済み最低額以上でオンチェーン執行され、資金は各約定まで自社ウォレットに残ります。表示値は例です",
+      "limit": {
+        "label": "価格制限",
+        "value": "スライスごとの<wbr></wbr>署名済み最低額"
+      },
+      "order": {
+        "label": "注文",
+        "value": "250 ETHを<wbr></wbr>売却して<wbr></wbr>USDCに"
+      },
+      "placed": {
+        "body": "自社の<wbr></wbr>トレーディングデスクまたは<wbr></wbr>OMSが<wbr></wbr>注文を<wbr></wbr>作成し、自社ポリシーに<wbr></wbr>照らして<wbr></wbr>チェックします。",
+        "title": "注文作成"
+      },
+      "signed": {
+        "body": "既存の<wbr></wbr>承認フローのもとで、カストディプロバイダーが<wbr></wbr>EIP-712型付きデータと<wbr></wbr>して<wbr></wbr>署名します。",
+        "kicker": "自社カストディ",
+        "title": "注文署名"
+      },
+      "slices": "約定済みスライス<wbr></wbr>（全24件）",
+      "title": "執行フロー",
+      "type": {
+        "label": "種類",
+        "value": "6時間の<wbr></wbr>TWAP"
+      }
+    },
+    "forged": {
+      "eyebrow": "[ 実績 ]",
+      "lead": "Orbsは<wbr></wbr>2017年から<wbr></wbr>オンチェーンインフラを<wbr></wbr>構築しており、分散型取引所に<wbr></wbr>おける<wbr></wbr>現物スワップ執行プロダクトを<wbr></wbr>支える<wbr></wbr>標準と<wbr></wbr>なっています。",
+      "record": {
+        "body": "執行インフラを、機関投資家の<wbr></wbr>ワークフローに<wbr></wbr>合わせて<wbr></wbr>パッケージ化。",
+        "eyebrow": "[ トラックレコード ]",
+        "title": "オンチェーンで<wbr></wbr>実証済み"
+      },
+      "title": "DeFiで<wbr></wbr>鍛えられ、機関投資家向けに",
+      "venuesCaption": "主要な<wbr></wbr>取引所が<wbr></wbr>導入<wbr></wbr>（一部）"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ Orbs Institutional ]",
+      "github": "GitHubで<wbr></wbr>見る",
+      "lead": "主要な<wbr></wbr>分散型取引所を<wbr></wbr>支える<wbr></wbr>執行レイヤーを、トレーディングデスク、ウォレット、カストディアン、機関投資家向けプラットフォームにも<wbr></wbr>提供します。",
+      "title": "オンチェーン執行の<wbr></wbr>ための<wbr></wbr><t0>機関投資家グレード</t0>の<wbr></wbr>スワップインフラ"
+    },
+    "label": {
+      "yourStack": "自社システム"
+    },
+    "meta": {
+      "description": "オンチェーン執行のための機関投資家グレードのスワップインフラ。集約された流動性、指値、TWAP、損切り・利確注文を、自社のカストディ環境から署名。API連携またはホワイトラベルで提供します。",
+      "title": "Orbs Institutional：トレーディングデスクとプラットフォームのためのオンチェーン執行 | Orbs"
+    },
+    "paths": {
+      "eyebrow": "[ 導入方法 ]",
+      "partners": {
+        "body": "クライアントが<wbr></wbr>すでに<wbr></wbr>利用している<wbr></wbr>プラットフォームに<wbr></wbr>Orbsの<wbr></wbr>執行機能を<wbr></wbr>組み込めます。共同ブランドと<wbr></wbr>完全ホワイトラベルから<wbr></wbr>選べます。",
+        "custodians": "カストディアン",
+        "exchanges": "取引所",
+        "primeBrokers": "プライムブローカー",
+        "title": "インフラ・アクセスパートナー",
+        "wallets": "ウォレット・MPCプロバイダー"
+      },
+      "title": "2つの<wbr></wbr>導入パス",
+      "users": {
+        "assetManagers": "資産運用会社",
+        "body": "トレーディングデスク、OTCデスク、トレジャリー、資産運用会社、機関投資家の<wbr></wbr>執行チーム向けの<wbr></wbr>API連携。",
+        "desks": "トレーディングデスク",
+        "otc": "OTCデスク",
+        "payments": "決済・フィンテック基盤",
+        "title": "機関投資家ユーザー",
+        "treasuries": "トレジャリー：DAO、プロトコル、企業"
+      },
+      "who": "対象"
+    },
+    "products": {
+      "eyebrow": "[ プロダクト ]",
+      "lead": "最良価格を<wbr></wbr>実現する<wbr></wbr>集約された<wbr></wbr>流動性と、トレーディングチームが<wbr></wbr>求める<wbr></wbr>注文タイプを、dSPOTを<wbr></wbr>通じて<wbr></wbr>オンチェーンで<wbr></wbr>提供します。",
+      "limit": {
+        "body": "目標価格または<wbr></wbr>それより<wbr></wbr>有利な<wbr></wbr>価格でのみ<wbr></wbr>執行します。手動での<wbr></wbr>監視は<wbr></wbr>不要です。",
+        "filled": "約定",
+        "kicker": "指値注文",
+        "target": "目標 4,000"
+      },
+      "sltp": {
+        "body": "オンチェーンの<wbr></wbr>トリガーに<wbr></wbr>よる、ポジションの<wbr></wbr>自動保護。",
+        "kicker": "損切り・利確注文",
+        "stopLoss": "ストップロス 2,900",
+        "takeProfit": "テイクプロフィット 4,400"
+      },
+      "swap": {
+        "body": "ソルバーや<wbr></wbr>マーケットメイカーが<wbr></wbr>競って<wbr></wbr>見積もりを<wbr></wbr>提示し、オンチェーンで<wbr></wbr>最良の<wbr></wbr>価格を<wbr></wbr>実現します。",
+        "kicker": "最良価格スワップ",
+        "solverQuote": "ソルバー見積もり"
+      },
+      "title": "最良価格。優れた<wbr></wbr>執行。ひとつの<wbr></wbr>スタックで。",
+      "twap": {
+        "body": "大口注文を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>分割し、価格インパクトを<wbr></wbr>抑えます。",
+        "slice1": "1 / 4",
+        "slice2": "2 / 4",
+        "slice3": "3 / 4",
+        "slice4": "4 / 4"
+      }
+    },
+    "proof": {
+      "chains": "あらゆる<wbr></wbr>EVMチェーンに<wbr></wbr>対応",
+      "chainsLabel": "稼働チェーン数",
+      "line": "累計処理額140億ドル以上。現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働。Orbsの<wbr></wbr>全プロダクトで<wbr></wbr>30以上の<wbr></wbr>取引所に<wbr></wbr>導入。",
+      "venues": "Orbs全プロダクトでの<wbr></wbr>取引所導入数",
+      "volume": "累計取引量"
+    }
   },
   "news": {
     "_16adffe320": "2026年10月20日 ↗",
