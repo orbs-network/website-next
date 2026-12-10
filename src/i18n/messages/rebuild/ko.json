@@ -1,7 +1,5 @@
 {
   "common": {
-    "_1d3411a7c6": "실행 중",
-    "_1f5a1abf2f": "완료",
     "_207bf8d625": "그라데이션 CSS 복사됨",
     "_2895019111": "복사할 텍스트를 선택하세요",
     "_369b32a172": " · 복사됨",
@@ -13,7 +11,6 @@
     "_735ec50d7d": "거부됨",
     "_781961bc81": "일시정지",
     "_7b0cbe3540": "6,018 USDC 체결 ≥ 서명된 최소 금액 6,000",
-    "_8b47e9bd1a": "{n}개 중 {k}",
     "_9101834c65": "{hex} 복사됨",
     "_92cf0e73b9": "이 위치에서는 복사할 수 없습니다",
     "_a432696f05": "{n}개 중 {i}번째 분할",
@@ -90,12 +87,14 @@
       "securityAndAudits": "보안·감사"
     },
     "script": {
+      "complete": "완료",
       "copied": "복사됨",
       "copiedToClipboard": "클립보드에 복사되었습니다",
       "copyNotAvailable": "복사 기능을 사용할 수 없습니다",
       "emailInvalid": "올바른 이메일 주소를 입력하세요.",
       "emailRequired": "이메일 주소를 입력하세요.",
       "eventReceived": "이벤트 수신",
+      "executing": "실행 중",
       "long": "롱",
       "nextStep": "다음 단계",
       "notAvailable": "해당 없음",
@@ -111,6 +110,7 @@
       "running": "실행 중",
       "runningFunction": "함수 실행 중",
       "short": "숏",
+      "sliceCount": "{n}개 중 {k}",
       "swipe": "밀어서 보기",
       "swipeToCompare": "밀어서 비교하기",
       "waitingForEvent": "온체인 이벤트 대기 중"

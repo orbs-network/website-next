@@ -1,7 +1,5 @@
 {
   "common": {
-    "_1d3411a7c6": "執行中",
-    "_1f5a1abf2f": "完了",
     "_207bf8d625": "グラデーションCSSをコピーしました",
     "_2895019111": "テキストを選択してコピーしてください",
     "_369b32a172": " · コピー済み",
@@ -13,7 +11,6 @@
     "_735ec50d7d": "拒否",
     "_781961bc81": "一時停止",
     "_7b0cbe3540": "約定 6,018 USDC ≥ 署名済み最低額 6,000",
-    "_8b47e9bd1a": "{k} / {n}",
     "_9101834c65": "{hex} をコピーしました",
     "_92cf0e73b9": "ここではコピーできません",
     "_a432696f05": "スライス {i} / {n}",
@@ -90,12 +87,14 @@
       "securityAndAudits": "セキュリティと<wbr></wbr>監査"
     },
     "script": {
+      "complete": "完了",
       "copied": "コピーしました",
       "copiedToClipboard": "クリップボードにコピーしました",
       "copyNotAvailable": "コピーを利用できません",
       "emailInvalid": "有効なメールアドレスを入力してください。",
       "emailRequired": "メールアドレスを入力してください。",
       "eventReceived": "イベントを受信",
+      "executing": "執行中",
       "long": "ロング",
       "nextStep": "次のステップ",
       "notAvailable": "N/A",
@@ -111,6 +110,7 @@
       "running": "実行中",
       "runningFunction": "関数を実行中",
       "short": "ショート",
+      "sliceCount": "{k} / {n}",
       "swipe": "スワイプ",
       "swipeToCompare": "スワイプして比較",
       "waitingForEvent": "オンチェーンイベントを待機中"

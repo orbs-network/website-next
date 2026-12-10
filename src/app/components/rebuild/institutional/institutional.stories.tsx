@@ -2,14 +2,16 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, waitFor } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
 import { SwipeRow } from '../swipe-row'
+import { FLOW_TICK_MS, FlowBar, FlowCount, FlowStatus, FlowTicker } from './flow-ticker'
 import { HubPause } from './hub-pause'
 import { HubArt } from './institutional-illustrations'
+import { FLOW_FILLED, FLOW_SLICES } from './institutional-model'
 import './institutional.css'
 
 /**
  * The Institutional page's client parts, in the page's own markup and CSS:
- * the hero mesh, whose animation stops while it cannot be seen, and the
- * product cards' swipe row at a phone's width.
+ * the hero mesh, whose animation stops while it cannot be seen, the execution
+ * flow filling its order, and the product cards' swipe row at a phone's width.
  */
 const meta = {
   title: 'Rebuild/Institutional/Islands',
@@ -109,5 +111,89 @@ export const ProductsSwipe: Story = {
     const cue = canvasElement.querySelector('.r16b-cue') as HTMLElement
     await waitFor(() => expect(cue).toHaveClass('on'))
     await expect(cue.querySelector('.n')).toHaveTextContent('1 / 4')
+  },
+}
+
+const script = en.common.script
+const flowCount = (root: HTMLElement) => root.querySelector('.prog .pl b') as HTMLElement
+const flowStatus = (root: HTMLElement) => root.querySelector('.xs .s') as HTMLElement
+const flowBar = (root: HTMLElement) => root.querySelector('.pt i') as HTMLElement
+
+/** The flow's moving parts in the page's markup, starting from slice `start`. */
+function flow(start: number) {
+  return function Flow() {
+    return (
+      <div className="r7-flow">
+        <FlowTicker start={start} total={FLOW_SLICES} label={en.institutional.flow.label}>
+          <ol className="xs">
+            <li className="now">
+              <span className="n">3</span>
+              <FlowStatus
+                initial={{ children: en.institutional.flow.executing }}
+                executing={{ text: script.executing }}
+                complete={{ text: script.complete }}
+              />
+            </li>
+          </ol>
+          <div className="prog">
+            <div className="pl">
+              <span>{en.institutional.flow.slices}</span>
+              <FlowCount initial={{ children: en.institutional.flow.count }} template={{ text: script.sliceCount }} />
+            </div>
+            <div className="pt">
+              <FlowBar />
+            </div>
+          </div>
+        </FlowTicker>
+      </div>
+    )
+  }
+}
+
+/** On screen, the flow fills one more slice every tick (reference `rv-c.js`). */
+export const FlowFillsSliceBySlice: Story = {
+  render: flow(FLOW_FILLED),
+  play: async ({ canvasElement }) => {
+    await expect(flowCount(canvasElement)).toHaveTextContent(en.institutional.flow.count)
+    await expect(flowBar(canvasElement).style.width).toBe('20.8%')
+    await waitFor(() => expect(flowCount(canvasElement)).toHaveTextContent('6 of 24'), {
+      timeout: FLOW_TICK_MS * 2,
+    })
+    await expect(flowBar(canvasElement).style.width).toBe('25%')
+    await expect(flowStatus(canvasElement)).toHaveTextContent('Executing')
+  },
+}
+
+/** At the last slice the step reads "Complete"; the next tick starts the order over. */
+export const FlowCompletesAndStartsOver: Story = {
+  render: flow(FLOW_SLICES - 1),
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(flowCount(canvasElement)).toHaveTextContent('24 of 24'), {
+      timeout: FLOW_TICK_MS * 2,
+    })
+    await expect(flowStatus(canvasElement)).toHaveTextContent('Complete')
+    await expect(flowBar(canvasElement).style.width).toBe('100%')
+    await waitFor(() => expect(flowCount(canvasElement)).toHaveTextContent('1 of 24'), {
+      timeout: FLOW_TICK_MS * 2,
+    })
+    await expect(flowStatus(canvasElement)).toHaveTextContent('Executing')
+    await expect(flowBar(canvasElement).style.width).toBe('4.2%')
+  },
+}
+
+/** A hidden tab holds the flow where it is; coming back lets it carry on. */
+export const FlowHoldsInHiddenTab: Story = {
+  render: flow(FLOW_FILLED),
+  beforeEach: () => () => {
+    delete (document as { hidden?: boolean }).hidden
+  },
+  play: async ({ canvasElement }) => {
+    setTabHidden(true)
+    await new Promise((r) => setTimeout(r, FLOW_TICK_MS * 2 + 200))
+    await expect(flowCount(canvasElement)).toHaveTextContent(en.institutional.flow.count)
+    setTabHidden(false)
+    await waitFor(() => expect(flowCount(canvasElement)).toHaveTextContent('6 of 24'), {
+      timeout: FLOW_TICK_MS * 2,
+    })
   },
 }

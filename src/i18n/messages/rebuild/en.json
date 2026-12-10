@@ -1,7 +1,5 @@
 {
   "common": {
-    "_1d3411a7c6": "Executing",
-    "_1f5a1abf2f": "Complete",
     "_207bf8d625": "Gradient CSS copied",
     "_2895019111": "Select the text to copy",
     "_369b32a172": " · copied",
@@ -13,7 +11,6 @@
     "_735ec50d7d": "Refused",
     "_781961bc81": "Pause",
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
-    "_8b47e9bd1a": "{k} of {n}",
     "_9101834c65": "{hex} copied",
     "_92cf0e73b9": "Copy not allowed here",
     "_a432696f05": "Slice {i} of {n}",
@@ -90,12 +87,14 @@
       "securityAndAudits": "Security and audits"
     },
     "script": {
+      "complete": "Complete",
       "copied": "Copied",
       "copiedToClipboard": "Copied to clipboard",
       "copyNotAvailable": "Copy not available",
       "emailInvalid": "Enter a valid email address.",
       "emailRequired": "Enter your email address.",
       "eventReceived": "Event received",
+      "executing": "Executing",
       "long": "Long",
       "nextStep": "Next step",
       "notAvailable": "N/A",
@@ -111,6 +110,7 @@
       "running": "Running",
       "runningFunction": "Running your function",
       "short": "Short",
+      "sliceCount": "{k} of {n}",
       "swipe": "Swipe",
       "swipeToCompare": "Swipe to compare",
       "waitingForEvent": "Waiting for an onchain event"
