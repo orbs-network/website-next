@@ -23,6 +23,8 @@ import { RebuildEcosystem } from '@/app/components/rebuild/ecosystem/rebuild-eco
 import { ecosystemMetadata } from '@/app/components/rebuild/ecosystem/ecosystem-metadata'
 import { RebuildBrandAssets } from '@/app/components/rebuild/brand-assets/rebuild-brand-assets'
 import { brandAssetsMetadata } from '@/app/components/rebuild/brand-assets/brand-assets-metadata'
+import { RebuildBurnTracker } from '@/app/components/rebuild/burn/rebuild-burn-tracker'
+import { burnTrackerMetadata } from '@/app/components/rebuild/burn/burn-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -233,6 +235,11 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     render: (locale) => <RebuildBrandAssets locale={locale} />,
     namespace: 'rb.brand-assets',
     metadata: brandAssetsMetadata,
+  },
+  '/oip10-burn': {
+    render: (locale) => <RebuildBurnTracker locale={locale} />,
+    namespace: 'rb.oip10-burn',
+    metadata: burnTrackerMetadata,
   },
   '/contact': {
     render: (locale) => <ContactPage locale={locale} />,

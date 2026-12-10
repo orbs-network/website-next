@@ -1,7 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ORBS Burn Tracker</title><meta name="description" content="A public record of the OIP-10 weekly ORBS burn."><meta name="color-scheme" content="light"><meta name="theme-color" content="#f6f6f6"><meta property="og:type" content="website"><meta property="og:url" content="https://www.orbs.com/oip10-burn/"><meta property="og:title" content="ORBS Burn Tracker"><meta property="og:description" content="A public record of the OIP-10 weekly ORBS burn."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ORBS Burn Tracker"><meta name="twitter:description" content="A public record of the OIP-10 weekly ORBS burn."><!-- Pending: og:image and twitter:image will be added once a share image exists. --><link rel="icon" href="./orbs-mark.svg" type="image/svg+xml"><script src="./theme.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="./app.css"><script src="./i18n.js" defer></script><script src="./app.js" defer></script></head><body>
-<a class="skip" href="#history" data-i18n="skip">Skip to burn history</a>
-<header class="top"><div class="wrap top-in"><a class="logo" href="https://www.orbs.com/" target="_blank" rel="noopener noreferrer"><img src="./orbs-mark.svg" alt="" width="30" height="29"><span>ORBS</span></a><span class="top-tag" data-i18n="tag">Burn Tracker</span><span class="net"><i class="dot" id="netdot"></i><span id="netlbl"><span class="nl-x">Ethereum </span><span data-i18n="net">mainnet</span></span></span><span class="lng"><select id="lang" aria-label="Language" data-i18n-aria="langLabel"><option value="en" lang="en" data-s="EN" data-l="English">English</option><option value="ko" lang="ko" data-s="KO" data-l="한국어">한국어</option><option value="ja" lang="ja" data-s="JA" data-l="日本語">日本語</option></select></span><button class="thm" id="thm" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.05 3.05l1.27 1.27M11.68 11.68l1.27 1.27M3.05 12.95l1.27-1.27M11.68 4.32l1.27-1.27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div><div class="gline"></div></header>
-<main>
+/**
+ * The burn tracker's markup, cloned into its shadow root (see `burn-app.js`).
+ * Verbatim from the reference's `#bt-tpl` template in `oip10-burn.html` (the
+ * same in all three locales), except that its inner `<main>` is a
+ * `div.bt-main`: the page's `<main id="main">` already contains it, and two
+ * main landmarks is one too many. No rule in the stylesheet targets `main`.
+ *
+ * The English text here is what the app's dictionary (`burn-app.js`, from the
+ * reference's `i18n.js`) replaces on mount for Korean and Japanese, through
+ * each element's `data-i18n` key. A constant, never catalog or remote text.
+ */
+export const BURN_MARKUP = `
+<div class="bt-root"><div class="bt-main">
 <section class="hero" id="hero"><canvas id="embers" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="hline" aria-hidden="true"></div><div class="wrap">
 <p class="eyebrow accent"><i class="ember" aria-hidden="true"></i>[BURN] OIP-10</p>
 <h1 data-i18n="title">ORBS Burn Tracker</h1>
@@ -15,7 +24,7 @@
 </div></section>
 
 <section class="sec" id="history"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[HISTORY]</p><h2 data-i18n="histH">Burn history</h2></div><p class="meta" id="blockinfo" data-i18n="reading">Reading Ethereum…</p></div>
+<div class="head"><div><p class="eyebrow">[HISTORY]</p><h2 data-i18n="histH">Burn history</h2></div><p class="meta bt-chain"><span class="net"><i class="dot" id="netdot"></i><span id="netlbl"><span class="nl-x">Ethereum </span><span data-i18n="net">mainnet</span></span></span><span class="bt-sep" aria-hidden="true">&middot;</span><span class="meta" id="blockinfo" data-i18n="reading">Reading Ethereum…</span></p></div>
 <div class="tablewrap"><table class="tbl"><thead><tr><th data-i18n="thExec">Executed (UTC)</th><th data-i18n="thBurned">ORBS burned</th><th data-i18n="thBlock">Block</th><th data-i18n="thEvidence">Evidence</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty" data-i18n="loadingHist">Loading burn history…</td></tr></tbody></table></div>
 <p class="fine" data-i18n="histFine">Every row is read directly from Ethereum: each transfer of ORBS from the burn controller to the burn address.</p>
 </div></section>
@@ -68,9 +77,9 @@
 <section class="sec" id="control"><div class="wrap">
 <div class="head"><div><p class="eyebrow">[CONTROL]</p><h2 data-i18n="ctlH">Key addresses</h2></div></div>
 <dl class="ctl">
-<div class="crow"><dt data-i18n="dtCtl">Orbs burn controller</dt><dd><a class="addr" href="https://etherscan.io/address/0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12" target="_blank" rel="noopener noreferrer" title="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12"><span class="a-h">0x189a5caf060b94961f0d4f3e56ad0d678e</span><span class="a-t">bb6c12</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12">Copy</button></dd></div>
-<div class="crow"><dt data-i18n="dtToken">ORBS token</dt><dd><a class="addr" href="https://etherscan.io/token/0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa" target="_blank" rel="noopener noreferrer" title="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa"><span class="a-h">0xff56cc6b1e6ded347aa0b7676c85ab0b3d</span><span class="a-t">08b0fa</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa">Copy</button></dd></div>
-<div class="crow"><dt data-i18n="dtBurn">Burn address</dt><dd><a class="addr" href="https://etherscan.io/token/0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa?a=0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener noreferrer" title="0x000000000000000000000000000000000000dEaD"><span class="a-h">0x0000000000000000000000000000000000</span><span class="a-t">00dEaD</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0x000000000000000000000000000000000000dEaD">Copy</button></dd></div>
+<div class="crow"><dt data-i18n="dtCtl">Orbs burn controller</dt><dd><a class="x-link addr" href="https://etherscan.io/address/0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12" target="_blank" rel="noopener noreferrer" title="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12"><span class="a-h">0x189a5caf060b94961f0d4f3e56ad0d678e</span><span class="a-t">bb6c12</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12">Copy</button></dd></div>
+<div class="crow"><dt data-i18n="dtToken">ORBS token</dt><dd><a class="x-link addr" href="https://etherscan.io/token/0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa" target="_blank" rel="noopener noreferrer" title="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa"><span class="a-h">0xff56cc6b1e6ded347aa0b7676c85ab0b3d</span><span class="a-t">08b0fa</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa">Copy</button></dd></div>
+<div class="crow"><dt data-i18n="dtBurn">Burn address</dt><dd><a class="x-link addr" href="https://etherscan.io/token/0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa?a=0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener noreferrer" title="0x000000000000000000000000000000000000dEaD"><span class="a-h">0x0000000000000000000000000000000000</span><span class="a-t">00dEaD</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0x000000000000000000000000000000000000dEaD">Copy</button></dd></div>
 </dl>
 </div></section>
 
@@ -85,6 +94,5 @@
 <li><a class="xl" id="srclink" href="https://www.coingecko.com/en/coins/orbs" target="_blank" rel="noopener noreferrer"><span data-i18n="r6">Weekly price source response</span><svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
 </ul>
 </div></section>
-</main>
-<footer class="foot"><div class="wrap foot-in"><span class="logo sm"><img src="./orbs-mark.svg" alt="" width="20" height="19"><span>ORBS</span></span><span data-i18n="foot">Read only. Data from Ethereum mainnet and CoinGecko.</span></div></footer>
-</body></html>
+</div></div>
+`

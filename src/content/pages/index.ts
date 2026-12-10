@@ -74,6 +74,9 @@ export const MARKETING_PAGE_PATHS = [
   '/notifications',
   // Logos, colour, type and messaging, with the downloads (rebuilt, RB-18).
   '/brand-assets',
+  // The OIP-10 burn tracker: the live app in the site layout (rebuilt, RB-19).
+  // It was a standalone static page in `public/oip10-burn/` until then.
+  '/oip10-burn',
   // The contact form, posting to `/api/contact`. The only marketing page with a
   // server-side dependency beyond the catalog.
   '/contact',

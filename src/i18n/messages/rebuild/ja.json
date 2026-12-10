@@ -6,14 +6,12 @@
     "_7b0cbe3540": "約定 6,018 USDC ≥ 署名済み最低額 6,000",
     "_92cf0e73b9": "ここではコピーできません",
     "_a432696f05": "スライス {i} / {n}",
-    "_a6ef943eca": "全{n}件のバーンを表示",
     "_a71a6e2965": "{amount} / 月",
     "_a7419509e7": "約定",
     "_ad16a6589b": "Orbsのスフィア",
     "_af74f7c536": "コピー",
     "_ca43d465ca": "買い / ロング",
     "_e41594bc87": "売り / ショート",
-    "_e7475230da": "最新5件を表示",
     "css": {
       "copiedSuffix": " · コピー済み",
       "paused": " · 一時停止中",
@@ -78,6 +76,8 @@
     },
     "script": {
       "brandShareTitle": "Orbs ブランドアセット",
+      "burnShowAll": "全{n}件のバーンを表示",
+      "burnShowLatest": "最新5件を表示",
       "complete": "完了",
       "copied": "コピーしました",
       "copiedToClipboard": "クリップボードにコピーしました",
@@ -1714,8 +1714,10 @@
     }
   },
   "oip10-burn": {
-    "_2c4a60b12d": "ORBSバーントラッカー | Orbs",
-    "_518a5d2dfd": "OIP-10に基づく毎週のORBSバーンの公開記録です。Ethereumからリアルタイムで読み取っています。"
+    "meta": {
+      "description": "OIP-10に基づく毎週のORBSバーンの公開記録です。Ethereumからリアルタイムで読み取っています。",
+      "title": "ORBSバーントラッカー | Orbs"
+    }
   },
   "overview": {
     "closing": {

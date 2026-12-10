@@ -1,0 +1,111 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
+import en from '@/i18n/messages/rebuild/en.json'
+import { BurnTracker } from './burn-tracker'
+
+const script = en.common.script
+
+/** Requests the app made to its API routes, counted by the stand-in `fetch` below. */
+const api = { calls: 0 }
+
+/** The app's shadow root and its `.bt-root`, once mounted. */
+function shadow(canvasElement: HTMLElement) {
+  const root = canvasElement.querySelector('#bt-host')?.shadowRoot
+  if (!root) throw new Error('no shadow root on #bt-host')
+  const bt = root.querySelector('.bt-root')
+  if (!bt) throw new Error('no .bt-root in the shadow root')
+  return { root, bt }
+}
+
+/** The tracker, with a button that leaves it, as navigating away does. */
+function Leavable() {
+  const [here, setHere] = useState(true)
+  return (
+    <>
+      <button type="button" onClick={() => setHere(false)}>
+        Leave
+      </button>
+      {here && <BurnTracker showAll={script.burnShowAll} showLatest={script.burnShowLatest} />}
+    </>
+  )
+}
+
+/**
+ * The burn tracker app in its shadow root. Its API routes do not exist here, so
+ * `fetch` is stood in for: every request to them fails, which the app answers
+ * by retrying with backoff, and that is what the teardown story counts.
+ */
+const meta = {
+  title: 'Rebuild/Burn tracker',
+  render: () => <BurnTracker showAll={script.burnShowAll} showLatest={script.burnShowLatest} />,
+  parameters: { layout: 'fullscreen' },
+  beforeEach: () => {
+    const original = window.fetch
+    api.calls = 0
+    window.fetch = (input, init) => {
+      if (String(input instanceof Request ? input.url : input).includes('/api/oip10-burn/')) {
+        api.calls++
+        return Promise.reject(new TypeError('stubbed: no API in Storybook'))
+      }
+      return original(input, init)
+    }
+    return () => {
+      window.fetch = original
+    }
+  },
+} satisfies Meta<typeof BurnTracker>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+/** It mounts into a shadow root, in English, with no second `<main>`; the theme follows `html.dark`. */
+export const MountsAndFollowsTheTheme: Story = {
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(shadow(canvasElement).root.querySelector('h1')?.textContent).toBe('ORBS Burn Tracker'))
+    const { root, bt } = shadow(canvasElement)
+    expect(root.querySelector('main')).toBeNull()
+    const html = document.documentElement
+    const wasDark = html.classList.contains('dark')
+    try {
+      html.classList.add('dark')
+      await waitFor(() => expect(bt.getAttribute('data-theme')).toBe('dark'))
+      html.classList.remove('dark')
+      await waitFor(() => expect(bt.hasAttribute('data-theme')).toBe(false))
+    } finally {
+      html.classList.toggle('dark', wasDark)
+    }
+  },
+}
+
+/** The language is the page's: a Japanese document gets the Japanese app. */
+export const FollowsThePageLanguage: Story = {
+  beforeEach: () => {
+    const html = document.documentElement
+    const was = html.lang
+    html.lang = 'ja'
+    return () => {
+      html.lang = was
+    }
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() =>
+      expect(shadow(canvasElement).root.querySelector('h1')?.textContent).toBe('ORBS バーントラッカー')
+    )
+    expect(shadow(canvasElement).bt.getAttribute('lang')).toBe('ja')
+  },
+}
+
+/** Leaving the page stops the app: no retry, poll or request after it. */
+export const StopsWhenLeft: Story = {
+  render: () => <Leavable />,
+  play: async ({ canvasElement }) => {
+    // A retry proves the app keeps asking while it is mounted.
+    await waitFor(() => expect(api.calls).toBeGreaterThan(1), { timeout: 3000 })
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Leave' }))
+    const atLeave = api.calls
+    // Past the app's next two backoffs (0.8s and 1.6s).
+    await new Promise((resolve) => window.setTimeout(resolve, 2600))
+    expect(api.calls).toBe(atLeave)
+  },
+}
