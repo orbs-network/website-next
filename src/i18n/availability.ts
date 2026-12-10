@@ -33,7 +33,11 @@ type LocaleStatus = 'translated' | 'placeholder'
  *
  * `/jp/` preserves its translated legacy landing. Korean now uses the refreshed
  * English layout with freshly translated Korean copy. Only the four excluded legal
- * pages and the English CMS news archive remain Korean placeholders.
+ * pages remain Korean placeholders.
+ *
+ * `/news` covers its later pages too (`PAGINATED`): the press archive is
+ * translated chrome around headlines that stay as published (SPEC RB-17), the
+ * same in every language.
  */
 const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/venues': { en: 'translated', ko: 'translated' },
@@ -41,7 +45,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/terms-of-use': { en: 'translated', ko: 'placeholder' },
   '/security-and-audits': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/orbs-ecosystem-grant-program-terms-and-conditions': { en: 'translated', ko: 'translated' },
-  '/news': { en: 'translated', ko: 'placeholder' },
+  '/news': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/liquidity-hub-terms-of-use': { en: 'translated', ko: 'translated' },
   '/institutional': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/dspot': { en: 'translated', ja: 'translated', ko: 'translated' },
@@ -84,17 +88,33 @@ for (const paper of WHITE_PAPERS) {
 /**
  * Paths where the language selector is hidden entirely.
  *
- * The blog and the press archive are English-only and always will be: the
- * legacy site has no Japanese or Korean blog (its Japanese navbar links out to
+ * The blog is English-only and always will be: the legacy site has no
+ * Japanese or Korean blog (its Japanese navbar links out to
  * `orbs-japan-community.medium.com`, and the Korean one to `blog.naver.com/orbskorea`),
  * and Contentful has a single `en-US` locale. Offering a language switch that can
  * only take you off the article you are reading is worse than offering none.
+ * The press archive used to be listed here too; since RB-17 its chrome is
+ * translated, so it has a selector like any other page.
  */
-const SELECTOR_HIDDEN_PREFIXES = ['/blog', '/news'] as const
+const SELECTOR_HIDDEN_PREFIXES = ['/blog'] as const
+
+/**
+ * Later pages of a paginated listing, and the page whose availability they
+ * share: `/news/page/7` is in every language `/news` is, because the listing's
+ * pages are the same in each.
+ */
+const PAGINATED: readonly [RegExp, string][] = [[/^\/news\/page\/[1-9][0-9]*$/, '/news']]
+
+/** The availability entry for a path: its own, or its listing's (`PAGINATED`). */
+function entryFor(pathname: string): Partial<Record<Locale, LocaleStatus>> | undefined {
+  const path = normalize(pathname)
+  const listing = PAGINATED.find(([pattern]) => pattern.test(path))?.[1]
+  return AVAILABILITY[listing ?? path]
+}
 
 /** Every locale the page is reachable in, translated or not. Drives the selector. */
 export function localesFor(pathname: string): readonly Locale[] {
-  const entry = AVAILABILITY[normalize(pathname)]
+  const entry = entryFor(pathname)
 
   if (!entry) {
     return [DEFAULT_LOCALE]
@@ -109,7 +129,7 @@ export function localesFor(pathname: string): readonly Locale[] {
  * actively harmful.
  */
 export function translatedLocalesFor(pathname: string): readonly Locale[] {
-  const entry = AVAILABILITY[normalize(pathname)]
+  const entry = entryFor(pathname)
 
   if (!entry) {
     return [DEFAULT_LOCALE]
@@ -120,7 +140,7 @@ export function translatedLocalesFor(pathname: string): readonly Locale[] {
 
 /** Whether this locale's version of the page is still an English stand-in. */
 export function isPlaceholder(pathname: string, locale: Locale): boolean {
-  return AVAILABILITY[normalize(pathname)]?.[locale] === 'placeholder'
+  return entryFor(pathname)?.[locale] === 'placeholder'
 }
 
 /**

@@ -14,10 +14,12 @@ import { generateMetadata as home } from '@/app/(en)/page'
 import { generateMetadata as japaneseHome } from '@/app/(jp)/jp/page'
 import { generateMetadata as koreanHome } from '@/app/(ko)/ko/page'
 import { metadata as blog } from '@/app/(en)/blog/page'
-import { metadata as news } from '@/app/(en)/news/page'
-import { metadata as koreanNews } from '@/app/(ko)/ko/news/page'
+import { generateMetadata as news } from '@/app/(en)/news/page'
+import { generateMetadata as japaneseNews } from '@/app/(jp)/jp/news/page'
+import { generateMetadata as koreanNews } from '@/app/(ko)/ko/news/page'
 import { generateMetadata as blogPage } from '@/app/(en)/blog/page/[n]/page'
 import { generateMetadata as newsPage } from '@/app/(en)/news/page/[n]/page'
+import { generateMetadata as japaneseNewsPage } from '@/app/(jp)/jp/news/page/[n]/page'
 import { generateMetadata as koreanNewsPage } from '@/app/(ko)/ko/news/page/[n]/page'
 import { generateMetadata as article } from '@/app/(en)/[slug]/page'
 import { whitePaperMetadata } from '@/app/marketing/white-paper'
@@ -65,13 +67,13 @@ describe('metadata entry points outside the marketing registry', () => {
   })
 
   it('covers every archive/index with page-specific sharing text', async () => {
+    const page2 = { params: Promise.resolve({ n: '2' }) }
     const metadata = [
       blog,
-      news,
-      koreanNews,
-      await blogPage({ params: Promise.resolve({ n: '2' }) }),
-      await newsPage({ params: Promise.resolve({ n: '2' }) }),
-      await koreanNewsPage({ params: Promise.resolve({ n: '2' }) }),
+      await blogPage(page2),
+      await newsPage(page2),
+      await japaneseNewsPage(page2),
+      await koreanNewsPage(page2),
     ]
     for (const page of metadata) {
       expect(page.openGraph).toMatchObject({
@@ -82,11 +84,21 @@ describe('metadata entry points outside the marketing registry', () => {
       })
       expect(page.twitter).toMatchObject({ card: 'summary_large_image', description: page.description })
     }
-    expect(metadata.slice(-3).map((page) => page.alternates?.canonical)).toEqual([
+    expect(metadata.slice(1).map((page) => page.alternates?.canonical)).toEqual([
       'https://www.orbs.com/blog/page/2/',
       'https://www.orbs.com/news/page/2/',
+      'https://www.orbs.com/jp/news/page/2/',
       'https://www.orbs.com/ko/news/page/2/',
     ])
+  })
+
+  it('titles the first Media page from the rebuild catalog, which already names Orbs, in every language', async () => {
+    for (const page of [await news(), await japaneseNews(), await koreanNews()]) {
+      const title = (page.title as { absolute: string }).absolute
+      expect(title).toMatch(/ \| Orbs$/)
+      expect(page.openGraph).toMatchObject({ title, description: page.description, url: page.alternates?.canonical })
+      expect(page.twitter).toMatchObject({ card: 'summary_large_image', title, description: page.description })
+    }
   })
 
   it('covers English and Korean white-paper details without changing canonical or robots policy', async () => {

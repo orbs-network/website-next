@@ -1,0 +1,481 @@
+/*
+ * The rebuilt Media page (SPEC RB-17), transcribed from the reference site's
+ * stylesheets: only the rules that match the page's markup, in cascade order,
+ * then the pager for pages 2 and later, which the reference does not have.
+ *
+ * Route CSS: imported by `rebuild-media-page.tsx`, so it ships with this page
+ * only. Everything is scoped under `.rb-news`, which must sit directly inside
+ * `<main id="main">` with the sections as its direct children; the
+ * reference's `html body main > section` compounds keep their specificity
+ * that way.
+ *
+ * Mapped from the reference as on the other rebuilt pages:
+ *   class `container` -> `rb-wrap`
+ *   [data-theme=dark] -> html.dark, [data-theme=light] -> html:not(.dark)
+ *   tokens `--x` -> `--rb-x` (globals.css)
+ *   `body.page-news` -> `body` (the scope already says which page)
+ *   media queries in em (px / 16), so they follow the reader's text size.
+ *
+ * The reference's language rules for headings (r19.css, r25ja.css) are the
+ * shared ones in globals.css, except the Japanese sizes at the end.
+ */
+
+.rb-news {
+  font-family: var(--rb-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rb-fg);
+  background: var(--rb-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rb-news *,
+.rb-news *::before,
+.rb-news *::after {
+  box-sizing: border-box;
+}
+.rb-news svg {
+  display: block;
+  max-width: 100%;
+}
+.rb-news a {
+  color: inherit;
+  text-decoration: none;
+}
+.rb-news p {
+  margin: 0 0 1em;
+}
+.rb-news h1 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rb-news h1 {
+  font-size: clamp(2.6rem, 1rem + 4.4vw, 4.9rem);
+  line-height: 1.06;
+}
+.rb-news :focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 3px;
+}
+.rb-news .rb-wrap {
+  width: 100%;
+  max-width: var(--rb-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.rb-news .section {
+  padding: var(--rb-section) 0;
+  position: relative;
+}
+.rb-news .section.line-top {
+  border-top: 1px solid var(--rb-line);
+}
+.rb-news .muted {
+  color: var(--rb-muted);
+}
+.rb-news .small {
+  font-size: 13px;
+}
+.rb-news .lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--rb-fg-2);
+  max-width: 720px;
+}
+.rb-news .eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rb-fg-2);
+  margin-bottom: 22px;
+}
+.rb-news .eyebrow.accent {
+  color: var(--rb-accent);
+}
+.rb-news .dots {
+  background-image: radial-gradient(circle, rgba(18, 18, 20, 0.22) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+}
+.rb-news .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--rb-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+  border: 1px solid var(--rb-fg);
+  background: transparent;
+  color: var(--rb-fg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.rb-news .btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.rb-news .btn:hover svg {
+  transform: translateX(3px);
+}
+.rb-news .btn-ghost:hover {
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+.rb-news .btn-sm {
+  padding: 11px 14px;
+  font-size: 11px;
+}
+.rb-news .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--rb-accent);
+}
+.rb-news .link-arrow::after {
+  content: '\2192';
+  transition: transform 0.15s;
+}
+.rb-news .link-arrow:hover::after {
+  transform: translateX(3px);
+}
+.rb-news .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 36px;
+}
+.rb-news .hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 6vw, 92px);
+}
+.rb-news .hero.dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(246, 246, 246, 0) 55%, var(--rb-bg));
+  pointer-events: none;
+}
+.rb-news .hero .rb-wrap {
+  position: relative;
+  z-index: 1;
+}
+.rb-news .hero h1 {
+  max-width: 12ch;
+}
+.rb-news .hero .lead {
+  margin-top: 28px;
+  max-width: 560px;
+}
+@media (max-width: 60em) {
+  .rb-news .hero h1 {
+    max-width: 14ch;
+  }
+}
+.rb-news .breadcrumb {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rb-news .breadcrumb a:hover {
+  color: var(--rb-accent);
+}
+.rb-news .hero {
+  padding-top: clamp(28px, 3.6vw, 56px);
+}
+.rb-news .hero p {
+  text-wrap: pretty;
+}
+.rb-news .hero h1,
+.rb-news h1 {
+  text-wrap: balance;
+}
+html body .rb-news .ip-rowlist .id {
+  font: 600 13.5px var(--rb-sans);
+  color: var(--rb-fg);
+}
+html body .rb-news .ip-rowlist .dt {
+  font-size: 14px;
+  color: var(--rb-fg-2);
+  font-weight: 500;
+}
+html.dark .rb-news .dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1.3px);
+}
+html.dark .rb-news .hero.dots::after {
+  background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
+}
+.rb-news .ip-hero h1 {
+  max-width: 15ch;
+}
+.rb-news .ip-hero .lead + .lead {
+  margin-top: 14px;
+}
+.rb-news .ip-rowlist {
+  border-top: 1px solid var(--rb-line-2);
+}
+.rb-news .ip-rowlist > a,
+.rb-news .ip-rowlist > div {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 8px 28px;
+  align-items: baseline;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--rb-line-2);
+  transition: background 0.15s;
+}
+.rb-news .ip-rowlist > a:hover {
+  background: var(--rb-surface);
+}
+.rb-news .ip-rowlist > a:hover .tt {
+  color: var(--rb-accent);
+}
+.rb-news .ip-rowlist .id {
+  font: 500 12px var(--rb-mono);
+  color: var(--rb-fg-2);
+}
+.rb-news .ip-rowlist .tt {
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.rb-news .ip-rowlist .dt {
+  font-size: 13px;
+  color: var(--rb-muted);
+  white-space: nowrap;
+}
+@media (max-width: 43.75em) {
+  .rb-news .ip-rowlist > a,
+  .rb-news .ip-rowlist > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+.rb-news .ip-callout-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 28px;
+  border: 1px solid var(--rb-line-2);
+  background: var(--rb-surface);
+}
+.rb-news .ip-callout-row p {
+  margin: 0;
+  color: var(--rb-fg-2);
+}
+.rb-news .ip-callout-row b {
+  font-weight: 500;
+  color: var(--rb-fg);
+}
+@media (max-width: 43.75em) {
+  .rb-news .ip-callout-row {
+    grid-template-columns: 1fr;
+  }
+}
+.rb-news .ip-callout-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  align-items: center;
+  padding: 26px 32px;
+}
+.rb-news .ip-callout-row p {
+  max-width: 68ch;
+  line-height: 1.55;
+}
+.rb-news .ip-callout-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+}
+@media (max-width: 43.75em) {
+  .rb-news .ip-callout-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 20px;
+  }
+  .rb-news .ip-callout-links {
+    justify-content: flex-start;
+    gap: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rb-line);
+  }
+}
+/* Not in the reference: its links do not wrap, and the Japanese pair is wider
+   than the callout at 320px, so the second link runs through the border. */
+@media (max-width: 25em) {
+  .rb-news .ip-callout-links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+@media (max-width: 37.5em) {
+  .rb-news .cta-row .btn,
+  .rb-news .section .btn:not(.btn-sm) {
+    min-height: 46px;
+  }
+  .rb-news .cta-row .link-arrow,
+  .rb-news a.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 37.5em) {
+  main .rb-news .btn.btn-sm {
+    min-height: 44px;
+  }
+}
+@media (max-width: 37.5em) {
+  html body main .rb-news > section.section:not(.hero):not([style*='padding-top:0']) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  html body main .rb-news .cta-row[style*='margin-top:28px'] {
+    margin-top: 22px !important;
+  }
+}
+html:not(#r21) body main .rb-news .eyebrow,
+html:not(#r21) body main .rb-news .eyebrow:is(.accent, .pink) {
+  color: var(--rb-eyebrow);
+}
+html:not(#r21):not(#r21-hero) body main .rb-news > section:first-of-type .eyebrow {
+  color: var(--rb-accent);
+}
+@media (max-width: 37.5em) {
+  html:not(#r24)
+    body
+    main
+    .rb-news
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > :is(.eyebrow, h2, .lead),
+  html:not(#r24)
+    body
+    main
+    .rb-news
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > h2
+    + p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html:not(#r24)
+    body
+    main
+    .rb-news
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > .eyebrow {
+    display: block;
+  }
+}
+@media (max-width: 37.5em) {
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) .rb-wrap > .eyebrow {
+    display: block;
+    text-align: center;
+  }
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) .rb-wrap > .eyebrow ~ h2,
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) .rb-wrap > .eyebrow ~ h2 + p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 47.4375em) {
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) :is(.cta-row, .net-links, .links, .rvb-links) {
+    justify-content: center;
+    align-items: center;
+  }
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) p:has(> a.link-arrow:only-child) {
+    text-align: center;
+  }
+  html:not(#r24) body main .rb-news > section:not(:first-of-type) .rb-wrap > h3 {
+    text-align: center;
+  }
+}
+
+/* Japanese (reference r25ja.css, the rules specific to this page). */
+@media (min-width: 60.0625em) {
+  html:lang(ja) .rb-news .hero h1 {
+    font-size: min(4.9rem, 4.2vw);
+    max-width: none;
+  }
+}
+@media (max-width: 25em) {
+  html:lang(ja) .rb-news .hero h1 {
+    font-size: min(2.6rem, 11.5vw);
+  }
+}
+
+/*
+ * Pages 2 and later: the reference shows only the newest twelve, with
+ * "Older coverage" to page 2. Past it the row's left side numbers the pages
+ * (1 ... 6 7 8 ... 27), in the type of the breadcrumb and with the ghost
+ * button's hover. Digits only, so it fits a 320px row in every language
+ * (#389).
+ */
+.rb-news .news-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.rb-news .news-pages a,
+.rb-news .news-pages span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  color: var(--rb-fg-2);
+}
+.rb-news .news-pages a {
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.rb-news .news-pages a:hover {
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+.rb-news .news-pages a[aria-current='page'] {
+  border-color: var(--rb-fg);
+  color: var(--rb-fg);
+}
+.rb-news .news-pages span {
+  min-width: 20px;
+  padding: 0;
+  color: var(--rb-muted);
+}
+@media (max-width: 37.5em) {
+  .rb-news .news-pages a {
+    min-width: 40px;
+    height: 40px;
+  }
+}

@@ -154,7 +154,9 @@ describe('richTags', () => {
 
   it('sends readers to the English page where their locale has none', () => {
     expect(html('ko', '<a href="https://www.orbs.com/blog/">x</a>')).toContain('href="/blog/"')
-    expect(html('ja', '<a href="https://www.orbs.com/news/">x</a>')).toContain('href="/news/"')
+    expect(html('ja', '<a href="https://www.orbs.com/blog/">x</a>')).toContain('href="/blog/"')
+    // The press archive has had Japanese pages since RB-17.
+    expect(html('ja', '<a href="https://www.orbs.com/news/">x</a>')).toContain('href="/jp/news/"')
     // No Japanese venues page; the fragment survives either way.
     expect(html('ja', '<a href="venues.html#chains">x</a>')).toContain('href="/venues/#chains"')
     expect(html('ko', '<a href="venues.html#chains">x</a>')).toContain('href="/ko/venues/#chains"')
