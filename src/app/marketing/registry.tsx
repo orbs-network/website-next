@@ -17,6 +17,8 @@ import { RebuildGovernance } from '@/app/components/rebuild/governance/rebuild-g
 import { governanceMetadata } from '@/app/components/rebuild/governance/governance-metadata'
 import { RebuildSecurity } from '@/app/components/rebuild/security/rebuild-security'
 import { securityMetadata } from '@/app/components/rebuild/security/security-metadata'
+import { RebuildFaqPage } from '@/app/components/rebuild/faq/rebuild-faq-page'
+import { faqMetadata } from '@/app/components/rebuild/faq/faq-metadata'
 import { RebuildEcosystem } from '@/app/components/rebuild/ecosystem/rebuild-ecosystem'
 import { ecosystemMetadata } from '@/app/components/rebuild/ecosystem/ecosystem-metadata'
 import { localesFor } from '@/i18n/availability'
@@ -178,12 +180,12 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     namespace: 'pages.nftContestRules',
   },
 
-  // Both FAQs share a renderer, as the legal pages do. Each keeps its own
-  // namespace, because each needs its own title and description.
   '/faq': {
-    render: (locale) => <FaqPage path="/faq" locale={locale} namespace="pages.faq" />,
-    namespace: 'pages.faq',
+    render: (locale) => <RebuildFaqPage locale={locale} />,
+    namespace: 'rb.faq',
+    metadata: faqMetadata,
   },
+  // The dTWAP and dLIMIT FAQ is still a markdown document (`content/faq`).
   '/dtwap-and-dlimit-faq': {
     render: (locale) => <FaqPage path="/dtwap-and-dlimit-faq" locale={locale} namespace="pages.dtwapDlimitFaq" />,
     namespace: 'pages.dtwapDlimitFaq',

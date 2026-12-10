@@ -3,7 +3,8 @@ import { join } from 'node:path'
 import type { Locale } from '@/i18n/locales'
 
 /**
- * FAQ documents, stored as markdown for the reasons set out in
+ * The FAQ document still stored as markdown (the dTWAP and dLIMIT FAQ), for
+ * the reasons set out in
  * `src/content/legal/index.ts`.
  *
  * The legacy site kept each answer in its own file — 45 of them across two
@@ -24,20 +25,8 @@ export type FaqDocumentEntry = {
 }
 
 const DOCUMENTS = {
-  /**
-   * No `ja` body, deliberately.
-   *
-   * `content/jp/faq` exists but is the English text — zero Japanese characters
-   * across all 33 answers, and the only difference from the English file is one
-   * trailing slash. Carrying it as a Japanese body would serve English prose
-   * under `lang="ja"`; omitted, Japanese falls back to English and is tagged
-   * `en`, while `AVAILABILITY` keeps the route reachable and `noindex`.
-   *
-   * Korean is a real translation of all 33.
-   */
-  '/faq': {
-    body: { en: read('faq.en.md'), ko: read('faq.ko.md') },
-  },
+  // `/faq` itself is the rebuilt page now, its copy in the rebuild catalog
+  // (`rb.faq`, SPEC RB-16).
   /** No `content/jp/dtwap-and-dlimit-faq` at all, so Japanese is not offered. */
   '/dtwap-and-dlimit-faq': {
     body: { en: read('dtwap-and-dlimit-faq.en.md'), ko: read('dtwap-and-dlimit-faq.ko.md') },

@@ -20,26 +20,14 @@ vi.mock('next-intl/server', () => ({
     }),
 }))
 
-describe('FAQ', () => {
-  it('renders fourteen complete English answers with product-specific custody and useful destinations', async () => {
-    const html = renderToStaticMarkup(await FaqPage({ path: '/faq', locale: 'en', namespace: 'pages.faq' }))
-    expect(html.match(/<details\b/g)).toHaveLength(14)
-    expect(html).toContain('Execution depends on market conditions and available liquidity.')
-    expect(html).toContain('funds remain there until execution')
-    expect(html).toContain('collateral handled by the relevant contracts')
-    for (const href of ['/security-and-audits/', '/ecosystem/', '/agentic/', '/contact/', 'https://docs.orbs.com/']) {
-      expect(html).toContain(`href="${href}"`)
-    }
-    expect(html).not.toContain('TON Minter')
-    expect(html).not.toContain('fixed 10% APR')
-  })
-
-  it('retains the Korean FAQ and marks Japanese English fallback text correctly', async () => {
-    const korean = renderToStaticMarkup(await FaqPage({ path: '/faq', locale: 'ko', namespace: 'pages.faq' }))
-    expect(korean.match(/<details\b/g)).toHaveLength(14)
-    expect(korean).not.toContain('Where do I start?')
-    const japanese = renderToStaticMarkup(await FaqPage({ path: '/faq', locale: 'ja', namespace: 'pages.faq' }))
-    expect(japanese.match(/<details\b/g)).toHaveLength(14)
-    expect(japanese).toMatch(/<summary lang="en"[^>]*>What is Orbs\?/)
+describe('dTWAP and dLIMIT FAQ', () => {
+  // `/faq` is the rebuilt page (`components/rebuild/faq`); this renderer now
+  // serves only the markdown FAQ.
+  it.each(['en', 'ko'] as const)('renders every %s question as a disclosure', async (locale) => {
+    const html = renderToStaticMarkup(
+      await FaqPage({ path: '/dtwap-and-dlimit-faq', locale, namespace: 'pages.dtwapDlimitFaq' })
+    )
+    expect(html.match(/<details\b/g)).toHaveLength(12)
+    expect(html).toContain(locale === 'en' ? 'When should I use a dTWAP order?' : 'dTWAP 주문은 언제 사용하면 좋나요?')
   })
 })

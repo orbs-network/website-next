@@ -4,7 +4,9 @@ import { FAQ_DOCUMENTS, type FaqPagePath } from '@/content/faq'
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales'
 
 /**
- * One body for both FAQ pages, as the legal pages share theirs.
+ * The markdown FAQ page's body (the dTWAP and dLIMIT FAQ), rendered the way
+ * the legal pages render theirs. `/faq` is the rebuilt page now
+ * (`components/rebuild/faq`).
  *
  * A locale with no translated document falls back to English. `AVAILABILITY`
  * marks those `placeholder`, which keeps them out of the index while still

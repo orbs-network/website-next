@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { FaqPage } from '@/app/marketing/faq'
+import { RebuildFaqPage } from '@/app/components/rebuild/faq/rebuild-faq-page'
 import { marketingMetadata } from '@/app/marketing/metadata'
 
 const PATH = '/faq'
@@ -9,6 +9,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return marketingMetadata(PATH, 'en')
 }
 
-export default function Faq() {
-  return <FaqPage path={PATH} locale="en" namespace="pages.faq" />
+export default function Page() {
+  return <RebuildFaqPage locale="en" />
 }

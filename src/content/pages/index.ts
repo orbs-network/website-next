@@ -46,9 +46,10 @@ export const MARKETING_PAGE_PATHS = [
   '/challenge',
   // Undated legacy tutorial, preserved outside the dated Contentful feed.
   '/tetra-orbs-staking-wallet-tutorial',
-  // FAQ. Same markdown-document treatment as the legal pages; `##` is a
-  // section and `###` a question.
+  // The FAQ (rebuilt, RB-16).
   '/faq',
+  // The dTWAP and dLIMIT FAQ. Same markdown-document treatment as the legal
+  // pages; `##` is a section and `###` a question.
   '/dtwap-and-dlimit-faq',
   // Contract audit reports and product-specific security controls (rebuilt, RB-14).
   '/security-and-audits',

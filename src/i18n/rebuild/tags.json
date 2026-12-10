@@ -133,7 +133,7 @@
       }
     },
     "faq": {
-      "_786fb60643": {
+      "items.layer3.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -141,7 +141,7 @@
           }
         }
       },
-      "_8bd6819ba9": {
+      "items.products.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -167,7 +167,7 @@
           }
         }
       },
-      "_b0a78564c6": {
+      "items.integrate.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -199,7 +199,7 @@
           }
         }
       },
-      "_9950017bb1": {
+      "items.custody.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -207,7 +207,7 @@
           }
         }
       },
-      "_9c63090cb1": {
+      "items.chains.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -221,7 +221,7 @@
           }
         }
       },
-      "_8d0d8455db": {
+      "items.execution.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -229,7 +229,7 @@
           }
         }
       },
-      "_69251cd0f7": {
+      "items.guardians.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -237,7 +237,7 @@
           }
         }
       },
-      "_c483d2b7e1": {
+      "items.audits.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -245,7 +245,7 @@
           }
         }
       },
-      "_bc8e4ae4f1": {
+      "items.start.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -620,7 +620,7 @@
       }
     },
     "faq": {
-      "_786fb60643": {
+      "items.layer3.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -628,7 +628,7 @@
           }
         }
       },
-      "_8bd6819ba9": {
+      "items.products.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -654,7 +654,7 @@
           }
         }
       },
-      "_b0a78564c6": {
+      "items.integrate.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -686,7 +686,7 @@
           }
         }
       },
-      "_9950017bb1": {
+      "items.custody.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -694,7 +694,7 @@
           }
         }
       },
-      "_9c63090cb1": {
+      "items.chains.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -708,7 +708,7 @@
           }
         }
       },
-      "_8d0d8455db": {
+      "items.execution.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -716,7 +716,7 @@
           }
         }
       },
-      "_69251cd0f7": {
+      "items.guardians.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -724,7 +724,7 @@
           }
         }
       },
-      "_c483d2b7e1": {
+      "items.audits.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -732,7 +732,7 @@
           }
         }
       },
-      "_bc8e4ae4f1": {
+      "items.start.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1107,7 +1107,7 @@
       }
     },
     "faq": {
-      "_786fb60643": {
+      "items.layer3.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1115,7 +1115,7 @@
           }
         }
       },
-      "_8bd6819ba9": {
+      "items.products.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1141,7 +1141,7 @@
           }
         }
       },
-      "_b0a78564c6": {
+      "items.integrate.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1173,7 +1173,7 @@
           }
         }
       },
-      "_9950017bb1": {
+      "items.custody.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1181,7 +1181,7 @@
           }
         }
       },
-      "_9c63090cb1": {
+      "items.chains.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1195,7 +1195,7 @@
           }
         }
       },
-      "_8d0d8455db": {
+      "items.execution.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1203,7 +1203,7 @@
           }
         }
       },
-      "_69251cd0f7": {
+      "items.guardians.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1211,7 +1211,7 @@
           }
         }
       },
-      "_c483d2b7e1": {
+      "items.audits.a": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1219,7 +1219,7 @@
           }
         }
       },
-      "_bc8e4ae4f1": {
+      "items.start.a": {
         "t0": {
           "kind": "link",
           "to": {
