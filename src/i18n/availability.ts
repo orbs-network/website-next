@@ -62,7 +62,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/dtwap-and-dlimit-faq': { en: 'translated', ko: 'translated' },
   '/white-papers': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/overview': { en: 'translated', ja: 'translated', ko: 'translated' },
-  '/ecosystem': { en: 'translated', ja: 'placeholder', ko: 'translated' },
+  '/ecosystem': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/execution-services': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/pos': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/governance': { en: 'translated', ja: 'translated', ko: 'translated' },

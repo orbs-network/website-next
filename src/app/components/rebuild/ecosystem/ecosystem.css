@@ -1,0 +1,579 @@
+/*
+ * The rebuilt Ecosystem page (SPEC RB-15), transcribed from the reference
+ * site's stylesheets: only the rules that match the page's markup (including
+ * the cards the filter hides), in cascade order.
+ *
+ * Route CSS: imported by `rebuild-ecosystem.tsx`, so it ships with this page
+ * only. Everything is scoped under `.rb-eco`, which must sit directly inside
+ * `<main id="main">` with the sections as its direct children; the
+ * reference's `html body main > section` compounds keep their specificity
+ * that way.
+ *
+ * Mapped from the reference as on the other rebuilt pages:
+ *   class `container` -> `rb-wrap`
+ *   [data-theme=dark] -> html.dark, [data-theme=light] -> html:not(.dark)
+ *   tokens `--x` -> `--rb-x` (globals.css)
+ *   `body.page-ecosystem` -> `body` (the scope already says which page)
+ *   media queries in em (px / 16), so they follow the reader's text size.
+ *
+ * One addition: DragonSwap's card has no link (DEC-5), so it is a <div>. It
+ * takes the card box and the hidden state (`> :is(a, div)`), but not the hover
+ * or the arrow after the name, which say the card goes somewhere.
+ *
+ * Dropped: the generic `.lg` logo rules, which every rule for the grid's tiles
+ * overrides here.
+ *
+ * Each mark's size in its tile is the reference's (r21c.css), matched on the
+ * file name; a new logo needs its own rule or it takes the 82% default.
+ */
+
+.rb-eco {
+  font-family: var(--rb-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rb-fg);
+  background: var(--rb-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rb-eco *,
+.rb-eco *::before,
+.rb-eco *::after {
+  box-sizing: border-box;
+}
+.rb-eco img {
+  display: block;
+  max-width: 100%;
+}
+.rb-eco a {
+  color: inherit;
+  text-decoration: none;
+}
+.rb-eco p {
+  margin: 0 0 1em;
+}
+.rb-eco h1 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rb-eco h1 {
+  font-size: clamp(2.6rem, 1rem + 4.4vw, 4.9rem);
+  line-height: 1.06;
+}
+.rb-eco :focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 3px;
+}
+.rb-eco .rb-wrap {
+  width: 100%;
+  max-width: var(--rb-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.rb-eco .section {
+  padding: var(--rb-section) 0;
+  position: relative;
+}
+.rb-eco .lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--rb-fg-2);
+  max-width: 720px;
+}
+.rb-eco .eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rb-fg-2);
+  margin-bottom: 22px;
+}
+.rb-eco .eyebrow.accent {
+  color: var(--rb-accent);
+}
+.rb-eco .dots {
+  background-image: radial-gradient(circle, rgba(18, 18, 20, 0.22) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+}
+.rb-eco .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--rb-accent);
+}
+.rb-eco .link-arrow::after {
+  content: '\2192';
+  transition: transform 0.15s;
+}
+.rb-eco .link-arrow:hover::after {
+  transform: translateX(3px);
+}
+.rb-eco .hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 6vw, 92px);
+}
+.rb-eco .hero.dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(246, 246, 246, 0) 55%, var(--rb-bg));
+  pointer-events: none;
+}
+.rb-eco .hero .rb-wrap {
+  position: relative;
+  z-index: 1;
+}
+.rb-eco .hero h1 {
+  max-width: 12ch;
+}
+.rb-eco .hero .lead {
+  margin-top: 28px;
+  max-width: 560px;
+}
+@media (max-width: 60em) {
+  .rb-eco .hero h1 {
+    max-width: 14ch;
+  }
+}
+.rb-eco .breadcrumb {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rb-eco .breadcrumb a:hover {
+  color: var(--rb-accent);
+}
+.rb-eco .chip {
+  font: 500 11px var(--rb-sans);
+  letter-spacing: 0.03em;
+  padding: 4px 8px;
+  border: 1px solid var(--rb-line-2);
+  background: var(--rb-surface);
+  color: var(--rb-fg-2);
+  white-space: nowrap;
+  display: inline-block;
+}
+.rb-eco .chip.perps {
+  border-color: #e0abe2;
+  color: var(--rb-pink-ink);
+  background: var(--rb-pink-soft);
+}
+.rb-eco .chip.spot {
+  border-color: #cad0f6;
+  color: #1a2379;
+  background: var(--rb-accent-soft);
+}
+.rb-eco .hero {
+  padding-top: clamp(28px, 3.6vw, 56px);
+}
+.rb-eco .hero p {
+  text-wrap: pretty;
+}
+.rb-eco .hero h1,
+.rb-eco h1 {
+  text-wrap: balance;
+}
+html body .rb-eco .ip-eco .lg img {
+  width: 82%;
+  height: 82%;
+}
+html.dark .rb-eco .dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1.3px);
+}
+html.dark .rb-eco .hero.dots::after {
+  background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
+}
+html.dark .rb-eco .chip.perps {
+  border-color: rgba(227, 162, 231, 0.38);
+}
+html.dark .rb-eco .chip.spot {
+  border-color: #3a4280;
+  color: #c3cbff;
+}
+.rb-eco .ip-hero h1 {
+  max-width: 15ch;
+}
+.rb-eco .ip-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.rb-eco .ip-filter button {
+  font: 500 12px var(--rb-sans);
+  letter-spacing: 0.06em;
+  padding: 9px 14px;
+  border: 1px solid var(--rb-line-2);
+  background: var(--rb-surface);
+  color: var(--rb-fg-2);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.rb-eco .ip-filter button span {
+  font: 500 11px var(--rb-mono);
+  color: var(--rb-muted);
+}
+.rb-eco .ip-filter button:hover {
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+.rb-eco .ip-filter button[aria-pressed='true'] {
+  background: var(--rb-fg);
+  border-color: var(--rb-fg);
+  color: var(--rb-bg);
+}
+.rb-eco .ip-filter button[aria-pressed='true'] span {
+  color: var(--rb-bg);
+  opacity: 0.7;
+}
+.rb-eco .ip-eco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.rb-eco .ip-eco > :is(a, div) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--rb-line);
+  background: var(--rb-surface);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  min-height: 168px;
+}
+.rb-eco .ip-eco > a:hover {
+  border-color: var(--rb-accent);
+  box-shadow: 0 18px 40px -26px rgba(51, 70, 242, 0.45);
+}
+.rb-eco .ip-eco > [hidden] {
+  display: none;
+}
+.rb-eco .ip-eco .lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--rb-line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.rb-eco .ip-eco .lg img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+.rb-eco .ip-eco .nm {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rb-eco .ip-eco > a .nm::after {
+  content: '\2197';
+  color: var(--rb-line-2);
+  font-size: 14px;
+}
+.rb-eco .ip-eco > a:hover .nm::after {
+  color: var(--rb-accent);
+}
+.rb-eco .ip-eco .cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.rb-eco .ip-eco .cats .chip {
+  font-size: 10.5px;
+}
+.rb-eco .ip-callout-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 28px;
+  border: 1px solid var(--rb-line-2);
+  background: var(--rb-surface);
+}
+.rb-eco .ip-callout-row p {
+  margin: 0;
+  color: var(--rb-fg-2);
+}
+.rb-eco .ip-callout-row b {
+  font-weight: 500;
+  color: var(--rb-fg);
+}
+@media (max-width: 43.75em) {
+  .rb-eco .ip-callout-row {
+    grid-template-columns: 1fr;
+  }
+}
+html.dark .rb-eco .ip-eco .lg {
+  background: #f2f2f5;
+  border-color: transparent;
+}
+html:not(.dark) body .rb-eco .ip-filter button[aria-pressed='true'] {
+  background: var(--rb-ink);
+  border-color: var(--rb-ink);
+  color: #f6f6f4;
+}
+.rb-eco .ip-callout-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  align-items: center;
+  padding: 26px 32px;
+}
+.rb-eco .ip-callout-row p {
+  max-width: 68ch;
+  line-height: 1.55;
+}
+@media (max-width: 43.75em) {
+  .rb-eco .ip-callout-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 20px;
+  }
+}
+@media (max-width: 35em) {
+  html body .rb-eco .ip-eco {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  html body .rb-eco .ip-eco > :is(a, div) {
+    padding: 14px;
+    gap: 10px;
+    min-height: 0;
+  }
+  html body .rb-eco .ip-eco .lg {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  html body .rb-eco .ip-eco .nm {
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 37.5em) {
+  .rb-eco a.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 37.5em) {
+  html body main .rb-eco > section.section:not(.hero):not([style*='padding-top:0']) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+@media (max-width: 22.5em) {
+  html body .rb-eco .ip-eco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html:not(#r21) body main .rb-eco .eyebrow,
+html:not(#r21) body main .rb-eco .eyebrow:is(.accent, .pink) {
+  color: var(--rb-eyebrow);
+}
+html:not(#r21):not(#r21-hero) body main .rb-eco > section:first-of-type .eyebrow {
+  color: var(--rb-accent);
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  max-width: none;
+  max-height: none;
+  flex: none;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/carbon-mark-on-light.svg'] {
+  width: 74.2%;
+  height: 74.2%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/thena-colour.png'] {
+  width: 68.1%;
+  height: 68.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/quickswap-colour.png'] {
+  width: 72.2%;
+  height: 72.2%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/trebleswap.webp'] {
+  width: 62.8%;
+  height: 62.8%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/spookyswap-colour.svg'] {
+  width: 64.4%;
+  height: 64.4%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/gryps-mark-on-light.svg'] {
+  width: 66.5%;
+  height: 66.5%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/atlantis.png'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/sushiswap-colour.png'] {
+  width: 85.7%;
+  height: 85.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/pancakeswap-colour.png'] {
+  width: 66%;
+  height: 66%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/swapx-colour.svg'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/lynex.png'] {
+  width: 66.5%;
+  height: 66.5%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/ramses.png'] {
+  width: 65.1%;
+  height: 65.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/dragonswap.png'] {
+  width: 88.1%;
+  height: 88.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/shadow.svg'] {
+  width: 76.2%;
+  height: 76.2%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/blackhole.png'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/ring.svg'] {
+  width: 71.4%;
+  height: 71.4%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/odos.jpg'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/velora.svg'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/openocean-mark.svg'] {
+  width: 70.2%;
+  height: 70.2%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/kyberswap.png'] {
+  width: 85.7%;
+  height: 85.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/rango.png'] {
+  width: 69.5%;
+  height: 69.5%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/dodo.png'] {
+  width: 64.1%;
+  height: 64.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/lumia.svg'] {
+  width: 62.6%;
+  height: 62.6%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/magpie.png'] {
+  width: 62.1%;
+  height: 62.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/bnb-colour.png'] {
+  width: 69.5%;
+  height: 69.5%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/polygon-colour.png'] {
+  width: 62%;
+  height: 62%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/base-colour.png'] {
+  width: 70.9%;
+  height: 70.9%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/arbitrum-colour.jpg'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/linea-colour.png'] {
+  width: 68%;
+  height: 68%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/sonic-mono.svg'] {
+  width: 66.8%;
+  height: 66.8%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/avalanche-colour.png'] {
+  width: 65.4%;
+  height: 65.4%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/berachain.png'] {
+  width: 60.7%;
+  height: 60.7%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/sei-mark.svg'] {
+  width: 62.1%;
+  height: 62.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/flare-colour.svg'] {
+  width: 73.1%;
+  height: 73.1%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/katana.svg'] {
+  width: 67.4%;
+  height: 67.4%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/monad.svg'] {
+  width: 71.9%;
+  height: 71.9%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/kodiak.svg'] {
+  width: 136%;
+  height: 136%;
+  transform: translate(2%, -15%);
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/ethereum-colour.png'] {
+  width: 94%;
+  height: 94%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/sparkdex.svg'] {
+  width: 108%;
+  height: 108%;
+}
+
+/* Japanese (reference r25ja.css, the rules specific to this page). */
+@media (min-width: 60.0625em) {
+  html:lang(ja) .rb-eco .hero h1 {
+    font-size: min(4.9rem, 4.2vw);
+    max-width: none;
+  }
+}
+@media (max-width: 25em) {
+  html:lang(ja) .rb-eco .hero h1 {
+    font-size: min(2.6rem, 11.5vw);
+  }
+}
+/* Headings break between phrases, never inside a word (r25ja.css wins over r21c.css's auto-phrase). */
+html:lang(ja) .rb-eco :is(h1, h2, h3) {
+  word-break: keep-all;
+  line-break: strict;
+}

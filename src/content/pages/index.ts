@@ -58,7 +58,7 @@ export const MARKETING_PAGE_PATHS = [
   '/white-papers',
   // The Orbs network overview. Composed from the shared marketing library.
   '/overview',
-  // The ecosystem directory, from the dataset #37 tracks.
+  // Venues, solvers and chains running on Orbs (rebuilt, RB-15).
   '/ecosystem',
   // Network section: the Lambda/VM compute layer.
   '/execution-services',

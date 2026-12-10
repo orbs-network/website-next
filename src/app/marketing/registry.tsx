@@ -17,6 +17,8 @@ import { RebuildGovernance } from '@/app/components/rebuild/governance/rebuild-g
 import { governanceMetadata } from '@/app/components/rebuild/governance/governance-metadata'
 import { RebuildSecurity } from '@/app/components/rebuild/security/rebuild-security'
 import { securityMetadata } from '@/app/components/rebuild/security/security-metadata'
+import { RebuildEcosystem } from '@/app/components/rebuild/ecosystem/rebuild-ecosystem'
+import { ecosystemMetadata } from '@/app/components/rebuild/ecosystem/ecosystem-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -27,7 +29,6 @@ import { BrandAssetsPage } from './brand-assets'
 import { ContactPage } from './contact'
 import { TonAccessPage } from './ton-access'
 import { TonVotePage } from './ton-vote'
-import { EcosystemPage } from './ecosystem'
 import { NotificationsPage } from './notifications'
 import { SmartContractsPage } from './smart-contracts'
 import { WhitePapersPage } from './white-papers'
@@ -198,8 +199,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     metadata: overviewMetadata,
   },
   '/ecosystem': {
-    render: (locale) => <EcosystemPage locale={locale} />,
-    namespace: 'pages.ecosystem',
+    render: (locale) => <RebuildEcosystem locale={locale} />,
+    namespace: 'rb.ecosystem',
+    metadata: ecosystemMetadata,
   },
   '/execution-services': {
     render: (locale) => <RebuildExecutionServices locale={locale} />,

@@ -867,22 +867,32 @@
     }
   },
   "ecosystem": {
-    "_10017cae5b": "[ Ecosystem ]",
-    "_2212b12df6": "Solver",
-    "_2b786105df": "Built on Orbs",
-    "_2b81308032": "Chains",
-    "_459a08e4a2": "Filter by category",
-    "_4a04f797eb": "Stop loss and take profit",
-    "_6a72085653": "All",
-    "_70f8bb9a8a": "Home",
-    "_9745387dfe": "Ecosystem: venues, solvers and chains running on Orbs | Orbs",
-    "_b77ebae323": "The DEXs, solvers and chains that run dPERPS, dSPOT and stop loss and take profit on Orbs.",
-    "_c766e66518": "Breadcrumb",
-    "_d3502c3b75": "The venues, solvers and chains running dPERPS, dSPOT and stop loss and take profit on the Orbs network.",
-    "_d81f3692d7": "Chain",
-    "_e2905bbc35": "<b>Want your venue here?</b> Launch perps under your brand, or add spot trading and advanced orders to your DEX or app.",
-    "_f33465c2fa": "Talk to the team",
-    "_fde68155d3": "Solvers"
+    "callout": {
+      "body": "<b>Want your venue here?</b> Launch perps under your brand, or add spot trading and advanced orders to your DEX or app.",
+      "talk": "Talk to the team"
+    },
+    "card": {
+      "chain": "Chain",
+      "solver": "Solver"
+    },
+    "filter": {
+      "all": "All",
+      "chains": "Chains",
+      "dsltp": "Stop loss and take profit",
+      "label": "Filter by category",
+      "solvers": "Solvers"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Ecosystem ]",
+      "lead": "The venues, solvers and chains running dPERPS, dSPOT and stop loss and take profit on the Orbs network.",
+      "title": "Built on Orbs"
+    },
+    "meta": {
+      "description": "The DEXs, solvers and chains that run dPERPS, dSPOT and stop loss and take profit on Orbs.",
+      "title": "Ecosystem: venues, solvers and chains running on Orbs | Orbs"
+    }
   },
   "execution-services": {
     "closing": {
