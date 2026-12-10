@@ -230,6 +230,13 @@ describe('Brand assets in every language', () => {
     expect(offenders).toEqual([])
   })
 
+  it('gives the content the full width on a narrow screen with the rail hidden', () => {
+    // The rail leaves the grid below 1000px; the desktop hidden-rail columns would leave the content a zero column.
+    const source = readFileSync(join(dir, 'brand-assets.css'), 'utf8')
+    const narrow = [...source.matchAll(/@media \(max-width: 62\.5em\) \{([^@]*)/g)].map(([, body]) => body).join('')
+    expect(narrow).toMatch(/\.rb-bk\.railoff-on \.layout\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/)
+  })
+
   it('defines every custom property its CSS reads', () => {
     const source = readFileSync(join(dir, 'brand-assets.css'), 'utf8')
     const globals = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8')

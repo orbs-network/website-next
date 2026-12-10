@@ -1361,7 +1361,10 @@
   .rb-bk .side {
     display: none;
   }
-  .rb-bk .layout {
+  /* The hidden-rail columns too: with the rail gone from the grid, its zero
+     first column would take the content. */
+  .rb-bk .layout,
+  .rb-bk.railoff-on .layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
