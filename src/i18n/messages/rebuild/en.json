@@ -959,53 +959,99 @@
     }
   },
   "faq": {
-    "_0284d9a3eb": "[ Security and getting started ]",
-    "_065e5ab42a": "dSPOT combines aggregated liquidity with advanced spot order types: limit, TWAP, stop loss and take profit. Features available to users depend on the venue and integration.",
-    "_11c4f2506b": "[ Trading and integration ]",
-    "_1a5b5926a8": "When did Orbs launch?",
-    "_2a84d8b767": "[ Execution and staking ]",
-    "_3125eb74a0": "FAQ | Orbs",
-    "_356c2571c2": "Where do I start?",
-    "_368fc7071a": "Orbs, the network, the products and how to get started.",
-    "_40567a5d84": "Questions, answered",
-    "_45b08a7fcb": "Does Orbs take custody of my assets?",
-    "_4895cd72fc": "What does Layer 3 mean here?",
-    "_4b626d00f3": "Which chains and venues are supported?",
-    "_5100d43206": "Trading and integration",
-    "_511ae2aca7": "[ Orbs and the network ]",
-    "_51267bd721": "What are the Orbs products?",
-    "_5558f4aebc": "How can I integrate Orbs?",
-    "_55b565b4ef": "Orbs and the network",
-    "_6455888ddb": "The team answers on Telegram and Discord, or by message.",
-    "_69251cd0f7": "Guardians operate the network''s validator nodes. ORBS is the network''s native token and supports its Proof of Stake system: holders delegate stake to Guardians and vote on governance proposals. <t0>Proof of Stake</t0> explains participation and rewards.",
-    "_6b64d6a8db": "What are Guardians, and what is ORBS used for?",
-    "_6db8f22022": "dPERPS is Orbs'' perpetual futures infrastructure for venues, communities and builders. It brings together everything needed to offer perpetual trading under your own brand, set up without code in the partner portal or built on the Perps API.",
-    "_6f324caf47": "Still have a question?",
-    "_70f8bb9a8a": "Home",
-    "_786fb60643": "Orbs adds an execution layer alongside existing Layer 1 and Layer 2 networks. It runs application logic and services beyond what a smart contract can handle on its own, without moving liquidity to a new chain. <t0>Network overview</t0>",
-    "_7ca2fc86f9": "What does dSPOT include?",
-    "_856e1d047a": "Where can I find audits and source code?",
-    "_8bd6819ba9": "<t0>dPERPS</t0> for perpetual futures infrastructure, <t1>dSPOT</t1> for spot execution, and <t2>Execution Services</t2> for running application logic on the Orbs network. <t3>Orbs Agentic</t3> gives AI agents access to dSPOT execution.",
-    "_8d0d8455db": "Lambda runs event driven JavaScript functions. VM runs persistent services packaged as Docker containers. Both let developers extend onchain applications with decentralized execution on Orbs. <t0>Execution Services</t0>",
-    "_9950017bb1": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. The funding flow differs by product, so check the <t0>documentation</t0> for your integration.",
-    "_9a7b7937c3": "Execution and staking",
-    "_9c63090cb1": "Orbs runs on EVM chains, and availability varies by product and integration. See the <t0>ecosystem page</t0> for live venues and chains, and the <t1>developer docs</t1> for details.",
-    "_a84f5b5f58": "What is dPERPS?",
-    "_a970a0f62e": "Orbs provides trading infrastructure for onchain finance, bringing perpetual futures, aggregated liquidity and advanced spot orders to venues, institutions and agents. Its Layer 3 network powers dPERPS, dSPOT and Execution Services alongside existing blockchains.",
-    "_b0a78564c6": "Launch a branded perps exchange in the <t0>partner portal</t0>, build with the <t1>integration docs</t1>, or use <t2>Orbs Agentic</t2> for agent workflows. Institutions can start on the <t3>institutional page</t3>, or <t4>contact the team</t4> to pick the right route.",
-    "_ba6e230cc9": "Answers about Orbs, the Layer 3 network, dPERPS, dSPOT, Orbs Agentic, Execution Services, custody, chains, Guardians, staking, audits and where to start.",
-    "_ba8fd32611": "Security and getting started",
-    "_bc8e4ae4f1": "Use the <t0>docs</t0> for integration guides, the <t1>partner portal</t1> to set up perps, <t2>Orbs Agentic</t2> for agent workflows, or <t3>contact the team</t3> about your venue, institution or application.",
-    "_c483d2b7e1": "On <t0>Security and audits</t0>, with published reports and links to the repositories. Each audit applies to the code and version described in its report.",
-    "_c4ebd0d001": "The project has been live since 2017, and mainnet has been live since 2019.",
-    "_c5fdd21b33": "TWAP splits a larger order into smaller trades over time to help reduce price impact. Execution depends on market conditions and available liquidity.",
-    "_c766e66518": "Breadcrumb",
-    "_d0a0b59aea": "What is Orbs?",
-    "_d6bdd529ee": "How does TWAP work?",
-    "_db37e5c42c": "What are Orbs Lambda and Orbs VM?",
-    "_eee02a3b9f": "FAQ sections",
-    "_f33465c2fa": "Talk to the team",
-    "_f69c33562c": "[ FAQ ]"
+    "closing": {
+      "lead": "The team answers on Telegram and Discord, or by message.",
+      "talk": "Talk to the team",
+      "title": "Still have a question?"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ FAQ ]",
+      "lead": "Orbs, the network, the products and how to get started.",
+      "title": "Questions, answered"
+    },
+    "items": {
+      "audits": {
+        "a": "On <t0>Security and audits</t0>, with published reports and links to the repositories. Each audit applies to the code and version described in its report.",
+        "q": "Where can I find audits and source code?"
+      },
+      "chains": {
+        "a": "Orbs runs on EVM chains, and availability varies by product and integration. See the <t0>ecosystem page</t0> for live venues and chains, and the <t1>developer docs</t1> for details.",
+        "q": "Which chains and venues are supported?"
+      },
+      "custody": {
+        "a": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. The funding flow differs by product, so check the <t0>documentation</t0> for your integration.",
+        "q": "Does Orbs take custody of my assets?"
+      },
+      "dperps": {
+        "a": "dPERPS is Orbs'' perpetual futures infrastructure for venues, communities and builders. It brings together everything needed to offer perpetual trading under your own brand, set up without code in the partner portal or built on the Perps API.",
+        "q": "What is dPERPS?"
+      },
+      "dspot": {
+        "a": "dSPOT combines aggregated liquidity with advanced spot order types: limit, TWAP, stop loss and take profit. Features available to users depend on the venue and integration.",
+        "q": "What does dSPOT include?"
+      },
+      "execution": {
+        "a": "Lambda runs event driven JavaScript functions. VM runs persistent services packaged as Docker containers. Both let developers extend onchain applications with decentralized execution on Orbs. <t0>Execution Services</t0>",
+        "q": "What are Orbs Lambda and Orbs VM?"
+      },
+      "guardians": {
+        "a": "Guardians operate the network''s validator nodes. ORBS is the network''s native token and supports its Proof of Stake system: holders delegate stake to Guardians and vote on governance proposals. <t0>Proof of Stake</t0> explains participation and rewards.",
+        "q": "What are Guardians, and what is ORBS used for?"
+      },
+      "integrate": {
+        "a": "Launch a branded perps exchange in the <t0>partner portal</t0>, build with the <t1>integration docs</t1>, or use <t2>Orbs Agentic</t2> for agent workflows. Institutions can start on the <t3>institutional page</t3>, or <t4>contact the team</t4> to pick the right route.",
+        "q": "How can I integrate Orbs?"
+      },
+      "launch": {
+        "a": "The project has been live since 2017, and mainnet has been live since 2019.",
+        "q": "When did Orbs launch?"
+      },
+      "layer3": {
+        "a": "Orbs adds an execution layer alongside existing Layer 1 and Layer 2 networks. It runs application logic and services beyond what a smart contract can handle on its own, without moving liquidity to a new chain. <t0>Network overview</t0>",
+        "q": "What does Layer 3 mean here?"
+      },
+      "orbs": {
+        "a": "Orbs provides trading infrastructure for onchain finance, bringing perpetual futures, aggregated liquidity and advanced spot orders to venues, institutions and agents. Its Layer 3 network powers dPERPS, dSPOT and Execution Services alongside existing blockchains.",
+        "q": "What is Orbs?"
+      },
+      "products": {
+        "a": "<t0>dPERPS</t0> for perpetual futures infrastructure, <t1>dSPOT</t1> for spot execution, and <t2>Execution Services</t2> for running application logic on the Orbs network. <t3>Orbs Agentic</t3> gives AI agents access to dSPOT execution.",
+        "q": "What are the Orbs products?"
+      },
+      "start": {
+        "a": "Use the <t0>docs</t0> for integration guides, the <t1>partner portal</t1> to set up perps, <t2>Orbs Agentic</t2> for agent workflows, or <t3>contact the team</t3> about your venue, institution or application.",
+        "q": "Where do I start?"
+      },
+      "twap": {
+        "a": "TWAP splits a larger order into smaller trades over time to help reduce price impact. Execution depends on market conditions and available liquidity.",
+        "q": "How does TWAP work?"
+      }
+    },
+    "meta": {
+      "description": "Answers about Orbs, the Layer 3 network, dPERPS, dSPOT, Orbs Agentic, Execution Services, custody, chains, Guardians, staking, audits and where to start.",
+      "title": "FAQ | Orbs"
+    },
+    "sections": {
+      "label": "FAQ sections",
+      "orbs": {
+        "eyebrow": "[ Orbs and the network ]",
+        "name": "Orbs and the network"
+      },
+      "staking": {
+        "eyebrow": "[ Execution and staking ]",
+        "name": "Execution and staking"
+      },
+      "start": {
+        "eyebrow": "[ Security and getting started ]",
+        "name": "Security and getting started"
+      },
+      "trading": {
+        "eyebrow": "[ Trading and integration ]",
+        "name": "Trading and integration"
+      }
+    }
   },
   "governance": {
     "closing": {

@@ -1,0 +1,646 @@
+/*
+ * The rebuilt FAQ page (SPEC RB-16), transcribed from the reference site's
+ * stylesheets: only the rules that match the page's markup (including the
+ * section nav's current marker, which `faq-nav.tsx` sets as the reference's
+ * `site.js` does), in cascade order.
+ *
+ * Route CSS: imported by `rebuild-faq-page.tsx`, so it ships with this page
+ * only. Everything is scoped under `.rb-faq`, which must sit directly inside
+ * `<main id="main">` with the sections as its direct children; the
+ * reference's `html body main > section` compounds keep their specificity
+ * that way.
+ *
+ * Mapped from the reference as on the other rebuilt pages:
+ *   class `container` -> `rb-wrap`
+ *   [data-theme=dark] -> html.dark, [data-theme=light] -> html:not(.dark)
+ *   tokens `--x` -> `--rb-x` (globals.css)
+ *   `body.page-faq` -> `body` (the scope already says which page)
+ *   media queries in em (px / 16), so they follow the reader's text size.
+ *
+ * The reference's language rules for headings (r19.css, r25ja.css) are the
+ * shared ones in globals.css, except the Japanese sizes at the end.
+ */
+
+.rb-faq {
+  font-family: var(--rb-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rb-fg);
+  background: var(--rb-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rb-faq *,
+.rb-faq *::before,
+.rb-faq *::after {
+  box-sizing: border-box;
+}
+.rb-faq svg {
+  display: block;
+  max-width: 100%;
+}
+.rb-faq a {
+  color: inherit;
+  text-decoration: none;
+}
+.rb-faq p {
+  margin: 0 0 1em;
+}
+.rb-faq h1,
+.rb-faq h2 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rb-faq h1 {
+  font-size: clamp(2.6rem, 1rem + 4.4vw, 4.9rem);
+  line-height: 1.06;
+}
+.rb-faq h2 {
+  font-size: clamp(2rem, 1.1rem + 2.4vw, 3.15rem);
+}
+.rb-faq :focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 3px;
+}
+.rb-faq .rb-wrap {
+  width: 100%;
+  max-width: var(--rb-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.rb-faq .section {
+  padding: var(--rb-section) 0;
+  position: relative;
+}
+.rb-faq .lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--rb-fg-2);
+  max-width: 720px;
+}
+.rb-faq .eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rb-fg-2);
+  margin-bottom: 22px;
+}
+.rb-faq .eyebrow.accent {
+  color: var(--rb-accent);
+}
+.rb-faq .dots {
+  background-image: radial-gradient(circle, rgba(18, 18, 20, 0.22) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+}
+.rb-faq .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--rb-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+  border: 1px solid var(--rb-fg);
+  background: transparent;
+  color: var(--rb-fg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.rb-faq .btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.rb-faq .btn:hover svg {
+  transform: translateX(3px);
+}
+.rb-faq .btn-primary {
+  background: var(--rb-fg);
+  color: #fff;
+}
+.rb-faq .btn-primary:hover {
+  background: var(--rb-accent);
+  border-color: var(--rb-accent);
+}
+.rb-faq .btn-ghost:hover {
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+html.dark .rb-faq .closing .btn {
+  border-color: #fff;
+  color: #fff;
+}
+html.dark .rb-faq .closing .btn-primary {
+  background: #fff;
+  color: var(--rb-ink);
+}
+html.dark .rb-faq .closing .btn-primary:hover {
+  background: var(--rb-peri-300);
+  border-color: var(--rb-peri-300);
+  color: var(--rb-ink);
+}
+.rb-faq .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 36px;
+}
+.rb-faq .hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 6vw, 92px);
+}
+.rb-faq .hero.dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(246, 246, 246, 0) 55%, var(--rb-bg));
+  pointer-events: none;
+}
+.rb-faq .hero .rb-wrap {
+  position: relative;
+  z-index: 1;
+}
+.rb-faq .hero h1 {
+  max-width: 12ch;
+}
+.rb-faq .hero .lead {
+  margin-top: 28px;
+  max-width: 560px;
+}
+@media (max-width: 60em) {
+  .rb-faq .hero h1 {
+    max-width: 14ch;
+  }
+}
+.rb-faq .breadcrumb {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rb-faq .breadcrumb a:hover {
+  color: var(--rb-accent);
+}
+.rb-faq .faq {
+  border-top: 1px solid var(--rb-line-2);
+}
+.rb-faq .faq details {
+  border-bottom: 1px solid var(--rb-line-2);
+}
+.rb-faq .faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 44px 22px 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+.rb-faq .faq summary::-webkit-details-marker {
+  display: none;
+}
+.rb-faq .faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 16px;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--rb-muted);
+  transition: transform 0.2s;
+}
+.rb-faq .faq details[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--rb-accent);
+}
+.rb-faq .faq .a {
+  padding: 0 0 24px;
+  color: var(--rb-fg-2);
+  max-width: 820px;
+  font-size: 15.5px;
+}
+.rb-faq .faq .a p:last-child {
+  margin-bottom: 0;
+}
+.rb-faq .faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(28px, 4vw, 64px);
+}
+@media (max-width: 56.25em) {
+  .rb-faq .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.rb-faq .closing {
+  background: var(--rb-ink);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.rb-faq .closing::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+}
+html.dark .rb-faq .closing::before {
+  background: var(--rb-grad-line);
+}
+.rb-faq .closing .glow {
+  position: absolute;
+  width: 1000px;
+  height: 1000px;
+  left: 50%;
+  top: 115%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+html.dark .rb-faq .closing .glow {
+  background: radial-gradient(closest-side, rgba(94, 117, 232, 0.38), rgba(218, 136, 222, 0.18) 50%, transparent 70%);
+}
+.rb-faq .closing .rb-wrap {
+  position: relative;
+}
+.rb-faq .closing h2 {
+  max-width: 16ch;
+  margin: 0 auto;
+}
+.rb-faq .closing .lead {
+  margin: 22px auto 0;
+}
+html.dark .rb-faq .closing .lead {
+  color: #c3c3cd;
+}
+.rb-faq .closing .cta-row {
+  justify-content: center;
+}
+.rb-faq .closing {
+  padding-bottom: clamp(52px, 5vw, 72px);
+}
+.rb-faq .closing .cta-row {
+  margin-top: 32px;
+}
+.rb-faq .hero {
+  padding-top: clamp(28px, 3.6vw, 56px);
+}
+.rb-faq .hero p {
+  text-wrap: pretty;
+}
+.rb-faq .hero h1,
+.rb-faq h1,
+.rb-faq h2 {
+  text-wrap: balance;
+}
+html body .rb-faq .ip-faq-nav a[aria-current='true'] {
+  color: var(--rb-fg);
+  font-weight: 600;
+  border-color: var(--rb-accent);
+  background: var(--rb-surface);
+}
+html.dark .rb-faq .ip-faq-nav a[aria-current='true'] {
+  color: #fff;
+  border-color: #9fb0ff;
+}
+html.dark .rb-faq .dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1.3px);
+}
+html.dark .rb-faq .hero.dots::after {
+  background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
+}
+html.dark .rb-faq .btn-primary {
+  background: var(--rb-fg);
+  border-color: var(--rb-fg);
+  color: #111114;
+}
+html.dark .rb-faq .btn-primary:hover {
+  background: var(--rb-accent);
+  border-color: var(--rb-accent);
+  color: #0b0b10;
+}
+html.dark .rb-faq .closing .btn-primary {
+  background: #fff;
+  border-color: #fff;
+  color: #111114;
+}
+html.dark .rb-faq .closing .btn-primary:hover {
+  background: var(--rb-peri-300);
+  border-color: var(--rb-peri-300);
+}
+html.dark .rb-faq .closing {
+  border-color: var(--rb-line);
+}
+html.dark .rb-faq .closing {
+  box-shadow:
+    inset 0 1px 0 var(--rb-line),
+    inset 0 -1px 0 var(--rb-line);
+}
+.rb-faq .ip-hero h1 {
+  max-width: 15ch;
+}
+.rb-faq .ip-faq-group + .ip-faq-group {
+  margin-top: 56px;
+}
+.rb-faq .ip-faq-group > .eyebrow {
+  margin-bottom: 14px;
+}
+.rb-faq .ip-faq-nav {
+  position: sticky;
+  top: calc(var(--rb-nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 28px;
+}
+.rb-faq .ip-faq-nav a {
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--rb-line-2);
+  font-size: 14px;
+  color: var(--rb-muted);
+}
+.rb-faq .ip-faq-nav a:hover {
+  color: var(--rb-accent);
+  border-color: var(--rb-accent);
+}
+@media (max-width: 56.25em) {
+  .rb-faq .ip-faq-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.rb-faq .faq .a a {
+  color: var(--rb-accent);
+  border-bottom: 1px solid currentColor;
+}
+.rb-faq .ip-anchor {
+  scroll-margin-top: calc(var(--rb-nav-h) + 16px);
+}
+.rb-faq .closing::before {
+  background: var(--rb-grad-line);
+}
+.rb-faq .closing .glow {
+  background: radial-gradient(closest-side, rgba(94, 117, 232, 0.38), rgba(218, 136, 222, 0.18) 50%, transparent 72%);
+}
+html:not(.dark) .rb-faq .closing .glow {
+  opacity: 0.35;
+}
+html:not(.dark) .rb-faq :is(section.section.band-dark, .proof-band, .closing) {
+  background-color: var(--rb-surface);
+  color: var(--rb-fg);
+  border-top: 1px solid var(--rb-line);
+  border-bottom: 1px solid var(--rb-line);
+}
+@media (max-width: 56.25em) {
+  html body .rb-faq .faq-grid .ip-faq-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    /* The reference's `var(--gutter, 24px)` always took the 24px (`.rb-wrap`'s padding); the
+       site's own `--gutter` is a different measure, so the width is written out. */
+    margin: 8px -24px 8px;
+    padding: 2px 24px 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  html body .rb-faq .faq-grid .ip-faq-nav::-webkit-scrollbar {
+    display: none;
+  }
+  html body .rb-faq .faq-grid .ip-faq-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--rb-fg-2);
+    background: var(--rb-surface);
+    box-shadow: inset 0 0 0 1px var(--rb-line-2);
+    scroll-snap-align: start;
+  }
+  html body .rb-faq .faq-grid .ip-faq-nav a[aria-current='true'],
+  html.dark body .rb-faq .faq-grid .ip-faq-nav a[aria-current='true'] {
+    background: var(--rb-fg);
+    color: var(--rb-bg);
+    box-shadow: none;
+    font-weight: 500;
+    border: 0;
+  }
+}
+html:not(.dark)
+  .rb-faq
+  :is(.section.band-dark, .hero.band-dark, .closing, .proof-band)
+  :is(h1, h2, h3, h4, b, strong, .fig, .frac, .nl-copy h3, .pb-logos .lg em, .pb-logos .lg-ic b):not(
+    :is(.terminal, .code, .ppx-win, .rvc-oips, .hx, .ip-win, .ip-term, .rvb-signwin) *
+  ) {
+  color: var(--rb-fg);
+}
+html:not(.dark)
+  .rb-faq
+  :is(.section.band-dark, .hero.band-dark, .closing, .proof-band)
+  :is(p, li, .lead, .nl-copy p, .rvc-split .legend span, .note):not(
+    :is(.terminal, .code, .ppx-win, .rvc-oips, .hx, .ip-win, .ip-term, .rvb-signwin) *
+  ) {
+  color: var(--rb-fg-2);
+}
+html:not(.dark)
+  .rb-faq
+  :is(.section.band-dark, .hero.band-dark, .closing, .proof-band)
+  :is(div, li, ul, ol, dl, span, a, p, article, table, tr, td, th):not(
+    :is(.terminal, .code, .ppx-win, .rvc-oips, .hx, .ip-win, .ip-term, .rvb-signwin, .btn, .icon-box, .more, .nl-input),
+    :is(.terminal, .code, .ppx-win, .rvc-oips, .hx, .ip-win, .ip-term, .rvb-signwin) *
+  ) {
+  border-color: var(--rb-line);
+}
+html:not(.dark) .rb-faq .closing .btn:not(.btn-primary) {
+  border-color: var(--rb-fg);
+  color: var(--rb-fg);
+}
+.rb-faq .faq-grid > * {
+  min-width: 0;
+}
+@media (max-width: 35em) {
+  body .rb-faq .hero .eyebrow {
+    display: none;
+  }
+}
+@media (max-width: 37.5em) {
+  .rb-faq .cta-row .btn,
+  .rb-faq .closing .btn,
+  .rb-faq .section .btn:not(.btn-sm) {
+    min-height: 46px;
+  }
+}
+.rb-faq a.x-link::after {
+  content: '\2197';
+  display: inline-block;
+  margin-left: 0.28em;
+  font-size: 0.82em;
+  line-height: 1;
+  font-weight: 400;
+  opacity: 0.72;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.rb-faq a.x-link:hover::after {
+  transform: translate(1px, -1px);
+}
+@media (max-width: 37.5em) {
+  html body main .rb-faq > section.section:not(.hero):not([style*='padding-top:0']) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  html body main .rb-faq .cta-row[style*='margin-top:28px'] {
+    margin-top: 22px !important;
+  }
+}
+html:not(.dark) body .rb-faq .btn-primary:not(.site-header .btn-primary) {
+  background: #5161dc;
+  border-color: #5161dc;
+  color: #fff;
+}
+html:not(.dark) body .rb-faq .btn-primary:not(.site-header .btn-primary):hover {
+  background: #3346f2;
+  border-color: #3346f2;
+  color: #fff;
+}
+html:not(#r21) body main .rb-faq .eyebrow,
+html:not(#r21) body main .rb-faq .eyebrow:is(.accent, .pink) {
+  color: var(--rb-eyebrow);
+}
+html:not(#r21):not(#r21-hero) body main .rb-faq > section:first-of-type .eyebrow {
+  color: var(--rb-accent);
+}
+html:not(#r21) body main .rb-faq details > summary:focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 2px;
+}
+html:not(.dark):not(#r21) body main .rb-faq .btn-primary {
+  color: #fff;
+}
+html.dark:not(#r21) body main .rb-faq .btn-primary,
+html.dark:not(#r21) body main .rb-faq a.btn.x-link:not(.btn-ghost) {
+  background: #5161dc;
+  border-color: #5161dc;
+  color: #fff;
+}
+html.dark:not(#r21) body main .rb-faq .btn-primary:hover,
+html.dark:not(#r21) body main .rb-faq a.btn.x-link:not(.btn-ghost):hover {
+  background: #6f7ff0;
+  border-color: #6f7ff0;
+  color: #fff;
+}
+@media (max-width: 37.5em) {
+  html:not(#r24)
+    body
+    main
+    .rb-faq
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > :is(.eyebrow, h2, .lead),
+  html:not(#r24)
+    body
+    main
+    .rb-faq
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > h2
+    + p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html:not(#r24)
+    body
+    main
+    .rb-faq
+    > section:not(:first-of-type)
+    :is(div, header):has(> .eyebrow ~ :is(h2, h3))
+    > .eyebrow {
+    display: block;
+  }
+}
+@media (max-width: 37.5em) {
+  html:not(#r24) body main .rb-faq > section:not(:first-of-type) .rb-wrap > .eyebrow {
+    display: block;
+    text-align: center;
+  }
+  html:not(#r24) body main .rb-faq > section:not(:first-of-type) .rb-wrap > .eyebrow ~ h2,
+  html:not(#r24) body main .rb-faq > section:not(:first-of-type) .rb-wrap > .eyebrow ~ h2 + p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 47.4375em) {
+  html:not(#r24) body main .rb-faq > section:not(:first-of-type) :is(.cta-row, .net-links, .links, .rvb-links) {
+    justify-content: center;
+    align-items: center;
+  }
+  html:not(#r24) body main .rb-faq > section:not(:first-of-type) .rb-wrap > h3 {
+    text-align: center;
+  }
+}
+
+/*
+ * The answers' docs and partner-portal links carry the reference's `x-link`
+ * arrow. The class is not in the copy (strings/faq.json drops it), so it is
+ * matched on what marks those links here: they are the only answer links that
+ * leave the site, and every off-site link opens in a new tab.
+ */
+.rb-faq .faq .a a[target='_blank']::after {
+  content: '\2197';
+  display: inline-block;
+  margin-left: 0.28em;
+  font-size: 0.82em;
+  line-height: 1;
+  font-weight: 400;
+  opacity: 0.72;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.rb-faq .faq .a a[target='_blank']:hover::after {
+  transform: translate(1px, -1px);
+}
+
+/* Japanese (reference r25ja.css, the rules specific to this page). */
+@media (min-width: 60.0625em) {
+  html:lang(ja) .rb-faq .hero h1 {
+    font-size: min(4.9rem, 4.2vw);
+    max-width: none;
+  }
+}
+@media (max-width: 25em) {
+  html:lang(ja) .rb-faq .hero h1 {
+    font-size: min(2.6rem, 11.5vw);
+  }
+}
+html:lang(ja) .rb-faq .closing h2 {
+  max-width: 13em;
+}
+@media (max-width: 37.5em) {
+  html:lang(ja) .rb-faq .closing h2 {
+    font-size: min(2rem, 7.2vw);
+  }
+}

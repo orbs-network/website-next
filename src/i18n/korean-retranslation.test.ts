@@ -36,19 +36,16 @@ describe('English-source Korean retranslation', () => {
     }
   })
 
-  it('replaces both FAQ documents with the current English question set and preserves destinations', () => {
-    for (const path of ['/faq', '/dtwap-and-dlimit-faq'] as const) {
-      const doc = FAQ_DOCUMENTS[path]
-      const english = parseFaq(doc.body.en!)
-      const korean = parseFaq(doc.body.ko!)
-      expect(korean.map((section) => section.questions.length)).toEqual(
-        english.map((section) => section.questions.length)
-      )
-      const urls = (text: string) => [...text.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).sort()
-      expect(urls(doc.body.ko!)).toEqual(urls(doc.body.en!))
-      expect(doc.body.ko).not.toContain('오브스')
-    }
-    expect(FAQ_DOCUMENTS['/faq'].body.ko).toContain('실제 체결은 시장 상황과 가용 유동성에 따라 달라집니다.')
+  it('replaces the dTWAP and dLIMIT FAQ with the current English question set and preserves destinations', () => {
+    const doc = FAQ_DOCUMENTS['/dtwap-and-dlimit-faq']
+    const english = parseFaq(doc.body.en!)
+    const korean = parseFaq(doc.body.ko!)
+    expect(korean.map((section) => section.questions.length)).toEqual(
+      english.map((section) => section.questions.length)
+    )
+    const urls = (text: string) => [...text.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).sort()
+    expect(urls(doc.body.ko!)).toEqual(urls(doc.body.en!))
+    expect(doc.body.ko).not.toContain('오브스')
   })
 
   it('only keeps the four excluded legal documents untranslated', () => {

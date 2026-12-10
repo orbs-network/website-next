@@ -58,7 +58,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/ai/skills': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/ai/skills/spot-advanced-swap-orders': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/privacy-policy': { en: 'translated', ja: 'translated', ko: 'placeholder' },
-  '/faq': { en: 'translated', ja: 'placeholder', ko: 'translated' },
+  '/faq': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/dtwap-and-dlimit-faq': { en: 'translated', ko: 'translated' },
   '/white-papers': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/overview': { en: 'translated', ja: 'translated', ko: 'translated' },

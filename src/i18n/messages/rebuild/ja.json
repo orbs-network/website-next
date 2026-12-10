@@ -959,53 +959,99 @@
     }
   },
   "faq": {
-    "_0284d9a3eb": "[ セキュリティと<wbr></wbr>始め方 ]",
-    "_065e5ab42a": "dSPOTは、集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>現物注文タイプ<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>組み合わせた<wbr></wbr>ものです。ユーザーが<wbr></wbr>利用できる<wbr></wbr>機能は、取引所<wbr></wbr>（venue）や<wbr></wbr>統合内容に<wbr></wbr>よって<wbr></wbr>異なります。",
-    "_11c4f2506b": "[ 取引と<wbr></wbr>統合 ]",
-    "_1a5b5926a8": "Orbsは<wbr></wbr>いつローンチしましたか？",
-    "_2a84d8b767": "[ 実行と<wbr></wbr>ステーキング ]",
-    "_3125eb74a0": "よくある質問（FAQ） | Orbs",
-    "_356c2571c2": "どこから<wbr></wbr>始めればよいですか？",
-    "_368fc7071a": "Orbs、ネットワーク、プロダクト、始め方に<wbr></wbr>ついて。",
-    "_40567a5d84": "よく<wbr></wbr>ある<wbr></wbr>質問",
-    "_45b08a7fcb": "Orbsは<wbr></wbr>資産を<wbr></wbr>カストディ<wbr></wbr>（預託）しますか？",
-    "_4895cd72fc": "ここで<wbr></wbr>いう<wbr></wbr>Layer 3とは？",
-    "_4b626d00f3": "対応している<wbr></wbr>チェーンと<wbr></wbr>取引所は？",
-    "_5100d43206": "取引と<wbr></wbr>統合",
-    "_511ae2aca7": "[ Orbsと<wbr></wbr>ネットワーク ]",
-    "_51267bd721": "Orbsの<wbr></wbr>プロダクトは？",
-    "_5558f4aebc": "Orbsを<wbr></wbr>統合するには？",
-    "_55b565b4ef": "Orbsと<wbr></wbr>ネットワーク",
-    "_6455888ddb": "チームが<wbr></wbr>Telegram、Discord、または<wbr></wbr>メッセージで<wbr></wbr>お答えします。",
-    "_69251cd0f7": "ガーディアンは<wbr></wbr>ネットワークの<wbr></wbr>バリデーターノードを<wbr></wbr>運用します。ORBSは<wbr></wbr>ネットワークの<wbr></wbr>ネイティブトークンで、Proof of Stakeの<wbr></wbr>仕組みを<wbr></wbr>支えています。保有者は<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任し、ガバナンス提案に<wbr></wbr>投票します。参加方法と<wbr></wbr>報酬に<wbr></wbr>ついては<wbr></wbr><t0>Proof of Stake</t0>を<wbr></wbr>ご覧ください。",
-    "_6b64d6a8db": "ガーディアンとは？ORBSは<wbr></wbr>何に<wbr></wbr>使われますか？",
-    "_6db8f22022": "dPERPSは、取引所<wbr></wbr>（venue）、コミュニティ、ビルダー向けの<wbr></wbr>Orbsの<wbr></wbr>無期限先物インフラです。自社ブランドで<wbr></wbr>無期限先物取引を<wbr></wbr>提供する<wbr></wbr>ために<wbr></wbr>必要な<wbr></wbr>ものを<wbr></wbr>すべて<wbr></wbr>揃えており、パートナーポータルで<wbr></wbr>ノーコードで<wbr></wbr>立ち上げることも、Perps APIで<wbr></wbr>構築する<wbr></wbr>こともできます。",
-    "_6f324caf47": "まだ<wbr></wbr>疑問が<wbr></wbr>ありますか？",
-    "_70f8bb9a8a": "ホーム",
-    "_786fb60643": "Orbsは<wbr></wbr>既存の<wbr></wbr>Layer 1およびLayer 2ネットワークと<wbr></wbr>並行して、実行レイヤーを<wbr></wbr>追加します。スマートコントラクト単体では<wbr></wbr>処理しきれない<wbr></wbr>アプリケーションロジックや<wbr></wbr>サービスを、流動性を<wbr></wbr>新しい<wbr></wbr>チェーンへ<wbr></wbr>移す<wbr></wbr>ことなく<wbr></wbr>実行します。<t0>ネットワーク概要</t0>",
-    "_7ca2fc86f9": "dSPOTには<wbr></wbr>何が<wbr></wbr>含まれますか？",
-    "_856e1d047a": "監査レポートと<wbr></wbr>ソースコードは<wbr></wbr>どこで<wbr></wbr>確認できますか？",
-    "_8bd6819ba9": "無期限先物インフラの<wbr></wbr><t0>dPERPS</t0>、現物取引の<wbr></wbr>執行を<wbr></wbr>担う<wbr></wbr><t1>dSPOT</t1>、そして<wbr></wbr>Orbsネットワーク上で<wbr></wbr>アプリケーションロジックを<wbr></wbr>実行する<wbr></wbr><t2>Execution Services</t2>です。<t3>Orbs Agentic</t3>は、AIエージェントに<wbr></wbr>dSPOTの<wbr></wbr>執行機能を<wbr></wbr>提供します。",
-    "_8d0d8455db": "Lambdaは<wbr></wbr>イベント駆動型の<wbr></wbr>JavaScript関数を<wbr></wbr>実行します。VMは<wbr></wbr>Dockerコンテナと<wbr></wbr>して<wbr></wbr>パッケージ化された<wbr></wbr>常駐サービスを<wbr></wbr>実行します。どちらも、Orbs上の<wbr></wbr>分散型実行に<wbr></wbr>よって<wbr></wbr>オンチェーンアプリケーションを<wbr></wbr>拡張できるように<wbr></wbr>する<wbr></wbr>ものです。<t0>Execution Services</t0>",
-    "_9950017bb1": "dSPOTの<wbr></wbr>注文は<wbr></wbr>ご自身の<wbr></wbr>ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行されるまで<wbr></wbr>ウォレット内に<wbr></wbr>留まります。dPERPSは<wbr></wbr>セルフカストディ型の<wbr></wbr>スマートコントラクト取引モデルを<wbr></wbr>採用しており、担保は<wbr></wbr>該当する<wbr></wbr>コントラクトで<wbr></wbr>管理されます。資金の<wbr></wbr>流れは<wbr></wbr>プロダクトに<wbr></wbr>よって<wbr></wbr>異なる<wbr></wbr>ため、統合内容に<wbr></wbr>応じて<wbr></wbr><t0>ドキュメント</t0>を<wbr></wbr>ご確認ください。",
-    "_9a7b7937c3": "実行と<wbr></wbr>ステーキング",
-    "_9c63090cb1": "Orbsは<wbr></wbr>EVMチェーン上で<wbr></wbr>稼働しており、利用可否は<wbr></wbr>プロダクトや<wbr></wbr>統合内容に<wbr></wbr>よって<wbr></wbr>異なります。稼働中の<wbr></wbr>取引所と<wbr></wbr>チェーンは<wbr></wbr><t0>エコシステムページ</t0>を、詳細は<wbr></wbr><t1>開発者向けドキュメント</t1>を<wbr></wbr>ご覧ください。",
-    "_a84f5b5f58": "dPERPSとは？",
-    "_a970a0f62e": "Orbsは<wbr></wbr>オンチェーン金融の<wbr></wbr>ための<wbr></wbr>取引インフラを<wbr></wbr>提供し、無期限先物、集約された<wbr></wbr>流動性、高度な<wbr></wbr>現物注文を<wbr></wbr>取引所<wbr></wbr>（venue）、機関投資家、エージェントに<wbr></wbr>届けます。Orbsの<wbr></wbr>Layer 3ネットワークは、既存の<wbr></wbr>ブロックチェーンと<wbr></wbr>並行して<wbr></wbr>dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支えています。",
-    "_b0a78564c6": "<t0>パートナーポータル</t0>で<wbr></wbr>自社ブランドの<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げる、<t1>統合ドキュメント</t1>を<wbr></wbr>使って<wbr></wbr>構築する、または<wbr></wbr>エージェントの<wbr></wbr>ワークフローに<wbr></wbr><t2>Orbs Agentic</t2>を<wbr></wbr>使う、と<wbr></wbr>いった<wbr></wbr>方法が<wbr></wbr>あります。機関投資家の<wbr></wbr>方は<wbr></wbr><t3>機関投資家向けページ</t3>から<wbr></wbr>始めるか、<t4>チームに<wbr></wbr>お問い合わせ</t4>いただければ<wbr></wbr>最適な<wbr></wbr>方法を<wbr></wbr>ご案内します。",
-    "_ba6e230cc9": "Orbs、Layer 3ネットワーク、dPERPS、dSPOT、Orbs Agentic、Execution Services、カストディ、対応チェーン、ガーディアン、ステーキング、監査、始め方についての回答をまとめています。",
-    "_ba8fd32611": "セキュリティと<wbr></wbr>始め方",
-    "_bc8e4ae4f1": "統合ガイドは<wbr></wbr><t0>ドキュメント</t0>、無期限先物の<wbr></wbr>設定は<wbr></wbr><t1>パートナーポータル</t1>、エージェントの<wbr></wbr>ワークフローは<wbr></wbr><t2>Orbs Agentic</t2>を<wbr></wbr>ご利用ください。取引所、機関、アプリケーションに<wbr></wbr>ついての<wbr></wbr>ご相談は<wbr></wbr><t3>チームに<wbr></wbr>お問い合わせ<wbr></wbr></t3>ください。",
-    "_c483d2b7e1": "<t0>セキュリティと<wbr></wbr>監査</t0>の<wbr></wbr>ページで、公開済みの<wbr></wbr>レポートと<wbr></wbr>リポジトリへの<wbr></wbr>リンクを<wbr></wbr>確認できます。各監査は、その<wbr></wbr>レポートに<wbr></wbr>記載された<wbr></wbr>コードと<wbr></wbr>バージョンに<wbr></wbr>対して<wbr></wbr>適用されます。",
-    "_c4ebd0d001": "プロジェクトは<wbr></wbr>2017年に<wbr></wbr>始動し、メインネットは<wbr></wbr>2019年から<wbr></wbr>稼働しています。",
-    "_c5fdd21b33": "TWAPは<wbr></wbr>大口の<wbr></wbr>注文を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>小口の<wbr></wbr>取引に<wbr></wbr>分割し、価格インパクトの<wbr></wbr>低減に<wbr></wbr>役立てます。執行は<wbr></wbr>市場の<wbr></wbr>状況と<wbr></wbr>利用可能な<wbr></wbr>流動性に<wbr></wbr>左右されます。",
-    "_c766e66518": "パンくずリスト",
-    "_d0a0b59aea": "Orbsとは？",
-    "_d6bdd529ee": "TWAPの<wbr></wbr>仕組みは？",
-    "_db37e5c42c": "Orbs Lambdaと<wbr></wbr>Orbs VMとは？",
-    "_eee02a3b9f": "FAQのセクション",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f69c33562c": "[ FAQ ]"
+    "closing": {
+      "lead": "チームが<wbr></wbr>Telegram、Discord、または<wbr></wbr>メッセージで<wbr></wbr>お答えします。",
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "まだ<wbr></wbr>疑問が<wbr></wbr>ありますか？"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ FAQ ]",
+      "lead": "Orbs、ネットワーク、プロダクト、始め方に<wbr></wbr>ついて。",
+      "title": "よく<wbr></wbr>ある<wbr></wbr>質問"
+    },
+    "items": {
+      "audits": {
+        "a": "<t0>セキュリティと<wbr></wbr>監査</t0>の<wbr></wbr>ページで、公開済みの<wbr></wbr>レポートと<wbr></wbr>リポジトリへの<wbr></wbr>リンクを<wbr></wbr>確認できます。各監査は、その<wbr></wbr>レポートに<wbr></wbr>記載された<wbr></wbr>コードと<wbr></wbr>バージョンに<wbr></wbr>対して<wbr></wbr>適用されます。",
+        "q": "監査レポートと<wbr></wbr>ソースコードは<wbr></wbr>どこで<wbr></wbr>確認できますか？"
+      },
+      "chains": {
+        "a": "Orbsは<wbr></wbr>EVMチェーン上で<wbr></wbr>稼働しており、利用可否は<wbr></wbr>プロダクトや<wbr></wbr>統合内容に<wbr></wbr>よって<wbr></wbr>異なります。稼働中の<wbr></wbr>取引所と<wbr></wbr>チェーンは<wbr></wbr><t0>エコシステムページ</t0>を、詳細は<wbr></wbr><t1>開発者向けドキュメント</t1>を<wbr></wbr>ご覧ください。",
+        "q": "対応している<wbr></wbr>チェーンと<wbr></wbr>取引所は？"
+      },
+      "custody": {
+        "a": "dSPOTの<wbr></wbr>注文は<wbr></wbr>ご自身の<wbr></wbr>ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行されるまで<wbr></wbr>ウォレット内に<wbr></wbr>留まります。dPERPSは<wbr></wbr>セルフカストディ型の<wbr></wbr>スマートコントラクト取引モデルを<wbr></wbr>採用しており、担保は<wbr></wbr>該当する<wbr></wbr>コントラクトで<wbr></wbr>管理されます。資金の<wbr></wbr>流れは<wbr></wbr>プロダクトに<wbr></wbr>よって<wbr></wbr>異なる<wbr></wbr>ため、統合内容に<wbr></wbr>応じて<wbr></wbr><t0>ドキュメント</t0>を<wbr></wbr>ご確認ください。",
+        "q": "Orbsは<wbr></wbr>資産を<wbr></wbr>カストディ<wbr></wbr>（預託）しますか？"
+      },
+      "dperps": {
+        "a": "dPERPSは、取引所<wbr></wbr>（venue）、コミュニティ、ビルダー向けの<wbr></wbr>Orbsの<wbr></wbr>無期限先物インフラです。自社ブランドで<wbr></wbr>無期限先物取引を<wbr></wbr>提供する<wbr></wbr>ために<wbr></wbr>必要な<wbr></wbr>ものを<wbr></wbr>すべて<wbr></wbr>揃えており、パートナーポータルで<wbr></wbr>ノーコードで<wbr></wbr>立ち上げることも、Perps APIで<wbr></wbr>構築する<wbr></wbr>こともできます。",
+        "q": "dPERPSとは？"
+      },
+      "dspot": {
+        "a": "dSPOTは、集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>現物注文タイプ<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>組み合わせた<wbr></wbr>ものです。ユーザーが<wbr></wbr>利用できる<wbr></wbr>機能は、取引所<wbr></wbr>（venue）や<wbr></wbr>統合内容に<wbr></wbr>よって<wbr></wbr>異なります。",
+        "q": "dSPOTには<wbr></wbr>何が<wbr></wbr>含まれますか？"
+      },
+      "execution": {
+        "a": "Lambdaは<wbr></wbr>イベント駆動型の<wbr></wbr>JavaScript関数を<wbr></wbr>実行します。VMは<wbr></wbr>Dockerコンテナと<wbr></wbr>して<wbr></wbr>パッケージ化された<wbr></wbr>常駐サービスを<wbr></wbr>実行します。どちらも、Orbs上の<wbr></wbr>分散型実行に<wbr></wbr>よって<wbr></wbr>オンチェーンアプリケーションを<wbr></wbr>拡張できるように<wbr></wbr>する<wbr></wbr>ものです。<t0>Execution Services</t0>",
+        "q": "Orbs Lambdaと<wbr></wbr>Orbs VMとは？"
+      },
+      "guardians": {
+        "a": "ガーディアンは<wbr></wbr>ネットワークの<wbr></wbr>バリデーターノードを<wbr></wbr>運用します。ORBSは<wbr></wbr>ネットワークの<wbr></wbr>ネイティブトークンで、Proof of Stakeの<wbr></wbr>仕組みを<wbr></wbr>支えています。保有者は<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任し、ガバナンス提案に<wbr></wbr>投票します。参加方法と<wbr></wbr>報酬に<wbr></wbr>ついては<wbr></wbr><t0>Proof of Stake</t0>を<wbr></wbr>ご覧ください。",
+        "q": "ガーディアンとは？ORBSは<wbr></wbr>何に<wbr></wbr>使われますか？"
+      },
+      "integrate": {
+        "a": "<t0>パートナーポータル</t0>で<wbr></wbr>自社ブランドの<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げる、<t1>統合ドキュメント</t1>を<wbr></wbr>使って<wbr></wbr>構築する、または<wbr></wbr>エージェントの<wbr></wbr>ワークフローに<wbr></wbr><t2>Orbs Agentic</t2>を<wbr></wbr>使う、と<wbr></wbr>いった<wbr></wbr>方法が<wbr></wbr>あります。機関投資家の<wbr></wbr>方は<wbr></wbr><t3>機関投資家向けページ</t3>から<wbr></wbr>始めるか、<t4>チームに<wbr></wbr>お問い合わせ</t4>いただければ<wbr></wbr>最適な<wbr></wbr>方法を<wbr></wbr>ご案内します。",
+        "q": "Orbsを<wbr></wbr>統合するには？"
+      },
+      "launch": {
+        "a": "プロジェクトは<wbr></wbr>2017年に<wbr></wbr>始動し、メインネットは<wbr></wbr>2019年から<wbr></wbr>稼働しています。",
+        "q": "Orbsは<wbr></wbr>いつローンチしましたか？"
+      },
+      "layer3": {
+        "a": "Orbsは<wbr></wbr>既存の<wbr></wbr>Layer 1およびLayer 2ネットワークと<wbr></wbr>並行して、実行レイヤーを<wbr></wbr>追加します。スマートコントラクト単体では<wbr></wbr>処理しきれない<wbr></wbr>アプリケーションロジックや<wbr></wbr>サービスを、流動性を<wbr></wbr>新しい<wbr></wbr>チェーンへ<wbr></wbr>移す<wbr></wbr>ことなく<wbr></wbr>実行します。<t0>ネットワーク概要</t0>",
+        "q": "ここで<wbr></wbr>いう<wbr></wbr>Layer 3とは？"
+      },
+      "orbs": {
+        "a": "Orbsは<wbr></wbr>オンチェーン金融の<wbr></wbr>ための<wbr></wbr>取引インフラを<wbr></wbr>提供し、無期限先物、集約された<wbr></wbr>流動性、高度な<wbr></wbr>現物注文を<wbr></wbr>取引所<wbr></wbr>（venue）、機関投資家、エージェントに<wbr></wbr>届けます。Orbsの<wbr></wbr>Layer 3ネットワークは、既存の<wbr></wbr>ブロックチェーンと<wbr></wbr>並行して<wbr></wbr>dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支えています。",
+        "q": "Orbsとは？"
+      },
+      "products": {
+        "a": "無期限先物インフラの<wbr></wbr><t0>dPERPS</t0>、現物取引の<wbr></wbr>執行を<wbr></wbr>担う<wbr></wbr><t1>dSPOT</t1>、そして<wbr></wbr>Orbsネットワーク上で<wbr></wbr>アプリケーションロジックを<wbr></wbr>実行する<wbr></wbr><t2>Execution Services</t2>です。<t3>Orbs Agentic</t3>は、AIエージェントに<wbr></wbr>dSPOTの<wbr></wbr>執行機能を<wbr></wbr>提供します。",
+        "q": "Orbsの<wbr></wbr>プロダクトは？"
+      },
+      "start": {
+        "a": "統合ガイドは<wbr></wbr><t0>ドキュメント</t0>、無期限先物の<wbr></wbr>設定は<wbr></wbr><t1>パートナーポータル</t1>、エージェントの<wbr></wbr>ワークフローは<wbr></wbr><t2>Orbs Agentic</t2>を<wbr></wbr>ご利用ください。取引所、機関、アプリケーションに<wbr></wbr>ついての<wbr></wbr>ご相談は<wbr></wbr><t3>チームに<wbr></wbr>お問い合わせ<wbr></wbr></t3>ください。",
+        "q": "どこから<wbr></wbr>始めればよいですか？"
+      },
+      "twap": {
+        "a": "TWAPは<wbr></wbr>大口の<wbr></wbr>注文を<wbr></wbr>時間を<wbr></wbr>かけて<wbr></wbr>小口の<wbr></wbr>取引に<wbr></wbr>分割し、価格インパクトの<wbr></wbr>低減に<wbr></wbr>役立てます。執行は<wbr></wbr>市場の<wbr></wbr>状況と<wbr></wbr>利用可能な<wbr></wbr>流動性に<wbr></wbr>左右されます。",
+        "q": "TWAPの<wbr></wbr>仕組みは？"
+      }
+    },
+    "meta": {
+      "description": "Orbs、Layer 3ネットワーク、dPERPS、dSPOT、Orbs Agentic、Execution Services、カストディ、対応チェーン、ガーディアン、ステーキング、監査、始め方についての回答をまとめています。",
+      "title": "よくある質問（FAQ） | Orbs"
+    },
+    "sections": {
+      "label": "FAQのセクション",
+      "orbs": {
+        "eyebrow": "[ Orbsと<wbr></wbr>ネットワーク ]",
+        "name": "Orbsと<wbr></wbr>ネットワーク"
+      },
+      "staking": {
+        "eyebrow": "[ 実行と<wbr></wbr>ステーキング ]",
+        "name": "実行と<wbr></wbr>ステーキング"
+      },
+      "start": {
+        "eyebrow": "[ セキュリティと<wbr></wbr>始め方 ]",
+        "name": "セキュリティと<wbr></wbr>始め方"
+      },
+      "trading": {
+        "eyebrow": "[ 取引と<wbr></wbr>統合 ]",
+        "name": "取引と<wbr></wbr>統合"
+      }
+    }
   },
   "governance": {
     "closing": {
