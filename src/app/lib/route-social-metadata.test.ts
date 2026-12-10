@@ -16,7 +16,6 @@ import { generateMetadata as koreanHome } from '@/app/(ko)/ko/page'
 import { metadata as blog } from '@/app/(en)/blog/page'
 import { metadata as news } from '@/app/(en)/news/page'
 import { metadata as koreanNews } from '@/app/(ko)/ko/news/page'
-import { metadata as governance } from '@/app/(en)/governance-blog/page'
 import { generateMetadata as blogPage } from '@/app/(en)/blog/page/[n]/page'
 import { generateMetadata as newsPage } from '@/app/(en)/news/page/[n]/page'
 import { generateMetadata as koreanNewsPage } from '@/app/(ko)/ko/news/page/[n]/page'
@@ -70,7 +69,6 @@ describe('metadata entry points outside the marketing registry', () => {
       blog,
       news,
       koreanNews,
-      governance,
       await blogPage({ params: Promise.resolve({ n: '2' }) }),
       await newsPage({ params: Promise.resolve({ n: '2' }) }),
       await koreanNewsPage({ params: Promise.resolve({ n: '2' }) }),

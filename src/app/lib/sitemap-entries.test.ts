@@ -25,6 +25,14 @@ describe('marketing sitemap entries', () => {
       expect.arrayContaining(['https://www.orbs.com/', 'https://www.orbs.com/jp/', 'https://www.orbs.com/ko/'])
     )
   })
+  it('lists the Governance page in all three locales, and not the index it replaced', async () => {
+    const paths = (await sitemapEntries()).map(({ url }) => new URL(url).pathname)
+    expect(paths.filter((p) => p.includes('governance'))).toEqual([
+      '/governance/',
+      '/jp/governance/',
+      '/ko/governance/',
+    ])
+  })
   it('includes both translated audit pages', async () => {
     const entries = await sitemapEntries()
     const urls = entries

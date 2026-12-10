@@ -43,6 +43,8 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   ...MARKETING_PAGE_PATHS.map((path) => path.split('/')[1]),
   'blog',
   'news',
+  // A redirect to `/governance/` now (RB-13), and redirects run before
+  // `[slug]`, so a post slugged this would never render.
   'governance-blog',
   'api',
   // Metadata routes and Next's own namespace.
@@ -86,7 +88,6 @@ export const BLOG_INDEX_PATH = '/blog/'
 /** Not under trailingSlash — a file, not a page route. */
 export const RSS_PATH = '/blog/rss.xml'
 export const HOME_PATH = '/'
-export const GOVERNANCE_PATH = '/governance-blog/'
 
 /**
  * Page 1 lives at `/blog/` rather than `/blog/page/1/`, so there is exactly one

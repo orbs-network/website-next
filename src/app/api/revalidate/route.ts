@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import {
   BLOG_INDEX_PATH,
   BLOG_PAGE_ROUTE,
-  GOVERNANCE_PATH,
   HOME_PATH,
   NEWS_INDEX_PATH,
   NEWS_PAGE_ROUTE,
@@ -14,7 +13,6 @@ import {
 } from '@/app/lib/routes'
 import { localesFor } from '@/i18n/availability'
 import { secretMatches } from '@/app/lib/secrets'
-import { GOVERNANCE_POST_SLUGS } from '@/content/shared/governance'
 import { DEFAULT_LOCALE, LOCALES, localePath } from '@/i18n/locales'
 
 /**
@@ -157,17 +155,12 @@ export async function POST(request: NextRequest) {
   // one, and it cannot be settled by testing — 0 of the 320 slugs in the space
   // are non-ASCII, so no such page exists to observe. Sending both costs one
   // no-op call and removes the need to guess. Revisit once #22 lands those two.
-  // The governance index lists a fixed set of posts, so it changes only when
-  // one of those does.
-  const governance = GOVERNANCE_POST_SLUGS.includes(slug) ? [GOVERNANCE_PATH] : []
   // The localised home pages render the same recent-posts rail as `/`, but are
   // separate routes that revalidating `/` does not reach.
   const localisedHomes = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) =>
     localePath(locale, HOME_PATH)
   )
-  const paths = [
-    ...new Set([HOME_PATH, ...localisedHomes, BLOG_INDEX_PATH, ...governance, postPath(slug), encodedPostPath(slug)]),
-  ]
+  const paths = [...new Set([HOME_PATH, ...localisedHomes, BLOG_INDEX_PATH, postPath(slug), encodedPostPath(slug)])]
 
   for (const path of paths) {
     revalidatePath(path)

@@ -71,6 +71,14 @@ export const CANONICAL_HOST = 'www.orbs.com'
 export const TEMP_DOCS_HOST = 'ornate-babka-2c796a.netlify.app'
 export const PORTAL_HOST = 'launch.orbs.network'
 
+/**
+ * Site pages that have moved since the hand-off's copy was written (each is a
+ * permanent redirect in `src/lib/redirects.ts`). A link to the old URL goes
+ * straight to the new page: through the redirect, a Korean or Japanese reader
+ * would land on the English page, because the old one was English only.
+ */
+export const MOVED_ROUTES: Readonly<Record<string, string>> = { '/governance-blog/': '/governance/' }
+
 /** One page's messages for one locale: key -> ICU message. */
 export type PageMessages = Record<string, string>
 /** Specs for one locale: page -> key -> tag -> spec. */
@@ -152,7 +160,7 @@ export function linkTarget(href: string): LinkTarget {
   } catch {
     throw new Error(`Unrecognised link in copy: ${href}`)
   }
-  if (url.host === CANONICAL_HOST) return { route: url.pathname + url.hash }
+  if (url.host === CANONICAL_HOST) return { route: (MOVED_ROUTES[url.pathname] ?? url.pathname) + url.hash }
   if (url.host === TEMP_DOCS_HOST) return { docs: url.pathname.replace(/\/$/, '') || '/' }
   if (url.host === PORTAL_HOST) {
     if (url.pathname !== '/' || url.search || url.hash) throw new Error(`Portal links are root only: ${href}`)

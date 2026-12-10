@@ -198,7 +198,7 @@ describe('rebuilt Proof of Stake page', () => {
     )
     expect(POS_DOCS).toBe('/network/staking')
     const html = await render('ko')
-    for (const r of ['/ko/', '/ko/overview/', '/governance-blog/', '/ko/tetra-orbs-staking-wallet-tutorial/']) {
+    for (const r of ['/ko/', '/ko/overview/', '/ko/governance/', '/ko/tetra-orbs-staking-wallet-tutorial/']) {
       expect(html).toContain(`href="${r}"`)
     }
     // Every link off the site opens in a new tab: the staking app, the Guardian portal, the docs and the contracts.

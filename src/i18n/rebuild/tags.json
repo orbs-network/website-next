@@ -273,91 +273,91 @@
       }
     },
     "governance": {
-      "_1981a51068": {
+      "ledger.oip10": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_619906f5fb": {
+      "ledger.oip9": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_625afd6cd6": {
+      "ledger.oip8": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_403a9414cd": {
+      "ledger.oip7": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_4fa7f630f4": {
+      "ledger.oip6": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_f74b26f679": {
+      "ledger.oip5": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a2e8077177": {
+      "ledger.oip4": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_1c6902f11c": {
+      "ledger.oip3": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a81f7b2c5c": {
+      "ledger.oip0": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_103eb74b28": {
+      "ledger.oip2": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_2d3f4adcb2": {
+      "ledger.oip1": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_8c0bb0a2b1": {
+      "ledger.proposalPost": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a15c84b778": {
+      "ledger.introPost": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -473,7 +473,7 @@
         "t0": {
           "kind": "link",
           "to": {
-            "route": "/governance-blog/"
+            "route": "/governance/"
           }
         }
       }
@@ -760,91 +760,91 @@
       }
     },
     "governance": {
-      "_1981a51068": {
+      "ledger.oip10": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_619906f5fb": {
+      "ledger.oip9": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_625afd6cd6": {
+      "ledger.oip8": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_403a9414cd": {
+      "ledger.oip7": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_4fa7f630f4": {
+      "ledger.oip6": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_f74b26f679": {
+      "ledger.oip5": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a2e8077177": {
+      "ledger.oip4": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_1c6902f11c": {
+      "ledger.oip3": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a81f7b2c5c": {
+      "ledger.oip0": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_103eb74b28": {
+      "ledger.oip2": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_2d3f4adcb2": {
+      "ledger.oip1": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_8c0bb0a2b1": {
+      "ledger.proposalPost": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a15c84b778": {
+      "ledger.introPost": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -960,7 +960,7 @@
         "t0": {
           "kind": "link",
           "to": {
-            "route": "/governance-blog/"
+            "route": "/governance/"
           }
         }
       }
@@ -1247,91 +1247,91 @@
       }
     },
     "governance": {
-      "_1981a51068": {
+      "ledger.oip10": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_619906f5fb": {
+      "ledger.oip9": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_625afd6cd6": {
+      "ledger.oip8": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_403a9414cd": {
+      "ledger.oip7": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_4fa7f630f4": {
+      "ledger.oip6": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_f74b26f679": {
+      "ledger.oip5": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a2e8077177": {
+      "ledger.oip4": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_1c6902f11c": {
+      "ledger.oip3": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a81f7b2c5c": {
+      "ledger.oip0": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_103eb74b28": {
+      "ledger.oip2": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_2d3f4adcb2": {
+      "ledger.oip1": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_8c0bb0a2b1": {
+      "ledger.proposalPost": {
         "t0": {
           "kind": "el",
           "el": "span",
           "className": "sub"
         }
       },
-      "_a15c84b778": {
+      "ledger.introPost": {
         "t0": {
           "kind": "el",
           "el": "span",
@@ -1447,7 +1447,7 @@
         "t0": {
           "kind": "link",
           "to": {
-            "route": "/governance-blog/"
+            "route": "/governance/"
           }
         }
       }

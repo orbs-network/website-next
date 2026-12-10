@@ -13,6 +13,8 @@ import { RebuildOverview } from '@/app/components/rebuild/overview/rebuild-overv
 import { overviewMetadata } from '@/app/components/rebuild/overview/overview-metadata'
 import { RebuildPos } from '@/app/components/rebuild/pos/rebuild-pos'
 import { posMetadata } from '@/app/components/rebuild/pos/pos-metadata'
+import { RebuildGovernance } from '@/app/components/rebuild/governance/rebuild-governance'
+import { governanceMetadata } from '@/app/components/rebuild/governance/governance-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -207,6 +209,11 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     render: (locale) => <RebuildPos locale={locale} />,
     namespace: 'rb.pos',
     metadata: posMetadata,
+  },
+  '/governance': {
+    render: (locale) => <RebuildGovernance locale={locale} />,
+    namespace: 'rb.governance',
+    metadata: governanceMetadata,
   },
   '/smart-contracts': {
     render: (locale) => <SmartContractsPage locale={locale} />,

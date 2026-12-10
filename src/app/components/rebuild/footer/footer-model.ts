@@ -55,8 +55,7 @@ export const FOOTER_COLUMNS: FooterColumnDef[] = [
     links: [
       { label: { key: 'nav.overview' }, to: { route: '/overview/' } },
       { label: { key: 'footer.proofOfStake' }, to: { route: '/pos/' } },
-      // TODO(RB-13): `/governance/` once the page exists; it replaces this index.
-      { label: { key: 'nav.governance' }, to: { route: '/governance-blog/' } },
+      { label: { key: 'nav.governance' }, to: { route: '/governance/' } },
       { label: { key: 'footer.burnTracker' }, to: { route: '/oip10-burn/' } },
       { label: { key: 'footer.status' }, to: { href: NETWORK_STATUS_URL } },
       { label: { name: 'GitHub' }, to: { href: 'https://github.com/orbs-network' } },

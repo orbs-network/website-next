@@ -95,6 +95,18 @@ export const REDIRECTS: readonly Redirect[] = [
     locales: ['en', 'ko'],
     reason: 'A duplicate of the terms of use at a misspelled path. See #38.',
   },
+  /*
+    `/governance-blog/` was a hand-kept index of eight governance posts. The
+    Governance page (SPEC RB-13) links all eight, plus OIP-9 and OIP-10, so it
+    replaces the index (DEC-10). The old page was English only; the `/ko/` and
+    `/jp/` rules this emits match no URL that ever existed, and cost nothing.
+  */
+  {
+    from: '/governance-blog',
+    to: '/governance',
+    locales: ['en', 'ja', 'ko'],
+    reason: 'Replaced by the Governance page, which links every post the index listed (RB-13, DEC-10).',
+  },
 ]
 
 /**

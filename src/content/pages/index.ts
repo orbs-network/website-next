@@ -64,6 +64,8 @@ export const MARKETING_PAGE_PATHS = [
   '/execution-services',
   // Network section: proof of stake, guardians and delegators.
   '/pos',
+  // Network section: OIPs and Snapshot votes. Replaced `/governance-blog` (RB-13).
+  '/governance',
   // The Orbs PoS contracts on Ethereum. Not in the legacy nav — reachable only
   // from blog posts, which is how it was missed until the #32 triage.
   '/smart-contracts',

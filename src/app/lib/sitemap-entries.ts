@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPostRefs, getMediaSummary, MEDIA_PER_PAGE, POSTS_PER_PAGE } from './api'
-import { GOVERNANCE_PATH, HOME_PATH, blogPagePath, encodedPostPath, newsPagePath } from './routes'
+import { HOME_PATH, blogPagePath, encodedPostPath, newsPagePath } from './routes'
 import { absoluteUrl } from './site'
 import { isArchived, translatedLocalesFor } from '@/i18n/availability'
 import { MARKETING_PAGE_PATHS } from '@/content/pages'
@@ -115,10 +115,7 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     })
   )
 
-  // English only, like the blog. A fixed list of old posts, so it changes rarely.
-  const governance: MetadataRoute.Sitemap = [
-    { url: absoluteUrl(GOVERNANCE_PATH), lastModified: lastArchiveChange, changeFrequency: 'monthly', priority: 0.5 },
-  ]
-
-  return [...home, ...marketingPages, ...whitePapers, ...blogPages, ...newsPages, ...governance, ...postEntries]
+  // `/governance/` is a marketing page, listed above in each locale. The
+  // English-only `/governance-blog/` index it replaced is a redirect now (RB-13).
+  return [...home, ...marketingPages, ...whitePapers, ...blogPages, ...newsPages, ...postEntries]
 }
