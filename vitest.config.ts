@@ -45,6 +45,8 @@ export default defineConfig({
           // `.test.ts` only. Stories are `.stories.tsx` and belong to the
           // Storybook project, so the two cannot collide.
           include: ['src/**/*.test.ts'],
+          // The font loaders need the Next compiler; see the stub.
+          alias: { 'next/font/google': path.join(dirname, 'src/test-stubs/next-font-google.ts') },
         },
       },
       {

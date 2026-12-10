@@ -47,6 +47,21 @@ function legacyCopy(text: string): boolean {
 }
 
 /**
+ * Puts `text` on the clipboard: the async API in a secure context, falling back
+ * to `execCommand` when that is missing or refuses. Resolves whether it worked.
+ */
+export function copyText(text: string): Promise<boolean> {
+  if (!navigator.clipboard || !window.isSecureContext) return Promise.resolve(legacyCopy(text))
+  return navigator.clipboard.writeText(text).then(
+    () => true,
+    (error: unknown) => {
+      console.warn('[copy] clipboard refused', error)
+      return legacyCopy(text)
+    }
+  )
+}
+
+/**
  * A snippet's copy button, shared by the rebuilt pages. The result is shown on
  * the button and announced through a polite live region beside it, since a
  * screen reader would not otherwise hear the button's text change.
@@ -77,17 +92,7 @@ export function CopyButton({
   }
 
   const onClick = () => {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(
-        () => finish(true),
-        (error: unknown) => {
-          console.warn('[copy] clipboard refused', error)
-          finish(legacyCopy(text))
-        }
-      )
-    } else {
-      finish(legacyCopy(text))
-    }
+    void copyText(text).then(finish)
   }
 
   const shown = state === 'copied' ? 'copied' : state === 'failed' ? 'failed' : 'copy'
