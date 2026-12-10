@@ -14,14 +14,6 @@ import {
 } from './hero-chart'
 
 /**
- * The chart redraws at most this often while it moves. The reference redraws
- * every display frame; a candle easing over 1.4s reads the same at 30fps, and
- * each redraw is a main-thread frame the header menu then waits behind
- * (RB-27).
- */
-export const CHART_FRAME_MS = 1000 / 30
-
-/**
  * The eased price range counts as settled once what is left would move the
  * chart by less than this share of its range: about a quarter of a pixel at
  * the widest layout. The reference chased a fixed 0.5 USD, a few thousandths
@@ -164,7 +156,6 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
   let nTick = 0
   let raf = 0
   let lastTs = 0
-  let drawnAt = 0
   let playing = false
 
   function tick() {
@@ -226,11 +217,10 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
       smn = tmn
       smx = tmx
     }
-    // Always draw the last frame of a move; in between, at most every CHART_FRAME_MS.
-    if (!busy || ts - drawnAt >= CHART_FRAME_MS - 1) {
-      drawnAt = ts
-      render()
-    }
+    // Every display frame while it moves, as the reference does: 30fps read as
+    // less smooth (operator's call). `render` skips a frame that would draw the
+    // same picture, and the settle threshold above ends the move.
+    render()
     if (busy && playing) raf = requestAnimationFrame(step2)
     else lastTs = 0
   }
