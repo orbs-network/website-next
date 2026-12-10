@@ -33,12 +33,12 @@ describe('marketing sitemap entries', () => {
       '/ko/governance/',
     ])
   })
-  it('includes both translated audit pages', async () => {
+  it('includes every translated audit page', async () => {
     const entries = await sitemapEntries()
     const urls = entries
       .filter(({ url }) => url.includes('/security-and-audits/'))
       .map(({ url }) => new URL(url).pathname)
-    expect(urls).toEqual(['/security-and-audits/', '/ko/security-and-audits/'])
+    expect(urls.sort()).toEqual(['/jp/security-and-audits/', '/ko/security-and-audits/', '/security-and-audits/'])
   })
   it('includes every English and Korean paper detail exactly once, without unavailable Japanese variants', async () => {
     const paths = (await sitemapEntries()).map(({ url }) => new URL(url).pathname)

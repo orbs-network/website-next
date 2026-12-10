@@ -11,8 +11,8 @@ import { loadDefaultJapaneseParser } from 'budoux'
  *  - `keepTogether` words lose any break BudouX put inside them. BudouX
  *    splits 機関投資家 as 機関投|資家 every time it appears; the reference
  *    never does.
- *  - `segments` overrides one string outright, for a heading whose lines must
- *    match the reference. The value is the visible text with `|` at each
+ *  - `segments` overrides one string outright, for a heading or a lead whose
+ *    lines must match the reference. The value is the visible text with `|` at each
  *    break, and must otherwise equal the copy exactly.
  *
  * Runs when the strings are compiled, not in the browser: the breaks are part

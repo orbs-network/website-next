@@ -479,7 +479,7 @@
       }
     },
     "security-and-audits": {
-      "_bc471be21f": {
+      "network.body": {
         "t0": {
           "kind": "staking"
         }
@@ -966,7 +966,7 @@
       }
     },
     "security-and-audits": {
-      "_bc471be21f": {
+      "network.body": {
         "t0": {
           "kind": "staking"
         }
@@ -1453,7 +1453,7 @@
       }
     },
     "security-and-audits": {
-      "_bc471be21f": {
+      "network.body": {
         "t0": {
           "kind": "staking"
         }

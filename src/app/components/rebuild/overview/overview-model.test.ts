@@ -187,8 +187,8 @@ describe('rebuilt Network overview page', () => {
     expect(external).toHaveLength(2)
     for (const a of external) expect(a).toMatch(/target="_blank" rel="noopener"/)
     expect(external.some((a) => a.includes(`href="${NETWORK_STATUS}"`))).toBe(true)
-    // Security and audits has no Japanese page yet, so Japanese readers get the English one.
-    expect(await render('ja')).toContain('href="/security-and-audits/"')
+    // Security and audits has had a Japanese page since RB-14.
+    expect(await render('ja')).toContain('href="/jp/security-and-audits/"')
     expect(await render('ja')).toContain('href="/jp/contact/"')
   })
 

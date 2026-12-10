@@ -1792,61 +1792,101 @@
     }
   },
   "security-and-audits": {
-    "_05ad9c1542": "[ Orbs L3 ]",
-    "_090dbeb5cc": "注文設定の<wbr></wbr>範囲内に<wbr></wbr>制限",
-    "_09d1d7527b": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
-    "_12c92a58d4": "ステーキング、委任、選挙、報酬の<wbr></wbr>コントラクト。",
-    "_13b98804c9": "dSPOTコントラクト：AstraSec更新版監査",
-    "_1b5a571459": "ステーキング",
-    "_21980ee359": "Proof of Stakeの<wbr></wbr>仕組み",
-    "_2c456f4cc2": "PeckShieldレポート",
-    "_34156ca66c": "各監査は、その<wbr></wbr>レポートに<wbr></wbr>記載された<wbr></wbr>コードと<wbr></wbr>バージョンを<wbr></wbr>対象と<wbr></wbr>しています。",
-    "_37f4bdf11e": "旧世代の<wbr></wbr>Orbs現物コントラクトに<wbr></wbr>関する<wbr></wbr>レポートです。",
-    "_38037ed761": "期限後は<wbr></wbr>一切約定しない",
-    "_4f8b4b16ae": "RD Auditorsレポート",
-    "_51b1907f17": "dSPOTでは、トレーディングチームが<wbr></wbr>署名済み注文に<wbr></wbr>よって<wbr></wbr>執行の<wbr></wbr>権限を<wbr></wbr>定義します。指値、スリッページ設定、有効期限が<wbr></wbr>注文の<wbr></wbr>約定条件を<wbr></wbr>制約し、資金は<wbr></wbr>執行まで<wbr></wbr>自身の<wbr></wbr>ウォレットに<wbr></wbr>と<wbr></wbr>どまります。これに<wbr></wbr>より、注文の<wbr></wbr>承認と<wbr></wbr>資産の<wbr></wbr>移動が<wbr></wbr>分離されます。",
-    "_54c2236f64": "Ethereum上の<wbr></wbr>選出済みガーディアン",
-    "_5b2d2c5ec4": "セキュリティと監査 | Orbs",
-    "_6133591a70": "Proof of Stakeコントラクト",
-    "_62c83a0182": "執行まで<wbr></wbr>ウォレット内にと<wbr></wbr>どまる",
-    "_677625daea": "[ 執行制御 ]",
-    "_6fb153b992": "[ 旧世代の<wbr></wbr>現物コントラクト ]",
-    "_707a85a258": "指値",
-    "_70f8bb9a8a": "ホーム",
-    "_73c3abcdb7": "AstraSec · 更新版監査",
-    "_742504e0e7": "コントラクト、監査レポート、統合ドキュメント。",
-    "_7c9969de91": "dPERPSは<wbr></wbr>異なる<wbr></wbr>担保・決済モデルを<wbr></wbr>採用しています。",
-    "_7e439c353e": "このページの内容",
-    "_81e15d7564": "dSPOTおよび旧世代の現物コントラクトのスマートコントラクト監査レポート、署名済み注文による執行の制約、Orbs L3ネットワークの保護の仕組み、ソースコードの参照先をまとめています。",
-    "_86a5e9e8c9": "orbs-network/twap / Audit-Report-PeckShield.pdf",
-    "_86b0138744": "資金",
-    "_872f0b20e4": "dSPOTコントラクト：AstraSec初回監査",
-    "_877817723e": "旧世代の<wbr></wbr>現物コントラクト監査",
-    "_8f2404c8de": "注文の<wbr></wbr>承認と<wbr></wbr>執行",
-    "_901fbb09ae": "Orbsネットワークの<wbr></wbr>リポジトリ",
-    "_9566d69561": "AstraSecが<wbr></wbr>dSPOTコントラクトを<wbr></wbr>監査しました。初回および更新版の<wbr></wbr>レポートを<wbr></wbr>以下に<wbr></wbr>掲載しています。対象範囲と<wbr></wbr>指摘事項は<wbr></wbr>各レポートに<wbr></wbr>記載されています。",
-    "_98bc091b28": "スリッページ",
-    "_993d1929ec": "レポートを<wbr></wbr>読む",
-    "_9a0e1741db": "機関投資家に<wbr></wbr>よる<wbr></wbr>導入には、資産が<wbr></wbr>どのように<wbr></wbr>承認され、注文が<wbr></wbr>どのように<wbr></wbr>制約され、どの<wbr></wbr>コンポーネントが<wbr></wbr>レビューされているかを<wbr></wbr>理解する<wbr></wbr>ことが<wbr></wbr>欠かせません。Orbsは<wbr></wbr>分散型インフラに<wbr></wbr>加え、プロダクトごとの<wbr></wbr>執行制御、公開済みの<wbr></wbr>スマートコントラクト監査、ソースコードを<wbr></wbr>提供し、その<wbr></wbr>デューデリジェンスを<wbr></wbr>支援します。",
-    "_9e47e4ecd5": "orbs-network/spot / Audit-AstraSec.pdf",
-    "_a9e9dd867f": "レポートや<wbr></wbr>コントラクト、そしてお客様の<wbr></wbr>構成で<wbr></wbr>執行が<wbr></wbr>どのように<wbr></wbr>制約されるかを、チームが<wbr></wbr>ご説明します。",
-    "_aa6b5ba2da": "dSPOTコントラクトと<wbr></wbr>ドキュメント",
-    "_b8ecd1ca84": "orbs-network/spot / Audit2-AstraSec.pdf",
-    "_ba8f571e0f": "有効期限",
-    "_bc471be21f": "Orbs L3は、ガーディアンと<wbr></wbr>呼ばれる<wbr></wbr>独立した<wbr></wbr>バリデーターが<wbr></wbr>運用しています。ネットワークは<wbr></wbr>Proof of Stakeを<wbr></wbr>採用し、ORBS保有者が<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任します。ネットワークには<wbr></wbr><t0>11億</t0>ORBSが<wbr></wbr>ステークされており、Orbsの<wbr></wbr>サービスを<wbr></wbr>動かすインフラを<wbr></wbr>支えています。",
-    "_c5308e6694": "ネットワークステータス",
-    "_c766e66518": "パンくずリスト",
-    "_cbdc8626a8": "dSPOTスマートコントラクト監査",
-    "_cde6569124": "[ ソースコード ]",
-    "_d30fbc1b3b": "ネットワークセキュリティ",
-    "_d4a74b503a": "ドキュメントを<wbr></wbr>読む",
-    "_d853f71c61": "AstraSec · 初回監査",
-    "_de5697de42": "署名した<wbr></wbr>価格か<wbr></wbr>それより<wbr></wbr>有利な<wbr></wbr>価格でのみ<wbr></wbr>約定",
-    "_e54ff4b7b9": "ソースコードと<wbr></wbr>技術ドキュメント",
-    "_e8c3c67e1c": "[ セキュリティと<wbr></wbr>監査 ]",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f72c15594f": "ステーク済みORBS",
-    "_f828d94b40": "デューデリジェンスを<wbr></wbr>実施中ですか？",
-    "_f9630cc81e": "ノード、プロトコル、ツールの<wbr></wbr>リポジトリ。"
+    "closing": {
+      "docs": "ドキュメントを<wbr></wbr>読む",
+      "lead": "レポートや<wbr></wbr>コントラクト、そしてお客様の<wbr></wbr>構成で<wbr></wbr>執行が<wbr></wbr>どのように<wbr></wbr>制約されるかを、チームが<wbr></wbr>ご説明します。",
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "デューデリジェンスを<wbr></wbr>実施中ですか？"
+    },
+    "controls": {
+      "body": "dSPOTでは、トレーディングチームが<wbr></wbr>署名済み注文に<wbr></wbr>よって<wbr></wbr>執行の<wbr></wbr>権限を<wbr></wbr>定義します。指値、スリッページ設定、有効期限が<wbr></wbr>注文の<wbr></wbr>約定条件を<wbr></wbr>制約し、資金は<wbr></wbr>執行まで<wbr></wbr>自身の<wbr></wbr>ウォレットに<wbr></wbr>と<wbr></wbr>どまります。これに<wbr></wbr>より、注文の<wbr></wbr>承認と<wbr></wbr>資産の<wbr></wbr>移動が<wbr></wbr>分離されます。",
+      "expiry": {
+        "detail": "期限後は<wbr></wbr>一切約定しない",
+        "term": "有効期限"
+      },
+      "eyebrow": "[ 執行制御 ]",
+      "funds": {
+        "detail": "執行まで<wbr></wbr>ウォレット内にと<wbr></wbr>どまる",
+        "term": "資金"
+      },
+      "note": "dPERPSは<wbr></wbr>異なる<wbr></wbr>担保・決済モデルを<wbr></wbr>採用しています。",
+      "price": {
+        "detail": "署名した<wbr></wbr>価格か<wbr></wbr>それより<wbr></wbr>有利な<wbr></wbr>価格でのみ<wbr></wbr>約定",
+        "term": "指値"
+      },
+      "slippage": {
+        "detail": "注文設定の<wbr></wbr>範囲内に<wbr></wbr>制限",
+        "term": "スリッページ"
+      },
+      "title": "注文の<wbr></wbr>承認と<wbr></wbr>執行"
+    },
+    "earlierAudits": {
+      "body": "旧世代の<wbr></wbr>Orbs現物コントラクトに<wbr></wbr>関する<wbr></wbr>レポートです。",
+      "eyebrow": "[ 旧世代の<wbr></wbr>現物コントラクト ]",
+      "peckShield": {
+        "file": "orbs-network/twap / Audit-Report-PeckShield.pdf",
+        "title": "PeckShieldレポート"
+      },
+      "rdAuditors": {
+        "file": "orbs-network/twap / Audit-Report-RDAuditors.pdf",
+        "title": "RD Auditorsレポート"
+      },
+      "title": "旧世代の<wbr></wbr>現物コントラクト監査"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ セキュリティと<wbr></wbr>監査 ]",
+      "jumpLabel": "このページの内容",
+      "lead": "機関投資家による<wbr></wbr>導入には、資産がどのように<wbr></wbr>承認され、注文がどのように<wbr></wbr>制約され、どの<wbr></wbr>コンポーネントが<wbr></wbr>レビューされているかを<wbr></wbr>理解することが<wbr></wbr>欠かせません。Orbsは<wbr></wbr>分散型インフラに<wbr></wbr>加え、プロダクトごとの<wbr></wbr>執行制御、公開済みの<wbr></wbr>スマート<wbr></wbr>コントラクト監査、ソースコードを<wbr></wbr>提供し、その<wbr></wbr>デューデリジェンスを<wbr></wbr>支援します。",
+      "scope": "各監査は、その<wbr></wbr>レポートに<wbr></wbr>記載された<wbr></wbr>コードと<wbr></wbr>バージョンを<wbr></wbr>対象と<wbr></wbr>しています。"
+    },
+    "meta": {
+      "description": "dSPOTおよび旧世代の現物コントラクトのスマートコントラクト監査レポート、署名済み注文による執行の制約、Orbs L3ネットワークの保護の仕組み、ソースコードの参照先をまとめています。",
+      "title": "セキュリティと監査 | Orbs"
+    },
+    "network": {
+      "body": "Orbs L3は、ガーディアンと<wbr></wbr>呼ばれる<wbr></wbr>独立した<wbr></wbr>バリデーターが<wbr></wbr>運用しています。ネットワークは<wbr></wbr>Proof of Stakeを<wbr></wbr>採用し、ORBS保有者が<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任します。ネットワークには<wbr></wbr><t0>11億</t0>ORBSが<wbr></wbr>ステークされており、Orbsの<wbr></wbr>サービスを<wbr></wbr>動かすインフラを<wbr></wbr>支えています。",
+      "eyebrow": "[ Orbs L3 ]",
+      "guardians": "Ethereum上の<wbr></wbr>選出済みガーディアン",
+      "pos": "Proof of Stakeの<wbr></wbr>仕組み",
+      "staked": "ステーク済みORBS",
+      "status": "ネットワークステータス",
+      "title": "ネットワーク<wbr></wbr>セキュリティ"
+    },
+    "reports": {
+      "read": "レポートを<wbr></wbr>読む"
+    },
+    "sources": {
+      "contracts": {
+        "body": "ステーキング、委任、選挙、報酬の<wbr></wbr>コントラクト。",
+        "title": "Proof of Stakeコントラクト",
+        "who": "ステーキング"
+      },
+      "eyebrow": "[ ソースコード ]",
+      "network": {
+        "body": "ノード、プロトコル、ツールの<wbr></wbr>リポジトリ。",
+        "title": "Orbsネットワークの<wbr></wbr>リポジトリ"
+      },
+      "spot": {
+        "body": "コントラクト、監査レポート、統合ドキュメント。",
+        "title": "dSPOTコントラクトと<wbr></wbr>ドキュメント"
+      },
+      "title": "ソースコードと<wbr></wbr>技術ドキュメント"
+    },
+    "spotAudits": {
+      "body": "AstraSecが<wbr></wbr>dSPOTコントラクトを<wbr></wbr>監査しました。初回および更新版の<wbr></wbr>レポートを<wbr></wbr>以下に<wbr></wbr>掲載しています。対象範囲と<wbr></wbr>指摘事項は<wbr></wbr>各レポートに<wbr></wbr>記載されています。",
+      "initial": {
+        "file": "orbs-network/spot / Audit-AstraSec.pdf",
+        "title": "dSPOTコントラクト：AstraSec初回監査",
+        "who": "AstraSec · 初回監査"
+      },
+      "title": "dSPOTスマート<wbr></wbr>コントラクト監査",
+      "updated": {
+        "file": "orbs-network/spot / Audit2-AstraSec.pdf",
+        "title": "dSPOTコントラクト：AstraSec更新版監査",
+        "who": "AstraSec · 更新版監査"
+      }
+    }
   }
 }
