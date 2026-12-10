@@ -11,6 +11,8 @@ import { RebuildInstitutional } from '@/app/components/rebuild/institutional/reb
 import { institutionalMetadata } from '@/app/components/rebuild/institutional/institutional-metadata'
 import { RebuildOverview } from '@/app/components/rebuild/overview/rebuild-overview'
 import { overviewMetadata } from '@/app/components/rebuild/overview/overview-metadata'
+import { RebuildPos } from '@/app/components/rebuild/pos/rebuild-pos'
+import { posMetadata } from '@/app/components/rebuild/pos/pos-metadata'
 import { localesFor } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { MARKETING_PAGE_PATHS, type MarketingPagePath } from '@/content/pages'
@@ -23,7 +25,6 @@ import { TonAccessPage } from './ton-access'
 import { TonVotePage } from './ton-vote'
 import { EcosystemPage } from './ecosystem'
 import { NotificationsPage } from './notifications'
-import { PosPage } from './pos'
 import { SmartContractsPage } from './smart-contracts'
 import { WhitePapersPage } from './white-papers'
 import { DlimitPage } from './dlimit'
@@ -203,8 +204,9 @@ const MARKETING_PAGES: Record<MarketingPagePath, MarketingPageEntry> = {
     metadata: esMetadata,
   },
   '/pos': {
-    render: (locale) => <PosPage locale={locale} />,
-    namespace: 'pages.pos',
+    render: (locale) => <RebuildPos locale={locale} />,
+    namespace: 'rb.pos',
+    metadata: posMetadata,
   },
   '/smart-contracts': {
     render: (locale) => <SmartContractsPage locale={locale} />,
