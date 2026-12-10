@@ -451,7 +451,7 @@
       }
     },
     "pos": {
-      "_a1731a1181": {
+      "roles.delegators.do1": {
         "t0": {
           "kind": "link",
           "to": {
@@ -460,7 +460,7 @@
           "className": "link-arrow"
         }
       },
-      "_7f51ee396b": {
+      "roles.delegators.do2": {
         "t0": {
           "kind": "link",
           "to": {
@@ -469,7 +469,7 @@
           "className": "link-arrow"
         }
       },
-      "_017c9a5fe0": {
+      "history.dao.body": {
         "t0": {
           "kind": "link",
           "to": {
@@ -938,7 +938,7 @@
       }
     },
     "pos": {
-      "_a1731a1181": {
+      "roles.delegators.do1": {
         "t0": {
           "kind": "link",
           "to": {
@@ -947,7 +947,7 @@
           "className": "link-arrow"
         }
       },
-      "_7f51ee396b": {
+      "roles.delegators.do2": {
         "t0": {
           "kind": "link",
           "to": {
@@ -956,7 +956,7 @@
           "className": "link-arrow"
         }
       },
-      "_017c9a5fe0": {
+      "history.dao.body": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1425,7 +1425,7 @@
       }
     },
     "pos": {
-      "_a1731a1181": {
+      "roles.delegators.do1": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1434,7 +1434,7 @@
           "className": "link-arrow"
         }
       },
-      "_7f51ee396b": {
+      "roles.delegators.do2": {
         "t0": {
           "kind": "link",
           "to": {
@@ -1443,7 +1443,7 @@
           "className": "link-arrow"
         }
       },
-      "_017c9a5fe0": {
+      "history.dao.body": {
         "t0": {
           "kind": "link",
           "to": {

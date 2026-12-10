@@ -1592,106 +1592,160 @@
     }
   },
   "pos": {
-    "_017c9a5fe0": "2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。現在は<wbr></wbr>ステークされた<wbr></wbr>ORBSが<wbr></wbr>提案に<wbr></wbr>投票します。<t0>ガバナンス</t0>",
-    "_0553c9c05d": "Ethereumまたは<wbr></wbr>Polygonで<wbr></wbr>ステーク",
-    "_0f3bad77d1": "ステーキング報酬の<wbr></wbr>分配方法",
-    "_1043bbf6f6": "2019年3月に<wbr></wbr>メインネットが<wbr></wbr>稼働しました。初年度<wbr></wbr>（Year 0）は<wbr></wbr>安全で<wbr></wbr>安定した<wbr></wbr>ネットワークの<wbr></wbr>構築に<wbr></wbr>注力。ORBSの<wbr></wbr>ステーキング、委任、投票は<wbr></wbr>すでに<wbr></wbr>Ethereumの<wbr></wbr>コントラクト上で<wbr></wbr>稼働していました。",
-    "_117bd9722d": "デリゲーター",
-    "_14109c7c65": "委任された<wbr></wbr>ステーク総額の<wbr></wbr>3%以上の<wbr></wbr>セルフステークを<wbr></wbr>保有します。",
-    "_176e595a08": "14日間",
-    "_1a627b8407": "Ethereum、Polygon、または<wbr></wbr>その<wbr></wbr>両方で<wbr></wbr>ステークできます。報酬と<wbr></wbr>クールダウンは<wbr></wbr>どちらも<wbr></wbr>同じです。",
-    "_1eea4b4b5e": "メインネット稼働開始",
-    "_23710a30cf": "バリデーターと<wbr></wbr>ガーディアンが<wbr></wbr>1つの<wbr></wbr>役割に<wbr></wbr>なり、選挙ロジックは<wbr></wbr>完全に<wbr></wbr>Ethereum上へ<wbr></wbr>移行しました。",
-    "_23999fcb7e": "Ethereumと<wbr></wbr>Polygon上の<wbr></wbr>ステーキング、委任、委員会、報酬の<wbr></wbr>コントラクト。",
-    "_2633a05e8f": "メインネットから<wbr></wbr>マルチチェーン・ステーキングへ",
-    "_26ed96a08c": "PoSコントラクト",
-    "_285236971b": "マルチチェーン・ステーキング",
-    "_2ed3955e5e": "Orbsネットワークを守る仕組み：ガーディアンがバリデーターノードを運用し、ORBS保有者がガーディアンにステークを委任します。ステーキングはEthereumとPolygonで稼働。役割、報酬、委員会、ステーキング方法を解説します。",
-    "_2f09ab0079": "委任ステーク総額に<wbr></wbr>対し、<br></br>毎年<wbr></wbr>支払い",
-    "_32767bc87c": "コントラクト",
-    "_33ba5412e8": "DAO",
-    "_341ffaf00f": "[ 報酬 ]",
-    "_3434c6c7ed": "年間のステーキング報酬は委任されたステーク総額の10%です。3分の1（年3.33%）はガーディアンに保証されています。デフォルトでは3分の2（年最大6.66%）がデリゲーターに分配されます。各ガーディアンは分配比率を変更できます。",
-    "_347461240b": "ガーディアンを<wbr></wbr>登録し、バリデーターノードと<wbr></wbr>報酬の<wbr></wbr>分配比率を<wbr></wbr>管理します。",
-    "_34a7c8d680": "報酬と<wbr></wbr>ノードコスト",
-    "_3615704163": "V2.5ドキュメント",
-    "_3e1ecfafd0": "2チェーン",
-    "_462dce0f3e": "ガーディアンは<wbr></wbr>ネットワークを<wbr></wbr>運用し、デリゲーターは<wbr></wbr>ステークで<wbr></wbr>ガーディアンを<wbr></wbr>支えます。報酬は<wbr></wbr>双方に<wbr></wbr>分配されます。",
-    "_489d6667c1": "デリゲーターが<wbr></wbr>得る<wbr></wbr>もの",
-    "_4a00341056": "ネットワークを<wbr></wbr>運用する",
-    "_4b4f3370be": "ステーキング、選挙、報酬の<wbr></wbr>コントラクトは、Orbsネットワークの<wbr></wbr>外に<wbr></wbr>ある<wbr></wbr>Ethereum上<wbr></wbr>（V3以降は<wbr></wbr>Polygon上でも）で<wbr></wbr>稼働します。その<wbr></wbr>ため、ガーディアンが<wbr></wbr>自らの<wbr></wbr>選挙を<wbr></wbr>処理する<wbr></wbr>ことは<wbr></wbr>ありません。",
-    "_4c847e89d7": "ガーディアンは<wbr></wbr>Orbsコミュニティの<wbr></wbr>代表です。バリデーターノードを<wbr></wbr>運用し、ネットワークの<wbr></wbr>安全を<wbr></wbr>守り、その<wbr></wbr>長期的な<wbr></wbr>成功の<wbr></wbr>ために<wbr></wbr>時間を<wbr></wbr>投じています。",
-    "_50fda86937": "ステーキングアプリ",
-    "_54c2236f64": "Ethereum上の<wbr></wbr>選出ガーディアン",
-    "_570751187c": "V2.5では、弾力的な<wbr></wbr>クラウドリソース、共有ブロックストレージ、軽量Ethereumクライアント、自動セットアップに<wbr></wbr>より、ノード運用コストを<wbr></wbr>削減しました。",
-    "_5b27cf76df": "ガーディアンポータル",
-    "_5c75e7578b": "Ethereumと<wbr></wbr>Polygonでの<wbr></wbr>ステーキング",
-    "_5d79cefef1": "報酬は<wbr></wbr>プロトコルに<wbr></wbr>よって、ガーディアンと<wbr></wbr>デリゲーターに<wbr></wbr>直接、継続的に<wbr></wbr>分配されます。",
-    "_5e3e252837": "ステーキング報酬を<wbr></wbr>デリゲーターと<wbr></wbr>どう<wbr></wbr>分配するかを<wbr></wbr>設定します。",
-    "_5f3196aac3": "仮想チェーンを<wbr></wbr>運用する<wbr></wbr>アプリケーションから<wbr></wbr>直接支払われる<wbr></wbr>手数料。",
-    "_631a4c02b8": "ガーディアンの<wbr></wbr>役割",
-    "_649cbaf700": "委任された<wbr></wbr>ステークが<wbr></wbr>セキュリティを<wbr></wbr>強化",
-    "_655a6de34a": "ガーディアンが<wbr></wbr>バリデーターノードを<wbr></wbr>運用",
-    "_65c821a596": "稼働中",
-    "_6ab78784ac": "委任の<wbr></wbr>仕組み",
-    "_6f66cbae6f": "報酬、手数料、ブートストラップ基金の<wbr></wbr>対象と<wbr></wbr>なるのは、上位22の<wbr></wbr>選出ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターのみです。",
-    "_7010cf41c5": "[ ガーディアン ]",
-    "_70f8bb9a8a": "ホーム",
-    "_71012d7cea": "年最大6.66%、デフォルトの<wbr></wbr>分配比率",
-    "_78216d2387": "より<wbr></wbr>軽量な<wbr></wbr>バリデーターノード",
-    "_784158a2c1": "報酬は、選出委員会に<wbr></wbr>属する<wbr></wbr>アクティブな<wbr></wbr>ガーディアンに<wbr></wbr>委任している<wbr></wbr>場合にのみ<wbr></wbr>発生します。委任先は<wbr></wbr>慎重に<wbr></wbr>選んでください。",
-    "_78f79d0abd": "ORBSを<wbr></wbr>ステーキング",
-    "_7a6248b0ee": "ステークした<wbr></wbr>ORBSに<wbr></wbr>対し年最大6.66%。委任先の<wbr></wbr>ガーディアンが<wbr></wbr>設定する<wbr></wbr>分配比率に<wbr></wbr>よって<wbr></wbr>異なります。",
-    "_7ee7583954": "デリゲーターの<wbr></wbr>年間最大報酬",
-    "_7f51ee396b": "委任先の<wbr></wbr><t0>ガーディアン</t0>を<wbr></wbr>選びます。後から<wbr></wbr>アンステーキングせずに<wbr></wbr>変更できます。",
-    "_87fc677b12": "ガーディアンが<wbr></wbr>報酬の<wbr></wbr>分配比率を<wbr></wbr>設定",
-    "_8df08cbf8b": "委任された<wbr></wbr>ステークに<wbr></wbr>対し、年3.33%以上の<wbr></wbr>ステーキング報酬。",
-    "_8dfd273794": "[ ステーキングツール ]",
-    "_8eb1b17a36": "[ デリゲーター ]",
-    "_8f6f52d1fc": "ガーディアンが<wbr></wbr>署名する<wbr></wbr>すべての<wbr></wbr>ブロックは、自身の<wbr></wbr>ステークと<wbr></wbr>デリゲーターの<wbr></wbr>ステークに<wbr></wbr>よって<wbr></wbr>裏付けられています。ネットワークを<wbr></wbr>攻撃するには、ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターが<wbr></wbr>保有する<wbr></wbr>ステークの<wbr></wbr>合計を<wbr></wbr>上回る<wbr></wbr>ステークが<wbr></wbr>必要に<wbr></wbr>なります。",
-    "_903160e5bb": "アンステーキングの<wbr></wbr>クールダウン",
-    "_92be01a70a": "2つの<wbr></wbr>参加方法",
-    "_94b8c215a5": "ステーク、委任、ガーディアンの<wbr></wbr>変更、報酬の<wbr></wbr>請求。",
-    "_98f530eb70": "[ ネットワーク · ステーキング ]",
-    "_a16b8de6b0": "ガーディアンを<wbr></wbr>支える",
-    "_a1731a1181": "<t0>Tetraステーキングウォレット</t0>で<wbr></wbr>ORBSを<wbr></wbr>ステークします。",
-    "_a6ecdeb84f": "PoSコントラクトが<wbr></wbr>Polygonに<wbr></wbr>デプロイされました。Ethereum、Polygon、または<wbr></wbr>その<wbr></wbr>両方で<wbr></wbr>ステークできます。",
-    "_a8a3ca50bf": "Ethereumまたは<wbr></wbr>Polygonで<wbr></wbr>ガーディアンに<wbr></wbr>ステークするか、自ら<wbr></wbr>ノードを<wbr></wbr>運用しましょう。",
-    "_aa440dba26": "一般委員会<wbr></wbr>（General committee）は、委任ステーク量の<wbr></wbr>上位22の<wbr></wbr>ガーディアンで<wbr></wbr>構成されます。認定委員会<wbr></wbr>（Certified committee）は<wbr></wbr>本人確認を<wbr></wbr>加えた<wbr></wbr>もので、規制要件の<wbr></wbr>ある<wbr></wbr>アプリ向けです。",
-    "_b0055a6590": "ステーキングに<wbr></wbr>必要な<wbr></wbr>ものすべて",
-    "_b16d58a8fa": "年3.33%、プロトコルが<wbr></wbr>保証",
-    "_b20715ef31": "Orbs V2以降、ガーディアンと<wbr></wbr>バリデーターは<wbr></wbr>1つの<wbr></wbr>役割に<wbr></wbr>統合されています。最も<wbr></wbr>多くを<wbr></wbr>ステークしている<wbr></wbr>参加者が、アプリが<wbr></wbr>依存する<wbr></wbr>ノードを<wbr></wbr>運用します。",
-    "_b44cc1a985": "アンステーキングした<wbr></wbr>トークンは<wbr></wbr>14日間ロックされます。",
-    "_b59772432e": "ガーディアンが<wbr></wbr>得る<wbr></wbr>もの",
-    "_b5c713504b": "要件と<wbr></wbr>報酬",
-    "_b694d3d562": "Orbs L3ネットワークを取り囲む22の選出ガーディアン。それぞれをデリゲーターが支えています",
-    "_b6ef136b4b": "Orbs V3：マルチチェーン・ステーキング",
-    "_b7404a7b3a": "各ガーディアンが、デリゲーターとの<wbr></wbr>分配比率を<wbr></wbr>独自に<wbr></wbr>設定します。",
-    "_bc9c83c150": "ステーキングの<wbr></wbr>ドキュメント",
-    "_bf1565f873": "Orbs DAO",
-    "_c0c754d1c7": "デリゲーターとは、自らの<wbr></wbr>ステークと、それに<wbr></wbr>伴う<wbr></wbr>投票の<wbr></wbr>重みを<wbr></wbr>ガーディアンに<wbr></wbr>委ねる<wbr></wbr>ORBS保有者です。",
-    "_c1feead59a": "ステーキング画面から<wbr></wbr>いつでも<wbr></wbr>請求できます。請求は<wbr></wbr>オンチェーントランザクションなので、ガス代を<wbr></wbr>見て<wbr></wbr>タイミングを<wbr></wbr>選びましょう。",
-    "_c2e20c8ac1": "バリデーターノードを<wbr></wbr>運用し、ネットワークに<wbr></wbr>登録された<wbr></wbr>アプリケーションを<wbr></wbr>実行します。",
-    "_c766e66518": "パンくずリスト",
-    "_c84257e562": "ガーディアンが<wbr></wbr>設定する<wbr></wbr>報酬分配の<wbr></wbr>自動化、継続的な<wbr></wbr>分配、そして<wbr></wbr>大幅に<wbr></wbr>低コスト化した<wbr></wbr>バリデーターノード。",
-    "_c96934b49c": "各ガーディアンは、プロトコルが<wbr></wbr>ガーディアンの<wbr></wbr>ために<wbr></wbr>確保する<wbr></wbr>最低ラインを<wbr></wbr>上回る<wbr></wbr>範囲で、デリゲーターとの<wbr></wbr>報酬の<wbr></wbr>分け方を<wbr></wbr>決めます。その後、プロトコルが<wbr></wbr>双方に<wbr></wbr>直接支払います。",
-    "_c9c034a228": "[ 役割 ]",
-    "_cd48285ee5": "ガーディアン",
-    "_d5ffaa47b2": "ガーディアンに<wbr></wbr>なる",
-    "_d8d7aa0d6d": "Orbs Proof of Stakeの<wbr></wbr>仕組み",
-    "_dc7147b74d": "[ 歴史 ]",
-    "_e5280adfce": "毎年、委任された<wbr></wbr>ステーク総額の<wbr></wbr>10%に<wbr></wbr>相当する<wbr></wbr>報酬が、選出された<wbr></wbr>ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターに<wbr></wbr>分配されます。プロトコルは<wbr></wbr>ガーディアンに<wbr></wbr>3分の<wbr></wbr>1を<wbr></wbr>保証します。残りの<wbr></wbr>3分の<wbr></wbr>2は<wbr></wbr>デフォルトで<wbr></wbr>デリゲーターに<wbr></wbr>分配され、各ガーディアンは<wbr></wbr>この<wbr></wbr>比率を<wbr></wbr>変更できます。",
-    "_e70d9a4186": "メインネットの<wbr></wbr>ローンチ",
-    "_e725b422e3": "Orbsは<wbr></wbr>Proof of Stakeに<wbr></wbr>よって<wbr></wbr>保護されています。ガーディアンが<wbr></wbr>バリデーターノードを<wbr></wbr>運用し、ORBS保有者は<wbr></wbr>信頼する<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任し、双方が<wbr></wbr>ステーキング報酬を<wbr></wbr>得ます。ステーキングは<wbr></wbr>Ethereumと<wbr></wbr>Polygonで<wbr></wbr>稼働しています。",
-    "_e8fb485d75": "Proof of Stakeとステーキング | Orbs",
-    "_e9f0ec6e44": "認定委員会メンバー向けの<wbr></wbr>DAI建て<wbr></wbr>ブートストラップ基金。",
-    "_eba367b8cf": "ORBSを<wbr></wbr>活用しよう",
-    "_ec2bc3cc5c": "任意で<wbr></wbr>認定委員会<wbr></wbr>（Certified Committee）に<wbr></wbr>参加し、認定ガーディアンを<wbr></wbr>必要と<wbr></wbr>する<wbr></wbr>仮想チェーンを<wbr></wbr>運用します。",
-    "_f11ecccfe2": "[ 仕組み ]",
-    "_f1e88b7e25": "ガーディアンの<wbr></wbr>時代<wbr></wbr>（The Age of ガーディアン）",
-    "_f41a8883d0": "2つの<wbr></wbr>選挙委員会",
-    "_f72c15594f": "ステーク済みORBS",
-    "_fe7d61f9f6": "選出委員会"
+    "closing": {
+      "lead": "Ethereumまたは<wbr></wbr>Polygonで<wbr></wbr>ガーディアンに<wbr></wbr>ステークするか、自ら<wbr></wbr>ノードを<wbr></wbr>運用しましょう。",
+      "title": "ORBSを<wbr></wbr>活用しよう"
+    },
+    "committee": {
+      "guardians": "Ethereum上の<wbr></wbr>選出ガーディアン",
+      "label": "Orbs L3ネットワークを取り囲む22の選出ガーディアン。それぞれをデリゲーターが支えています",
+      "live": "稼働中",
+      "staked": "ステーク済みORBS",
+      "title": "選出委員会"
+    },
+    "cta": {
+      "guardian": "ガーディアンに<wbr></wbr>なる",
+      "stake": "ORBSを<wbr></wbr>ステーキング"
+    },
+    "facts": {
+      "chains": "2チェーン",
+      "chainsLabel": "Ethereumまたは<wbr></wbr>Polygonで<wbr></wbr>ステーク",
+      "cooldown": "14日間",
+      "cooldownLabel": "アンステーキングの<wbr></wbr>クールダウン",
+      "mainnetLabel": "メインネット稼働開始",
+      "rewardLabel": "デリゲーターの<wbr></wbr>年間最大報酬"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ ネットワーク · ステーキング ]",
+      "lead": "Orbsは<wbr></wbr>Proof of Stakeに<wbr></wbr>よって<wbr></wbr>保護されています。ガーディアンが<wbr></wbr>バリデーターノードを<wbr></wbr>運用し、ORBS保有者は<wbr></wbr>信頼する<wbr></wbr>ガーディアンに<wbr></wbr>ステークを<wbr></wbr>委任し、双方が<wbr></wbr>ステーキング報酬を<wbr></wbr>得ます。ステーキングは<wbr></wbr>Ethereumと<wbr></wbr>Polygonで<wbr></wbr>稼働しています。"
+    },
+    "history": {
+      "dao": {
+        "body": "2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。現在は<wbr></wbr>ステークされた<wbr></wbr>ORBSが<wbr></wbr>提案に<wbr></wbr>投票します。<t0>ガバナンス</t0>",
+        "label": "DAO",
+        "title": "Orbs DAO"
+      },
+      "docsLink": "ステーキングの<wbr></wbr>ドキュメント",
+      "eyebrow": "[ 歴史 ]",
+      "title": "メインネットから<wbr></wbr>マルチチェーン・ステーキングへ",
+      "v1": {
+        "body": "2019年3月に<wbr></wbr>メインネットが<wbr></wbr>稼働しました。初年度<wbr></wbr>（Year 0）は<wbr></wbr>安全で<wbr></wbr>安定した<wbr></wbr>ネットワークの<wbr></wbr>構築に<wbr></wbr>注力。ORBSの<wbr></wbr>ステーキング、委任、投票は<wbr></wbr>すでに<wbr></wbr>Ethereumの<wbr></wbr>コントラクト上で<wbr></wbr>稼働していました。",
+        "title": "メインネットの<wbr></wbr>ローンチ"
+      },
+      "v2": {
+        "body": "バリデーターと<wbr></wbr>ガーディアンが<wbr></wbr>1つの<wbr></wbr>役割に<wbr></wbr>なり、選挙ロジックは<wbr></wbr>完全に<wbr></wbr>Ethereum上へ<wbr></wbr>移行しました。",
+        "title": "ガーディアンの<wbr></wbr>時代<wbr></wbr>（The Age of ガーディアン）"
+      },
+      "v25": {
+        "body": "ガーディアンが<wbr></wbr>設定する<wbr></wbr>報酬分配の<wbr></wbr>自動化、継続的な<wbr></wbr>分配、そして<wbr></wbr>大幅に<wbr></wbr>低コスト化した<wbr></wbr>バリデーターノード。",
+        "title": "報酬と<wbr></wbr>ノードコスト"
+      },
+      "v25Link": "V2.5ドキュメント",
+      "v3": {
+        "body": "PoSコントラクトが<wbr></wbr>Polygonに<wbr></wbr>デプロイされました。Ethereum、Polygon、または<wbr></wbr>その<wbr></wbr>両方で<wbr></wbr>ステークできます。",
+        "title": "マルチチェーン・ステーキング"
+      },
+      "v3Link": "Orbs V3：マルチチェーン・ステーキング"
+    },
+    "how": {
+      "eyebrow": "[ 仕組み ]",
+      "step1": {
+        "body": "Orbs V2以降、ガーディアンと<wbr></wbr>バリデーターは<wbr></wbr>1つの<wbr></wbr>役割に<wbr></wbr>統合されています。最も<wbr></wbr>多くを<wbr></wbr>ステークしている<wbr></wbr>参加者が、アプリが<wbr></wbr>依存する<wbr></wbr>ノードを<wbr></wbr>運用します。",
+        "title": "ガーディアンが<wbr></wbr>バリデーターノードを<wbr></wbr>運用"
+      },
+      "step2": {
+        "body": "ガーディアンが<wbr></wbr>署名する<wbr></wbr>すべての<wbr></wbr>ブロックは、自身の<wbr></wbr>ステークと<wbr></wbr>デリゲーターの<wbr></wbr>ステークに<wbr></wbr>よって<wbr></wbr>裏付けられています。ネットワークを<wbr></wbr>攻撃するには、ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターが<wbr></wbr>保有する<wbr></wbr>ステークの<wbr></wbr>合計を<wbr></wbr>上回る<wbr></wbr>ステークが<wbr></wbr>必要に<wbr></wbr>なります。",
+        "title": "委任された<wbr></wbr>ステークが<wbr></wbr>セキュリティを<wbr></wbr>強化"
+      },
+      "step3": {
+        "body": "各ガーディアンは、プロトコルが<wbr></wbr>ガーディアンの<wbr></wbr>ために<wbr></wbr>確保する<wbr></wbr>最低ラインを<wbr></wbr>上回る<wbr></wbr>範囲で、デリゲーターとの<wbr></wbr>報酬の<wbr></wbr>分け方を<wbr></wbr>決めます。その後、プロトコルが<wbr></wbr>双方に<wbr></wbr>直接支払います。",
+        "title": "ガーディアンが<wbr></wbr>報酬の<wbr></wbr>分配比率を<wbr></wbr>設定"
+      },
+      "step4": {
+        "body": "ステーキング、選挙、報酬の<wbr></wbr>コントラクトは、Orbsネットワークの<wbr></wbr>外に<wbr></wbr>ある<wbr></wbr>Ethereum上<wbr></wbr>（V3以降は<wbr></wbr>Polygon上でも）で<wbr></wbr>稼働します。その<wbr></wbr>ため、ガーディアンが<wbr></wbr>自らの<wbr></wbr>選挙を<wbr></wbr>処理する<wbr></wbr>ことは<wbr></wbr>ありません。",
+        "title": "Ethereumと<wbr></wbr>Polygonでの<wbr></wbr>ステーキング"
+      },
+      "step5": {
+        "body": "一般委員会<wbr></wbr>（General committee）は、委任ステーク量の<wbr></wbr>上位22の<wbr></wbr>ガーディアンで<wbr></wbr>構成されます。認定委員会<wbr></wbr>（Certified committee）は<wbr></wbr>本人確認を<wbr></wbr>加えた<wbr></wbr>もので、規制要件の<wbr></wbr>ある<wbr></wbr>アプリ向けです。",
+        "title": "2つの<wbr></wbr>選挙委員会"
+      },
+      "step6": {
+        "body": "V2.5では、弾力的な<wbr></wbr>クラウドリソース、共有ブロックストレージ、軽量Ethereumクライアント、自動セットアップに<wbr></wbr>より、ノード運用コストを<wbr></wbr>削減しました。",
+        "title": "より<wbr></wbr>軽量な<wbr></wbr>バリデーターノード"
+      },
+      "title": "Orbs Proof of Stakeの<wbr></wbr>仕組み"
+    },
+    "meta": {
+      "description": "Orbsネットワークを守る仕組み：ガーディアンがバリデーターノードを運用し、ORBS保有者がガーディアンにステークを委任します。ステーキングはEthereumとPolygonで稼働。役割、報酬、委員会、ステーキング方法を解説します。",
+      "title": "Proof of Stakeとステーキング | Orbs"
+    },
+    "rewards": {
+      "delegators": "デリゲーター",
+      "delegatorsShare": "年最大6.66%、デフォルトの<wbr></wbr>分配比率",
+      "eyebrow": "[ 報酬 ]",
+      "guardians": "ガーディアン",
+      "guardiansShare": "年3.33%、プロトコルが<wbr></wbr>保証",
+      "label": "年間のステーキング報酬は委任されたステーク総額の10%です。3分の1（年3.33%）はガーディアンに保証されています。デフォルトでは3分の2（年最大6.66%）がデリゲーターに分配されます。各ガーディアンは分配比率を変更できます。",
+      "lead": "毎年、委任された<wbr></wbr>ステーク総額の<wbr></wbr>10%に<wbr></wbr>相当する<wbr></wbr>報酬が、選出された<wbr></wbr>ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターに<wbr></wbr>分配されます。プロトコルは<wbr></wbr>ガーディアンに<wbr></wbr>3分の<wbr></wbr>1を<wbr></wbr>保証します。残りの<wbr></wbr>3分の<wbr></wbr>2は<wbr></wbr>デフォルトで<wbr></wbr>デリゲーターに<wbr></wbr>分配され、各ガーディアンは<wbr></wbr>この<wbr></wbr>比率を<wbr></wbr>変更できます。",
+      "note": "各ガーディアンが、デリゲーターとの<wbr></wbr>分配比率を<wbr></wbr>独自に<wbr></wbr>設定します。",
+      "point1": "報酬は<wbr></wbr>プロトコルに<wbr></wbr>よって、ガーディアンと<wbr></wbr>デリゲーターに<wbr></wbr>直接、継続的に<wbr></wbr>分配されます。",
+      "point2": "ステーキング画面から<wbr></wbr>いつでも<wbr></wbr>請求できます。請求は<wbr></wbr>オンチェーントランザクションなので、ガス代を<wbr></wbr>見て<wbr></wbr>タイミングを<wbr></wbr>選びましょう。",
+      "point3": "報酬、手数料、ブートストラップ基金の<wbr></wbr>対象と<wbr></wbr>なるのは、上位22の<wbr></wbr>選出ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターのみです。",
+      "pool": "委任ステーク総額に<wbr></wbr>対し、<br></br>毎年<wbr></wbr>支払い",
+      "title": "ステーキング報酬の<wbr></wbr>分配方法"
+    },
+    "roles": {
+      "delegators": {
+        "body": "デリゲーターとは、自らの<wbr></wbr>ステークと、それに<wbr></wbr>伴う<wbr></wbr>投票の<wbr></wbr>重みを<wbr></wbr>ガーディアンに<wbr></wbr>委ねる<wbr></wbr>ORBS保有者です。",
+        "do1": "<t0>Tetraステーキングウォレット</t0>で<wbr></wbr>ORBSを<wbr></wbr>ステークします。",
+        "do2": "委任先の<wbr></wbr><t0>ガーディアン</t0>を<wbr></wbr>選びます。後から<wbr></wbr>アンステーキングせずに<wbr></wbr>変更できます。",
+        "do3": "Ethereum、Polygon、または<wbr></wbr>その<wbr></wbr>両方で<wbr></wbr>ステークできます。報酬と<wbr></wbr>クールダウンは<wbr></wbr>どちらも<wbr></wbr>同じです。",
+        "do4": "アンステーキングした<wbr></wbr>トークンは<wbr></wbr>14日間ロックされます。",
+        "doTitle": "委任の<wbr></wbr>仕組み",
+        "earn1": "ステークした<wbr></wbr>ORBSに<wbr></wbr>対し年最大6.66%。委任先の<wbr></wbr>ガーディアンが<wbr></wbr>設定する<wbr></wbr>分配比率に<wbr></wbr>よって<wbr></wbr>異なります。",
+        "earn2": "報酬は、選出委員会に<wbr></wbr>属する<wbr></wbr>アクティブな<wbr></wbr>ガーディアンに<wbr></wbr>委任している<wbr></wbr>場合にのみ<wbr></wbr>発生します。委任先は<wbr></wbr>慎重に<wbr></wbr>選んでください。",
+        "earnTitle": "デリゲーターが<wbr></wbr>得る<wbr></wbr>もの",
+        "eyebrow": "[ デリゲーター ]",
+        "title": "ガーディアンを<wbr></wbr>支える"
+      },
+      "details": "要件と<wbr></wbr>報酬",
+      "eyebrow": "[ 役割 ]",
+      "guardians": {
+        "body": "ガーディアンは<wbr></wbr>Orbsコミュニティの<wbr></wbr>代表です。バリデーターノードを<wbr></wbr>運用し、ネットワークの<wbr></wbr>安全を<wbr></wbr>守り、その<wbr></wbr>長期的な<wbr></wbr>成功の<wbr></wbr>ために<wbr></wbr>時間を<wbr></wbr>投じています。",
+        "do1": "バリデーターノードを<wbr></wbr>運用し、ネットワークに<wbr></wbr>登録された<wbr></wbr>アプリケーションを<wbr></wbr>実行します。",
+        "do2": "ステーキング報酬を<wbr></wbr>デリゲーターと<wbr></wbr>どう<wbr></wbr>分配するかを<wbr></wbr>設定します。",
+        "do3": "任意で<wbr></wbr>認定委員会<wbr></wbr>（Certified Committee）に<wbr></wbr>参加し、認定ガーディアンを<wbr></wbr>必要と<wbr></wbr>する<wbr></wbr>仮想チェーンを<wbr></wbr>運用します。",
+        "do4": "委任された<wbr></wbr>ステーク総額の<wbr></wbr>3%以上の<wbr></wbr>セルフステークを<wbr></wbr>保有します。",
+        "doTitle": "ガーディアンの<wbr></wbr>役割",
+        "earn1": "委任された<wbr></wbr>ステークに<wbr></wbr>対し、年3.33%以上の<wbr></wbr>ステーキング報酬。",
+        "earn2": "仮想チェーンを<wbr></wbr>運用する<wbr></wbr>アプリケーションから<wbr></wbr>直接支払われる<wbr></wbr>手数料。",
+        "earn3": "認定委員会メンバー向けの<wbr></wbr>DAI建て<wbr></wbr>ブートストラップ基金。",
+        "earnTitle": "ガーディアンが<wbr></wbr>得る<wbr></wbr>もの",
+        "eyebrow": "[ ガーディアン ]",
+        "title": "ネットワークを<wbr></wbr>運用する"
+      },
+      "lead": "ガーディアンは<wbr></wbr>ネットワークを<wbr></wbr>運用し、デリゲーターは<wbr></wbr>ステークで<wbr></wbr>ガーディアンを<wbr></wbr>支えます。報酬は<wbr></wbr>双方に<wbr></wbr>分配されます。",
+      "title": "2つの<wbr></wbr>参加方法"
+    },
+    "tools": {
+      "app": {
+        "body": "ステーク、委任、ガーディアンの<wbr></wbr>変更、報酬の<wbr></wbr>請求。",
+        "title": "ステーキングアプリ"
+      },
+      "contracts": {
+        "body": "Ethereumと<wbr></wbr>Polygon上の<wbr></wbr>ステーキング、委任、委員会、報酬の<wbr></wbr>コントラクト。",
+        "kicker": "コントラクト",
+        "title": "PoSコントラクト"
+      },
+      "eyebrow": "[ ステーキングツール ]",
+      "portal": {
+        "body": "ガーディアンを<wbr></wbr>登録し、バリデーターノードと<wbr></wbr>報酬の<wbr></wbr>分配比率を<wbr></wbr>管理します。",
+        "title": "ガーディアンポータル"
+      },
+      "title": "ステーキングに<wbr></wbr>必要な<wbr></wbr>ものすべて"
+    }
   },
   "security-and-audits": {
     "_05ad9c1542": "[ Orbs L3 ]",

@@ -1592,106 +1592,160 @@
     }
   },
   "pos": {
-    "_017c9a5fe0": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t0>Governance</t0>",
-    "_0553c9c05d": "Stake on Ethereum or Polygon",
-    "_0f3bad77d1": "How staking rewards are split",
-    "_1043bbf6f6": "Mainnet went live in March 2019. Year 0 focused on a secure, stable network. ORBS staking, delegation and voting already ran on Ethereum contracts.",
-    "_117bd9722d": "Delegators",
-    "_14109c7c65": "Hold a self stake of at least 3% of their total delegated stake.",
-    "_176e595a08": "14 days",
-    "_1a627b8407": "Stake on Ethereum or Polygon, or both. Rewards and cooldown are the same on each.",
-    "_1eea4b4b5e": "Mainnet since",
-    "_23710a30cf": "Validators and Guardians became one role, and the election logic moved fully onto Ethereum.",
-    "_23999fcb7e": "Staking, delegation, committee and rewards contracts on Ethereum and Polygon.",
-    "_2633a05e8f": "From mainnet to multi-chain staking",
-    "_26ed96a08c": "PoS contracts",
-    "_285236971b": "Multi-chain Staking",
-    "_2ed3955e5e": "How the Orbs network is secured: Guardians run validator nodes, ORBS holders delegate stake to them, and staking runs on Ethereum and Polygon. Roles, rewards, committees and how to stake.",
-    "_2f09ab0079": "of total delegated stake,<br></br>paid out each year",
-    "_32767bc87c": "Contracts",
-    "_33ba5412e8": "DAO",
-    "_341ffaf00f": "[ Rewards ]",
-    "_3434c6c7ed": "Annual staking rewards equal 10% of total delegated stake. One third, 3.33% a year, is guaranteed to Guardians. By default two thirds, up to 6.66% a year, go to Delegators. Each Guardian can change the split.",
-    "_347461240b": "Register a Guardian and manage your validator node and reward split.",
-    "_34a7c8d680": "Rewards and node costs",
-    "_3615704163": "V2.5 documentation",
-    "_3e1ecfafd0": "2 chains",
-    "_462dce0f3e": "Guardians operate the network. Delegators back them with stake. Rewards flow to both.",
-    "_489d6667c1": "What Delegators earn",
-    "_4a00341056": "Run the network",
-    "_4b4f3370be": "The staking, election and reward contracts run on Ethereum and, since V3, on Polygon, outside the Orbs network, so Guardians never process their own election.",
-    "_4c847e89d7": "Guardians represent the Orbs community. They run validator nodes, keep the network secure and invest time in its long term success.",
-    "_50fda86937": "Staking app",
-    "_54c2236f64": "Elected Guardians on Ethereum",
-    "_570751187c": "V2.5 cut the cost of running a node with elastic cloud resources, shared block storage, a light Ethereum client and automated setup.",
-    "_5b27cf76df": "Guardian portal",
-    "_5c75e7578b": "Staking on Ethereum and Polygon",
-    "_5d79cefef1": "Rewards are distributed by the protocol continuously, to Guardians and Delegators directly.",
-    "_5e3e252837": "Set how staking rewards are split with their Delegators.",
-    "_5f3196aac3": "Fees paid directly by applications running virtual chains.",
-    "_631a4c02b8": "What Guardians do",
-    "_649cbaf700": "Delegated stake adds security",
-    "_655a6de34a": "Guardians run the validator nodes",
-    "_65c821a596": "Live",
-    "_6ab78784ac": "How delegating works",
-    "_6f66cbae6f": "Only the top 22 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
-    "_7010cf41c5": "[ Guardians ]",
-    "_70f8bb9a8a": "Home",
-    "_71012d7cea": "Up to 6.66% a year, the default split",
-    "_78216d2387": "Lighter validator nodes",
-    "_784158a2c1": "Rewards only accrue when delegating to an active Guardian in the elected committee, so choose carefully.",
-    "_78f79d0abd": "Stake your ORBS",
-    "_7a6248b0ee": "Up to 6.66% a year on staked ORBS, depending on the split their Guardian sets.",
-    "_7ee7583954": "Max annual reward for Delegators",
-    "_7f51ee396b": "Choose a <t0>Guardian</t0> to delegate to, and switch later without unstaking.",
-    "_87fc677b12": "Guardians set the reward split",
-    "_8df08cbf8b": "Staking rewards of at least 3.33% a year on their delegated stake.",
-    "_8dfd273794": "[ Staking tools ]",
-    "_8eb1b17a36": "[ Delegators ]",
-    "_8f6f52d1fc": "Every block a Guardian signs is backed by its own stake plus its Delegators'' stake. Attacking the network would take more stake than the Guardians and their Delegators hold together.",
-    "_903160e5bb": "Unstaking cooldown",
-    "_92be01a70a": "Two ways to take part",
-    "_94b8c215a5": "Stake, delegate, switch Guardians and claim rewards.",
-    "_98f530eb70": "[ Network · Staking ]",
-    "_a16b8de6b0": "Back a Guardian",
-    "_a1731a1181": "Stake ORBS with the <t0>Tetra staking wallet</t0>.",
-    "_a6ecdeb84f": "The PoS contracts were deployed to Polygon. Stake on Ethereum, Polygon or both.",
-    "_a8a3ca50bf": "Stake with a Guardian on Ethereum or Polygon, or run a node yourself.",
-    "_aa440dba26": "The General committee is the top 22 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
-    "_b0055a6590": "Everything you need to stake",
-    "_b16d58a8fa": "3.33% a year, guaranteed by the protocol",
-    "_b20715ef31": "Since Orbs V2, Guardians and validators are one role. The people with the most at stake operate the nodes that apps rely on.",
-    "_b44cc1a985": "Unstaked tokens stay locked for 14 days.",
-    "_b59772432e": "What Guardians earn",
-    "_b5c713504b": "Requirements and rewards",
-    "_b694d3d562": "22 elected Guardians around the Orbs L3 network, each backed by Delegators",
-    "_b6ef136b4b": "Orbs V3: Multi-chain Staking",
-    "_b7404a7b3a": "Each Guardian sets its own split with its Delegators.",
-    "_bc9c83c150": "Staking docs",
-    "_bf1565f873": "The Orbs DAO",
-    "_c0c754d1c7": "Delegators are ORBS holders who assign their stake, and the voting weight that comes with it, to a Guardian.",
-    "_c1feead59a": "Claim any time from the staking interface. A claim is an onchain transaction, so time it with gas prices.",
-    "_c2e20c8ac1": "Operate validator nodes and run the applications subscribed to the network.",
-    "_c766e66518": "Breadcrumb",
-    "_c84257e562": "Automated reward splits set by Guardians, continuous distribution, and much cheaper validator nodes.",
-    "_c96934b49c": "Each Guardian decides how rewards are shared with its Delegators, above a minimum the protocol keeps for Guardians. The protocol then pays both directly.",
-    "_c9c034a228": "[ Roles ]",
-    "_cd48285ee5": "Guardians",
-    "_d5ffaa47b2": "Become a Guardian",
-    "_d8d7aa0d6d": "How Orbs Proof of Stake works",
-    "_dc7147b74d": "[ History ]",
-    "_e5280adfce": "Each year, rewards equal to 10% of total delegated stake go to the elected Guardians and their Delegators. The protocol guarantees Guardians a third. By default the other two thirds go to Delegators, and each Guardian can change that split.",
-    "_e70d9a4186": "Mainnet launch",
-    "_e725b422e3": "Orbs is secured by Proof of Stake. Guardians run the validator nodes, ORBS holders delegate stake to the Guardians they trust, and both earn staking rewards. Staking runs on Ethereum and Polygon.",
-    "_e8fb485d75": "Proof of Stake and staking | Orbs",
-    "_e9f0ec6e44": "A bootstrap fund in DAI for Certified Committee members.",
-    "_eba367b8cf": "Put your ORBS to work",
-    "_ec2bc3cc5c": "Optionally join the Certified Committee and run virtual chains that need certified Guardians.",
-    "_f11ecccfe2": "[ How it works ]",
-    "_f1e88b7e25": "The Age of Guardians",
-    "_f41a8883d0": "Two election committees",
-    "_f72c15594f": "ORBS staked",
-    "_fe7d61f9f6": "Elected committee"
+    "closing": {
+      "lead": "Stake with a Guardian on Ethereum or Polygon, or run a node yourself.",
+      "title": "Put your ORBS to work"
+    },
+    "committee": {
+      "guardians": "Elected Guardians on Ethereum",
+      "label": "22 elected Guardians around the Orbs L3 network, each backed by Delegators",
+      "live": "Live",
+      "staked": "ORBS staked",
+      "title": "Elected committee"
+    },
+    "cta": {
+      "guardian": "Become a Guardian",
+      "stake": "Stake your ORBS"
+    },
+    "facts": {
+      "chains": "2 chains",
+      "chainsLabel": "Stake on Ethereum or Polygon",
+      "cooldown": "14 days",
+      "cooldownLabel": "Unstaking cooldown",
+      "mainnetLabel": "Mainnet since",
+      "rewardLabel": "Max annual reward for Delegators"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Network · Staking ]",
+      "lead": "Orbs is secured by Proof of Stake. Guardians run the validator nodes, ORBS holders delegate stake to the Guardians they trust, and both earn staking rewards. Staking runs on Ethereum and Polygon."
+    },
+    "history": {
+      "dao": {
+        "body": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t0>Governance</t0>",
+        "label": "DAO",
+        "title": "The Orbs DAO"
+      },
+      "docsLink": "Staking docs",
+      "eyebrow": "[ History ]",
+      "title": "From mainnet to multi-chain staking",
+      "v1": {
+        "body": "Mainnet went live in March 2019. Year 0 focused on a secure, stable network. ORBS staking, delegation and voting already ran on Ethereum contracts.",
+        "title": "Mainnet launch"
+      },
+      "v2": {
+        "body": "Validators and Guardians became one role, and the election logic moved fully onto Ethereum.",
+        "title": "The Age of Guardians"
+      },
+      "v25": {
+        "body": "Automated reward splits set by Guardians, continuous distribution, and much cheaper validator nodes.",
+        "title": "Rewards and node costs"
+      },
+      "v25Link": "V2.5 documentation",
+      "v3": {
+        "body": "The PoS contracts were deployed to Polygon. Stake on Ethereum, Polygon or both.",
+        "title": "Multi-chain Staking"
+      },
+      "v3Link": "Orbs V3: Multi-chain Staking"
+    },
+    "how": {
+      "eyebrow": "[ How it works ]",
+      "step1": {
+        "body": "Since Orbs V2, Guardians and validators are one role. The people with the most at stake operate the nodes that apps rely on.",
+        "title": "Guardians run the validator nodes"
+      },
+      "step2": {
+        "body": "Every block a Guardian signs is backed by its own stake plus its Delegators'' stake. Attacking the network would take more stake than the Guardians and their Delegators hold together.",
+        "title": "Delegated stake adds security"
+      },
+      "step3": {
+        "body": "Each Guardian decides how rewards are shared with its Delegators, above a minimum the protocol keeps for Guardians. The protocol then pays both directly.",
+        "title": "Guardians set the reward split"
+      },
+      "step4": {
+        "body": "The staking, election and reward contracts run on Ethereum and, since V3, on Polygon, outside the Orbs network, so Guardians never process their own election.",
+        "title": "Staking on Ethereum and Polygon"
+      },
+      "step5": {
+        "body": "The General committee is the top 22 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
+        "title": "Two election committees"
+      },
+      "step6": {
+        "body": "V2.5 cut the cost of running a node with elastic cloud resources, shared block storage, a light Ethereum client and automated setup.",
+        "title": "Lighter validator nodes"
+      },
+      "title": "How Orbs Proof of Stake works"
+    },
+    "meta": {
+      "description": "How the Orbs network is secured: Guardians run validator nodes, ORBS holders delegate stake to them, and staking runs on Ethereum and Polygon. Roles, rewards, committees and how to stake.",
+      "title": "Proof of Stake and staking | Orbs"
+    },
+    "rewards": {
+      "delegators": "Delegators",
+      "delegatorsShare": "Up to 6.66% a year, the default split",
+      "eyebrow": "[ Rewards ]",
+      "guardians": "Guardians",
+      "guardiansShare": "3.33% a year, guaranteed by the protocol",
+      "label": "Annual staking rewards equal 10% of total delegated stake. One third, 3.33% a year, is guaranteed to Guardians. By default two thirds, up to 6.66% a year, go to Delegators. Each Guardian can change the split.",
+      "lead": "Each year, rewards equal to 10% of total delegated stake go to the elected Guardians and their Delegators. The protocol guarantees Guardians a third. By default the other two thirds go to Delegators, and each Guardian can change that split.",
+      "note": "Each Guardian sets its own split with its Delegators.",
+      "point1": "Rewards are distributed by the protocol continuously, to Guardians and Delegators directly.",
+      "point2": "Claim any time from the staking interface. A claim is an onchain transaction, so time it with gas prices.",
+      "point3": "Only the top 22 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
+      "pool": "of total delegated stake,<br></br>paid out each year",
+      "title": "How staking rewards are split"
+    },
+    "roles": {
+      "delegators": {
+        "body": "Delegators are ORBS holders who assign their stake, and the voting weight that comes with it, to a Guardian.",
+        "do1": "Stake ORBS with the <t0>Tetra staking wallet</t0>.",
+        "do2": "Choose a <t0>Guardian</t0> to delegate to, and switch later without unstaking.",
+        "do3": "Stake on Ethereum or Polygon, or both. Rewards and cooldown are the same on each.",
+        "do4": "Unstaked tokens stay locked for 14 days.",
+        "doTitle": "How delegating works",
+        "earn1": "Up to 6.66% a year on staked ORBS, depending on the split their Guardian sets.",
+        "earn2": "Rewards only accrue when delegating to an active Guardian in the elected committee, so choose carefully.",
+        "earnTitle": "What Delegators earn",
+        "eyebrow": "[ Delegators ]",
+        "title": "Back a Guardian"
+      },
+      "details": "Requirements and rewards",
+      "eyebrow": "[ Roles ]",
+      "guardians": {
+        "body": "Guardians represent the Orbs community. They run validator nodes, keep the network secure and invest time in its long term success.",
+        "do1": "Operate validator nodes and run the applications subscribed to the network.",
+        "do2": "Set how staking rewards are split with their Delegators.",
+        "do3": "Optionally join the Certified Committee and run virtual chains that need certified Guardians.",
+        "do4": "Hold a self stake of at least 3% of their total delegated stake.",
+        "doTitle": "What Guardians do",
+        "earn1": "Staking rewards of at least 3.33% a year on their delegated stake.",
+        "earn2": "Fees paid directly by applications running virtual chains.",
+        "earn3": "A bootstrap fund in DAI for Certified Committee members.",
+        "earnTitle": "What Guardians earn",
+        "eyebrow": "[ Guardians ]",
+        "title": "Run the network"
+      },
+      "lead": "Guardians operate the network. Delegators back them with stake. Rewards flow to both.",
+      "title": "Two ways to take part"
+    },
+    "tools": {
+      "app": {
+        "body": "Stake, delegate, switch Guardians and claim rewards.",
+        "title": "Staking app"
+      },
+      "contracts": {
+        "body": "Staking, delegation, committee and rewards contracts on Ethereum and Polygon.",
+        "kicker": "Contracts",
+        "title": "PoS contracts"
+      },
+      "eyebrow": "[ Staking tools ]",
+      "portal": {
+        "body": "Register a Guardian and manage your validator node and reward split.",
+        "title": "Guardian portal"
+      },
+      "title": "Everything you need to stake"
+    }
   },
   "security-and-audits": {
     "_05ad9c1542": "[ Orbs L3 ]",
