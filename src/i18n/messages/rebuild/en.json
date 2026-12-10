@@ -7,9 +7,7 @@
     "_3fd467fecd": "Fill 5,982 USDC < 6,000 signed minimum",
     "_4335c5edc9": "Copy works once the page is hosted. Use Download for now",
     "_569bbd757e": "Market",
-    "_5d12bd5355": "Play",
     "_735ec50d7d": "Refused",
-    "_781961bc81": "Pause",
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
     "_9101834c65": "{hex} copied",
     "_92cf0e73b9": "Copy not allowed here",
@@ -19,7 +17,6 @@
     "_a7419509e7": "Filled",
     "_ad16a6589b": "The Orbs sphere",
     "_af74f7c536": "Copy",
-    "_ba3647bdb7": "Paused · ",
     "_bd5acbff63": "Copy failed",
     "_c2e98476ef": "Link copied",
     "_ca43d465ca": "Buy / Long",
@@ -27,7 +24,8 @@
     "_e7475230da": "Show latest 5",
     "_fb8ce076b7": "Orbs brand assets",
     "css": {
-      "paused": " · paused"
+      "paused": " · paused",
+      "pausedPrefix": "Paused · "
     },
     "cta": {
       "setUpPerps": "Set up perps"
@@ -101,6 +99,8 @@
       "orderFilled": "Order filled",
       "orderFilledDetail": "{side} BTC 20x, {size} BTC at {price}",
       "orderToast": "Long 20x, {size} BTC",
+      "pause": "Pause",
+      "play": "Play",
       "positionClosed": "Position closed",
       "positionClosedDetail": "{market} {side} {lev}x, PnL {pnl} USDC",
       "pressCtrlC": "Press Ctrl+C",
@@ -998,97 +998,141 @@
     "_f69c33562c": "[ FAQ ]"
   },
   "governance": {
-    "_01b18813e2": "Voting power is the ORBS staked at the proposal''s snapshot block. Guardians vote their delegated stake by default, and Delegators can always vote for themselves.",
-    "_06d5f5ff2d": "An OIP is posted in the orbs-network/OIPs repository.",
-    "_0ca4a9d2d8": "Next proposal",
-    "_103eb74b28": "Proposal to set minimum self delegation<t0>A Snapshot vote set how large the Guardian self stake must be.</t0>",
-    "_15d7491272": "Sep 2023",
-    "_16c7d52080": "Show OIP-8",
-    "_1981a51068": "Season 1 of Tokenomics, Token Burn<t0>Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches. Burn tracker live.</t0>",
-    "_1a72a6f05d": "Orbs Improvement Proposals",
-    "_1c6902f11c": "Introducing Orbs Improvement Proposals<t0>A public process for anyone to suggest network changes and put them to a vote.</t0>",
-    "_1fe998714f": "A policy to open individual migration paths, so Delegators whose wallets were compromised can recover their staked ORBS.",
-    "_27eeb7a291": "Rejected",
-    "_2d3f4adcb2": "Reinstate minimum self delegation<t0>The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.</t0>",
-    "_3a2b9108bf": "Oct 2022",
-    "_3ea13fc801": "Show OIP-7",
-    "_403874848b": "Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches.",
-    "_403a9414cd": "Utilize the Long Term Reserve Pool for a staking promotion<t0>Extra staking rewards for new stake in November and December 2023.</t0>",
-    "_4439e1a7d5": "Aug 2022",
-    "_45a969007b": "Show OIP-3",
-    "_49b691f982": "Set the minimum self delegation amount",
-    "_49fd85cd6a": "All OIPs on GitHub",
-    "_4f80568723": "[ Proposals and posts ]",
-    "_4fa7f630f4": "Relief for Multichain bridged ORBS token holders<t0>Relief for holders of ORBS bridged by Multichain, after Multichain stopped operating.</t0>",
-    "_54d4a6738c": "Nov 2026",
-    "_58b9862d71": "Snapshot space",
-    "_5ab2d3b3ac": "Dec 2022",
-    "_5faa59d4bc": "Result",
-    "_619906f5fb": "Establishing the Orbs DAO<t0>Passed with 351.97M staked ORBS in favor and none against.</t0>",
-    "_61a0572c48": "Accepted",
-    "_61a72e2961": "Governed by staked ORBS",
-    "_625afd6cd6": "Increase staking promotion rewards for December 2023<t0>Raised the promotion rewards for ORBS newly staked in December to the November level.</t0>",
-    "_64492d7985": "May 2023",
-    "_64f8729141": "Vote",
-    "_66c1360eef": "Relief for Multichain bridged ORBS holders",
-    "_6da39972bb": "Show OIP-1",
-    "_6f6d77a39d": "‹ Prev",
-    "_70f8bb9a8a": "Home",
-    "_71dca6c223": "Extra staking rewards for new stake in November and December 2023, funded from the Long Term Reserve Pool.",
-    "_72e9bc60e4": "Staked ORBS votes on Snapshot, usually over about seven days.",
-    "_74fc3a21f5": "A response for holders of ORBS bridged by Multichain to BNB Chain, Avalanche and Fantom, after Multichain stopped operating.",
-    "_7699bc1993": "Show OIP-4",
-    "_781961bc81": "Pause",
-    "_7858ac3ff6": "Post",
-    "_8019ced2b3": "Raised the promotion rewards for ORBS newly staked in December 2023 to the November level.",
-    "_8152fb8731": "Proposals on GitHub",
-    "_84f1a01ace": "How staking works",
-    "_872142d583": "Increase staking promotion rewards for December 2023",
-    "_8c0bb0a2b1": "Proposal to reinstate minimum self delegation<t0>The blog post that put the proposal forward ahead of the first vote.</t0>",
-    "_8fb937b602": "Discussion",
-    "_901352db44": "Show OIP-6",
-    "_90abfab623": "Previous proposal",
-    "_929017ada0": "Proposal",
-    "_94feed0c72": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
-    "_9977dfc9bf": "Long Term Reserve Pool for a staking promotion",
-    "_9d1b04c49b": "Voting power = ORBS staked at the snapshot block",
-    "_9db5967d85": "Reinstate minimum self delegation",
-    "_a15c84b778": "Introducing Orbs governance<t0>The post that introduced community governance for the Orbs network.</t0>",
-    "_a2e8077177": "Allocate 6.3M ORBS to compensate FTX users<t0>Proposed ORBS from the long term reserve pool for holders who lost tokens on FTX.</t0>",
-    "_a81f7b2c5c": "Orbs Improvement Proposal guidelines<t0>How an OIP is written, discussed and voted on.</t0>",
-    "_a9288e7c54": "Vote on Snapshot",
-    "_ae1a9927bd": "Orbs Improvement Proposals, OIP-1 to OIP-10",
-    "_ae48b72252": "Migration paths to recover compromised tokens",
-    "_b529159de1": "Staked ORBS carries voting power on every proposal.",
-    "_b5d2cf9bfe": "[ Governance ]",
-    "_b9e5633c46": "Nov 2023",
-    "_ba05aedf26": "Governance history",
-    "_bdc8eb044a": "A blog post explains it, and the community discusses it for about a week.",
-    "_bfd58ee3a2": "Community",
-    "_c148c65878": "Allocate 6.3M ORBS to assist holders affected by FTX",
-    "_c58049cde9": "From proposal to result",
-    "_c766e66518": "Breadcrumb",
-    "_caee8e7e63": "Show OIP-10",
-    "_ce45941bb7": "Proposed setting aside ORBS from the long term reserve pool for holders who lost tokens on FTX.",
-    "_d31ecba43a": "Show OIP-2",
-    "_dc42a1ad20": "Aug 2026",
-    "_dd4ebf78e7": "The founding proposal of the Orbs DAO. Passed with 351.97M staked ORBS in favor and none against.",
-    "_e0665102ae": "Choose a proposal",
-    "_e398c53dcd": "Staked ORBS holders govern the Orbs network through Orbs Improvement Proposals and Snapshot votes. OIP-9 established the Orbs DAO; OIP-10 set Season 1 tokenomics.",
-    "_e502468aa6": "Show OIP-9",
-    "_e53e5d44d0": "Establishing the Orbs DAO",
-    "_e58ced1eb7": "Introduced OIPs: a public process for anyone to suggest changes to the Orbs network and put them to a vote.",
-    "_e7f83857b2": "The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.",
-    "_e9a122f56d": "A second Snapshot vote chose how large that Guardian self stake must be, from three options.",
-    "_eb5ddf8626": "Results are published, and approved proposals are carried out.",
-    "_ebcc552178": "Governance: the Orbs DAO and Orbs Improvement Proposals | Orbs",
-    "_ed2e4c7cd7": "Next ›",
-    "_f11ecccfe2": "[ How it works ]",
-    "_f369423cd2": "Stake to get a vote",
-    "_f61a76b445": "Sep 2022",
-    "_f74b26f679": "Policy to enable individual migration paths so Delegators can recover compromised funds<t0>Delegators with compromised wallets can recover their staked ORBS.</t0>",
-    "_f8ceb2bf4f": "Season 1 of Tokenomics, Token Burn",
-    "_ff8799f7d8": "Show OIP-5"
+    "closing": {
+      "lead": "Staked ORBS carries voting power on every proposal.",
+      "snapshot": "Snapshot space",
+      "staking": "How staking works",
+      "title": "Stake to get a vote"
+    },
+    "date": {
+      "aug2022": "Aug 2022",
+      "aug2026": "Aug 2026",
+      "dec2022": "Dec 2022",
+      "may2023": "May 2023",
+      "nov2023": "Nov 2023",
+      "nov2026": "Nov 2026",
+      "oct2022": "Oct 2022",
+      "sep2022": "Sep 2022",
+      "sep2023": "Sep 2023"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "eyebrow": "[ Governance ]",
+      "github": "Proposals on GitHub",
+      "lead": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
+      "title": "Governed by staked ORBS",
+      "vote": "Vote on Snapshot"
+    },
+    "how": {
+      "discussion": {
+        "body": "A blog post explains it, and the community discusses it for about a week.",
+        "title": "Discussion",
+        "who": "Community"
+      },
+      "eyebrow": "[ How it works ]",
+      "lead": "Voting power is the ORBS staked at the proposal''s snapshot block. Guardians vote their delegated stake by default, and Delegators can always vote for themselves.",
+      "proposal": {
+        "body": "An OIP is posted in the orbs-network/OIPs repository.",
+        "title": "Proposal"
+      },
+      "result": {
+        "body": "Results are published, and approved proposals are carried out.",
+        "title": "Result"
+      },
+      "title": "From proposal to result",
+      "vote": {
+        "body": "Staked ORBS votes on Snapshot, usually over about seven days.",
+        "title": "Vote"
+      }
+    },
+    "ledger": {
+      "eyebrow": "[ Proposals and posts ]",
+      "github": "All OIPs on GitHub",
+      "introPost": "Introducing Orbs governance<t0>The post that introduced community governance for the Orbs network.</t0>",
+      "oip0": "Orbs Improvement Proposal guidelines<t0>How an OIP is written, discussed and voted on.</t0>",
+      "oip1": "Reinstate minimum self delegation<t0>The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.</t0>",
+      "oip10": "Season 1 of Tokenomics, Token Burn<t0>Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches. Burn tracker live.</t0>",
+      "oip2": "Proposal to set minimum self delegation<t0>A Snapshot vote set how large the Guardian self stake must be.</t0>",
+      "oip3": "Introducing Orbs Improvement Proposals<t0>A public process for anyone to suggest network changes and put them to a vote.</t0>",
+      "oip4": "Allocate 6.3M ORBS to compensate FTX users<t0>Proposed ORBS from the long term reserve pool for holders who lost tokens on FTX.</t0>",
+      "oip5": "Policy to enable individual migration paths so Delegators can recover compromised funds<t0>Delegators with compromised wallets can recover their staked ORBS.</t0>",
+      "oip6": "Relief for Multichain bridged ORBS token holders<t0>Relief for holders of ORBS bridged by Multichain, after Multichain stopped operating.</t0>",
+      "oip7": "Utilize the Long Term Reserve Pool for a staking promotion<t0>Extra staking rewards for new stake in November and December 2023.</t0>",
+      "oip8": "Increase staking promotion rewards for December 2023<t0>Raised the promotion rewards for ORBS newly staked in December to the November level.</t0>",
+      "oip9": "Establishing the Orbs DAO<t0>Passed with 351.97M staked ORBS in favor and none against.</t0>",
+      "proposalPost": "Proposal to reinstate minimum self delegation<t0>The blog post that put the proposal forward ahead of the first vote.</t0>",
+      "title": "Governance history"
+    },
+    "meta": {
+      "description": "Staked ORBS holders govern the Orbs network through Orbs Improvement Proposals and Snapshot votes. OIP-9 established the Orbs DAO; OIP-10 set Season 1 tokenomics.",
+      "title": "Governance: the Orbs DAO and Orbs Improvement Proposals | Orbs"
+    },
+    "reel": {
+      "choose": "Choose a proposal",
+      "label": "Orbs Improvement Proposals, OIP-1 to OIP-10",
+      "next": "Next ›",
+      "nextLabel": "Next proposal",
+      "oip1": {
+        "body": "The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.",
+        "title": "Reinstate minimum self delegation"
+      },
+      "oip10": {
+        "body": "Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches.",
+        "title": "Season 1 of Tokenomics, Token Burn"
+      },
+      "oip2": {
+        "body": "A second Snapshot vote chose how large that Guardian self stake must be, from three options.",
+        "title": "Set the minimum self delegation amount"
+      },
+      "oip3": {
+        "body": "Introduced OIPs: a public process for anyone to suggest changes to the Orbs network and put them to a vote."
+      },
+      "oip4": {
+        "body": "Proposed setting aside ORBS from the long term reserve pool for holders who lost tokens on FTX.",
+        "title": "Allocate 6.3M ORBS to assist holders affected by FTX"
+      },
+      "oip5": {
+        "body": "A policy to open individual migration paths, so Delegators whose wallets were compromised can recover their staked ORBS.",
+        "title": "Migration paths to recover compromised tokens"
+      },
+      "oip6": {
+        "body": "A response for holders of ORBS bridged by Multichain to BNB Chain, Avalanche and Fantom, after Multichain stopped operating.",
+        "title": "Relief for Multichain bridged ORBS holders"
+      },
+      "oip7": {
+        "body": "Extra staking rewards for new stake in November and December 2023, funded from the Long Term Reserve Pool.",
+        "title": "Long Term Reserve Pool for a staking promotion"
+      },
+      "oip8": {
+        "body": "Raised the promotion rewards for ORBS newly staked in December 2023 to the November level.",
+        "title": "Increase staking promotion rewards for December 2023"
+      },
+      "oip9": {
+        "body": "The founding proposal of the Orbs DAO. Passed with 351.97M staked ORBS in favor and none against.",
+        "title": "Establishing the Orbs DAO"
+      },
+      "pause": "Pause",
+      "previous": "‹ Prev",
+      "previousLabel": "Previous proposal",
+      "show1": "Show OIP-1",
+      "show10": "Show OIP-10",
+      "show2": "Show OIP-2",
+      "show3": "Show OIP-3",
+      "show4": "Show OIP-4",
+      "show5": "Show OIP-5",
+      "show6": "Show OIP-6",
+      "show7": "Show OIP-7",
+      "show8": "Show OIP-8",
+      "show9": "Show OIP-9",
+      "title": "Orbs Improvement Proposals",
+      "votingPower": "Voting power = ORBS staked at the snapshot block"
+    },
+    "status": {
+      "accepted": "Accepted",
+      "post": "Post",
+      "rejected": "Rejected"
+    }
   },
   "home": {
     "agents": {

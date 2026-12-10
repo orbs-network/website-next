@@ -242,6 +242,11 @@ describe('expandedRedirects', () => {
 
     expect(expandedRedirects().find(({ source }) => source === '/perpetual-hub/')?.destination).toBe('/dperps/')
   })
+
+  it('retires the governance index onto the Governance page (RB-13)', () => {
+    const rule = expandedRedirects().find(({ source }) => source === '/governance-blog/')
+    expect(rule).toEqual({ source: '/governance-blog/', destination: '/governance/', permanent: true })
+  })
 })
 
 describe('legacy duplicate article URLs', () => {

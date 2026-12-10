@@ -3,7 +3,7 @@ import { NETWORK_DOCS_URL, SDK_DOCS_URL } from './sdk'
 
 /**
  * English and Korean navigation follow Sara's October 15 menu PDFs. Japanese
- * retains the previous menu. Korean omits Governance and uses its external blog. Structure is data;
+ * retains the previous menu. Korean uses its external blog. Structure is data;
  * labels live under nav.* in each message catalog. Existing routes do not move.
  */
 export type NavLinkSpec = {
@@ -49,9 +49,8 @@ export type NavGroupSpec = {
 /**
  * The three dropdowns, in design order.
  *
- * Omitted until it has a destination, rather than linked to a 404: Governance
- * (Network, #213). The link-integrity test fails on a menu link to a route
- * that does not exist.
+ * Governance (Network, #213) links the Governance page (RB-13). The
+ * link-integrity test fails on a menu link to a route that does not exist.
  *
  * The Network design also opens with "What is Orbs L3", overlapping the next
  * row in the frame; read as a leftover, not a row.
@@ -93,7 +92,7 @@ export const LEGACY_NAV_GROUPS: readonly NavGroupSpec[] = [
       { key: 'pos', href: '/pos' },
       { key: 'executionServices', href: '/execution-services' },
       // Third, as the design has it (#213).
-      { key: 'governance', href: '/governance-blog' },
+      { key: 'governance', href: '/governance' },
       { key: 'status', href: 'https://status.orbs.network/' },
       { key: 'securityAndAudits', href: '/security-and-audits', locales: ['en'] },
       { key: 'github', href: 'https://github.com/orbs-network' },
@@ -144,7 +143,7 @@ export const NAV_GROUPS: readonly NavGroupSpec[] = [
     links: [
       { key: 'overview', href: '/overview' },
       { key: 'pos', href: '/pos' },
-      { key: 'governance', href: '/governance-blog' },
+      { key: 'governance', href: '/governance' },
       { key: 'status', href: 'https://status.orbs.network/' },
       { key: 'github', href: 'https://github.com/orbs-network' },
       { key: 'developers', href: NETWORK_DOCS_URL },
@@ -161,7 +160,8 @@ export const NAV_TOP_LEVEL_LINKS: readonly NavLinkSpec[] = [
 export function navigationForLocale(locale: Locale) {
   if (locale === 'ko') {
     return {
-      groups: NAV_GROUPS.map((group) => ({ ...group, links: group.links.filter((link) => link.key !== 'governance') })),
+      // Governance too since RB-13: `/ko/governance/` is a translated page.
+      groups: NAV_GROUPS,
       topLevel: NAV_TOP_LEVEL_LINKS.map((link) =>
         link.key === 'blog' ? { ...link, href: 'http://blog.naver.com/orbskorea' } : link
       ),

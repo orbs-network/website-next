@@ -5,6 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { DOCS_ORIGIN, PORTAL_URL } from '@/app/lib/site'
+import { REDIRECTS } from '@/lib/redirects'
 import {
   compile,
   compileFragment,
@@ -14,6 +15,7 @@ import {
   nest,
   allSegments,
   compileScript,
+  MOVED_ROUTES,
   type SourceFile,
   type TagSpec,
 } from './compile'
@@ -152,7 +154,7 @@ describe('richTags', () => {
 
   it('sends readers to the English page where their locale has none', () => {
     expect(html('ko', '<a href="https://www.orbs.com/blog/">x</a>')).toContain('href="/blog/"')
-    expect(html('ja', '<a href="https://www.orbs.com/governance-blog/">x</a>')).toContain('href="/governance-blog/"')
+    expect(html('ja', '<a href="https://www.orbs.com/news/">x</a>')).toContain('href="/news/"')
     // No Japanese security page (yet); the fragment survives either way.
     expect(html('ja', '<a href="security-and-audits.html#reports">x</a>')).toContain(
       'href="/security-and-audits/#reports"'
@@ -162,6 +164,18 @@ describe('richTags', () => {
     )
     // dSPOT has had a Japanese page since RB-07.
     expect(html('ja', '<a href="dspot.html#faq">x</a>')).toContain('href="/jp/dspot/#faq"')
+  })
+
+  it('sends a link to a moved page straight to the new one, in the reader locale', () => {
+    for (const [from, to] of Object.entries(MOVED_ROUTES)) {
+      // Only moves the site actually redirects, so a link to the old URL still lands somewhere.
+      expect(REDIRECTS).toContainEqual(
+        expect.objectContaining({ from: from.replace(/\/$/, ''), to: to.replace(/\/$/, '') })
+      )
+    }
+    expect(html('ja', '<a href="https://www.orbs.com/governance-blog/">x</a>')).toContain('href="/jp/governance/"')
+    expect(html('ko', '<a href="https://www.orbs.com/governance-blog/">x</a>')).toContain('href="/ko/governance/"')
+    expect(JSON.stringify(compiled.tags)).not.toContain('/governance-blog/')
   })
 
   it('produces only internal links that resolve in the reader locale or in English', () => {

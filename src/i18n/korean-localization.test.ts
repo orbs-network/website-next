@@ -12,7 +12,7 @@ describe('Korean localization coverage', () => {
       expect(localesFor(path), path).toContain('ko')
       expect(localeHref(path, 'ko'), path).toBe(`/ko${path}/`)
     }
-    expect(localesFor('/governance-blog')).not.toContain('ko')
+    expect(localesFor('/governance')).toContain('ko')
     expect(localesFor('/blog')).not.toContain('ko')
   })
 

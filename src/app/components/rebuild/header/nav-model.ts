@@ -50,8 +50,7 @@ export const NAV_GROUPS: NavGroupDef[] = [
       { label: { key: 'nav.securityAndAudits' }, to: { route: '/security-and-audits/' } },
       { label: { key: 'nav.networkStatus' }, to: { href: 'https://status.orbs.network/' }, arrowInCopy: true },
       { label: { key: 'nav.proofOfStake' }, to: { route: '/pos/' } },
-      // TODO(RB-13): `/governance/` once the page exists; it replaces this index.
-      { label: { key: 'nav.governance' }, to: { route: '/governance-blog/' } },
+      { label: { key: 'nav.governance' }, to: { route: '/governance/' } },
       { label: { key: 'nav.burnTracker' }, to: { route: '/oip10-burn/' } },
     ],
   },

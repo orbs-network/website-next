@@ -65,6 +65,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/ecosystem': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/execution-services': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/pos': { en: 'translated', ja: 'translated', ko: 'translated' },
+  '/governance': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/smart-contracts': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/dtwap-dlimit-disclaimer': { en: 'translated', ko: 'translated' },
   '/ORBS-NFT-CONTEST-OFFICIAL-RULES': { en: 'translated', ja: 'placeholder', ko: 'translated' },

@@ -7,9 +7,7 @@
     "_3fd467fecd": "約定 5,982 USDC < 署名済み最低額 6,000",
     "_4335c5edc9": "コピーはページ公開後に利用できます。現在はダウンロードをご利用ください",
     "_569bbd757e": "マーケット",
-    "_5d12bd5355": "再生",
     "_735ec50d7d": "拒否",
-    "_781961bc81": "一時停止",
     "_7b0cbe3540": "約定 6,018 USDC ≥ 署名済み最低額 6,000",
     "_9101834c65": "{hex} をコピーしました",
     "_92cf0e73b9": "ここではコピーできません",
@@ -19,7 +17,6 @@
     "_a7419509e7": "約定",
     "_ad16a6589b": "Orbsのスフィア",
     "_af74f7c536": "コピー",
-    "_ba3647bdb7": "一時停止中 · ",
     "_bd5acbff63": "コピーに失敗しました",
     "_c2e98476ef": "リンクをコピーしました",
     "_ca43d465ca": "買い / ロング",
@@ -27,7 +24,8 @@
     "_e7475230da": "最新5件を表示",
     "_fb8ce076b7": "Orbs ブランドアセット",
     "css": {
-      "paused": " · 一時停止中"
+      "paused": " · 一時停止中",
+      "pausedPrefix": "一時停止中 · "
     },
     "cta": {
       "setUpPerps": "無期限先物取引所を<wbr></wbr>開設する"
@@ -101,6 +99,8 @@
       "orderFilled": "注文が約定しました",
       "orderFilledDetail": "{side} BTC 20x、{size} BTC @ {price}",
       "orderToast": "ロング 20x、{size} BTC",
+      "pause": "一時停止",
+      "play": "再生",
       "positionClosed": "ポジションをクローズしました",
       "positionClosedDetail": "{market} {side} {lev}x、損益 {pnl} USDC",
       "pressCtrlC": "Ctrl+Cを押してください",
@@ -998,97 +998,141 @@
     "_f69c33562c": "[ FAQ ]"
   },
   "governance": {
-    "_01b18813e2": "投票権は、提案の<wbr></wbr>スナップショットブロック時点で<wbr></wbr>ステークされている<wbr></wbr>ORBSの<wbr></wbr>量です。ガーディアンは<wbr></wbr>デフォルトで<wbr></wbr>委任された<wbr></wbr>ステークで<wbr></wbr>投票し、デリゲーターは<wbr></wbr>いつでも<wbr></wbr>自ら<wbr></wbr>投票できます。",
-    "_06d5f5ff2d": "OIPが<wbr></wbr>orbs-network/OIPsリポジトリに<wbr></wbr>投稿されます。",
-    "_0ca4a9d2d8": "次の提案",
-    "_103eb74b28": "最低セルフデリゲーション設定の<wbr></wbr>提案<t0>Snapshot投票で、ガーディアンの<wbr></wbr>セルフステークに<wbr></wbr>必要な<wbr></wbr>規模を<wbr></wbr>決定。</t0>",
-    "_15d7491272": "2023年9月",
-    "_16c7d52080": "OIP-8を表示",
-    "_1981a51068": "トークノミクス Season 1：トークンバーン<t0>長期準備プールから<wbr></wbr>約5億750万ORBSを<wbr></wbr>毎週<wbr></wbr>分割で<wbr></wbr>バーンします。バーントラッカー公開中。</t0>",
-    "_1a72a6f05d": "Orbs Improvement Proposals",
-    "_1c6902f11c": "Orbs Improvement Proposalsの<wbr></wbr>導入<t0>誰でも<wbr></wbr>ネットワークの<wbr></wbr>変更を<wbr></wbr>提案し、投票に<wbr></wbr>かけられる<wbr></wbr>公開プロセス。</t0>",
-    "_1fe998714f": "ウォレットが<wbr></wbr>侵害された<wbr></wbr>デリゲーターが、ステーク済みの<wbr></wbr>ORBSを<wbr></wbr>回復できるよう、個別の<wbr></wbr>移行パスを<wbr></wbr>開く<wbr></wbr>方針です。",
-    "_27eeb7a291": "否決",
-    "_2d3f4adcb2": "最低セルフデリゲーションの<wbr></wbr>復活<t0>Snapshotで<wbr></wbr>行われた<wbr></wbr>初の<wbr></wbr>Orbsガバナンス投票。ガーディアンが<wbr></wbr>再び自らの<wbr></wbr>最低ステークを<wbr></wbr>保有する<wbr></wbr>ことに。</t0>",
-    "_3a2b9108bf": "2022年10月",
-    "_3ea13fc801": "OIP-7を表示",
-    "_403874848b": "長期準備プールから<wbr></wbr>約5億750万ORBSを<wbr></wbr>毎週<wbr></wbr>分割で<wbr></wbr>バーンします。",
-    "_403a9414cd": "長期準備プールを<wbr></wbr>活用した<wbr></wbr>ステーキングプロモーション<t0>2023年11月と<wbr></wbr>12月の<wbr></wbr>新規ステークに<wbr></wbr>追加の<wbr></wbr>ステーキング報酬。</t0>",
-    "_4439e1a7d5": "2022年8月",
-    "_45a969007b": "OIP-3を表示",
-    "_49b691f982": "最低セルフデリゲーション額の<wbr></wbr>設定",
-    "_49fd85cd6a": "GitHubですべての<wbr></wbr>OIPを<wbr></wbr>見る",
-    "_4f80568723": "[ 提案と<wbr></wbr>記事 ]",
-    "_4fa7f630f4": "Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBSトークン保有者への<wbr></wbr>救済<t0>Multichainの<wbr></wbr>運営停止を<wbr></wbr>受けた、Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBS保有者への<wbr></wbr>救済策。</t0>",
-    "_54d4a6738c": "2026年11月",
-    "_58b9862d71": "Snapshotスペース",
-    "_5ab2d3b3ac": "2022年12月",
-    "_5faa59d4bc": "結果",
-    "_619906f5fb": "Orbs DAOの<wbr></wbr>設立<t0>3億5,197万の<wbr></wbr>ステーク済みORBSが<wbr></wbr>賛成、反対ゼロで<wbr></wbr>可決。</t0>",
-    "_61a0572c48": "可決",
-    "_61a72e2961": "ステークされた<wbr></wbr>ORBSに<wbr></wbr>よる<wbr></wbr>ガバナンス",
-    "_625afd6cd6": "2023年12月の<wbr></wbr>ステーキングプロモーション報酬の<wbr></wbr>増額<t0>12月に<wbr></wbr>新たに<wbr></wbr>ステークされた<wbr></wbr>ORBSの<wbr></wbr>プロモーション報酬を<wbr></wbr>11月の<wbr></wbr>水準まで<wbr></wbr>引き上げ。</t0>",
-    "_64492d7985": "2023年5月",
-    "_64f8729141": "投票",
-    "_66c1360eef": "Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBS保有者への<wbr></wbr>救済",
-    "_6da39972bb": "OIP-1を表示",
-    "_6f6d77a39d": "‹ 前へ",
-    "_70f8bb9a8a": "ホーム",
-    "_71dca6c223": "2023年11月と<wbr></wbr>12月の<wbr></wbr>新規ステークに<wbr></wbr>対し、長期準備プールを<wbr></wbr>原資と<wbr></wbr>する<wbr></wbr>追加の<wbr></wbr>ステーキング報酬を<wbr></wbr>付与しました。",
-    "_72e9bc60e4": "ステークされた<wbr></wbr>ORBSが<wbr></wbr>Snapshotで<wbr></wbr>投票します。期間は<wbr></wbr>通常約7日間です。",
-    "_74fc3a21f5": "Multichainの<wbr></wbr>運営停止を<wbr></wbr>受け、Multichainに<wbr></wbr>よって<wbr></wbr>BNB Chain、Avalanche、Fantomへ<wbr></wbr>ブリッジされた<wbr></wbr>ORBSの<wbr></wbr>保有者への<wbr></wbr>対応策です。",
-    "_7699bc1993": "OIP-4を表示",
-    "_781961bc81": "一時停止",
-    "_7858ac3ff6": "記事",
-    "_8019ced2b3": "2023年12月に<wbr></wbr>新たに<wbr></wbr>ステークされた<wbr></wbr>ORBSの<wbr></wbr>プロモーション報酬を、11月の<wbr></wbr>水準まで<wbr></wbr>引き上げました。",
-    "_8152fb8731": "GitHubの<wbr></wbr>提案一覧",
-    "_84f1a01ace": "ステーキングの<wbr></wbr>仕組み",
-    "_872142d583": "2023年12月の<wbr></wbr>ステーキングプロモーション報酬の<wbr></wbr>増額",
-    "_8c0bb0a2b1": "最低セルフデリゲーション復活の<wbr></wbr>提案<t0>初の<wbr></wbr>投票に<wbr></wbr>先立ち、この<wbr></wbr>提案を<wbr></wbr>示した<wbr></wbr>ブログ記事。</t0>",
-    "_8fb937b602": "議論",
-    "_901352db44": "OIP-6を表示",
-    "_90abfab623": "前の提案",
-    "_929017ada0": "提案",
-    "_94feed0c72": "ORBSを<wbr></wbr>ステーキングしている<wbr></wbr>保有者が、Orbs Improvement Proposals<wbr></wbr>（OIP）と<wbr></wbr>Snapshot投票を<wbr></wbr>通じて<wbr></wbr>Orbsネットワークを<wbr></wbr>統治します。2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。",
-    "_9977dfc9bf": "長期準備プールを<wbr></wbr>活用した<wbr></wbr>ステーキングプロモーション",
-    "_9d1b04c49b": "投票権 = スナップショットブロック時点で<wbr></wbr>ステークされている<wbr></wbr>ORBS",
-    "_9db5967d85": "最低セルフデリゲーションの<wbr></wbr>復活",
-    "_a15c84b778": "Orbsガバナンスの<wbr></wbr>紹介<t0>Orbsネットワークの<wbr></wbr>コミュニティガバナンスを<wbr></wbr>紹介した<wbr></wbr>記事。</t0>",
-    "_a2e8077177": "FTXユーザーへの<wbr></wbr>補償と<wbr></wbr>して<wbr></wbr>630万ORBSを<wbr></wbr>割り<wbr></wbr>当て<wbr></wbr><t0>FTXで<wbr></wbr>トークンを<wbr></wbr>失った<wbr></wbr>保有者の<wbr></wbr>ため、長期準備プールから<wbr></wbr>ORBSを<wbr></wbr>充てる<wbr></wbr>提案。</t0>",
-    "_a81f7b2c5c": "Orbs Improvement Proposalの<wbr></wbr>ガイドライン<t0>OIPの<wbr></wbr>作成、議論、投票の<wbr></wbr>進め方。</t0>",
-    "_a9288e7c54": "Snapshotで<wbr></wbr>投票",
-    "_ae1a9927bd": "Orbs Improvement Proposals（OIP-1〜OIP-10）",
-    "_ae48b72252": "侵害された<wbr></wbr>トークンを<wbr></wbr>回復する<wbr></wbr>ための<wbr></wbr>移行パス",
-    "_b529159de1": "ステークされた<wbr></wbr>ORBSは、すべての<wbr></wbr>提案に<wbr></wbr>対する<wbr></wbr>投票権を<wbr></wbr>持ちます。",
-    "_b5d2cf9bfe": "[ ガバナンス ]",
-    "_b9e5633c46": "2023年11月",
-    "_ba05aedf26": "ガバナンスの<wbr></wbr>歴史",
-    "_bdc8eb044a": "ブログ記事で<wbr></wbr>内容を<wbr></wbr>説明し、コミュニティが<wbr></wbr>約1週間議論します。",
-    "_bfd58ee3a2": "コミュニティ",
-    "_c148c65878": "FTXの<wbr></wbr>影響を<wbr></wbr>受けた<wbr></wbr>保有者支援の<wbr></wbr>ため630万ORBSを<wbr></wbr>割り<wbr></wbr>当て",
-    "_c58049cde9": "提案から<wbr></wbr>結果まで",
-    "_c766e66518": "パンくずリスト",
-    "_caee8e7e63": "OIP-10を表示",
-    "_ce45941bb7": "FTXで<wbr></wbr>トークンを<wbr></wbr>失った<wbr></wbr>保有者の<wbr></wbr>ために、長期準備プールから<wbr></wbr>ORBSを<wbr></wbr>確保する<wbr></wbr>ことを<wbr></wbr>提案しました。",
-    "_d31ecba43a": "OIP-2を表示",
-    "_dc42a1ad20": "2026年8月",
-    "_dd4ebf78e7": "Orbs DAOの<wbr></wbr>設立提案。3億5,197万の<wbr></wbr>ステーク済みORBSが<wbr></wbr>賛成、反対ゼロで<wbr></wbr>可決されました。",
-    "_e0665102ae": "提案を選択",
-    "_e398c53dcd": "ORBSのステーキング保有者が、Orbs Improvement ProposalsとSnapshot投票を通じてOrbsネットワークを統治します。OIP-9でOrbs DAOが設立され、OIP-10でSeason 1のトークノミクスが定められました。",
-    "_e502468aa6": "OIP-9を表示",
-    "_e53e5d44d0": "Orbs DAOの<wbr></wbr>設立",
-    "_e58ced1eb7": "OIPを<wbr></wbr>導入。誰でも<wbr></wbr>Orbsネットワークへの<wbr></wbr>変更を<wbr></wbr>提案し、投票に<wbr></wbr>かけられる<wbr></wbr>公開プロセスです。",
-    "_e7f83857b2": "Snapshotで<wbr></wbr>行われた<wbr></wbr>初の<wbr></wbr>Orbsガバナンス投票。ガーディアンが<wbr></wbr>再び自らの<wbr></wbr>最低ステークを<wbr></wbr>保有する<wbr></wbr>ことになりました。",
-    "_e9a122f56d": "2回目の<wbr></wbr>Snapshot投票で、ガーディアンの<wbr></wbr>セルフステークに<wbr></wbr>必要な<wbr></wbr>規模を<wbr></wbr>3つの<wbr></wbr>選択肢から<wbr></wbr>決定しました。",
-    "_eb5ddf8626": "結果が<wbr></wbr>公開され、承認された<wbr></wbr>提案が<wbr></wbr>実行されます。",
-    "_ebcc552178": "ガバナンス：Orbs DAOとOrbs Improvement Proposals | Orbs",
-    "_ed2e4c7cd7": "次へ ›",
-    "_f11ecccfe2": "[ 仕組み ]",
-    "_f369423cd2": "ステーキングで<wbr></wbr>投票権を",
-    "_f61a76b445": "2022年9月",
-    "_f74b26f679": "デリゲーターが<wbr></wbr>侵害された<wbr></wbr>資金を<wbr></wbr>回復できる<wbr></wbr>個別移行パスを<wbr></wbr>可能に<wbr></wbr>する<wbr></wbr>方針<t0>ウォレットが<wbr></wbr>侵害された<wbr></wbr>デリゲーターが、ステーク済みの<wbr></wbr>ORBSを<wbr></wbr>回復できます。</t0>",
-    "_f8ceb2bf4f": "トークノミクス Season 1：トークンバーン",
-    "_ff8799f7d8": "OIP-5を表示"
+    "closing": {
+      "lead": "ステークされた<wbr></wbr>ORBSは、すべての<wbr></wbr>提案に<wbr></wbr>対する<wbr></wbr>投票権を<wbr></wbr>持ちます。",
+      "snapshot": "Snapshotスペース",
+      "staking": "ステーキングの<wbr></wbr>仕組み",
+      "title": "ステーキングで<wbr></wbr>投票権を"
+    },
+    "date": {
+      "aug2022": "2022年8月",
+      "aug2026": "2026年8月",
+      "dec2022": "2022年12月",
+      "may2023": "2023年5月",
+      "nov2023": "2023年11月",
+      "nov2026": "2026年11月",
+      "oct2022": "2022年10月",
+      "sep2022": "2022年9月",
+      "sep2023": "2023年9月"
+    },
+    "hero": {
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "eyebrow": "[ ガバナンス ]",
+      "github": "GitHubの<wbr></wbr>提案一覧",
+      "lead": "ORBSを<wbr></wbr>ステーキングしている<wbr></wbr>保有者が、Orbs Improvement Proposals<wbr></wbr>（OIP）と<wbr></wbr>Snapshot投票を<wbr></wbr>通じて<wbr></wbr>Orbsネットワークを<wbr></wbr>統治します。2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。",
+      "title": "ステークされた<wbr></wbr>ORBSによる<wbr></wbr>ガバナンス",
+      "vote": "Snapshotで<wbr></wbr>投票"
+    },
+    "how": {
+      "discussion": {
+        "body": "ブログ記事で<wbr></wbr>内容を<wbr></wbr>説明し、コミュニティが<wbr></wbr>約1週間議論します。",
+        "title": "議論",
+        "who": "コミュニティ"
+      },
+      "eyebrow": "[ 仕組み ]",
+      "lead": "投票権は、提案の<wbr></wbr>スナップショットブロック時点で<wbr></wbr>ステークされている<wbr></wbr>ORBSの<wbr></wbr>量です。ガーディアンは<wbr></wbr>デフォルトで<wbr></wbr>委任された<wbr></wbr>ステークで<wbr></wbr>投票し、デリゲーターは<wbr></wbr>いつでも<wbr></wbr>自ら<wbr></wbr>投票できます。",
+      "proposal": {
+        "body": "OIPが<wbr></wbr>orbs-network/OIPsリポジトリに<wbr></wbr>投稿されます。",
+        "title": "提案"
+      },
+      "result": {
+        "body": "結果が<wbr></wbr>公開され、承認された<wbr></wbr>提案が<wbr></wbr>実行されます。",
+        "title": "結果"
+      },
+      "title": "提案から<wbr></wbr>結果まで",
+      "vote": {
+        "body": "ステークされた<wbr></wbr>ORBSが<wbr></wbr>Snapshotで<wbr></wbr>投票します。期間は<wbr></wbr>通常約7日間です。",
+        "title": "投票"
+      }
+    },
+    "ledger": {
+      "eyebrow": "[ 提案と<wbr></wbr>記事 ]",
+      "github": "GitHubですべての<wbr></wbr>OIPを<wbr></wbr>見る",
+      "introPost": "Orbsガバナンスの<wbr></wbr>紹介<t0>Orbsネットワークの<wbr></wbr>コミュニティガバナンスを<wbr></wbr>紹介した<wbr></wbr>記事。</t0>",
+      "oip0": "Orbs Improvement Proposalの<wbr></wbr>ガイドライン<t0>OIPの<wbr></wbr>作成、議論、投票の<wbr></wbr>進め方。</t0>",
+      "oip1": "最低セルフデリゲーションの<wbr></wbr>復活<t0>Snapshotで<wbr></wbr>行われた<wbr></wbr>初の<wbr></wbr>Orbsガバナンス投票。ガーディアンが<wbr></wbr>再び自らの<wbr></wbr>最低ステークを<wbr></wbr>保有する<wbr></wbr>ことに。</t0>",
+      "oip10": "トークノミクス Season 1：トークンバーン<t0>長期準備プールから<wbr></wbr>約5億750万ORBSを<wbr></wbr>毎週<wbr></wbr>分割で<wbr></wbr>バーンします。バーントラッカー公開中。</t0>",
+      "oip2": "最低セルフデリゲーション設定の<wbr></wbr>提案<t0>Snapshot投票で、ガーディアンの<wbr></wbr>セルフステークに<wbr></wbr>必要な<wbr></wbr>規模を<wbr></wbr>決定。</t0>",
+      "oip3": "Orbs Improvement Proposalsの<wbr></wbr>導入<t0>誰でも<wbr></wbr>ネットワークの<wbr></wbr>変更を<wbr></wbr>提案し、投票に<wbr></wbr>かけられる<wbr></wbr>公開プロセス。</t0>",
+      "oip4": "FTXユーザーへの<wbr></wbr>補償と<wbr></wbr>して<wbr></wbr>630万ORBSを<wbr></wbr>割り<wbr></wbr>当て<wbr></wbr><t0>FTXで<wbr></wbr>トークンを<wbr></wbr>失った<wbr></wbr>保有者の<wbr></wbr>ため、長期準備プールから<wbr></wbr>ORBSを<wbr></wbr>充てる<wbr></wbr>提案。</t0>",
+      "oip5": "デリゲーターが<wbr></wbr>侵害された<wbr></wbr>資金を<wbr></wbr>回復できる<wbr></wbr>個別移行パスを<wbr></wbr>可能に<wbr></wbr>する<wbr></wbr>方針<t0>ウォレットが<wbr></wbr>侵害された<wbr></wbr>デリゲーターが、ステーク済みの<wbr></wbr>ORBSを<wbr></wbr>回復できます。</t0>",
+      "oip6": "Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBSトークン保有者への<wbr></wbr>救済<t0>Multichainの<wbr></wbr>運営停止を<wbr></wbr>受けた、Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBS保有者への<wbr></wbr>救済策。</t0>",
+      "oip7": "長期準備プールを<wbr></wbr>活用した<wbr></wbr>ステーキングプロモーション<t0>2023年11月と<wbr></wbr>12月の<wbr></wbr>新規ステークに<wbr></wbr>追加の<wbr></wbr>ステーキング報酬。</t0>",
+      "oip8": "2023年12月の<wbr></wbr>ステーキングプロモーション報酬の<wbr></wbr>増額<t0>12月に<wbr></wbr>新たに<wbr></wbr>ステークされた<wbr></wbr>ORBSの<wbr></wbr>プロモーション報酬を<wbr></wbr>11月の<wbr></wbr>水準まで<wbr></wbr>引き上げ。</t0>",
+      "oip9": "Orbs DAOの<wbr></wbr>設立<t0>3億5,197万の<wbr></wbr>ステーク済みORBSが<wbr></wbr>賛成、反対ゼロで<wbr></wbr>可決。</t0>",
+      "proposalPost": "最低セルフデリゲーション復活の<wbr></wbr>提案<t0>初の<wbr></wbr>投票に<wbr></wbr>先立ち、この<wbr></wbr>提案を<wbr></wbr>示した<wbr></wbr>ブログ記事。</t0>",
+      "title": "ガバナンスの<wbr></wbr>歴史"
+    },
+    "meta": {
+      "description": "ORBSのステーキング保有者が、Orbs Improvement ProposalsとSnapshot投票を通じてOrbsネットワークを統治します。OIP-9でOrbs DAOが設立され、OIP-10でSeason 1のトークノミクスが定められました。",
+      "title": "ガバナンス：Orbs DAOとOrbs Improvement Proposals | Orbs"
+    },
+    "reel": {
+      "choose": "提案を選択",
+      "label": "Orbs Improvement Proposals（OIP-1〜OIP-10）",
+      "next": "次へ ›",
+      "nextLabel": "次の提案",
+      "oip1": {
+        "body": "Snapshotで<wbr></wbr>行われた<wbr></wbr>初の<wbr></wbr>Orbsガバナンス投票。ガーディアンが<wbr></wbr>再び自らの<wbr></wbr>最低ステークを<wbr></wbr>保有する<wbr></wbr>ことになりました。",
+        "title": "最低セルフデリゲーションの<wbr></wbr>復活"
+      },
+      "oip10": {
+        "body": "長期準備プールから<wbr></wbr>約5億750万ORBSを<wbr></wbr>毎週<wbr></wbr>分割で<wbr></wbr>バーンします。",
+        "title": "トークノミクス Season 1：トークンバーン"
+      },
+      "oip2": {
+        "body": "2回目の<wbr></wbr>Snapshot投票で、ガーディアンの<wbr></wbr>セルフステークに<wbr></wbr>必要な<wbr></wbr>規模を<wbr></wbr>3つの<wbr></wbr>選択肢から<wbr></wbr>決定しました。",
+        "title": "最低セルフデリゲーション額の<wbr></wbr>設定"
+      },
+      "oip3": {
+        "body": "OIPを<wbr></wbr>導入。誰でも<wbr></wbr>Orbsネットワークへの<wbr></wbr>変更を<wbr></wbr>提案し、投票に<wbr></wbr>かけられる<wbr></wbr>公開プロセスです。"
+      },
+      "oip4": {
+        "body": "FTXで<wbr></wbr>トークンを<wbr></wbr>失った<wbr></wbr>保有者の<wbr></wbr>ために、長期準備プールから<wbr></wbr>ORBSを<wbr></wbr>確保する<wbr></wbr>ことを<wbr></wbr>提案しました。",
+        "title": "FTXの<wbr></wbr>影響を<wbr></wbr>受けた<wbr></wbr>保有者支援の<wbr></wbr>ため630万ORBSを<wbr></wbr>割り<wbr></wbr>当て"
+      },
+      "oip5": {
+        "body": "ウォレットが<wbr></wbr>侵害された<wbr></wbr>デリゲーターが、ステーク済みの<wbr></wbr>ORBSを<wbr></wbr>回復できるよう、個別の<wbr></wbr>移行パスを<wbr></wbr>開く<wbr></wbr>方針です。",
+        "title": "侵害された<wbr></wbr>トークンを<wbr></wbr>回復する<wbr></wbr>ための<wbr></wbr>移行パス"
+      },
+      "oip6": {
+        "body": "Multichainの<wbr></wbr>運営停止を<wbr></wbr>受け、Multichainに<wbr></wbr>よって<wbr></wbr>BNB Chain、Avalanche、Fantomへ<wbr></wbr>ブリッジされた<wbr></wbr>ORBSの<wbr></wbr>保有者への<wbr></wbr>対応策です。",
+        "title": "Multichainで<wbr></wbr>ブリッジされた<wbr></wbr>ORBS保有者への<wbr></wbr>救済"
+      },
+      "oip7": {
+        "body": "2023年11月と<wbr></wbr>12月の<wbr></wbr>新規ステークに<wbr></wbr>対し、長期準備プールを<wbr></wbr>原資と<wbr></wbr>する<wbr></wbr>追加の<wbr></wbr>ステーキング報酬を<wbr></wbr>付与しました。",
+        "title": "長期準備プールを<wbr></wbr>活用した<wbr></wbr>ステーキングプロモーション"
+      },
+      "oip8": {
+        "body": "2023年12月に<wbr></wbr>新たに<wbr></wbr>ステークされた<wbr></wbr>ORBSの<wbr></wbr>プロモーション報酬を、11月の<wbr></wbr>水準まで<wbr></wbr>引き上げました。",
+        "title": "2023年12月の<wbr></wbr>ステーキングプロモーション報酬の<wbr></wbr>増額"
+      },
+      "oip9": {
+        "body": "Orbs DAOの<wbr></wbr>設立提案。3億5,197万の<wbr></wbr>ステーク済みORBSが<wbr></wbr>賛成、反対ゼロで<wbr></wbr>可決されました。",
+        "title": "Orbs DAOの<wbr></wbr>設立"
+      },
+      "pause": "一時停止",
+      "previous": "‹ 前へ",
+      "previousLabel": "前の提案",
+      "show1": "OIP-1を表示",
+      "show10": "OIP-10を表示",
+      "show2": "OIP-2を表示",
+      "show3": "OIP-3を表示",
+      "show4": "OIP-4を表示",
+      "show5": "OIP-5を表示",
+      "show6": "OIP-6を表示",
+      "show7": "OIP-7を表示",
+      "show8": "OIP-8を表示",
+      "show9": "OIP-9を表示",
+      "title": "Orbs Improvement Proposals",
+      "votingPower": "投票権 = スナップショットブロック時点で<wbr></wbr>ステークされている<wbr></wbr>ORBS"
+    },
+    "status": {
+      "accepted": "可決",
+      "post": "記事",
+      "rejected": "否決"
+    }
   },
   "home": {
     "agents": {

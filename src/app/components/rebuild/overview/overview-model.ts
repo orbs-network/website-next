@@ -15,8 +15,7 @@ export const OVERVIEW_ROUTES = {
   executionServices: '/execution-services/',
   pos: '/pos/',
   security: '/security-and-audits/',
-  // TODO(RB-13): `/governance/` once the page exists; it replaces this index.
-  governance: '/governance-blog/',
+  governance: '/governance/',
   contact: '/contact/',
 } as const
 
