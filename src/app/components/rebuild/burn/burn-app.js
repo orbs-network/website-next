@@ -90,36 +90,52 @@ export function mountBurnTracker(container, signal, labels) {
     return new Promise(function () {})
   }
   /*
-    A signal that aborts with either, and `done` to call once the request
-    settles. By hand where `AbortSignal.any` is missing (Safari before 17.4),
-    and then `done` takes its listener back off the mount's signal, which
-    lives as long as the page and would otherwise gain one per poll.
+    A signal that aborts with either, and `done` to call once the request is
+    finished with. Where `AbortSignal.any` is missing (Safari before 17.4),
+    the joined controller sits in `live`, which teardown aborts with one
+    listener, until its response body has been read: a body can stall after
+    the headers arrive, and the request's own timeout is cleared only once
+    `res.json()` settles.
   */
+  var live = new Set()
+  signal.addEventListener('abort', function () {
+    live.forEach(function (ctl) {
+      ctl.abort()
+    })
+  })
+  var noop = function () {}
   var joined = function (own) {
-    if (AbortSignal.any) return { signal: AbortSignal.any([own, signal]), done: function () {} }
+    if (AbortSignal.any) return { signal: AbortSignal.any([own, signal]), done: noop }
     var ctl = new AbortController()
     var stop = function () {
       ctl.abort()
     }
-    var done = function () {
-      own.removeEventListener('abort', stop)
-      signal.removeEventListener('abort', stop)
+    if (own.aborted) stop()
+    else own.addEventListener('abort', stop)
+    live.add(ctl)
+    return {
+      signal: ctl.signal,
+      done: function () {
+        live.delete(ctl)
+      },
     }
-    if (own.aborted || signal.aborted) stop()
-    else {
-      own.addEventListener('abort', stop)
-      signal.addEventListener('abort', stop)
-    }
-    return { signal: ctl.signal, done: done }
   }
   var fetch = function (input, init) {
     if (!alive()) return never()
     var own = init && init.signal
-    var join = own ? joined(own) : { signal: signal, done: function () {} }
+    var join = own ? joined(own) : { signal: signal, done: noop }
     return window.fetch(input, Object.assign({}, init, { signal: join.signal })).then(
       function (res) {
-        join.done()
-        return alive() ? res : never()
+        if (!alive() || !res.ok) join.done()
+        if (!alive()) return never()
+        if (res.ok) {
+          // The app reads bodies only with json(), and only from an ok response.
+          var json = res.json
+          res.json = function () {
+            return json.call(res).finally(join.done)
+          }
+        }
+        return res
       },
       function (err) {
         join.done()

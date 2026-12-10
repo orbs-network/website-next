@@ -9,9 +9,10 @@ const script = en.common.script
 /**
  * Requests the app made to its API routes, counted by the stand-in `fetch`
  * below, and how many of them were aborted. `hang` holds each request open
- * until its signal aborts instead of failing it.
+ * until its signal aborts instead of failing it: before the headers, or after
+ * them with the body stalled.
  */
-const api = { calls: 0, aborted: 0, hang: false }
+const api: { calls: number; aborted: number; hang: false | 'headers' | 'body' } = { calls: 0, aborted: 0, hang: false }
 
 /** The app's shadow root and its `.bt-root`, once mounted. */
 function shadow(canvasElement: HTMLElement) {
@@ -53,10 +54,23 @@ const meta = {
       if (String(input instanceof Request ? input.url : input).includes('/api/oip10-burn/')) {
         api.calls++
         if (!api.hang) return Promise.reject(new TypeError('stubbed: no API in Storybook'))
+        const signal = init?.signal
+        if (api.hang === 'body')
+          return Promise.resolve(
+            new Response(
+              new ReadableStream({
+                start: (body) =>
+                  signal?.addEventListener('abort', () => {
+                    api.aborted++
+                    body.error(signal.reason)
+                  }),
+              })
+            )
+          )
         return new Promise((_, reject) =>
-          init?.signal?.addEventListener('abort', () => {
+          signal?.addEventListener('abort', () => {
             api.aborted++
-            reject(init.signal?.reason)
+            reject(signal.reason)
           })
         )
       }
@@ -133,7 +147,7 @@ export const StopsWhenLeft: Story = {
 export const AbortsARequestInFlight: Story = {
   render: () => <Leavable />,
   beforeEach: () => {
-    api.hang = true
+    api.hang = 'headers'
   },
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(api.calls).toBeGreaterThan(0), { timeout: 3000 })
@@ -147,11 +161,33 @@ export const AbortsARequestInFlight: Story = {
 export const AbortsARequestInFlightWithoutAny: Story = {
   ...AbortsARequestInFlight,
   beforeEach: () => {
-    api.hang = true
-    const any = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
-    Reflect.deleteProperty(AbortSignal, 'any')
-    return () => {
-      if (any) Object.defineProperty(AbortSignal, 'any', any)
-    }
+    api.hang = 'headers'
+    return withoutAny()
   },
+}
+
+/** A response whose body is still arriving is aborted too: the headers are not the end of a request. */
+export const AbortsAStalledBody: Story = {
+  ...AbortsARequestInFlight,
+  beforeEach: () => {
+    api.hang = 'body'
+  },
+}
+
+/** The same without `AbortSignal.any`. */
+export const AbortsAStalledBodyWithoutAny: Story = {
+  ...AbortsARequestInFlight,
+  beforeEach: () => {
+    api.hang = 'body'
+    return withoutAny()
+  },
+}
+
+/** Removes `AbortSignal.any` for a story, as in Safari before 17.4; returns the restore. */
+function withoutAny() {
+  const any = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
+  Reflect.deleteProperty(AbortSignal, 'any')
+  return () => {
+    if (any) Object.defineProperty(AbortSignal, 'any', any)
+  }
 }
