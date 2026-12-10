@@ -1213,12 +1213,26 @@ html.dark .rb-home .proof-band::before {
   color: #e6e6ef;
 }
 .rb-home .wv-k i {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #5fd3a0;
-  box-shadow: 0 0 0 3px rgba(95, 211, 160, 0.16);
   animation: rbh-wvPulse 2.2s ease-in-out infinite;
+}
+/*
+ * The reference animates the dot's box-shadow ring, which the compositor
+ * cannot run: every frame it was on screen cost a main-thread frame (RB-27).
+ * The ring lives on this pseudo-element instead and pulses by transform and
+ * opacity, which reads the same.
+ */
+.rb-home .wv-k i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(95, 211, 160, 0.16);
+  animation: rbh-wvRing 2.2s ease-in-out infinite;
 }
 .rb-home .wv-r {
   min-width: 0;
@@ -1286,9 +1300,30 @@ html.dark .rb-home .proof-band::before {
   border-bottom: 1px solid #1f1f25;
 }
 .rb-home .ob-mid b {
+  position: relative;
   font: 600 13px/1 var(--rb-mono);
-  color: #fff;
+  color: transparent;
+}
+/*
+ * The reference flips the price's colour, which only the main thread can
+ * animate. Two copies of the figure (`data-v`) sit on the laid-out one and
+ * swap by opacity on the same steps.
+ */
+.rb-home .ob-mid b::before,
+.rb-home .ob-mid b::after {
+  content: attr(data-v);
+  position: absolute;
+  inset: 0;
   animation: rbh-obTick 3.4s steps(1) infinite;
+}
+.rb-home .ob-mid b::before {
+  color: #fff;
+  animation-direction: reverse;
+}
+.rb-home .ob-mid b::after {
+  color: #5fd3a0;
+  /* Without motion the white copy shows, as the still reference does. */
+  opacity: 0;
 }
 .rb-home .ob-mid span {
   font: 500 9px/1 var(--rb-sans);
@@ -1498,6 +1533,7 @@ html.dark .rb-home .proof-band::before {
   background: rgba(18, 18, 22, 0.85);
 }
 .rb-home .ky-ico {
+  position: relative;
   flex: 0 0 28px;
   width: 28px;
   height: 28px;
@@ -1561,7 +1597,13 @@ html.dark .rb-home .proof-band::before {
 .rb-home .ky-row.no .ky-tg::after {
   animation: rbh-kyNudge 4.2s ease-in-out infinite;
 }
-.rb-home .ky-row.no .ky-ico {
+/* The reference animates box-shadow; the glow fades in on a pseudo-element instead (RB-27). */
+.rb-home .ky-row.no .ky-ico::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  box-shadow: 0 0 0 4px rgba(218, 136, 222, 0.22);
+  opacity: 0;
   animation: rbh-kyLock 4.2s ease-in-out infinite;
 }
 .rb-home .spot-cols {
@@ -3319,6 +3361,14 @@ html.dark .rb-home .hxa .halo {
 .rb-home .hxa .hx-cap {
   position: relative;
   z-index: 1;
+  /*
+   * Not in the reference. The screen and its caption get layers of their own,
+   * so the chart redrawing does not re-rasterise the halo's 40px blur behind
+   * them: that blur was most of the cost of every hero frame, and the header
+   * menu waited behind it (RB-27). The halo itself stays unlayered, so the
+   * blur is drawn once rather than by the compositor on every frame.
+   */
+  will-change: transform;
 }
 @media (max-width: 47.5em) {
   .rb-home .hxa .halo {
@@ -4000,6 +4050,8 @@ html:not(.dark) body .rb-home .wv-k {
 }
 html:not(.dark) body .rb-home .wv-k i {
   background: var(--r18-ok-mark);
+}
+html:not(.dark) body .rb-home .wv-k i::after {
   box-shadow: 0 0 0 3px rgba(35, 149, 90, 0.16);
 }
 html:not(.dark) body .rb-home .wv-r.mono {
@@ -4024,9 +4076,11 @@ html:not(.dark) body .rb-home .ob-mid {
   border-top-color: var(--r18-line);
   border-bottom-color: var(--r18-line);
 }
-html:not(.dark) body .rb-home .ob-mid b {
-  color: var(--r18-fg);
-  animation-name: rbh-r18ObTick;
+html:not(.dark) body .rb-home .ob-mid b::before {
+  color: #121214;
+}
+html:not(.dark) body .rb-home .ob-mid b::after {
+  color: #1b7a48;
 }
 html:not(.dark) body .rb-home .ob-mid span {
   color: var(--r18-dim);
@@ -4401,6 +4455,8 @@ html:not(.dark) .rb-home .wv {
 }
 html:not(#r20) body .rb-home .wv-k i {
   background: var(--o-peri);
+}
+html:not(#r20) body .rb-home .wv-k i::after {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--o-peri) 18%, transparent);
 }
 html:not(#r20) body .rb-home .ob-r.a::before {
@@ -4546,8 +4602,14 @@ html.dark:not(#r21) body main .rb-home a.btn.x-link:not(.btn-ghost):hover {
 }
 @keyframes rbh-wvPulse {
   50% {
-    box-shadow: 0 0 0 5px rgba(95, 211, 160, 0);
     opacity: 0.65;
+  }
+}
+/* The ring's outer edge goes from 12px to 16px across, as the reference's 3px to 5px spread did. */
+@keyframes rbh-wvRing {
+  50% {
+    transform: scale(1.3333);
+    opacity: 0;
   }
 }
 @keyframes rbh-obBreath {
@@ -4558,13 +4620,14 @@ html.dark:not(#r21) body main .rb-home a.btn.x-link:not(.btn-ghost):hover {
     transform: scaleX(1);
   }
 }
+/* Off for the first half, on for the second; reversed, the other way round. */
 @keyframes rbh-obTick {
   0%,
   100% {
-    color: #fff;
+    opacity: 0;
   }
   50% {
-    color: #5fd3a0;
+    opacity: 1;
   }
 }
 @keyframes rbh-hgFlow {
@@ -4600,10 +4663,10 @@ html.dark:not(#r21) body main .rb-home a.btn.x-link:not(.btn-ghost):hover {
   0%,
   64%,
   100% {
-    box-shadow: none;
+    opacity: 0;
   }
   72% {
-    box-shadow: 0 0 0 4px rgba(218, 136, 222, 0.22);
+    opacity: 1;
   }
 }
 @keyframes rbh-swIn {
@@ -4657,14 +4720,12 @@ html.dark:not(#r21) body main .rb-home a.btn.x-link:not(.btn-ghost):hover {
     transform: translateX(5px);
   }
 }
-@keyframes rbh-r18ObTick {
-  0%,
-  100% {
-    color: #121214;
-  }
-  50% {
-    color: #1b7a48;
-  }
+
+/* Not in the reference: a section's loops stop while it is off screen (`PauseOffScreen`, RB-27). */
+.rb-home .rbh-off *,
+.rb-home .rbh-off *::before,
+.rb-home .rbh-off *::after {
+  animation-play-state: paused !important;
 }
 
 /*

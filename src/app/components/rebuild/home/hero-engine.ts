@@ -10,7 +10,24 @@ import {
   renderChart,
   tickStep,
   type Candle,
+  type ChartMarkup,
 } from './hero-chart'
+
+/**
+ * The chart redraws at most this often while it moves. The reference redraws
+ * every display frame; a candle easing over 1.4s reads the same at 30fps, and
+ * each redraw is a main-thread frame the header menu then waits behind
+ * (RB-27).
+ */
+export const CHART_FRAME_MS = 1000 / 30
+
+/**
+ * The eased price range counts as settled once what is left would move the
+ * chart by less than this share of its range: about a quarter of a pixel at
+ * the widest layout. The reference chased a fixed 0.5 USD, a few thousandths
+ * of a pixel, for over two seconds after every rescale.
+ */
+export const SETTLE_SHARE = 0.0009
 
 /**
  * The hero's trading-screen animation (SPEC RB-05), a port of the reference's
@@ -77,11 +94,16 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
   let px = ANCHOR
   let vol = 1.28
 
+  // What is on screen, so a frame that would draw the same picture touches
+  // nothing: rewriting the chart costs style, layout and paint for the whole
+  // hero even when no coordinate moved.
+  let shown: ChartMarkup = { svg: '', axis: '', tagTop: '' }
   function render() {
     const m = renderChart({ candles: C, min: smn, max: smx, step, maxVol: MV, extra, slide: sp })
-    svg.innerHTML = m.svg
-    axis.innerHTML = m.axis
-    tag.style.top = m.tagTop
+    if (m.svg !== shown.svg) svg.innerHTML = m.svg
+    if (m.axis !== shown.axis) axis.innerHTML = m.axis
+    if (m.tagTop !== shown.tagTop) tag.style.top = m.tagTop
+    shown = m
   }
 
   const cellText = (r: HTMLElement, which: 'first' | 'last') =>
@@ -142,6 +164,7 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
   let nTick = 0
   let raf = 0
   let lastTs = 0
+  let drawnAt = 0
   let playing = false
 
   function tick() {
@@ -198,8 +221,16 @@ export function startHeroEngine(wrap: HTMLElement, opts: { orderToast: string })
     const a = Math.min(1, dt / 420)
     smn += (tmn - smn) * a
     smx += (tmx - smx) * a
-    if (Math.abs(tmn - smn) + Math.abs(tmx - smx) > 0.5) busy = true
-    render()
+    if (Math.abs(tmn - smn) + Math.abs(tmx - smx) > (smx - smn) * SETTLE_SHARE) busy = true
+    else {
+      smn = tmn
+      smx = tmx
+    }
+    // Always draw the last frame of a move; in between, at most every CHART_FRAME_MS.
+    if (!busy || ts - drawnAt >= CHART_FRAME_MS - 1) {
+      drawnAt = ts
+      render()
+    }
     if (busy && playing) raf = requestAnimationFrame(step2)
     else lastTs = 0
   }
