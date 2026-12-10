@@ -1504,64 +1504,92 @@
     "_518a5d2dfd": "A public record of the OIP-10 weekly ORBS burn, read live from Ethereum."
   },
   "overview": {
-    "_085c491644": "Where Orbs sits: apps and venues on top, the Orbs L3 network run by Guardians in the middle with dPERPS, dSPOT and Execution Services, and the existing chains below, where liquidity stays: BNB Chain, Polygon, Base, Arbitrum, Robinhood Chain, Sonic, Sei, Monad, plus any EVM chain",
-    "_088985b26e": "Mainnet live since",
-    "_11987239f8": "[ Track record ]",
-    "_13d7ac3be7": "The chains you already use.",
-    "_158c47228d": "Perpetual futures infrastructure for venues and builders, from execution to a branded trading interface.",
-    "_1b59eeb0d1": "[ Network overview ]",
-    "_2310678a77": "No single operator",
-    "_24345a1437": "Today",
-    "_2a1d31aa4e": "Execution, run by Guardians.",
-    "_2c02ce01b0": "Built for the long run",
-    "_2c10c9add7": "Liquidity stays where it is.",
-    "_2dc76b127f": "Network overview",
-    "_3273cea95d": "Orbs extends smart contract capabilities to meet the demands of professional trading. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services, bringing advanced execution to onchain finance.",
-    "_350c90d8ef": "Launch perps, add spot trading and advanced orders, or run your own logic next to your contracts.",
-    "_362d7ed681": "The L3 powering onchain finance",
-    "_36401dd790": "The products your users touch.",
-    "_413f10514f": "Continuous monitoring: a price line is watched until it crosses an order''s trigger, then the order executes",
-    "_468805a795": "Build on the Orbs network",
-    "_4899df4398": "Project live since",
-    "_4f12bdeb03": "22 elected Guardians",
-    "_4fd5bd2074": "+ Any EVM chain",
-    "_54c2236f64": "Elected Guardians on Ethereum",
-    "_558a74ea01": "Conditional orders",
-    "_572173557f": "Network overview: the L3 powering onchain finance | Orbs",
-    "_5c3dba193c": "Discover dSPOT",
-    "_64acf7e2a7": "Agents",
-    "_64c3b1e1cb": "Discover Execution Services",
-    "_6c2d81ab2f": "Learn about staking",
-    "_6d3a4b3ce5": "Professional execution. Same underlying chains.",
-    "_6f212e84c1": "22 independent Guardians, each backed by its own stake and its Delegators'' stake. Bar heights are illustrative",
-    "_70f8bb9a8a": "Home",
-    "_7847e5f406": "Independent Guardians operate the Orbs network, secured through Proof of Stake and ORBS delegation. No single operator runs it, which gives institutional onchain finance the resilience it needs.",
-    "_7c4bceee0f": "Venues",
-    "_7eac42c85d": "[ Execution ]",
-    "_82bda43900": "Aggregated liquidity and advanced spot orders, built into your platform.",
-    "_8918329544": "Stake backing each one (illustrative)",
-    "_8b808a8112": "[ Network security ]",
-    "_8c31b0b4e5": "Orbs is a decentralized Layer 3 network that runs alongside existing chains and powers dPERPS, dSPOT and Execution Services. Independent Guardians operate it, secured by Proof of Stake.",
-    "_93475e479d": "Professional trading needs continuous monitoring, conditional orders and coordinated execution beyond single transactions. Orbs provides these alongside existing Layer 1 and Layer 2 networks, without asking apps to move their liquidity to a new chain.",
-    "_952bc9ea3e": "[ Products ]",
-    "_97830b0520": "Event driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
-    "_98d5a197e5": "Wallets",
-    "_a1544732f8": "Coordinated execution",
-    "_a51fdb209c": "Continuous monitoring",
-    "_b2072f216a": "Explore the products",
-    "_b98f82c79d": "Decentralized execution. Built for institutions.",
-    "_bdc3637429": "L1 and L2",
-    "_c5308e6694": "Network status",
-    "_c766e66518": "Breadcrumb",
-    "_cd48285ee5": "Guardians",
-    "_cea3d47fcb": "Discover dPERPS",
-    "_d9a36850b7": "Apps",
-    "_dc2c660ab9": "Built for onchain execution",
-    "_dcb39519a0": "Trigger price",
-    "_dcd439a732": "Institutions",
-    "_f1e9a4d689": "Mainnet since 2019",
-    "_f33465c2fa": "Talk to the team",
-    "_f72c15594f": "ORBS staked"
+    "closing": {
+      "lead": "Launch perps, add spot trading and advanced orders, or run your own logic next to your contracts.",
+      "talk": "Talk to the team",
+      "title": "Build on the Orbs network"
+    },
+    "execution": {
+      "body": "Professional trading needs continuous monitoring, conditional orders and coordinated execution beyond single transactions. Orbs provides these alongside existing Layer 1 and Layer 2 networks, without asking apps to move their liquidity to a new chain.",
+      "conditional": "Conditional orders",
+      "coordinated": "Coordinated execution",
+      "eyebrow": "[ Execution ]",
+      "label": "Continuous monitoring: a price line is watched until it crosses an order''s trigger, then the order executes",
+      "monitoring": "Continuous monitoring",
+      "title": "Professional execution. Same underlying chains.",
+      "trigger": "Trigger price"
+    },
+    "hero": {
+      "breadcrumbCurrent": "Network overview",
+      "breadcrumbHome": "Home",
+      "breadcrumbLabel": "Breadcrumb",
+      "explore": "Explore the products",
+      "eyebrow": "[ Network overview ]",
+      "lead": "Orbs extends smart contract capabilities to meet the demands of professional trading. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services, bringing advanced execution to onchain finance.",
+      "staking": "Learn about staking",
+      "title": "The L3 powering onchain finance"
+    },
+    "map": {
+      "apps": {
+        "agents": "Agents",
+        "body": "The products your users touch.",
+        "institutions": "Institutions",
+        "title": "Apps",
+        "venues": "Venues",
+        "wallets": "Wallets"
+      },
+      "chains": {
+        "body": "The chains you already use.",
+        "more": "+ Any EVM chain",
+        "note": "Liquidity stays where it is.",
+        "title": "L1 and L2"
+      },
+      "l3": {
+        "body": "Execution, run by Guardians.",
+        "guardians": "Guardians",
+        "since": "Mainnet since 2019"
+      },
+      "label": "Where Orbs sits: apps and venues on top, the Orbs L3 network run by Guardians in the middle with dPERPS, dSPOT and Execution Services, and the existing chains below, where liquidity stays: BNB Chain, Polygon, Base, Arbitrum, Robinhood Chain, Sonic, Sei, Monad, plus any EVM chain"
+    },
+    "meta": {
+      "description": "Orbs is a decentralized Layer 3 network that runs alongside existing chains and powers dPERPS, dSPOT and Execution Services. Independent Guardians operate it, secured by Proof of Stake.",
+      "title": "Network overview: the L3 powering onchain finance | Orbs"
+    },
+    "products": {
+      "dperps": {
+        "body": "Perpetual futures infrastructure for venues and builders, from execution to a branded trading interface.",
+        "go": "Discover dPERPS"
+      },
+      "dspot": {
+        "body": "Aggregated liquidity and advanced spot orders, built into your platform.",
+        "go": "Discover dSPOT"
+      },
+      "executionServices": {
+        "body": "Event driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
+        "go": "Discover Execution Services"
+      },
+      "eyebrow": "[ Products ]",
+      "title": "Built for onchain execution"
+    },
+    "record": {
+      "eyebrow": "[ Track record ]",
+      "guardians": "Elected Guardians on Ethereum",
+      "mainnet": "Mainnet live since",
+      "project": "Project live since",
+      "staked": "ORBS staked",
+      "status": "Network status",
+      "title": "Built for the long run",
+      "today": "Today"
+    },
+    "security": {
+      "body": "Independent Guardians operate the Orbs network, secured through Proof of Stake and ORBS delegation. No single operator runs it, which gives institutional onchain finance the resilience it needs.",
+      "eyebrow": "[ Network security ]",
+      "guardians": "22 elected Guardians",
+      "label": "22 independent Guardians, each backed by its own stake and its Delegators'' stake. Bar heights are illustrative",
+      "noSingleOperator": "No single operator",
+      "stake": "Stake backing each one (illustrative)",
+      "title": "Decentralized execution. Built for institutions."
+    }
   },
   "pos": {
     "_017c9a5fe0": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t0>Governance</t0>",

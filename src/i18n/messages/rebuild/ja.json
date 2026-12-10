@@ -1504,64 +1504,92 @@
     "_518a5d2dfd": "OIP-10に基づく毎週のORBSバーンの公開記録です。Ethereumからリアルタイムで読み取っています。"
   },
   "overview": {
-    "_085c491644": "Orbsの位置づけ：上層にアプリとベニュー、中間層にガーディアンが運用するOrbs L3ネットワーク（dPERPS、dSPOT、Execution Services）、下層に流動性がとどまる既存チェーン（BNB Chain、Polygon、Base、Arbitrum、Robinhood Chain、Sonic、Sei、Monad、その他あらゆるEVMチェーン）",
-    "_088985b26e": "メインネット稼働開始",
-    "_11987239f8": "[ 実績 ]",
-    "_13d7ac3be7": "すでに<wbr></wbr>使っている<wbr></wbr>チェーン。",
-    "_158c47228d": "ベニューと<wbr></wbr>ビルダー向けの<wbr></wbr>無期限先物インフラ。執行から<wbr></wbr>ブランド付きトレーディングインターフェースまで。",
-    "_1b59eeb0d1": "[ ネットワーク概要 ]",
-    "_2310678a77": "単一の<wbr></wbr>運用者なし",
-    "_24345a1437": "現在",
-    "_2a1d31aa4e": "ガーディアンが<wbr></wbr>担う<wbr></wbr>執行。",
-    "_2c02ce01b0": "長期運用を<wbr></wbr>前提に",
-    "_2c10c9add7": "流動性は<wbr></wbr>移動しません。",
-    "_2dc76b127f": "ネットワーク概要",
-    "_3273cea95d": "Orbsは、プロの<wbr></wbr>トレーディングの<wbr></wbr>要求に<wbr></wbr>応える<wbr></wbr>ために<wbr></wbr>スマートコントラクトの<wbr></wbr>機能を<wbr></wbr>拡張します。分散型Layer 3ネットワークが<wbr></wbr>dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支え、オンチェーンファイナンスに<wbr></wbr>高度な<wbr></wbr>執行を<wbr></wbr>もたらします。",
-    "_350c90d8ef": "無期限先物を<wbr></wbr>ローンチし、現物取引と<wbr></wbr>高度な<wbr></wbr>注文を<wbr></wbr>追加し、あるいは<wbr></wbr>コントラクトの<wbr></wbr>隣で<wbr></wbr>独自の<wbr></wbr>ロジックを<wbr></wbr>実行できます。",
-    "_362d7ed681": "オンチェーンファイナンスを<wbr></wbr>支える<wbr></wbr>L3",
-    "_36401dd790": "ユーザーが<wbr></wbr>触れる<wbr></wbr>プロダクト。",
-    "_413f10514f": "継続的な監視：価格ラインが注文のトリガーを超えるまで監視され、超えた時点で注文が執行される",
-    "_468805a795": "Orbsネットワークで<wbr></wbr>構築する",
-    "_4899df4398": "プロジェクト開始",
-    "_4f12bdeb03": "選出された<wbr></wbr>22の<wbr></wbr>ガーディアン",
-    "_4fd5bd2074": "+ あらゆる<wbr></wbr>EVMチェーン",
-    "_54c2236f64": "Ethereum上の<wbr></wbr>選出済みガーディアン",
-    "_558a74ea01": "条件付き注文",
-    "_572173557f": "ネットワーク概要：オンチェーンファイナンスを支えるL3 | Orbs",
-    "_5c3dba193c": "dSPOTを<wbr></wbr>見る",
-    "_64acf7e2a7": "エージェント",
-    "_64c3b1e1cb": "Execution Servicesを<wbr></wbr>見る",
-    "_6c2d81ab2f": "ステーキングに<wbr></wbr>ついて",
-    "_6d3a4b3ce5": "プロ水準の<wbr></wbr>執行。基盤チェーンは<wbr></wbr>そのまま。",
-    "_6f212e84c1": "22の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
-    "_70f8bb9a8a": "ホーム",
-    "_7847e5f406": "Orbsネットワークは<wbr></wbr>独立した<wbr></wbr>ガーディアンが<wbr></wbr>運用し、Proof of Stakeと<wbr></wbr>ORBSの<wbr></wbr>委任に<wbr></wbr>よって<wbr></wbr>保護されています。単一の<wbr></wbr>運用者に<wbr></wbr>依存しないため、機関投資家向けオンチェーンファイナンスに<wbr></wbr>必要な<wbr></wbr>レジリエンスを<wbr></wbr>提供します。",
-    "_7c4bceee0f": "ベニュー",
-    "_7eac42c85d": "[ 執行 ]",
-    "_82bda43900": "アグリゲートされた<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>現物注文を、あなたの<wbr></wbr>プラットフォームに。",
-    "_8918329544": "各ガーディアンを<wbr></wbr>支える<wbr></wbr>ステーク<wbr></wbr>（イメージ）",
-    "_8b808a8112": "[ ネットワークセキュリティ ]",
-    "_8c31b0b4e5": "Orbsは既存チェーンと並行して動作する分散型Layer 3ネットワークで、dPERPS、dSPOT、Execution Servicesを支えています。独立したガーディアンが運用し、Proof of Stakeで保護されています。",
-    "_93475e479d": "プロの<wbr></wbr>トレーディングには、単一の<wbr></wbr>トランザクションを<wbr></wbr>超えた<wbr></wbr>継続的な<wbr></wbr>監視、条件付き注文、協調的な<wbr></wbr>執行が<wbr></wbr>必要です。Orbsは<wbr></wbr>これらを<wbr></wbr>既存の<wbr></wbr>Layer 1・Layer 2ネットワークと<wbr></wbr>並行して<wbr></wbr>提供し、アプリに<wbr></wbr>流動性を<wbr></wbr>新しい<wbr></wbr>チェーンへ<wbr></wbr>移す<wbr></wbr>ことを<wbr></wbr>求めません。",
-    "_952bc9ea3e": "[ プロダクト ]",
-    "_97830b0520": "Orbs Lambdaに<wbr></wbr>よる<wbr></wbr>イベントドリブンな<wbr></wbr>JavaScript関数と、Orbs VMに<wbr></wbr>よる<wbr></wbr>コンテナ型の<wbr></wbr>常駐サービス。",
-    "_98d5a197e5": "ウォレット",
-    "_a1544732f8": "協調的な<wbr></wbr>執行",
-    "_a51fdb209c": "継続的な<wbr></wbr>監視",
-    "_b2072f216a": "プロダクトを<wbr></wbr>見る",
-    "_b98f82c79d": "分散型の<wbr></wbr>執行。機関投資家の<wbr></wbr>ために。",
-    "_bdc3637429": "L1と<wbr></wbr>L2",
-    "_c5308e6694": "ネットワークステータス",
-    "_c766e66518": "パンくずリスト",
-    "_cd48285ee5": "ガーディアン",
-    "_cea3d47fcb": "dPERPSを<wbr></wbr>見る",
-    "_d9a36850b7": "アプリ",
-    "_dc2c660ab9": "オンチェーン執行の<wbr></wbr>ために",
-    "_dcb39519a0": "トリガー価格",
-    "_dcd439a732": "機関投資家",
-    "_f1e9a4d689": "2019年から<wbr></wbr>メインネット稼働",
-    "_f33465c2fa": "チームに<wbr></wbr>相談する",
-    "_f72c15594f": "ステーク済みORBS"
+    "closing": {
+      "lead": "無期限先物を<wbr></wbr>ローンチし、現物取引と<wbr></wbr>高度な<wbr></wbr>注文を<wbr></wbr>追加し、あるいは<wbr></wbr>コントラクトの<wbr></wbr>隣で<wbr></wbr>独自の<wbr></wbr>ロジックを<wbr></wbr>実行できます。",
+      "talk": "チームに<wbr></wbr>相談する",
+      "title": "Orbsネットワークで<wbr></wbr>構築する"
+    },
+    "execution": {
+      "body": "プロの<wbr></wbr>トレーディングには、単一の<wbr></wbr>トランザクションを<wbr></wbr>超えた<wbr></wbr>継続的な<wbr></wbr>監視、条件付き注文、協調的な<wbr></wbr>執行が<wbr></wbr>必要です。Orbsは<wbr></wbr>これらを<wbr></wbr>既存の<wbr></wbr>Layer 1・Layer 2ネットワークと<wbr></wbr>並行して<wbr></wbr>提供し、アプリに<wbr></wbr>流動性を<wbr></wbr>新しい<wbr></wbr>チェーンへ<wbr></wbr>移す<wbr></wbr>ことを<wbr></wbr>求めません。",
+      "conditional": "条件付き注文",
+      "coordinated": "協調的な<wbr></wbr>執行",
+      "eyebrow": "[ 執行 ]",
+      "label": "継続的な監視：価格ラインが注文のトリガーを超えるまで監視され、超えた時点で注文が執行される",
+      "monitoring": "継続的な<wbr></wbr>監視",
+      "title": "プロ水準の<wbr></wbr>執行。基盤チェーンは<wbr></wbr>そのまま。",
+      "trigger": "トリガー価格"
+    },
+    "hero": {
+      "breadcrumbCurrent": "ネットワーク概要",
+      "breadcrumbHome": "ホーム",
+      "breadcrumbLabel": "パンくずリスト",
+      "explore": "プロダクトを<wbr></wbr>見る",
+      "eyebrow": "[ ネットワーク概要 ]",
+      "lead": "Orbsは、プロの<wbr></wbr>トレーディングの<wbr></wbr>要求に<wbr></wbr>応える<wbr></wbr>ために<wbr></wbr>スマートコントラクトの<wbr></wbr>機能を<wbr></wbr>拡張します。分散型Layer 3ネットワークが<wbr></wbr>dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支え、オンチェーンファイナンスに<wbr></wbr>高度な<wbr></wbr>執行を<wbr></wbr>もたらします。",
+      "staking": "ステーキングに<wbr></wbr>ついて",
+      "title": "オンチェーンファイナンスを<wbr></wbr>支える<wbr></wbr>L3"
+    },
+    "map": {
+      "apps": {
+        "agents": "エージェント",
+        "body": "ユーザーが<wbr></wbr>触れる<wbr></wbr>プロダクト。",
+        "institutions": "機関投資家",
+        "title": "アプリ",
+        "venues": "ベニュー",
+        "wallets": "ウォレット"
+      },
+      "chains": {
+        "body": "すでに<wbr></wbr>使っている<wbr></wbr>チェーン。",
+        "more": "+ あらゆる<wbr></wbr>EVMチェーン",
+        "note": "流動性は<wbr></wbr>移動しません。",
+        "title": "L1と<wbr></wbr>L2"
+      },
+      "l3": {
+        "body": "ガーディアンが<wbr></wbr>担う<wbr></wbr>執行。",
+        "guardians": "ガーディアン",
+        "since": "2019年から<wbr></wbr>メインネット稼働"
+      },
+      "label": "Orbsの位置づけ：上層にアプリとベニュー、中間層にガーディアンが運用するOrbs L3ネットワーク（dPERPS、dSPOT、Execution Services）、下層に流動性がとどまる既存チェーン（BNB Chain、Polygon、Base、Arbitrum、Robinhood Chain、Sonic、Sei、Monad、その他あらゆるEVMチェーン）"
+    },
+    "meta": {
+      "description": "Orbsは既存チェーンと並行して動作する分散型Layer 3ネットワークで、dPERPS、dSPOT、Execution Servicesを支えています。独立したガーディアンが運用し、Proof of Stakeで保護されています。",
+      "title": "ネットワーク概要：オンチェーンファイナンスを支えるL3 | Orbs"
+    },
+    "products": {
+      "dperps": {
+        "body": "ベニューと<wbr></wbr>ビルダー向けの<wbr></wbr>無期限先物インフラ。執行から<wbr></wbr>ブランド付きトレーディングインターフェースまで。",
+        "go": "dPERPSを<wbr></wbr>見る"
+      },
+      "dspot": {
+        "body": "アグリゲートされた<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>現物注文を、あなたの<wbr></wbr>プラットフォームに。",
+        "go": "dSPOTを<wbr></wbr>見る"
+      },
+      "executionServices": {
+        "body": "Orbs Lambdaに<wbr></wbr>よる<wbr></wbr>イベントドリブンな<wbr></wbr>JavaScript関数と、Orbs VMに<wbr></wbr>よる<wbr></wbr>コンテナ型の<wbr></wbr>常駐サービス。",
+        "go": "Execution Servicesを<wbr></wbr>見る"
+      },
+      "eyebrow": "[ プロダクト ]",
+      "title": "オンチェーン執行の<wbr></wbr>ために"
+    },
+    "record": {
+      "eyebrow": "[ 実績 ]",
+      "guardians": "Ethereum上の<wbr></wbr>選出済みガーディアン",
+      "mainnet": "メインネット稼働開始",
+      "project": "プロジェクト開始",
+      "staked": "ステーク済みORBS",
+      "status": "ネットワークステータス",
+      "title": "長期運用を<wbr></wbr>前提に",
+      "today": "現在"
+    },
+    "security": {
+      "body": "Orbsネットワークは<wbr></wbr>独立した<wbr></wbr>ガーディアンが<wbr></wbr>運用し、Proof of Stakeと<wbr></wbr>ORBSの<wbr></wbr>委任に<wbr></wbr>よって<wbr></wbr>保護されています。単一の<wbr></wbr>運用者に<wbr></wbr>依存しないため、機関投資家向けオンチェーンファイナンスに<wbr></wbr>必要な<wbr></wbr>レジリエンスを<wbr></wbr>提供します。",
+      "eyebrow": "[ ネットワークセキュリティ ]",
+      "guardians": "選出された<wbr></wbr>22の<wbr></wbr>ガーディアン",
+      "label": "22の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
+      "noSingleOperator": "単一の<wbr></wbr>運用者なし",
+      "stake": "各ガーディアンを<wbr></wbr>支える<wbr></wbr>ステーク<wbr></wbr>（イメージ）",
+      "title": "分散型の<wbr></wbr>執行。機関投資家の<wbr></wbr>ために。"
+    }
   },
   "pos": {
     "_017c9a5fe0": "2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。現在は<wbr></wbr>ステークされた<wbr></wbr>ORBSが<wbr></wbr>提案に<wbr></wbr>投票します。<t0>ガバナンス</t0>",
