@@ -320,6 +320,14 @@ html.dark .rb-news .hero.dots::after {
     border-top: 1px solid var(--rb-line);
   }
 }
+/* Not in the reference: its links do not wrap, and the Japanese pair is wider
+   than the callout at 320px, so the second link runs through the border. */
+@media (max-width: 25em) {
+  .rb-news .ip-callout-links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
 @media (max-width: 37.5em) {
   .rb-news .cta-row .btn,
   .rb-news .section .btn:not(.btn-sm) {
