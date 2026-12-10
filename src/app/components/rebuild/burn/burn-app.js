@@ -89,27 +89,40 @@ export function mountBurnTracker(container, signal, labels) {
   var never = function () {
     return new Promise(function () {})
   }
-  /* A signal that aborts with either; by hand where `AbortSignal.any` is missing (Safari before 17.4). */
+  /*
+    A signal that aborts with either, and `done` to call once the request
+    settles. By hand where `AbortSignal.any` is missing (Safari before 17.4),
+    and then `done` takes its listener back off the mount's signal, which
+    lives as long as the page and would otherwise gain one per poll.
+  */
   var joined = function (own) {
-    if (AbortSignal.any) return AbortSignal.any([own, signal])
+    if (AbortSignal.any) return { signal: AbortSignal.any([own, signal]), done: function () {} }
     var ctl = new AbortController()
     var stop = function () {
       ctl.abort()
     }
+    var done = function () {
+      own.removeEventListener('abort', stop)
+      signal.removeEventListener('abort', stop)
+    }
     if (own.aborted || signal.aborted) stop()
-    own.addEventListener('abort', stop)
-    signal.addEventListener('abort', stop)
-    return ctl.signal
+    else {
+      own.addEventListener('abort', stop)
+      signal.addEventListener('abort', stop)
+    }
+    return { signal: ctl.signal, done: done }
   }
   var fetch = function (input, init) {
     if (!alive()) return never()
     var own = init && init.signal
-    var both = own ? joined(own) : signal
-    return window.fetch(input, Object.assign({}, init, { signal: both })).then(
+    var join = own ? joined(own) : { signal: signal, done: function () {} }
+    return window.fetch(input, Object.assign({}, init, { signal: join.signal })).then(
       function (res) {
+        join.done()
         return alive() ? res : never()
       },
       function (err) {
+        join.done()
         if (alive()) throw err
         return never()
       }
