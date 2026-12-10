@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- SVG logos, shown as published; next/image does not optimise SVG. */
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { copyText } from '../copy-button'
 import {
   ALL_LOGOS,
@@ -37,6 +37,12 @@ export type LogoPickerWords = {
   svgLang?: 'en'
 }
 
+async function fetchText(href: string) {
+  const res = await fetch(href)
+  if (!res.ok) throw new Error(`${res.status} for ${href}`)
+  return res.text()
+}
+
 /**
  * The logo library: pick a layout, background and colour, see it on the stage,
  * and download or copy that file (reference `sync()`). The stage turns dark
@@ -47,11 +53,25 @@ export function LogoPicker({ words }: { words: LogoPickerWords }) {
   const toast = useBrandToast()
   const file = brandFile(logoFile(choice))
 
+  // The markup of the logo on show, fetched ahead (the preview has just loaded
+  // the same file, so it is a cache hit): copying it from the click itself
+  // keeps the user activation the clipboard fallback needs, which a fetch
+  // awaited after the click can outlast.
+  const svgText = useRef(new Map<string, string>())
+  useEffect(() => {
+    const href = `${file}.svg`
+    if (svgText.current.has(href)) return
+    fetchText(href).then(
+      (text) => svgText.current.set(href, text),
+      (error: unknown) => console.warn('[brand] could not fetch the logo to copy', error)
+    )
+  }, [file])
+
   const copySvg = async () => {
+    const href = `${file}.svg`
     try {
-      const res = await fetch(`${file}.svg`)
-      if (!res.ok) throw new Error(`${res.status} for ${file}.svg`)
-      toast((await copyText(await res.text())) ? words.svgCopied : words.copyFailed)
+      const text = svgText.current.get(href) ?? (await fetchText(href))
+      toast((await copyText(text)) ? words.svgCopied : words.copyFailed)
     } catch (error) {
       console.warn('[brand] could not fetch the logo to copy', error)
       toast(words.copyFailed)

@@ -157,8 +157,18 @@ export const LogoPicker_: Story = {
     await expect(canvas.getByRole('button', { name: b.logo.mono })).toHaveAttribute('aria-pressed', 'true')
     await expect(preview.style.width).toBe('min(230px, 50%)')
 
-    // Copy SVG copies the file's markup, not its address.
+    // Copy SVG copies the file's markup, not its address, fetched before the
+    // click so the copy runs inside it (the clipboard fallback needs that).
+    const fetchNow = window.fetch
+    const fetched: string[] = []
+    await new Promise((r) => setTimeout(r, 500))
+    window.fetch = (input, init) => {
+      fetched.push(String(input))
+      return fetchNow(input, init)
+    }
     await userEvent.click(canvas.getByRole('button', { name: b.logo.copySvg }))
+    window.fetch = fetchNow
+    await expect(fetched).toEqual([])
     await waitFor(() => expect(clipboard.text).toMatch(/^<\?xml|^<svg/))
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent(script.svgCopied))
   },
@@ -235,7 +245,14 @@ export const ColourScroller: Story = {
     const next = canvas.getByRole('button', { name: 'Show secondary colors' })
     await waitFor(() => expect(acc.scrollWidth).toBeGreaterThan(acc.clientWidth))
     await expect(next).not.toHaveClass('end')
-    await userEvent.click(next)
+    await expect(next.inert).toBe(false)
+    next.focus()
+    await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(next).toHaveClass('end'))
+    // Faded, it leaves the tab order and hands focus to the colours it scrolled to.
+    await expect(next.inert).toBe(true)
+    await waitFor(() =>
+      expect(document.activeElement).toBe(canvas.getByRole('button', { name: b.colour.swatches.lilac.copy }))
+    )
   },
 }

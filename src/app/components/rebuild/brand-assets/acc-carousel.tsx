@@ -33,7 +33,13 @@ export function AccCarousel({ label, children }: { label: Words; children: React
         const w = wrap.getBoundingClientRect()
         if (h.height) next.style.top = `${Math.round(h.top - w.top + h.height / 2 - 9)}px`
       }
-      next.classList.toggle('end', acc.scrollLeft > acc.clientWidth * 0.25 || acc.scrollWidth <= acc.clientWidth + 4)
+      const end = acc.scrollLeft > acc.clientWidth * 0.25 || acc.scrollWidth <= acc.clientWidth + 4
+      next.classList.toggle('end', end)
+      // Faded out, it is out of the tab order too; a reader who pressed it
+      // lands on the colours it scrolled to rather than on nothing.
+      if (end && document.activeElement === next)
+        acc.querySelector<HTMLElement>(':scope > :nth-child(2) button')?.focus({ preventScroll: true })
+      next.inert = end
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
