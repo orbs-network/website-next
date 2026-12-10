@@ -24,29 +24,46 @@
  *    Listeners on `window` and `document` take it, and the timer, frame,
  *    observer and fetch functions the app calls are wrapped below (same names,
  *    so the app's code is untouched) to stop once it fires. In particular the
- *    wrapped `fetch` never settles after teardown, so the poll and any retry
- *    loop in flight end there instead of reading Ethereum for a page that is
- *    gone. While mounted they behave exactly as the browser's own.
+ *    wrapped `fetch` aborts a request in flight and never settles after
+ *    teardown, so the poll and any retry loop end there instead of reading
+ *    Ethereum for a page that is gone. While mounted they behave exactly as
+ *    the browser's own. The host and its shadow root are removed, and the
+ *    globals the app publishes deleted.
  */
 import { BURN_CSS } from './burn-styles'
 import { BURN_MARKUP } from './burn-markup'
 
 /**
- * @param {HTMLElement} host the `#bt-host` element
+ * @param {HTMLElement} container where to add the `#bt-host` element
  * @param {AbortSignal} signal aborting it tears the app down
  * @param {{ showAll: string, showLatest: string }} labels the history toggle's
  *   labels, in the page's language; `{n}` in `showAll` is the burn count
  */
-export function mountBurnTracker(host, signal, labels) {
-  var R = host.shadowRoot || host.attachShadow({ mode: 'open' })
+export function mountBurnTracker(container, signal, labels) {
+  /*
+    A new host and shadow root per mount, removed on teardown, so nothing from
+    a previous mount (listeners on the shadow root, a late response) can reach
+    the next one: React runs an effect twice in development.
+  */
+  var host = document.createElement('div')
+  host.id = 'bt-host'
+  container.appendChild(host)
+  var R = host.attachShadow({ mode: 'open' })
   R.innerHTML = '<style>' + BURN_CSS + '</style>' + BURN_MARKUP
   var BT = R.querySelector('.bt-root')
 
   /* Teardown: see the module comment. */
-  var on = { signal: signal }
+  var untilLeft = { signal: signal }
   var alive = function () {
     return !signal.aborted
   }
+  /* The globals the app publishes (its dictionary, two debug hooks) hold this mount's state. */
+  signal.addEventListener('abort', function () {
+    host.remove()
+    delete window.OIP10I18N
+    delete window.__burnT
+    delete window.__burnCT
+  })
   var setTimeout = function (f, ms) {
     return window.setTimeout(function () {
       if (alive()) f()
@@ -64,8 +81,27 @@ export function mountBurnTracker(host, signal, labels) {
       if (alive()) f(now)
     })
   }
+  /*
+    Teardown aborts a request in flight, alongside the request's own timeout
+    signal, and its result is dropped: never settling, the app's continuation
+    does not run.
+  */
+  var never = function () {
+    return new Promise(function () {})
+  }
   var fetch = function (input, init) {
-    return alive() ? window.fetch(input, init) : new Promise(function () {})
+    if (!alive()) return never()
+    var own = init && init.signal
+    var both = own ? (AbortSignal.any ? AbortSignal.any([own, signal]) : own) : signal
+    return window.fetch(input, Object.assign({}, init, { signal: both })).then(
+      function (res) {
+        return alive() ? res : never()
+      },
+      function (err) {
+        if (alive()) throw err
+        return never()
+      }
+    )
   }
   var stopOnAbort = function (Base) {
     return class extends Base {
@@ -616,7 +652,7 @@ export function mountBurnTracker(host, signal, labels) {
         set(sel.value, true)
       })
     if (MQ) {
-      if (MQ.addEventListener) MQ.addEventListener('change', labels, on)
+      if (MQ.addEventListener) MQ.addEventListener('change', labels, untilLeft)
       else if (MQ.addListener) MQ.addListener(labels)
     }
   })()
@@ -1334,7 +1370,7 @@ export function mountBurnTracker(host, signal, labels) {
       function () {
         if (!document.hidden && Date.now() - lastRead >= POLL) refresh()
       },
-      on
+      untilLeft
     )
     pricing().catch(function (e) {
       console.warn('pricing', e)
@@ -1584,7 +1620,7 @@ export function mountBurnTracker(host, signal, labels) {
           size()
           if (RM || !raf) draw(CT, 0)
         },
-        on
+        untilLeft
       )
       onTheme.push(function () {
         if (RM || !raf) draw(CT, 0)
@@ -1599,7 +1635,7 @@ export function mountBurnTracker(host, signal, labels) {
           vis = !document.hidden
           vis ? go() : stop()
         },
-        on
+        untilLeft
       )
       if ('IntersectionObserver' in window)
         new IntersectionObserver(function (es) {
@@ -1631,7 +1667,7 @@ export function mountBurnTracker(host, signal, labels) {
         fl.style.setProperty('--fill', (cs[k] || cs[0]) - cs[0] + 'px')
       }
       meas()
-      window.addEventListener('resize', meas, on)
+      window.addEventListener('resize', meas, untilLeft)
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(meas)
       function show(i) {
         for (var j = 0; j < n; j++) {

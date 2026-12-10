@@ -6,8 +6,12 @@ import { BurnTracker } from './burn-tracker'
 
 const script = en.common.script
 
-/** Requests the app made to its API routes, counted by the stand-in `fetch` below. */
-const api = { calls: 0 }
+/**
+ * Requests the app made to its API routes, counted by the stand-in `fetch`
+ * below, and how many of them were aborted. `hang` holds each request open
+ * until its signal aborts instead of failing it.
+ */
+const api = { calls: 0, aborted: 0, hang: false }
 
 /** The app's shadow root and its `.bt-root`, once mounted. */
 function shadow(canvasElement: HTMLElement) {
@@ -43,10 +47,18 @@ const meta = {
   beforeEach: () => {
     const original = window.fetch
     api.calls = 0
+    api.aborted = 0
+    api.hang = false
     window.fetch = (input, init) => {
       if (String(input instanceof Request ? input.url : input).includes('/api/oip10-burn/')) {
         api.calls++
-        return Promise.reject(new TypeError('stubbed: no API in Storybook'))
+        if (!api.hang) return Promise.reject(new TypeError('stubbed: no API in Storybook'))
+        return new Promise((_, reject) =>
+          init?.signal?.addEventListener('abort', () => {
+            api.aborted++
+            reject(init.signal?.reason)
+          })
+        )
       }
       return original(input, init)
     }
@@ -96,16 +108,37 @@ export const FollowsThePageLanguage: Story = {
   },
 }
 
-/** Leaving the page stops the app: no retry, poll or request after it. */
+/**
+ * Leaving the page stops the app: no retry, poll or request after it, and
+ * neither its host nor the globals it publishes stay behind.
+ */
 export const StopsWhenLeft: Story = {
   render: () => <Leavable />,
   play: async ({ canvasElement }) => {
     // A retry proves the app keeps asking while it is mounted.
     await waitFor(() => expect(api.calls).toBeGreaterThan(1), { timeout: 3000 })
+    expect(canvasElement.querySelectorAll('#bt-host')).toHaveLength(1)
+    expect('OIP10I18N' in window).toBe(true)
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Leave' }))
     const atLeave = api.calls
+    expect(canvasElement.querySelector('#bt-host')).toBeNull()
+    expect('OIP10I18N' in window).toBe(false)
     // Past the app's next two backoffs (0.8s and 1.6s).
     await new Promise((resolve) => window.setTimeout(resolve, 2600))
     expect(api.calls).toBe(atLeave)
+  },
+}
+
+/** A request still waiting when the page is left is aborted, not left running. */
+export const AbortsARequestInFlight: Story = {
+  render: () => <Leavable />,
+  beforeEach: () => {
+    api.hang = true
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(api.calls).toBeGreaterThan(0), { timeout: 3000 })
+    const inFlight = api.calls
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Leave' }))
+    await waitFor(() => expect(api.aborted).toBe(inFlight))
   },
 }
