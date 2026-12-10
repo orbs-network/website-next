@@ -9,6 +9,7 @@ import { textLang } from '@/i18n/script'
 import { Icon, type IconName } from '../line-icons'
 import type { StringProps } from '../string-props'
 import { SwipeRow } from '../swipe-row'
+import { FlowBar, FlowCount, FlowStatus, FlowTicker } from './flow-ticker'
 import { HubPause } from './hub-pause'
 import { HubArt, LimitArt, SltpArt, SwapArt, TwapArt } from './institutional-illustrations'
 import {
@@ -54,9 +55,9 @@ const FEATURES: readonly { id: string; icon: IconName }[] = [
  *
  * A server component. The moving parts are client islands over
  * server-rendered markup: the hero's routing mesh, whose CSS animation stops
- * off screen (`HubPause`), and the swipe cues under the card rows
- * (`SwipeRow`). The execution flow under the hero is still, as in the
- * reference, which does not load the script that would advance it.
+ * off screen (`HubPause`), the execution flow under it, which fills its order
+ * slice by slice (`FlowTicker`), and the swipe cues under the card rows
+ * (`SwipeRow`).
  *
  * Layout is institutional.css, transcribed from the reference. It relies on
  * this element sitting directly in `<main>` and on the sections being its
@@ -90,6 +91,14 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
   )
   const swipe = commonText('script.swipe')
   const flowLabel = text('flow.label')
+  /** A shared template with its placeholders left in, for the ticker to fill. */
+  const template = (key: string, names: string[]) => {
+    const value = common.markup(key, {
+      ...textTags(locale, 'common', key),
+      ...Object.fromEntries(names.map((n) => [n, `{${n}}`])),
+    })
+    return { text: value, lang: textLang(value, locale) }
+  }
 
   /** A product card: its picture, kicker, name, line and the guide's link words. */
   const product = (docs: keyof typeof INSTITUTIONAL_DOCS, art: ReactNode, kicker: StringProps, name: string) => (
@@ -135,7 +144,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
           </HubPause>
         </div>
         <div className="rb-wrap r7-flow">
-          <div className="rvc-xf" role="img" aria-label={flowLabel} lang={textLang(flowLabel, locale)}>
+          <FlowTicker start={FLOW_FILLED} total={FLOW_SLICES} label={flowLabel} lang={textLang(flowLabel, locale)}>
             <div className="hd">
               <span className="t" {...s('flow.title')} />
               <span className="m" {...s('flow.example')} />
@@ -157,21 +166,29 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
                     <h4 {...s(`flow.${step.id}.title`)} />
                     <p {...s(`flow.${step.id}.body`)} />
                   </div>
-                  <span className="s" {...s(step.done ? 'flow.done' : 'flow.executing')} />
+                  {step.done ? (
+                    <span className="s" {...s('flow.done')} />
+                  ) : (
+                    <FlowStatus
+                      initial={s('flow.executing')}
+                      executing={commonText('script.executing')}
+                      complete={commonText('script.complete')}
+                    />
+                  )}
                 </li>
               ))}
             </ol>
             <div className="prog">
               <div className="pl">
                 <span {...s('flow.slices')} />
-                <b {...s('flow.count')} />
+                <FlowCount initial={s('flow.count')} template={template('script.sliceCount', ['k', 'n'])} />
               </div>
               <div className="pt">
-                <i style={{ width: `${((FLOW_FILLED / FLOW_SLICES) * 100).toFixed(1)}%` }} />
+                <FlowBar />
               </div>
               <div className="ft" {...s('flow.footnote')} />
             </div>
-          </div>
+          </FlowTicker>
         </div>
       </section>
 
