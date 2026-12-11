@@ -1,8 +1,11 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route'
 import { describe, expect, it } from 'vitest'
 import nextConfig from '../../next.config'
 import {
   CSP_REPORT_PATH,
+  EMBEDDED_PDFS,
   ENFORCED_POLICY,
   PERMISSIONS_POLICY,
   REPORT_ONLY_POLICY,
@@ -79,16 +82,27 @@ describe('security headers', () => {
     expect(headersFor('/api/oip10-burn/rpc/')).toEqual({ ...SITE, 'cross-origin-resource-policy': 'same-origin' })
   })
 
-  it.each(['/white-papers/docs/ORBS_V2-The-Age-of-Guardians_V2.5.pdf', '/white-papers/docs/ko/a.pdf'])(
-    'the white-paper PDF %s may be framed by our own pages only',
-    (path) => {
-      expect(headersFor(path)).toEqual({
+  it('frames every embedded white-paper PDF same-origin, and each one is a real file', () => {
+    expect(EMBEDDED_PDFS.length).toBeGreaterThan(0)
+    for (const pdf of EMBEDDED_PDFS) {
+      expect(existsSync(join('public', pdf)), pdf).toBe(true)
+      expect(headersFor(pdf)).toEqual({
         ...SITE,
         'x-frame-options': 'SAMEORIGIN',
         'content-security-policy': "frame-ancestors 'self'",
       })
     }
-  )
+  })
+
+  it.each([
+    '/white-papers/docs/missing.pdf',
+    '/white-papers/docs/missing/',
+    '/white-papers/docs/',
+    `${EMBEDDED_PDFS[0]}x`,
+    '/white-papers/docs/ORBS_position_paper_1_7_0_KR_001.pdf',
+  ])('any other path under the PDF directory, here %s, refuses all framing', (path) => {
+    expect(headersFor(path)).toEqual(SITE)
+  })
 
   it.each(['/white-papers/', '/white-papers/orbs-pos-v2-the-age-of-guardians/', '/ko/white-papers/docs/'])(
     'the page %s still refuses all framing',

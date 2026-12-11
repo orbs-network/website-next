@@ -9,14 +9,29 @@ import { clientAddress, withinRateLimit } from '@/lib/rate-limit'
  * 204 once a request is in an accepted shape. Reviewing these logs during the
  * report-only period is what decides when the policy can be enforced (RB-29).
  *
- * Cross-site abuse through browsers is closed by the content types: neither is
- * CORS-safelisted, so another site's script or Reporting API needs a preflight,
- * which Next answers without `Access-Control-Allow-Origin`. What is left is
- * direct posting, which the size cap and rate limit bound.
+ * Other sites' browsers are refused, two ways. A Reporting API upload to
+ * another origin needs a CORS preflight, which Next answers without
+ * `Access-Control-Allow-Origin`, so it is never sent. A `report-uri` report
+ * needs none: it goes `no-cors`, so any site can point its own policy here and
+ * have its visitors post to us. Those carry `Sec-Fetch-Site: cross-site` and
+ * are refused by `isCrossSiteReport` before they reach the rate limiter, where
+ * they would spend the allowance of a visitor who may also read our pages.
+ * Seen in Chrome against a second local origin. What is left is direct
+ * posting, which the size cap and rate limit bound.
  */
 
 /** Bigger than any real report (a few hundred bytes each, a batch of several in one). */
 export const MAX_BODY_BYTES = 16 * 1024
+
+/**
+ * Whether a browser says this request came from another site. Our own pages'
+ * `report-uri` reports say `same-origin`; Reporting API uploads and non-browser
+ * clients send no `Sec-Fetch-Site` at all, so its absence is let through.
+ */
+function isCrossSiteReport(headers: Headers): boolean {
+  const site = headers.get('sec-fetch-site')
+  return site !== null && site !== 'same-origin'
+}
 
 const noContent = () => new Response(null, { status: 204 })
 
@@ -49,6 +64,7 @@ async function readCapped(request: Request): Promise<string | null> {
 export async function POST(request: Request) {
   const format = reportFormat(request.headers.get('content-type'))
   if (format === null) return new Response(null, { status: 415 })
+  if (isCrossSiteReport(request.headers)) return new Response(null, { status: 403 })
 
   // Before the body is read, so a flood costs no parsing. A limited client
   // still gets 204: browsers retry failed report uploads, and an error would

@@ -8,6 +8,8 @@
  * HSTS is not here: Vercel sends it on every response already.
  */
 
+import { WHITE_PAPER_CATEGORIES } from '../content/pages/white-papers'
+
 type Header = { key: string; value: string }
 type HeaderRule = { source: string; headers: Header[] }
 
@@ -78,11 +80,19 @@ export const ENFORCED_POLICY = "frame-ancestors 'none'"
 
 /**
  * The white papers' PDFs are the one thing the site frames, into its own
- * white-paper pages (`white-paper.tsx`), so their responses relax framing to
- * same-origin instead of refusing it. Only that directory: every page still
- * refuses all framing.
+ * white-paper pages (`white-paper.tsx` shows `paper.pdf` in an `<object>`), so
+ * their responses relax framing to same-origin instead of refusing it.
+ *
+ * EXACT FILES, not the directory. A directory pattern also matches any
+ * missing path under it, and the 404 there is the site's HTML shell: framed
+ * same-origin, its client-side links would carry the whole site into the frame
+ * without any page's own headers being checked again. The test checks each
+ * path is a file in `public/`, so a rename cannot leave a rule pointing at a
+ * 404.
  */
-export const PDF_EMBED_PATH = '/white-papers/docs/:path*'
+export const EMBEDDED_PDFS: readonly string[] = [
+  ...new Set(WHITE_PAPER_CATEGORIES.flatMap((category) => category.papers.map((paper) => paper.pdf))),
+]
 const PDF_EMBED_HEADERS: Header[] = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
@@ -129,7 +139,7 @@ export function securityHeaders(): HeaderRule[] {
       { source: page, headers: BURN_TRACKER_HEADERS },
       { source: `${page}/`, headers: BURN_TRACKER_HEADERS },
     ]),
-    { source: PDF_EMBED_PATH, headers: PDF_EMBED_HEADERS },
+    ...EMBEDDED_PDFS.map((pdf) => ({ source: pdf, headers: PDF_EMBED_HEADERS })),
     {
       // Its JSON is for the tracker's own pages only.
       source: '/api/oip10-burn/:path*',

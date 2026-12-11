@@ -64,6 +64,19 @@ describe('POST /api/csp-report/', () => {
     expect(logged).not.toMatch(/key123|\?q=|\/faq/)
   })
 
+  it.each(['cross-site', 'same-site', 'none'])(
+    'refuses a report a browser marks Sec-Fetch-Site: %s with 403, before it spends the rate limit',
+    async (site) => {
+      for (let i = 0; i < 6; i++) {
+        expect((await post(JSON.stringify(report), { 'sec-fetch-site': site })).status).toBe(403)
+      }
+      expect(warn).not.toHaveBeenCalled()
+      // The same address still has its whole allowance for our own pages.
+      expect((await post(JSON.stringify(report), { 'sec-fetch-site': 'same-origin' })).status).toBe(204)
+      expect(warn).toHaveBeenCalledTimes(1)
+    }
+  )
+
   it('refuses other content types with 415', async () => {
     for (const type of ['application/json', 'text/plain', 'application/x-www-form-urlencoded']) {
       expect((await post(JSON.stringify(report), { 'content-type': type })).status).toBe(415)
