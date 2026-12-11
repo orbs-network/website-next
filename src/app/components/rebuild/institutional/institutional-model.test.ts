@@ -9,7 +9,7 @@ import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
 import overrides from '@/i18n/rebuild/source/_locale-overrides.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { institutionalMetadata } from './institutional-metadata'
 import {
   FLOW_FILLED,
@@ -157,7 +157,7 @@ describe('rebuilt Institutional page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/institutional')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/institutional', locale)
+      const entry = findLocalePageMeta('/institutional', locale)
       expect(entry?.namespace).toBe('rb.institutional')
       expect(entry?.metadata).toBe(institutionalMetadata)
       expect(placeholderRobots('/institutional', locale)).toBeUndefined()

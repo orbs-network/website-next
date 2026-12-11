@@ -8,7 +8,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { esMetadata } from './es-metadata'
 import { ES_DOCS, ES_ROUTES, LAMBDA_CODE } from './es-model'
 import { LAMBDA_FRAMES, LAMBDA_LOOP_MS } from './lambda-run'
@@ -133,7 +133,7 @@ describe('rebuilt Execution Services page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/execution-services')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/execution-services', locale)
+      const entry = findLocalePageMeta('/execution-services', locale)
       expect(entry?.namespace).toBe('rb.execution-services')
       expect(entry?.metadata).toBe(esMetadata)
       expect(placeholderRobots('/execution-services', locale)).toBeUndefined()

@@ -8,7 +8,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { RebuildEcosystem } from './rebuild-ecosystem'
 import { ecosystemMetadata } from './ecosystem-metadata'
 import { CARDS, ECOSYSTEM_ROUTES, FILTERS, filterCount } from './ecosystem-model'
@@ -210,7 +210,7 @@ describe('rebuilt Ecosystem page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/ecosystem')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/ecosystem', locale)
+      const entry = findLocalePageMeta('/ecosystem', locale)
       expect(entry?.namespace).toBe('rb.ecosystem')
       expect(entry?.metadata).toBe(ecosystemMetadata)
       expect(placeholderRobots('/ecosystem', locale)).toBeUndefined()

@@ -8,7 +8,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { GOVERNANCE_POST_SLUGS } from '@/content/shared/governance'
 import { governanceMetadata } from './governance-metadata'
 import { GOVERNANCE_ROUTES, LEDGER, OIP_DWELL_MS, OIPS_REPO, REEL, SNAPSHOT_SPACE } from './governance-model'
@@ -159,7 +159,7 @@ describe('rebuilt Governance page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/governance')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/governance', locale)
+      const entry = findLocalePageMeta('/governance', locale)
       expect(entry?.namespace).toBe('rb.governance')
       expect(entry?.metadata).toBe(governanceMetadata)
       expect(placeholderRobots('/governance', locale)).toBeUndefined()

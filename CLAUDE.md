@@ -48,6 +48,8 @@ Path alias `@/*` → `./src/*` (see `tsconfig.json`). `@/lib/utils` is the `cn()
 
 **Routing.** `src/app/page.tsx` is the landing page, `src/app/blog/page.tsx` is the blog index, and `src/app/[slug]/page.tsx` renders individual posts (so post slugs live at the root, not under `/blog/`). `src/app/layout.tsx` sets up the Montserrat font, `next-themes` `ThemeProvider` (class-based, system default), and the global `<Header />`.
 
+**A page that imports its own CSS needs a route file per locale.** Korean and Japanese pages go through one catch-all each (`(ko)/ko/[...rest]`, `(jp)/jp/[...rest]`) via `src/app/marketing/registry.tsx`, and a route links the stylesheet of every component in its module graph on every page it renders. That is why the rebuilt pages (`REBUILT_PAGE_PATHS`) have their own `ko/<page>` and `jp/<page>` files and stay out of the registry, and why page titles live in `marketing/page-meta.ts`, which every route imports and which must not import a page component. `next/dynamic` does not help: Next still links the CSS of every dynamically imported server component. `src/app/marketing/locale-routes.test.ts` guards both halves.
+
 **Styling.** Tailwind v3 with shadcn CSS variables defined in `src/app/globals.css`. Dark mode is class-based (`darkMode: ['class']`) driven by `next-themes`. `@tailwindcss/typography` and `tailwindcss-animate` are enabled.
 
 ## Conventions
