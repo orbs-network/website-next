@@ -59,13 +59,10 @@ export const ROOT_METADATA: Metadata = {
 export async function RootShell({
   locale,
   children,
-  fontClassName,
   fallbackFontFamily,
 }: {
   locale: Locale
   children: React.ReactNode
-  /** Optional locale-specific font; English and Japanese retain Montserrat. */
-  fontClassName?: string
   /** Prefer Montserrat, then this locale font for unsupported glyphs. */
   fallbackFontFamily?: string
 }) {
@@ -105,7 +102,7 @@ export async function RootShell({
 
   return (
     <html lang={LOCALE_HTML_LANG[locale]} suppressHydrationWarning>
-      <body className={fontClassName ?? montserrat.className} style={bodyStyle}>
+      <body className={montserrat.className} style={bodyStyle}>
         {/*
           No messages are handed to the provider: no client component reads the
           catalog. Whatever goes in here is serialized into the RSC payload of
