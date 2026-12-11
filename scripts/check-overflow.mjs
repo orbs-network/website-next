@@ -33,7 +33,7 @@
 
 import fs from 'node:fs'
 import { chromium } from 'playwright'
-import { bypassPreview } from './preview-bypass.mjs'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -116,7 +116,9 @@ for (const width of WIDTHS) {
 
   for (const route of list) {
     try {
-      await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+      const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+      // A login wall or an error page does not scroll sideways either: only the page itself counts.
+      assertLanded(page, response, BASE)
     } catch (error) {
       failures.push(`${width}px ${route}  could not load: ${error.message.split('\n')[0]}`)
       continue

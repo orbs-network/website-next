@@ -23,7 +23,7 @@
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
-import { bypassPreview } from './preview-bypass.mjs'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -93,10 +93,7 @@ for (const theme of THEMES) {
         // `load`, not `networkidle`: the live-data pages poll, so the network never idles.
         const response = await page.goto(url, { waitUntil: 'load', timeout: 45_000 })
         await page.waitForTimeout(800)
-        if (response?.status() !== 200) {
-          failures.push(`${theme} ${url}\n    HTTP ${response?.status()}`)
-          continue
-        }
+        assertLanded(page, response, BASE)
         await page.addScriptTag({ content: AXE })
         const violations = await page.evaluate(
           async ({ tags, exempt }) => {

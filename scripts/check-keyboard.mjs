@@ -24,7 +24,7 @@
  */
 
 import { chromium } from 'playwright'
-import { bypassPreview } from './preview-bypass.mjs'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -127,7 +127,7 @@ for (const theme of THEMES) {
       let stopCount = 0
       try {
         const response = await page.goto(url, { waitUntil: 'load', timeout: 45_000 })
-        if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`)
+        assertLanded(page, response, BASE)
         await page.waitForTimeout(500)
 
         await page.keyboard.press('Tab')

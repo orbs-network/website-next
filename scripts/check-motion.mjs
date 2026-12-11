@@ -23,7 +23,7 @@
  */
 
 import { chromium } from 'playwright'
-import { bypassPreview } from './preview-bypass.mjs'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -149,7 +149,7 @@ for (const p of PAGES) {
       // reduced: settled, then still
       const a = await reduced.newPage()
       const ra = await a.goto(url, { waitUntil: 'load', timeout: 45_000 })
-      if (ra?.status() !== 200) throw new Error(`HTTP ${ra?.status()}`)
+      assertLanded(a, ra, BASE)
       await a.waitForTimeout(SETTLE_MS)
       const r = await a.evaluate(watch, WATCH_MS)
       if (r.looping.length) problems.push(`reduced: looping CSS animation: ${list(r.looping)}`)
@@ -161,7 +161,7 @@ for (const p of PAGES) {
       // offscreen, then hidden, in one page with motion allowed
       const b = await full.newPage()
       const rb = await b.goto(url, { waitUntil: 'load', timeout: 45_000 })
-      if (rb?.status() !== 200) throw new Error(`HTTP ${rb?.status()}`)
+      assertLanded(b, rb, BASE)
       await b.waitForTimeout(SETTLE_MS)
       const o = await b.evaluate(watch, WATCH_MS)
       if (o.offscreen.length) problems.push(`offscreen: looping CSS animation out of view: ${list(o.offscreen)}`)

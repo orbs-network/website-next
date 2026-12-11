@@ -40,3 +40,18 @@ export async function bypassPreview(target, base) {
     }
   })
 }
+
+/**
+ * Throws unless a navigation ended on `base`'s origin with a 200. Protection
+ * answers with a redirect to Vercel's login page, which itself answers 200, so
+ * a status check alone passes a check that never saw the site.
+ *
+ * @param {import('playwright').Page} page
+ * @param {import('playwright').Response | null} response what `page.goto` returned
+ * @param {string} base
+ */
+export function assertLanded(page, response, base) {
+  const landed = new URL(page.url())
+  if (landed.origin !== new URL(base).origin) throw new Error(`redirected off the site, to ${landed.host}`)
+  if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`)
+}
