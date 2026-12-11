@@ -2187,7 +2187,7 @@ html.dark .rb-dspot .r23-stepnav button {
     opacity: 1;
   }
   .rb-dspot .rvb-slices .r s::after {
-    width: 100%;
+    transform: scaleX(1);
   }
   .rb-dspot .rvb-drop {
     display: none;
