@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { CONSENT_STORAGE_KEY, consentState, type ConsentChoice } from './consent'
+import { CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID, consentState, type ConsentChoice } from './consent'
 import { cn } from '@/lib/utils'
 
 /**
@@ -39,13 +39,17 @@ export type ConsentBannerLabels = {
 const listeners = new Set<() => void>()
 
 /**
- * The choice, when it could not be persisted.
+ * The choice, ONLY while it could not be persisted.
  *
  * `localStorage.setItem` can fail while `getItem` still works — an exhausted
  * quota is the usual way. Without this the snapshot would keep reporting
  * "undecided" after the visitor answered, so the banner would never close and
  * would come back on every page: a consent dialog that cannot be dismissed,
  * for someone who has already answered it twice.
+ *
+ * Cleared again once a write succeeds, so storage stays the authority: a held
+ * `granted` would otherwise outlive the stored record and keep reporting a
+ * grant after the visitor cleared this site's data.
  */
 let inMemoryChoice: string | null = null
 
@@ -77,11 +81,24 @@ function getSnapshot(): string | null {
 function applyToTag(choice: string | null) {
   if (choice !== 'granted' && choice !== 'denied') return
 
+  // GA's own opt-out switch, which stops every hit, not just storage. The tag
+  // only loads after a grant, but once loaded it cannot be unloaded, and under
+  // a denied Consent Mode it still sends cookieless pings; a script still
+  // downloading when the grant is withdrawn would send its page view too.
+  // Set before the consent update, so nothing slips out between the two.
+  Reflect.set(window, `ga-disable-${GA_MEASUREMENT_ID}`, choice !== 'granted')
   window.gtag?.('consent', 'update', consentState(choice))
 }
 
 function subscribe(onChange: () => void) {
-  listeners.add(onChange)
+  // The answer this subscriber last saw, kept current when this document
+  // answers too, so `onReturn` can tell a cleared record from no change.
+  let seen = getSnapshot()
+  const notify = () => {
+    seen = getSnapshot()
+    onChange()
+  }
+  listeners.add(notify)
 
   const onStorage = (event: StorageEvent) => {
     // `key` is null when storage is cleared wholesale, which also concerns us.
@@ -98,15 +115,33 @@ function subscribe(onChange: () => void) {
     // earlier acceptance. That is tracking somebody through the act of
     // withdrawing, which is the worst version of this bug rather than a corner
     // of it.
-    applyToTag(readStored() ?? 'denied')
+    seen = getSnapshot()
+    applyToTag(seen ?? 'denied')
+    onChange()
+  }
+
+  // Clearing site data from the browser's settings changes storage under THIS
+  // tab without a `storage` event, so the grant would otherwise stand until the
+  // next page load. Checked when the visitor comes back to the tab, which is
+  // when that happens: a missing record is a withdrawal, as above.
+  const onReturn = () => {
+    if (document.visibilityState !== 'visible') return
+    const now = getSnapshot()
+    if (now === seen) return
+    seen = now
+    applyToTag(now ?? 'denied')
     onChange()
   }
 
   window.addEventListener('storage', onStorage)
+  window.addEventListener('focus', onReturn)
+  document.addEventListener('visibilitychange', onReturn)
 
   return () => {
-    listeners.delete(onChange)
+    listeners.delete(notify)
     window.removeEventListener('storage', onStorage)
+    window.removeEventListener('focus', onReturn)
+    document.removeEventListener('visibilitychange', onReturn)
   }
 }
 
@@ -156,11 +191,12 @@ export function ConsentBanner({ labels, lang }: { labels: ConsentBannerLabels; l
   function choose(next: ConsentChoice) {
     // Held in memory FIRST, so the answer sticks for this session even if it
     // cannot be written. Persistence is what makes it survive a reload; it is
-    // not what makes it take effect.
+    // not what makes it take effect. Dropped once written: see `inMemoryChoice`.
     inMemoryChoice = next
 
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, next)
+      inMemoryChoice = null
     } catch {
       // Quota, or a blocked store. The choice still applies to this visit.
     }
