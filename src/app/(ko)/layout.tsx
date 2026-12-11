@@ -11,7 +11,7 @@ import './fonts/pretendard/pretendard.css'
  * RB-27). Nothing is preloaded now: a slice downloads when a page shows one of
  * its characters, with the metric-matched fallback until then.
  */
-const PRETENDARD = "'Pretendard Variable', 'Pretendard Fallback', system-ui, sans-serif"
+const PRETENDARD = "'Pretendard Variable', 'Pretendard Hangul Fallback', 'Pretendard Fallback', system-ui, sans-serif"
 
 export const metadata = ROOT_METADATA
 

@@ -7,11 +7,12 @@ const css = readFileSync(join(DIR, 'pretendard.css'), 'utf8')
 const layout = readFileSync(join(process.cwd(), 'src/app/(ko)/layout.tsx'), 'utf8')
 
 const faces = css.match(/@font-face\s*{[^}]*}/g) ?? []
-const slices = faces.filter((f) => f.includes('unicode-range'))
+const slices = faces.filter((f) => f.includes("font-family: 'Pretendard Variable'"))
 
 describe('Pretendard, sliced by Unicode range (SPEC RB-27)', () => {
   it('declares every slice the release ships, each with its own range', () => {
     expect(slices).toHaveLength(92)
+    expect(faces).toHaveLength(94) // and the two fallbacks
     for (const face of slices) expect(face).toMatch(/unicode-range:\s*U\+/)
   })
 
@@ -26,7 +27,8 @@ describe('Pretendard, sliced by Unicode range (SPEC RB-27)', () => {
       new Set(['Pretendard Variable'])
     )
     expect(css).toContain("font-family: 'Pretendard Fallback'")
-    expect(layout).toContain("'Pretendard Variable', 'Pretendard Fallback'")
+    expect(css).toContain("font-family: 'Pretendard Hangul Fallback'")
+    expect(layout).toContain("'Pretendard Variable', 'Pretendard Hangul Fallback', 'Pretendard Fallback'")
   })
 
   it('is not loaded through next/font, which preloads on every route', () => {

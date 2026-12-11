@@ -19,9 +19,28 @@ http://scripts.sil.org/OFL
 
   next/font cannot declare a `unicode-range` per file, hence plain CSS.
   `Pretendard Fallback` keeps the metric-matched fallback next/font generated
-  for the single file (same font, same metrics), so text does not move when a
-  slice arrives.
+  for the single file (same font, same metrics), so Latin text does not move
+  when a slice arrives.
 */
+/*
+  Hangul before its slices arrive. Pretendard's Hangul is 0.864em wide; the
+  system Korean faces listed here set it at 1em, so unscaled they break
+  lines sooner and the text reflows when the slices land (a Korean hero's
+  heading went from three lines to two: CLS 0.15 on /ko/dperps/, SPEC RB-27
+  allows 0.05). Scaled to 86.43%, line breaks match. Listed are the faces
+  whose Hangul is 1em: Source Han Sans and its Noto build by design (full
+  width), WenQuanYi Zen Hei as measured. Apple SD Gothic Neo and Malgun
+  Gothic are left out, their advance unmeasured, and fall through to
+  system-ui unscaled.
+*/
+@font-face {
+  font-family: 'Pretendard Hangul Fallback';
+  src:
+    local('Noto Sans CJK KR'), local('Noto Sans KR'), local('Source Han Sans K'), local('Source Han Sans KR'),
+    local('WenQuanYi Zen Hei');
+  size-adjust: 86.43%;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
+}
 @font-face {
   font-family: 'Pretendard Fallback';
   src: local('Arial');
