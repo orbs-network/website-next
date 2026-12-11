@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ConsentBanner, resetConsentMemoryForTests } from './consent-banner'
-import { CONSENT_STORAGE_KEY, consentState } from './consent'
+import { CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID, consentState } from './consent'
 
 /**
  * The banner, in a real browser.
@@ -29,6 +29,10 @@ const LABELS = {
  */
 let calls: unknown[][] = []
 
+/** GA's own opt-out switch, which the banner sets on every answer. */
+const GA_OPT_OUT = `ga-disable-${GA_MEASUREMENT_ID}`
+const optedOut = () => Reflect.get(window, GA_OPT_OUT)
+
 /**
  * Storage has to be primed BEFORE the component mounts, so this is `beforeEach`
  * rather than the first lines of `play`.
@@ -43,6 +47,7 @@ let calls: unknown[][] = []
 function prime(stored: string | null) {
   calls = []
   resetConsentMemoryForTests()
+  Reflect.deleteProperty(window, GA_OPT_OUT)
   ;(window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
     calls.push(args)
   }
@@ -88,6 +93,7 @@ export const Accepting: Story = {
       expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('granted')
     })
     expect(calls).toContainEqual(['consent', 'update', consentState('granted')])
+    expect(optedOut()).toBe(false)
     await expect(canvas.queryByRole('button', { name: 'Accept' })).toBeNull()
   },
 }
@@ -108,6 +114,7 @@ export const Rejecting: Story = {
       expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('denied')
     })
     expect(calls).toContainEqual(['consent', 'update', consentState('denied')])
+    expect(optedOut()).toBe(true)
     await expect(canvas.queryByRole('button', { name: 'Reject' })).toBeNull()
   },
 }
@@ -193,5 +200,52 @@ export const AnotherTabClearsConsent: Story = {
       await expect(canvas.getByRole('button', { name: 'Accept' })).toBeVisible()
     })
     expect(calls).toContainEqual(['consent', 'update', consentState('denied')])
+    // And every hit stops, not just storage: a tag already loaded would still
+    // send cookieless pings under a denied Consent Mode.
+    expect(optedOut()).toBe(true)
+  },
+}
+
+export const ClearedInThisTab: Story = {
+  // This tab accepted earlier; the choice is in storage before it mounts.
+  beforeEach: () => prime('granted'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.queryByRole('button', { name: 'Accept' })).toBeNull()
+
+    // Site data cleared from the browser's settings: storage changes under this
+    // tab with no `storage` event. The visitor then comes back to the tab.
+    window.localStorage.removeItem(CONSENT_STORAGE_KEY)
+    window.dispatchEvent(new Event('focus'))
+
+    await waitFor(async () => {
+      await expect(canvas.getByRole('button', { name: 'Accept' })).toBeVisible()
+    })
+    expect(calls).toContainEqual(['consent', 'update', consentState('denied')])
+    expect(optedOut()).toBe(true)
+  },
+}
+
+export const AcceptedThenClearedInThisTab: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await waitFor(async () => {
+      await expect(canvas.getByRole('button', { name: 'Accept' })).toBeVisible()
+    })
+    await userEvent.click(canvas.getByRole('button', { name: 'Accept' }))
+    await waitFor(async () => {
+      await expect(canvas.queryByRole('button', { name: 'Accept' })).toBeNull()
+    })
+
+    // The answer was written, so nothing in memory may outlive the record.
+    window.localStorage.removeItem(CONSENT_STORAGE_KEY)
+    window.dispatchEvent(new Event('focus'))
+
+    await waitFor(async () => {
+      await expect(canvas.getByRole('button', { name: 'Accept' })).toBeVisible()
+    })
+    expect(optedOut()).toBe(true)
   },
 }

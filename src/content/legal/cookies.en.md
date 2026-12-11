@@ -13,8 +13,10 @@ When you first visit, a banner asks whether you accept analytics cookies.
 Until you answer, **no analytics cookies are set**. Choosing "Reject" means none
 are set at all, and choosing it again later removes our permission to set them.
 
-This is enforced by Google Consent Mode, which is told that storage is denied
-before the analytics tag loads — not by hiding a banner.
+This is enforced by not loading the analytics tag at all until you accept, so
+before you answer, and after "Reject", your browser makes no request to Google.
+Google Consent Mode is also told that storage is denied, which governs the tag
+if you withdraw a choice after accepting.
 
 ## What we store
 

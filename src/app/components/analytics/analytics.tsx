@@ -1,6 +1,6 @@
 import Script from 'next/script'
-import { GoogleAnalytics } from '@next/third-parties/google'
 import { GA_MEASUREMENT_ID, consentBootstrapScript } from './consent'
+import { AnalyticsAfterConsent } from './analytics-after-consent'
 import { ConsentBanner, type ConsentBannerLabels } from './consent-banner'
 
 /**
@@ -36,13 +36,19 @@ export function shouldReportAnalytics(): boolean {
 }
 
 /**
- * Google Analytics 4, with Consent Mode v2 defaulting to denied.
+ * Google Analytics 4, loaded only after the visitor accepts, with Consent Mode
+ * v2 defaulting to denied underneath.
  *
  * Two pieces, and the ORDER between them is the whole thing:
  *
  *  1. an inline script that declares the default consent state — denied — and
  *     re-applies a stored grant
- *  2. the tag itself, which `@next/third-parties` loads after hydration
+ *  2. the tag itself, which `AnalyticsAfterConsent` mounts once the answer is
+ *     "Accept", never before
+ *
+ * The denied default is kept although the tag no longer loads before a grant:
+ * it is what governs the tag after a grant is withdrawn in the same document,
+ * where a loaded script cannot be unloaded.
  *
  * If the tag configured the property before step 1 ran, it would do so under
  * Google's own default, which is "unset". Unset is not denied: storage is
@@ -71,7 +77,7 @@ export function Analytics({ consentLabels, lang }: { consentLabels: ConsentBanne
       <Script id="ga-consent-default" strategy="beforeInteractive">
         {consentBootstrapScript()}
       </Script>
-      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      <AnalyticsAfterConsent gaId={GA_MEASUREMENT_ID} />
       <ConsentBanner labels={consentLabels} lang={lang} />
     </>
   )
