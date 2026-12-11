@@ -8,7 +8,7 @@
  * HSTS is not here: Vercel sends it on every response already.
  */
 
-import { WHITE_PAPER_CATEGORIES } from '../content/pages/white-papers'
+import { WHITE_PAPERS } from '../content/pages/white-papers'
 
 type Header = { key: string; value: string }
 type HeaderRule = { source: string; headers: Header[] }
@@ -81,7 +81,9 @@ export const ENFORCED_POLICY = "frame-ancestors 'none'"
 /**
  * The white papers' PDFs are the one thing the site frames, into its own
  * white-paper pages (`white-paper.tsx` shows `paper.pdf` in an `<object>`), so
- * their responses relax framing to same-origin instead of refusing it.
+ * their responses relax framing to same-origin instead of refusing it. Every
+ * paper with a page, including the unlisted ones: `WHITE_PAPERS`, not the
+ * categories.
  *
  * EXACT FILES, not the directory. A directory pattern also matches any
  * missing path under it, and the 404 there is the site's HTML shell: framed
@@ -90,9 +92,7 @@ export const ENFORCED_POLICY = "frame-ancestors 'none'"
  * path is a file in `public/`, so a rename cannot leave a rule pointing at a
  * 404.
  */
-export const EMBEDDED_PDFS: readonly string[] = [
-  ...new Set(WHITE_PAPER_CATEGORIES.flatMap((category) => category.papers.map((paper) => paper.pdf))),
-]
+export const EMBEDDED_PDFS: readonly string[] = [...new Set(WHITE_PAPERS.map((paper) => paper.pdf))]
 const PDF_EMBED_HEADERS: Header[] = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },

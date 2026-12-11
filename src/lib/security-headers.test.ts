@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route'
 import { describe, expect, it } from 'vitest'
 import nextConfig from '../../next.config'
+import { WHITE_PAPERS } from '../content/pages/white-papers'
 import {
   CSP_REPORT_PATH,
   EMBEDDED_PDFS,
@@ -83,7 +84,8 @@ describe('security headers', () => {
   })
 
   it('frames every embedded white-paper PDF same-origin, and each one is a real file', () => {
-    expect(EMBEDDED_PDFS.length).toBeGreaterThan(0)
+    // Every page that renders a paper, including the unlisted ones, embeds its `pdf`.
+    expect([...EMBEDDED_PDFS].sort()).toEqual([...new Set(WHITE_PAPERS.map((paper) => paper.pdf))].sort())
     for (const pdf of EMBEDDED_PDFS) {
       expect(existsSync(join('public', pdf)), pdf).toBe(true)
       expect(headersFor(pdf)).toEqual({
