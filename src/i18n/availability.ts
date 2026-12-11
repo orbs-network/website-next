@@ -75,6 +75,7 @@ const AVAILABILITY: Record<string, Partial<Record<Locale, LocaleStatus>>> = {
   '/ORBS-NFT-CONTEST-OFFICIAL-RULES': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/notifications': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/brand-assets': { en: 'translated', ja: 'translated', ko: 'translated' },
+  '/oip10-burn': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/contact': { en: 'translated', ja: 'translated', ko: 'translated' },
   '/ton-access': { en: 'translated', ja: 'placeholder', ko: 'translated' },
   '/ton-vote': { en: 'translated', ja: 'placeholder', ko: 'translated' },

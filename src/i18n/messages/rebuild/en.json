@@ -6,14 +6,12 @@
     "_7b0cbe3540": "Fill 6,018 USDC ≥ 6,000 signed minimum",
     "_92cf0e73b9": "Copy not allowed here",
     "_a432696f05": "Slice {i} of {n}",
-    "_a6ef943eca": "Show all {n} burns",
     "_a71a6e2965": "{amount} / month",
     "_a7419509e7": "Filled",
     "_ad16a6589b": "The Orbs sphere",
     "_af74f7c536": "Copy",
     "_ca43d465ca": "Buy / Long",
     "_e41594bc87": "Sell / Short",
-    "_e7475230da": "Show latest 5",
     "css": {
       "copiedSuffix": " · copied",
       "paused": " · paused",
@@ -78,6 +76,8 @@
     },
     "script": {
       "brandShareTitle": "Orbs brand assets",
+      "burnShowAll": "Show all {n} burns",
+      "burnShowLatest": "Show latest 5",
       "complete": "Complete",
       "copied": "Copied",
       "copiedToClipboard": "Copied to clipboard",
@@ -1714,8 +1714,10 @@
     }
   },
   "oip10-burn": {
-    "_2c4a60b12d": "ORBS burn tracker | Orbs",
-    "_518a5d2dfd": "A public record of the OIP-10 weekly ORBS burn, read live from Ethereum."
+    "meta": {
+      "description": "A public record of the OIP-10 weekly ORBS burn, read live from Ethereum.",
+      "title": "ORBS burn tracker | Orbs"
+    }
   },
   "overview": {
     "closing": {

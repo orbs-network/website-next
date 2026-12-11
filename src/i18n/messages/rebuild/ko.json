@@ -6,14 +6,12 @@
     "_7b0cbe3540": "6,018 USDC 체결 ≥ 서명된 최소 금액 6,000",
     "_92cf0e73b9": "이 위치에서는 복사할 수 없습니다",
     "_a432696f05": "{n}개 중 {i}번째 분할",
-    "_a6ef943eca": "전체 소각 {n}건 보기",
     "_a71a6e2965": "월 {amount}",
     "_a7419509e7": "체결됨",
     "_ad16a6589b": "Orbs 구체",
     "_af74f7c536": "복사",
     "_ca43d465ca": "매수 / 롱",
     "_e41594bc87": "매도 / 숏",
-    "_e7475230da": "최근 5건 보기",
     "css": {
       "copiedSuffix": " · 복사됨",
       "paused": " · 일시정지됨",
@@ -78,6 +76,8 @@
     },
     "script": {
       "brandShareTitle": "Orbs 브랜드 자료",
+      "burnShowAll": "전체 소각 {n}건 보기",
+      "burnShowLatest": "최근 5건 보기",
       "complete": "완료",
       "copied": "복사됨",
       "copiedToClipboard": "클립보드에 복사되었습니다",
@@ -1714,8 +1714,10 @@
     }
   },
   "oip10-burn": {
-    "_2c4a60b12d": "ORBS 소각 트래커 | Orbs",
-    "_518a5d2dfd": "OIP-10에 따른 주간 ORBS 소각 내역을 Ethereum에서 실시간으로 읽어 공개하는 기록입니다."
+    "meta": {
+      "description": "OIP-10에 따른 주간 ORBS 소각 내역을 Ethereum에서 실시간으로 읽어 공개하는 기록입니다.",
+      "title": "ORBS 소각 트래커 | Orbs"
+    }
   },
   "overview": {
     "closing": {

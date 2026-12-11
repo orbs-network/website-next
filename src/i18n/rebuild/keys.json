@@ -88,7 +88,9 @@
     "c2e98476ef": "script.linkCopied",
     "207bf8d625": "script.gradientCopied",
     "bd5acbff63": "script.copyFailed",
-    "369b32a172": "css.copiedSuffix"
+    "369b32a172": "css.copiedSuffix",
+    "a6ef943eca": "script.burnShowAll",
+    "e7475230da": "script.burnShowLatest"
   },
   "home": {
     "48ee0c5b5b": "meta.title",
@@ -1388,5 +1390,9 @@
     "caef62a004": "toc.messaging",
     "11ae5e133f": "toc.visual",
     "356bdfd24e": "toc.permission"
+  },
+  "oip10-burn": {
+    "2c4a60b12d": "meta.title",
+    "518a5d2dfd": "meta.description"
   }
 }
