@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route'
 import { describe, expect, it } from 'vitest'
 import nextConfig from '../../next.config'
+import { cacheHeaders } from './cache-headers'
 import { WHITE_PAPERS } from '../content/pages/white-papers'
 import {
   CSP_REPORT_PATH,
@@ -49,7 +50,7 @@ function directives(policy: string): Map<string, string[]> {
 
 describe('security headers', () => {
   it('are what next.config.ts sends', async () => {
-    expect(await nextConfig.headers?.()).toEqual(securityHeaders())
+    expect(await nextConfig.headers?.()).toEqual([...securityHeaders(), ...cacheHeaders()])
     expect(nextConfig.poweredByHeader).toBe(false)
   })
 
