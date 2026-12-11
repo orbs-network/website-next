@@ -1,3 +1,5 @@
+import { BURN_DICT, type BurnLang } from './burn-dict'
+
 /**
  * The burn tracker's markup, cloned into its shadow root (see `burn-app.js`).
  * Verbatim from the reference's `#bt-tpl` template in `oip10-burn.html` (the
@@ -5,9 +7,10 @@
  * `div.bt-main`: the page's `<main id="main">` already contains it, and two
  * main landmarks is one too many. No rule in the stylesheet targets `main`.
  *
- * The English text here is what the app's dictionary (`burn-app.js`, from the
- * reference's `i18n.js`) replaces on mount for Korean and Japanese, through
- * each element's `data-i18n` key. A constant, never catalog or remote text.
+ * The English text here is what the app's dictionary (`burn-dict.js`, from the
+ * reference's `i18n.js`) replaces on mount, through each element's `data-i18n`
+ * key; `burnMarkup` makes the same replacement on the server. A constant, never
+ * catalog or remote text.
  */
 export const BURN_MARKUP = `
 <div class="bt-root"><div class="bt-main">
@@ -96,3 +99,28 @@ export const BURN_MARKUP = `
 </div></section>
 </div></div>
 `
+
+const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/**
+ * `BURN_MARKUP` as the app's `apply()` leaves it in `lang`: each `data-i18n`
+ * element's text and each `data-i18n-aria` label from the dictionary, `lang` on
+ * the root, and the worked flow's first step label. Rendered by the server, so
+ * the Korean and Japanese pages paint in their own language before script and
+ * the mount changes no visible text. Every `data-i18n` element in the markup
+ * holds text only, which is what lets a pattern stand in for the DOM here
+ * (`burn.stories.tsx` checks the result against the app's own pass).
+ */
+export function burnMarkup(lang: BurnLang): string {
+  const t = (key: string, params: Record<string, number> = {}) =>
+    (BURN_DICT[lang][key] ?? BURN_DICT.en[key] ?? key).replace(/\{(\w+)\}/g, (m, k: string) =>
+      k in params ? String(params[k]) : m
+    )
+  return BURN_MARKUP.replace('<div class="bt-root">', `<div class="bt-root" lang="${lang}">`)
+    .replace(/(data-i18n="(\w+)"[^>]*>)[^<]*</g, (_, open: string, key: string) => `${open}${escapeText(t(key))}<`)
+    .replace(
+      /data-i18n-aria="(\w+)" aria-label="[^"]*"/g,
+      (_, key: string) => `data-i18n-aria="${key}" aria-label="${escapeText(t(key)).replace(/"/g, '&quot;')}"`
+    )
+    .replace('>Step 1 of 4<', `>${escapeText(t('step', { i: 1, n: 4 }))}<`)
+}

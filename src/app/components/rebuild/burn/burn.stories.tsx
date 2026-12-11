@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
 import { mountBurnTracker } from './burn-app'
-import { BURN_SERVER_HOST, BurnTracker } from './burn-tracker'
+import type { Locale } from '@/i18n/locales'
+import { BURN_DICT } from './burn-dict'
+import { burnServerHost, BurnTracker } from './burn-tracker'
 
 const script = en.common.script
 
@@ -32,7 +34,7 @@ function Leavable() {
       <button type="button" onClick={() => setHere(false)}>
         Leave
       </button>
-      {here && <BurnTracker showAll={script.burnShowAll} showLatest={script.burnShowLatest} />}
+      {here && <BurnTracker locale="en" showAll={script.burnShowAll} showLatest={script.burnShowLatest} />}
     </>
   )
 }
@@ -44,7 +46,7 @@ function Leavable() {
  */
 const meta = {
   title: 'Rebuild/Burn tracker',
-  render: () => <BurnTracker showAll={script.burnShowAll} showLatest={script.burnShowLatest} />,
+  render: () => <BurnTracker locale="en" showAll={script.burnShowAll} showLatest={script.burnShowLatest} />,
   parameters: { layout: 'fullscreen' },
   beforeEach: () => {
     const original = window.fetch
@@ -110,20 +112,45 @@ export const MountsAndFollowsTheTheme: Story = {
 
 /** The shadow root the server-rendered page arrived with, before the app mounted. */
 let parsedRoot: ShadowRoot | null = null
+/** Its text, labels and language, as parsed, and again once the app has mounted. */
+let parsedCopy: string[] = []
+let mountedCopy: string[] = []
+
+/** Every string the app's dictionary pass writes: `data-i18n` text, `data-i18n-aria` labels, the flow step, `lang`. */
+function copyOf(root: ShadowRoot): string[] {
+  const text = [...root.querySelectorAll('[data-i18n], #fstep')].map((el) => el.textContent ?? '')
+  const labels = [...root.querySelectorAll('[data-i18n-aria]')].map((el) => el.getAttribute('aria-label') ?? '')
+  return [root.querySelector('.bt-root')?.getAttribute('lang') ?? '', ...text, ...labels]
+}
 
 /** The page as the server sends it: the host parsed as HTML, which turns the template into a shadow root. */
-function ServerRendered() {
+function ServerRendered({ locale }: { locale: Locale }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const container = ref.current
     if (!container) return
-    container.setHTMLUnsafe(BURN_SERVER_HOST)
+    container.setHTMLUnsafe(burnServerHost(locale))
     parsedRoot = container.querySelector('#bt-host')?.shadowRoot ?? null
+    parsedCopy = parsedRoot ? copyOf(parsedRoot) : []
     const teardown = new AbortController()
     mountBurnTracker(container, teardown.signal, { showAll: script.burnShowAll, showLatest: script.burnShowLatest })
+    // The dictionary pass is synchronous; the first response, which rewrites the block line, is not.
+    mountedCopy = parsedRoot ? copyOf(parsedRoot) : []
     return () => teardown.abort()
-  }, [])
+  }, [locale])
   return <div ref={ref} />
+}
+
+/** Sets `<html lang>` for a story, as the locale's layout does; returns the restore. */
+function pageLang(lang: string) {
+  return () => {
+    const html = document.documentElement
+    const was = html.lang
+    html.lang = lang
+    return () => {
+      html.lang = was
+    }
+  }
 }
 
 /**
@@ -131,13 +158,57 @@ function ServerRendered() {
  * another, so the page has the app's height before script (SPEC RB-27, CLS).
  */
 export const TakesOverTheServerRenderedRoot: Story = {
-  render: () => <ServerRendered />,
+  render: () => <ServerRendered locale="en" />,
+  beforeEach: pageLang('en'),
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(shadow(canvasElement).bt.hasAttribute('lang')).toBe(true))
     expect(parsedRoot).not.toBeNull()
     expect(shadow(canvasElement).root).toBe(parsedRoot)
     expect(canvasElement.querySelectorAll('#bt-host')).toHaveLength(1)
     expect(shadow(canvasElement).root.querySelector('h1')?.textContent).toBe('ORBS Burn Tracker')
+    expect(mountedCopy).toEqual(parsedCopy)
+  },
+}
+
+/**
+ * The server renders the page's language, so a Korean or Japanese page does
+ * not paint in English and then change when the app mounts.
+ */
+const rendersItsLanguage = (locale: Locale): Story => ({
+  render: () => <ServerRendered locale={locale} />,
+  beforeEach: pageLang(locale),
+  play: async () => {
+    await waitFor(() => expect(parsedRoot).not.toBeNull())
+    expect(parsedRoot?.querySelector('h1')?.textContent).toBe(BURN_DICT[locale].title)
+    expect(parsedCopy[0]).toBe(locale)
+    expect(mountedCopy).toEqual(parsedCopy)
+  },
+})
+export const RendersKoreanBeforeMount = rendersItsLanguage('ko')
+export const RendersJapaneseBeforeMount = rendersItsLanguage('ja')
+
+/** The tracker's `.bt-root`, parsed in a page of its own with `<html class>` set as next-themes sets it. */
+async function parsedInPage(canvasElement: HTMLElement, htmlClass: string) {
+  const frame = document.createElement('iframe')
+  frame.srcdoc = `<!doctype html><html lang="en" class="${htmlClass}"><body>${burnServerHost('en')}</body></html>`
+  const loaded = new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }))
+  canvasElement.append(frame)
+  await loaded
+  const bt = frame.contentDocument?.querySelector('#bt-host')?.shadowRoot?.querySelector('.bt-root')
+  if (!bt) throw new Error('no server-rendered .bt-root in the frame')
+  return bt
+}
+
+/**
+ * A dark-mode visitor gets the dark tracker from the first paint: the
+ * stylesheet's dark rules key on `data-theme`, which the server-rendered page
+ * sets while parsing, before any app script.
+ */
+export const ParsesInTheDocumentTheme: Story = {
+  render: () => <div />,
+  play: async ({ canvasElement }) => {
+    expect((await parsedInPage(canvasElement, 'dark')).getAttribute('data-theme')).toBe('dark')
+    expect((await parsedInPage(canvasElement, 'light')).hasAttribute('data-theme')).toBe(false)
   },
 }
 
