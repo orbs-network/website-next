@@ -3,13 +3,13 @@
  * the banner and the bootstrap script cannot disagree about what "granted"
  * means.
  *
- * WHY CONSENT MODE RATHER THAN A SWITCH. Loading `gtag.js` only after a visitor
- * accepts is the other reasonable design. Consent Mode is chosen because the tag
- * is then present from the first paint and simply not permitted to store
- * anything: the deny-to-grant transition happens in one call instead of a script
- * load, so a visitor who accepts is measured from that moment rather than from
- * whenever the network gets around to it. Nothing is written to the device until
- * they do.
+ * A SWITCH, WITH CONSENT MODE UNDERNEATH. `gtag.js` loads only after a visitor
+ * accepts (`AnalyticsAfterConsent`). It used to load on every page under Consent
+ * Mode alone, which stored nothing before a grant but still fetched the tag and
+ * sent cookieless pings to Google before any answer and after Reject. The
+ * rebuild spec allows no third-party request except GA4 after consent, so the
+ * tag now waits for the answer (operator's call). Consent Mode stays: its
+ * denied default governs the tag if a grant is withdrawn after it has loaded.
  *
  * WHAT THE LEGACY SITE DID, because it is the reason this exists. It shipped a
  * cookie banner with Accept and Reject buttons. `handleAccept` wrote

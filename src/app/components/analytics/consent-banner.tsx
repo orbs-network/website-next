@@ -132,18 +132,26 @@ export function resetConsentMemoryForTests() {
   inMemoryChoice = null
 }
 
-export function ConsentBanner({ labels, lang }: { labels: ConsentBannerLabels; lang?: string }) {
-  /*
-    `useSyncExternalStore` rather than reading storage in an effect. The effect
-    version sets state during mount, which lints as a cascading render and is
-    the wrong shape for what this is: localStorage IS an external store, and
-    this is the hook for subscribing to one.
+/**
+ * The recorded choice in THIS document: `'granted'`, `'denied'`, or `null` while
+ * undecided. `'denied'` during SSR and hydration (see `getServerSnapshot`).
+ *
+ * `useSyncExternalStore` rather than reading storage in an effect. The effect
+ * version sets state during mount, which lints as a cascading render and is
+ * the wrong shape for what this is: localStorage IS an external store, and
+ * this is the hook for subscribing to one.
+ *
+ * It also gets cross-tab agreement for nothing — answer in one tab and the
+ * banner disappears in the others, instead of each tab holding its own idea of
+ * whether the question is still open. The tag loader reads the same store, so
+ * the banner and the tag cannot disagree about the answer.
+ */
+export function useConsentChoice(): string | null {
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
 
-    It also gets cross-tab agreement for nothing — answer in one tab and the
-    banner disappears in the others, instead of each tab holding its own idea of
-    whether the question is still open.
-  */
-  const choice = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+export function ConsentBanner({ labels, lang }: { labels: ConsentBannerLabels; lang?: string }) {
+  const choice = useConsentChoice()
 
   function choose(next: ConsentChoice) {
     // Held in memory FIRST, so the answer sticks for this session even if it
