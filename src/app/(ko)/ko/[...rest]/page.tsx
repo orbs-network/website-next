@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { CATCH_ALL_PAGE_PATHS, findLocaleMarketingPage } from '@/app/marketing/registry'
 import { localesFor } from '@/i18n/availability'
 import { marketingMetadata } from '@/app/marketing/metadata'
-import { MARKETING_PAGE_PATHS } from '@/content/pages'
 
 const LOCALE = 'ko' as const
 
@@ -12,8 +11,8 @@ const LOCALE = 'ko' as const
  *
  * One route resolves every Korean page through the shared registry, so adding a
  * translation is catalog entries and one `AVAILABILITY` line — no file here
- * changes. See `src/app/marketing/registry.ts` for why this is not a file per
- * page.
+ * changes. See `src/app/marketing/registry.tsx` for why this is not a file per
+ * page, and why the rebuilt pages are the exception.
  *
  * It doubles as the locale's 404 boundary. Without it an unmatched URL under
  * `/ko/` matches no route at all, and with three root layouts there is
@@ -24,7 +23,7 @@ const LOCALE = 'ko' as const
  * never shadow a real route.
  */
 export function generateStaticParams() {
-  return MARKETING_PAGE_PATHS.filter((path) => localesFor(path).includes(LOCALE)).map((path) => ({
+  return CATCH_ALL_PAGE_PATHS.filter((path) => localesFor(path).includes(LOCALE)).map((path) => ({
     rest: path.split('/').filter(Boolean),
   }))
 }

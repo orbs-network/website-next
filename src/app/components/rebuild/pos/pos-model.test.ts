@@ -8,7 +8,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { posMetadata } from './pos-metadata'
 import {
   GUARDIAN_PORTAL,
@@ -150,7 +150,7 @@ describe('rebuilt Proof of Stake page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/pos')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/pos', locale)
+      const entry = findLocalePageMeta('/pos', locale)
       expect(entry?.namespace).toBe('rb.pos')
       expect(entry?.metadata).toBe(posMetadata)
       expect(placeholderRobots('/pos', locale)).toBeUndefined()

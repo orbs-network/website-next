@@ -9,7 +9,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { RebuildSecurity } from './rebuild-security'
 import { securityMetadata } from './security-metadata'
 import { EARLIER_AUDITS, JUMP_SECTIONS, NETWORK_STATUS, SECURITY_ROUTES, SOURCES, SPOT_AUDITS } from './security-model'
@@ -135,7 +135,7 @@ describe('rebuilt Security and audits page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/security-and-audits')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/security-and-audits', locale)
+      const entry = findLocalePageMeta('/security-and-audits', locale)
       expect(entry?.namespace).toBe('rb.security-and-audits')
       expect(entry?.metadata).toBe(securityMetadata)
       expect(placeholderRobots('/security-and-audits', locale)).toBeUndefined()

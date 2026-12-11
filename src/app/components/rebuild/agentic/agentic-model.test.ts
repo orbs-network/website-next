@@ -9,7 +9,7 @@ import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
 import overrides from '@/i18n/rebuild/source/_locale-overrides.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { agenticMetadata } from './agentic-metadata'
 import { AGENTIC_CHAINS, AGENTIC_DOCS, AGENTIC_ROUTES, AGENTIC_VENUES, TOOL_WHO } from './agentic-model'
 import { SESSION_REST_MS, sessionPlan } from './agentic-terminal'
@@ -197,7 +197,7 @@ describe('rebuilt Agentic page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/agentic')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/agentic', locale)
+      const entry = findLocalePageMeta('/agentic', locale)
       expect(entry?.namespace).toBe('rb.agentic')
       expect(entry?.metadata).toBe(agenticMetadata)
       expect(placeholderRobots('/agentic', locale)).toBeUndefined()

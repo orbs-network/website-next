@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { createTranslator, type AbstractIntlMessages } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import en from '@/i18n/messages/rebuild/en.json'
 import ja from '@/i18n/messages/rebuild/ja.json'
@@ -213,7 +213,7 @@ describe('Brand assets in every language', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/brand-assets')).toEqual(['en', 'ja', 'ko'])
     for (const locale of LOCALES) {
-      const entry = findLocaleMarketingPage('/brand-assets', locale)
+      const entry = findLocalePageMeta('/brand-assets', locale)
       expect(entry?.namespace).toBe('rb.brand-assets')
       expect(entry?.metadata).toBe(brandAssetsMetadata)
       expect(placeholderRobots('/brand-assets', locale)).toBeUndefined()

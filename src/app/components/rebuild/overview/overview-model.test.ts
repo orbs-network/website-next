@@ -8,7 +8,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { overviewMetadata } from './overview-metadata'
 import {
   GUARD_DOTS,
@@ -137,7 +137,7 @@ describe('rebuilt Network overview page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/overview')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/overview', locale)
+      const entry = findLocalePageMeta('/overview', locale)
       expect(entry?.namespace).toBe('rb.overview')
       expect(entry?.metadata).toBe(overviewMetadata)
       expect(placeholderRobots('/overview', locale)).toBeUndefined()

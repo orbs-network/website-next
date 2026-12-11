@@ -6,9 +6,9 @@
  * most pages. If this file pulled in page components, that chain would close
  * into a cycle (routes -> registry -> page -> routes).
  *
- * The component for each path lives in `src/app/marketing/registry.ts`, which
- * imports this list and is checked against it at build time so the two cannot
- * drift.
+ * The component for each path lives in `src/app/marketing/registry.tsx`, or for
+ * the rebuilt pages (`REBUILT_PAGE_PATHS`) in a route file per locale; the
+ * registry is typed against this list so the two cannot drift.
  *
  * Marketing pages are served from the site root alongside blog slugs, so every
  * entry here is also a slug that a post must not use — see
@@ -91,3 +91,30 @@ export const MARKETING_PAGE_PATHS = [
 ] as const
 
 export type MarketingPagePath = (typeof MARKETING_PAGE_PATHS)[number]
+
+/**
+ * The rebuilt pages (SPEC RB-06 to RB-19), which have a route file of their own
+ * in every locale rather than going through the Korean and Japanese catch-alls.
+ *
+ * Each imports its own stylesheet. A route that can render any of them links
+ * all of their stylesheets, as render-blocking CSS, on every page it renders:
+ * about 90 KB compressed, a second over the SPEC RB-27 LCP budget on a phone.
+ * `src/app/marketing/locale-routes.test.ts` checks the route files exist.
+ */
+export const REBUILT_PAGE_PATHS = [
+  '/dperps',
+  '/dspot',
+  '/execution-services',
+  '/agentic',
+  '/institutional',
+  '/overview',
+  '/pos',
+  '/governance',
+  '/security-and-audits',
+  '/faq',
+  '/ecosystem',
+  '/brand-assets',
+  '/oip10-burn',
+] as const satisfies readonly MarketingPagePath[]
+
+export type RebuiltPagePath = (typeof REBUILT_PAGE_PATHS)[number]
