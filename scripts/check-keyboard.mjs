@@ -24,6 +24,7 @@
  */
 
 import { chromium } from 'playwright'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -100,7 +101,6 @@ async function describeFocus() {
 }
 
 const browser = await chromium.launch({ channel: 'chrome' })
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 const failures = []
 let checked = 0
 
@@ -110,8 +110,8 @@ for (const theme of THEMES) {
     colorScheme: theme,
     // The motion pass is separate; here a still page keeps focus styles readable.
     reducedMotion: 'reduce',
-    extraHTTPHeaders: secret ? { 'x-vercel-protection-bypass': secret } : {},
   })
+  await bypassPreview(context, BASE)
   await context.addInitScript((t) => {
     window.localStorage.setItem('theme', t)
     // Answered, so the banner is not the last stop on every page.
@@ -127,7 +127,7 @@ for (const theme of THEMES) {
       let stopCount = 0
       try {
         const response = await page.goto(url, { waitUntil: 'load', timeout: 45_000 })
-        if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`)
+        assertLanded(page, response, BASE)
         await page.waitForTimeout(500)
 
         await page.keyboard.press('Tab')

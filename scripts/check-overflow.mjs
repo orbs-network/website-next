@@ -9,6 +9,12 @@
  *   node scripts/check-overflow.mjs --base https://<preview>.vercel.app
  *   node scripts/check-overflow.mjs --widths 390,360,320,280
  *
+ * Previews sit behind Vercel deployment protection: set
+ * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent, as a header, to the preview's
+ * own origin only (`preview-bypass.mjs`), never printed.
+ * The route list still comes from the local build's manifest, so build the
+ * commit the preview was deployed from.
+ *
  * This is the guard that actually found #189's causes, and CI cannot run it: it
  * needs a built site, and a build needs Contentful credentials CI does not
  * have. `src/app/components/mobile-overflow.stories.tsx` covers the component
@@ -27,6 +33,7 @@
 
 import fs from 'node:fs'
 import { chromium } from 'playwright'
+import { assertLanded, bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -105,10 +112,13 @@ const failures = []
 
 for (const width of WIDTHS) {
   const page = await browser.newPage({ viewport: { width, height: 844 } })
+  await bypassPreview(page, BASE)
 
   for (const route of list) {
     try {
-      await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+      const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+      // A login wall or an error page does not scroll sideways either: only the page itself counts.
+      assertLanded(page, response, BASE)
     } catch (error) {
       failures.push(`${width}px ${route}  could not load: ${error.message.split('\n')[0]}`)
       continue
