@@ -21,7 +21,7 @@ describe("Pretendard cut to the site's Hangul and symbols (SPEC RB-27)", () => {
 
   it('takes over the symbol slices a Korean page used to fetch for its arrows', () => {
     const range = rangeCodePoints(css.match(/unicode-range:([^;]+);/)?.[1] ?? '')
-    for (const ch of ['→', '←', '↗', '●', '◐']) expect(range.has(ch.codePointAt(0) ?? 0), ch).toBe(true)
+    for (const ch of ['→', '←', '↗', '●', '≥']) expect(range.has(ch.codePointAt(0) ?? 0), ch).toBe(true)
   })
 
   it('is one face of the Pretendard family, pointing at the file the layout preloads', () => {

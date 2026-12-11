@@ -46,6 +46,11 @@ const MONTSERRAT_LATIN = [
  * where the label carries `lang="ja"` and the Japanese stack.
  */
 const NOT_SYMBOLS = [
+  // `◐` and `└`: Pretendard's slice ranges claim them, but neither the font nor
+  // the slices has the glyph (fontTools, Pretendard 1.3.9), so they render from
+  // the system font whatever the range says.
+  [0x2514, 0x2514],
+  [0x25d0, 0x25d0],
   [0x1100, 0x11ff],
   [0x3000, 0x30ff],
   [0x3130, 0x318f],
