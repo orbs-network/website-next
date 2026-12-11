@@ -906,6 +906,9 @@ html.dark .rb-pos .band-dark .ip-links .k svg {
 }
 .rb-pos .ip-tl a {
   color: var(--rb-accent);
+  /* Underlined: inside muted prose the accent alone is 1.07:1 against the text around it (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-pos .ip-ring .g {

@@ -167,7 +167,8 @@
 }
 .rb-eco .chip.perps {
   border-color: #e0abe2;
-  color: var(--rb-pink-ink);
+  /* A shade under --rb-pink-ink (#a153a6, 4.29:1 on the tint) to clear AA; dark uses the token. */
+  color: #9a4f9e;
   background: var(--rb-pink-soft);
 }
 .rb-eco .chip.spot {
@@ -196,6 +197,7 @@ html.dark .rb-eco .hero.dots::after {
   background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
 }
 html.dark .rb-eco .chip.perps {
+  color: var(--rb-pink-ink);
   border-color: rgba(227, 162, 231, 0.38);
 }
 html.dark .rb-eco .chip.spot {

@@ -20,7 +20,10 @@
     "visual-review": "node scripts/visual-review.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:keyboard": "node scripts/check-keyboard.mjs",
+    "check:motion": "node scripts/check-motion.mjs"
   },
   "dependencies": {
     "@contentful/rich-text-react-renderer": "^16.1.6",

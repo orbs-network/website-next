@@ -1292,7 +1292,8 @@ html.dark:not(#r21) body main .rb-governance a.btn.x-link:not(.btn-ghost):hover 
   white-space: nowrap;
 }
 .rb-governance .rvc-ledger .st.ok {
-  color: var(--rb-ok);
+  /* Darker than --rb-ok (#1f9d6b, 3.19:1 on the page) so 10px text clears AA. Border keeps the token. */
+  color: #197f57;
   border-color: color-mix(in srgb, var(--rb-ok) 45%, transparent);
 }
 .rb-governance .rvc-ledger .st.no {
