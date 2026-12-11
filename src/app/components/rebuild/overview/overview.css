@@ -969,6 +969,8 @@ html.dark:not(#r22) body .rb-overview .rvc-map .prods .pm-dperps {
   display: flex;
   justify-content: space-around;
   height: 46px;
+  /* How far a dot drops: the wire's height less the dot's 6px. */
+  --rvc-drop: 40px;
   padding-left: 242px;
 }
 .rb-overview .rvc-map .wire i {
@@ -1164,6 +1166,7 @@ html.dark:not(#r22) body .rb-overview .rvc-map .prods .pm-dperps {
   }
   .rb-overview .rvc-map .wire {
     height: 34px;
+    --rvc-drop: 28px;
   }
 }
 html.dark .rb-overview .rvc-map .t-l3 {
@@ -1554,9 +1557,10 @@ html.dark .rb-overview .rvc-map .chains .ch.more {
 .rb-overview .rvc-ov-intro {
   align-items: start;
 }
+/* translateY rather than top, so the loop stays on the compositor (SPEC RB-27). */
 @keyframes rbo-rvc-drop {
   0% {
-    top: 0;
+    transform: translateY(0);
     opacity: 0;
   }
   15% {
@@ -1566,7 +1570,7 @@ html.dark .rb-overview .rvc-map .chains .ch.more {
     opacity: 1;
   }
   100% {
-    top: calc(100% - 6px);
+    transform: translateY(var(--rvc-drop));
     opacity: 0;
   }
 }

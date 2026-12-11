@@ -1732,7 +1732,10 @@ html.dark .rb-dspot .r23-stepnav button {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 0;
+  /* Filled by scaleX rather than width, so the loop stays on the compositor (SPEC RB-27). */
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   background: var(--rb-accent);
   animation: rbs-rvbFill 7.2s ease-in-out infinite;
   animation-delay: inherit;
@@ -2293,14 +2296,14 @@ html.dark .rb-dspot .rvb-steps li.on::before {
 }
 @keyframes rbs-rvbFill {
   0% {
-    width: 0;
+    transform: scaleX(0);
   }
   14%,
   80% {
-    width: 100%;
+    transform: scaleX(1);
   }
   100% {
-    width: 100%;
+    transform: scaleX(1);
     opacity: 0;
   }
 }

@@ -1363,7 +1363,7 @@ html.dark .rb-agentic .terminal.cc {
 }
 .rb-agentic .cc-run .cc-t.cc-pend .cc-d {
   background: var(--cc-faint);
-  animation: rba-cc-blink 0.8s steps(2, start) infinite;
+  animation: rba-cc-blink 0.8s steps(1, end) infinite;
 }
 .rb-agentic .cc-run .cc-t.cc-pend .cc-r {
   opacity: 0;
@@ -1385,7 +1385,7 @@ html.dark .rb-agentic .terminal.cc {
   background: #f4f2ee;
 }
 .rb-agentic .cc-run .cc-caret {
-  animation: rba-cc-blink 1.1s steps(2, start) infinite;
+  animation: rba-cc-blink 1.1s steps(1, end) infinite;
 }
 .rb-agentic .terminal.cc.cc-paused .cc-tb em::after {
   content: attr(data-paused);
@@ -2504,9 +2504,15 @@ html.dark .rb-agentic .r23-stepnav button {
     text-align: center;
   }
 }
+/*
+  On for the first half of each cycle, off for the second, as the reference's
+  visibility blink (steps(2, start) to hidden) was; opacity, so the compositor
+  runs it (SPEC RB-27). The implicit 0% keeps the element's own opacity.
+*/
 @keyframes rba-cc-blink {
+  50%,
   to {
-    visibility: hidden;
+    opacity: 0;
   }
 }
 @keyframes rba-r10Spin {
