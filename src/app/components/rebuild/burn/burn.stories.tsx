@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
-import { BurnTracker } from './burn-tracker'
+import { mountBurnTracker } from './burn-app'
+import { BURN_SERVER_HOST, BurnTracker } from './burn-tracker'
 
 const script = en.common.script
 
@@ -91,6 +92,9 @@ export const MountsAndFollowsTheTheme: Story = {
     await waitFor(() => expect(shadow(canvasElement).root.querySelector('h1')?.textContent).toBe('ORBS Burn Tracker'))
     const { root, bt } = shadow(canvasElement)
     expect(root.querySelector('main')).toBeNull()
+    // Rendered client-side, the template stays a template: the app replaces it with a host of its own.
+    expect(canvasElement.querySelectorAll('#bt-host')).toHaveLength(1)
+    expect(canvasElement.querySelector('template')).toBeNull()
     const html = document.documentElement
     const wasDark = html.classList.contains('dark')
     try {
@@ -101,6 +105,39 @@ export const MountsAndFollowsTheTheme: Story = {
     } finally {
       html.classList.toggle('dark', wasDark)
     }
+  },
+}
+
+/** The shadow root the server-rendered page arrived with, before the app mounted. */
+let parsedRoot: ShadowRoot | null = null
+
+/** The page as the server sends it: the host parsed as HTML, which turns the template into a shadow root. */
+function ServerRendered() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const container = ref.current
+    if (!container) return
+    container.setHTMLUnsafe(BURN_SERVER_HOST)
+    parsedRoot = container.querySelector('#bt-host')?.shadowRoot ?? null
+    const teardown = new AbortController()
+    mountBurnTracker(container, teardown.signal, { showAll: script.burnShowAll, showLatest: script.burnShowLatest })
+    return () => teardown.abort()
+  }, [])
+  return <div ref={ref} />
+}
+
+/**
+ * The app takes over the shadow root the server rendered rather than adding
+ * another, so the page has the app's height before script (SPEC RB-27, CLS).
+ */
+export const TakesOverTheServerRenderedRoot: Story = {
+  render: () => <ServerRendered />,
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(shadow(canvasElement).bt.hasAttribute('lang')).toBe(true))
+    expect(parsedRoot).not.toBeNull()
+    expect(shadow(canvasElement).root).toBe(parsedRoot)
+    expect(canvasElement.querySelectorAll('#bt-host')).toHaveLength(1)
+    expect(shadow(canvasElement).root.querySelector('h1')?.textContent).toBe('ORBS Burn Tracker')
   },
 }
 

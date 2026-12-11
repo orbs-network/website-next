@@ -34,22 +34,34 @@ import { BURN_CSS } from './burn-styles'
 import { BURN_MARKUP } from './burn-markup'
 
 /**
- * @param {HTMLElement} container where to add the `#bt-host` element
+ * @param {HTMLElement} container holding the server-rendered `#bt-host`, or
+ *   where to add one
  * @param {AbortSignal} signal aborting it tears the app down
  * @param {{ showAll: string, showLatest: string }} labels the history toggle's
  *   labels, in the page's language; `{n}` in `showAll` is the burn count
  */
 export function mountBurnTracker(container, signal, labels) {
   /*
-    A new host and shadow root per mount, removed on teardown, so nothing from
-    a previous mount (listeners on the shadow root, a late response) can reach
-    the next one: React runs an effect twice in development.
+    The host and shadow root the server rendered (`burn-tracker.tsx`), so the
+    app lays out before script and does not push the footer down when it
+    mounts (SPEC RB-27, CLS). Without one, as after a client-side navigation,
+    where `<template shadowrootmode>` set through innerHTML stays a template,
+    a new host replaces it.
+
+    Either way a host serves one mount and is removed on teardown, so nothing
+    from a previous mount (listeners on the shadow root, a late response) can
+    reach the next one: React runs an effect twice in development.
   */
-  var host = document.createElement('div')
-  host.id = 'bt-host'
-  container.appendChild(host)
-  var R = host.attachShadow({ mode: 'open' })
-  R.innerHTML = '<style>' + BURN_CSS + '</style>' + BURN_MARKUP
+  var host = container.querySelector('#bt-host')
+  var R = host && host.shadowRoot
+  if (!R) {
+    if (host) host.remove()
+    host = document.createElement('div')
+    host.id = 'bt-host'
+    container.appendChild(host)
+    R = host.attachShadow({ mode: 'open' })
+    R.innerHTML = '<style>' + BURN_CSS + '</style>' + BURN_MARKUP
+  }
   var BT = R.querySelector('.bt-root')
 
   /* Teardown: see the module comment. */
