@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { formatStake } from './format'
+import { formatStake, STAKE_FALLBACK } from './format'
 import { decodeCommittee, readNetworkStats } from './read-network-stats'
 
 /**
@@ -115,5 +115,27 @@ describe('formatStake', () => {
     expect(formatStake(1_189_559_522, 'ja')).toBe('12億')
     expect(formatStake(1_049_000_000, 'en')).toBe('1B')
     expect(formatStake(812_400_000, 'en')).toBe('812M')
+  })
+})
+
+describe('the fallback figure', () => {
+  it('is written per locale, as the reference writes it (#399)', () => {
+    expect(formatStake(STAKE_FALLBACK, 'en')).toBe('1.1B')
+    expect(formatStake(STAKE_FALLBACK, 'ko')).toBe('1.1B')
+    expect(formatStake(STAKE_FALLBACK, 'ja')).toBe('11億')
+  })
+
+  it('is never a literal in a page: every LiveStat formats the shared constant', () => {
+    const root = join(process.cwd(), 'src/app/components/rebuild')
+    const pages = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(
+      (f) => f.endsWith('.tsx') && !f.endsWith('.stories.tsx')
+    )
+    const offenders = pages.filter((f) =>
+      /<LiveStat kind="(total|committee)"[^>]*>\s*[\d.]+(B|億)?\s*<\/LiveStat>/.test(
+        readFileSync(join(root, f), 'utf8')
+      )
+    )
+    expect(pages.length).toBeGreaterThan(10)
+    expect(offenders).toEqual([])
   })
 })

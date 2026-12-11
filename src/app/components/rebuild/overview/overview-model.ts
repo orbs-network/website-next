@@ -53,7 +53,3 @@ export const GUARD_STEP = 7
 export const STAKE_BARS = [
   63, 66, 60, 61, 79, 45, 77, 37, 77, 41, 81, 56, 62, 62, 69, 69, 50, 81, 45, 67, 36, 85,
 ] as const
-
-/** The fallback staking figures, in the static markup until `/api/network-stats/` answers (RB-22). */
-export const STAKE_FALLBACK = 1.1e9
-export const GUARDIANS_FALLBACK = '22'

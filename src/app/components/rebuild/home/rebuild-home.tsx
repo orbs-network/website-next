@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
 import { LiveStat } from '@/app/components/rebuild/live-stat'
+import { formatStake, GUARDIANS_FALLBACK, STAKE_FALLBACK } from '@/app/lib/network-stats/format'
 import { docsUrl, PORTAL_URL } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -448,7 +449,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
               <div>
                 <span className="net-fig">
                   <LiveStat kind="total" locale={locale}>
-                    1.1B
+                    {formatStake(STAKE_FALLBACK, locale)}
                   </LiveStat>
                 </span>
                 <div className="lbl" {...s('network.staked')} />
@@ -456,7 +457,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
               <div>
                 <span className="net-fig">
                   <LiveStat kind="committee" locale={locale}>
-                    22
+                    {GUARDIANS_FALLBACK}
                   </LiveStat>
                 </span>
                 <div className="lbl" {...s('network.guardians')} />

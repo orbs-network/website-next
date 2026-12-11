@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
-import { formatStake } from '@/app/lib/network-stats/format'
+import { GUARDIANS_FALLBACK, STAKE_FALLBACK, formatStake } from '@/app/lib/network-stats/format'
 import { docsUrl } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -20,16 +20,7 @@ import {
   VerifyDiagram,
   type VerifyLabels,
 } from './agentic-illustrations'
-import {
-  AGENTIC_CHAINS,
-  AGENTIC_DOCS,
-  AGENTIC_ROUTES,
-  AGENTIC_VENUES,
-  GUARDIANS_FALLBACK,
-  SKILL_GITHUB,
-  STAKE_FALLBACK,
-  TOOL_WHO,
-} from './agentic-model'
+import { AGENTIC_CHAINS, AGENTIC_DOCS, AGENTIC_ROUTES, AGENTIC_VENUES, SKILL_GITHUB, TOOL_WHO } from './agentic-model'
 import { VerifyWalk } from './verify-walk'
 import './agentic.css'
 

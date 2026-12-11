@@ -63,7 +63,3 @@ export const SOURCES: readonly (Report & { meta: string })[] = [
     meta: 'orbs-network/orbs-ethereum-contracts-v2',
   },
 ]
-
-/** The fallback staking figures, in the static markup until `/api/network-stats/` answers (RB-22). */
-export const STAKE_FALLBACK = 1.1e9
-export const GUARDIANS_FALLBACK = '22'
