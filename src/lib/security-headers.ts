@@ -105,7 +105,12 @@ const PDF_EMBED_HEADERS: Header[] = [
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
 ]
 
-export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()'
+/**
+ * The spec's list without `browsing-topics=()`: current Chrome no longer
+ * recognises the feature and logs a warning for it on every page (operator's
+ * call to drop it).
+ */
+export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
 
 /** Every response: pages, route handlers, `/_next/static` and `public/` files. */
 const SITE_HEADERS: Header[] = [
