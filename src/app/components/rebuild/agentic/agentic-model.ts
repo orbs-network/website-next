@@ -87,8 +87,3 @@ export const AGENTIC_VENUES: readonly AgenticVenue[] = [
     height: 28,
   },
 ]
-
-/** The staked-ORBS figure before the live value arrives: 1.1B (11億 in Japanese). */
-export const STAKE_FALLBACK = 1.1e9
-/** The elected Guardians figure before the live value arrives. */
-export const GUARDIANS_FALLBACK = '22'

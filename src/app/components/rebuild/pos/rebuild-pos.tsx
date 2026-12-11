@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
-import { formatStake } from '@/app/lib/network-stats/format'
+import { GUARDIANS_FALLBACK, STAKE_FALLBACK, formatStake } from '@/app/lib/network-stats/format'
 import { docsUrl } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -10,15 +10,7 @@ import { textLang } from '@/i18n/script'
 import { Icon, type IconName } from '../line-icons'
 import { LiveStat } from '../live-stat'
 import type { StringProps } from '../string-props'
-import {
-  GUARDIAN_PORTAL,
-  GUARDIANS_FALLBACK,
-  POS_CONTRACTS,
-  POS_DOCS,
-  POS_ROUTES,
-  STAKE_FALLBACK,
-  STAKING_APP,
-} from './pos-model'
+import { GUARDIAN_PORTAL, POS_CONTRACTS, POS_DOCS, POS_ROUTES, STAKING_APP } from './pos-model'
 import { RingDrawing } from './ring-drawing'
 import { RingPulse } from './ring-pulse'
 import './pos.css'

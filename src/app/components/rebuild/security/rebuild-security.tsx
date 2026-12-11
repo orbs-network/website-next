@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
-import { formatStake } from '@/app/lib/network-stats/format'
+import { GUARDIANS_FALLBACK, STAKE_FALLBACK, formatStake } from '@/app/lib/network-stats/format'
 import { docsUrl } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -12,14 +12,12 @@ import { LiveStat } from '../live-stat'
 import type { StringProps } from '../string-props'
 import {
   EARLIER_AUDITS,
-  GUARDIANS_FALLBACK,
   JUMP_SECTIONS,
   NETWORK_STATUS,
   SECURITY_DOCS,
   SECURITY_ROUTES,
   SOURCES,
   SPOT_AUDITS,
-  STAKE_FALLBACK,
   type Report,
 } from './security-model'
 import './security.css'

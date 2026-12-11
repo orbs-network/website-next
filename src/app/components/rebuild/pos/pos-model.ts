@@ -21,10 +21,6 @@ export const POS_CONTRACTS = 'https://github.com/orbs-network/orbs-ethereum-cont
 /** "Staking docs", through `docsUrl` (never a docs host literal). */
 export const POS_DOCS = '/network/staking'
 
-/** The fallback staking figures, in the static markup until `/api/network-stats/` answers (RB-22). */
-export const STAKE_FALLBACK = 1.1e9
-export const GUARDIANS_FALLBACK = '22'
-
 /**
  * The committee ring (reference `pos.html`, `[data-ip-ring]`): 22 Guardians
  * on an orbit of radius 150 around the centre of a 440 square, each with

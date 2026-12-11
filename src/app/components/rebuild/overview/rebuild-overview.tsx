@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
-import { formatStake } from '@/app/lib/network-stats/format'
+import { GUARDIANS_FALLBACK, STAKE_FALLBACK, formatStake } from '@/app/lib/network-stats/format'
 import { docsUrl } from '@/app/lib/site'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
@@ -11,15 +11,7 @@ import { ExecutionMark, Icon, PerpsMark, SpotMark, type IconName } from '../line
 import { LiveStat } from '../live-stat'
 import type { StringProps } from '../string-props'
 import { GuardianDots } from './guardian-dots'
-import {
-  GUARDIANS_FALLBACK,
-  NETWORK_STATUS,
-  OVERVIEW_CHAINS,
-  OVERVIEW_DOCS_START,
-  OVERVIEW_ROUTES,
-  STAKE_BARS,
-  STAKE_FALLBACK,
-} from './overview-model'
+import { NETWORK_STATUS, OVERVIEW_CHAINS, OVERVIEW_DOCS_START, OVERVIEW_ROUTES, STAKE_BARS } from './overview-model'
 import './overview.css'
 
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
