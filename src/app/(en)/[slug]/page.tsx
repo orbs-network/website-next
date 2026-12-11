@@ -1,4 +1,5 @@
 import { postMetadata } from '@/app/lib/post-metadata'
+import { slugFromParam } from '@/app/lib/routes'
 import { Separator } from '@/components/ui/separator'
 import { Metadata } from 'next'
 import Image from 'next/image'
@@ -73,7 +74,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
+  const slug = slugFromParam((await params).slug)
   // Must match the source the page body reads, or previewing an unpublished or
   // retitled draft renders draft content under published (or "Post Not Found")
   // metadata.
@@ -90,7 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params
+  const slug = slugFromParam((await params).slug)
   const { isEnabled: isDraft } = await draftMode()
   const post = await getPostBySlug(slug, isDraft)
 
