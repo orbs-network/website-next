@@ -10,7 +10,8 @@
  *   node scripts/check-overflow.mjs --widths 390,360,320,280
  *
  * Previews sit behind Vercel deployment protection: set
- * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent as a header, never printed.
+ * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent, as a header, to the preview's
+ * own origin only (`preview-bypass.mjs`), never printed.
  * The route list still comes from the local build's manifest, so build the
  * commit the preview was deployed from.
  *
@@ -32,6 +33,7 @@
 
 import fs from 'node:fs'
 import { chromium } from 'playwright'
+import { bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -106,14 +108,11 @@ function culprit() {
 
 const list = routes()
 const browser = await chromium.launch()
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 const failures = []
 
 for (const width of WIDTHS) {
-  const page = await browser.newPage({
-    viewport: { width, height: 844 },
-    extraHTTPHeaders: secret ? { 'x-vercel-protection-bypass': secret } : {},
-  })
+  const page = await browser.newPage({ viewport: { width, height: 844 } })
+  await bypassPreview(page, BASE)
 
   for (const route of list) {
     try {

@@ -23,6 +23,7 @@
  */
 
 import { chromium } from 'playwright'
+import { bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -121,7 +122,6 @@ async function watch(ms) {
 }
 
 const browser = await chromium.launch({ channel: 'chrome' })
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 const failures = []
 let checked = 0
 
@@ -129,8 +129,8 @@ async function open(reducedMotion) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     reducedMotion,
-    extraHTTPHeaders: secret ? { 'x-vercel-protection-bypass': secret } : {},
   })
+  await bypassPreview(context, BASE)
   await context.addInitScript(() => window.localStorage.setItem('orbs.analytics-consent.v1', 'denied'))
   await context.addInitScript(instrument)
   return context

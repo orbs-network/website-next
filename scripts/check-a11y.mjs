@@ -10,7 +10,8 @@
  *   node scripts/check-a11y.mjs --pages dperps,faq --themes dark
  *
  * Previews sit behind Vercel deployment protection: set
- * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent as a header, never printed.
+ * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent, as a header, to the preview's
+ * own origin only (`preview-bypass.mjs`), never printed.
  *
  * The component stories already run axe in CI through the Storybook a11y
  * addon. This covers what a story cannot: a whole page as composed, with the
@@ -22,6 +23,7 @@
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
+import { bypassPreview } from './preview-bypass.mjs'
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`)
@@ -70,7 +72,6 @@ const require = createRequire(import.meta.url)
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 
 const browser = await chromium.launch({ channel: 'chrome' })
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 const failures = []
 let checked = 0
 
@@ -78,8 +79,8 @@ for (const theme of THEMES) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     colorScheme: theme,
-    extraHTTPHeaders: secret ? { 'x-vercel-protection-bypass': secret } : {},
   })
+  await bypassPreview(context, BASE)
   // next-themes reads its own key before the system preference.
   await context.addInitScript((t) => window.localStorage.setItem('theme', t), theme)
   const page = await context.newPage()
