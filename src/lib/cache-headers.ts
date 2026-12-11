@@ -5,7 +5,5 @@
  * a new URL and the old one can be kept for good.
  */
 export function cacheHeaders() {
-  return [
-    { source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-  ]
+  return [{ source: '/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }]
 }

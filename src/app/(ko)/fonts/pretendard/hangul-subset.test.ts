@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { rangeCodePoints, siteCodePoints } from '../../../../../scripts/pretendard-site-text.mjs'
 import { HANGUL_SITE_FONT } from './hangul-site-font'
 
 const ROOT = process.cwd()
@@ -9,35 +10,18 @@ const DIR = join(ROOT, 'src/app/(ko)/fonts/pretendard')
 const css = readFileSync(join(DIR, 'hangul-site.css'), 'utf8')
 const layout = readFileSync(join(ROOT, 'src/app/(ko)/layout.tsx'), 'utf8')
 
-/** Every Hangul syllable in a text file under `src/`, as `scripts/subset-pretendard-hangul.mjs` collects them. */
-function siteSyllables(): Set<number> {
-  const found = new Set<number>()
-  const walk = (dir: string) => {
-    for (const name of readdirSync(dir)) {
-      const path = join(dir, name)
-      if (statSync(path).isDirectory()) walk(path)
-      else if (/\.(tsx?|jsx?|mjs|json|md|mdx)$/.test(name))
-        for (const [ch] of readFileSync(path, 'utf8').matchAll(/[\uAC00-\uD7A3]/g)) found.add(ch.codePointAt(0) ?? 0)
-    }
-  }
-  walk(join(ROOT, 'src'))
-  return found
-}
-
-/** The code points a `unicode-range` list covers. */
-function covered(range: string): Set<number> {
-  const out = new Set<number>()
-  for (const [, from, to] of range.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)) {
-    for (let n = parseInt(from, 16); n <= parseInt(to ?? from, 16); n++) out.add(n)
-  }
-  return out
-}
-
-describe("Pretendard cut to the site's Hangul (SPEC RB-27)", () => {
-  it('holds every Hangul syllable in the copy: if not, run `npm run subset-hangul` and commit the output', () => {
-    const range = covered(css.match(/unicode-range:([^;]+);/)?.[1] ?? '')
-    const missing = [...siteSyllables()].filter((n) => !range.has(n)).map((n) => String.fromCodePoint(n))
+describe("Pretendard cut to the site's Hangul and symbols (SPEC RB-27)", () => {
+  it('holds every Hangul syllable and symbol in the copy: if not, run `npm run subset-hangul` and commit the output', () => {
+    const range = rangeCodePoints(css.match(/unicode-range:([^;]+);/)?.[1] ?? '')
+    const missing = siteCodePoints(ROOT)
+      .filter((n) => !range.has(n))
+      .map((n) => String.fromCodePoint(n))
     expect(missing).toEqual([])
+  })
+
+  it('takes over the symbol slices a Korean page used to fetch for its arrows', () => {
+    const range = rangeCodePoints(css.match(/unicode-range:([^;]+);/)?.[1] ?? '')
+    for (const ch of ['→', '←', '↗', '●', '◐']) expect(range.has(ch.codePointAt(0) ?? 0), ch).toBe(true)
   })
 
   it('is one face of the Pretendard family, pointing at the file the layout preloads', () => {
