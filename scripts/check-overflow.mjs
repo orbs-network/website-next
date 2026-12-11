@@ -9,6 +9,11 @@
  *   node scripts/check-overflow.mjs --base https://<preview>.vercel.app
  *   node scripts/check-overflow.mjs --widths 390,360,320,280
  *
+ * Previews sit behind Vercel deployment protection: set
+ * VERCEL_AUTOMATION_BYPASS_SECRET and it is sent as a header, never printed.
+ * The route list still comes from the local build's manifest, so build the
+ * commit the preview was deployed from.
+ *
  * This is the guard that actually found #189's causes, and CI cannot run it: it
  * needs a built site, and a build needs Contentful credentials CI does not
  * have. `src/app/components/mobile-overflow.stories.tsx` covers the component
@@ -101,10 +106,14 @@ function culprit() {
 
 const list = routes()
 const browser = await chromium.launch()
+const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 const failures = []
 
 for (const width of WIDTHS) {
-  const page = await browser.newPage({ viewport: { width, height: 844 } })
+  const page = await browser.newPage({
+    viewport: { width, height: 844 },
+    extraHTTPHeaders: secret ? { 'x-vercel-protection-bypass': secret } : {},
+  })
 
   for (const route of list) {
     try {
