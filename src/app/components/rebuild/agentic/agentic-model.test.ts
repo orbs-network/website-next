@@ -15,6 +15,7 @@ import { AGENTIC_CHAINS, AGENTIC_DOCS, AGENTIC_ROUTES, AGENTIC_VENUES, TOOL_WHO 
 import { SESSION_REST_MS, sessionPlan } from './agentic-terminal'
 import { orbFrame } from './verify-orb'
 import { RebuildAgentic } from './rebuild-agentic'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -214,7 +215,7 @@ describe('rebuilt Agentic page', () => {
     async (locale) => {
       const meta = await agenticMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/agentic', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

@@ -49,7 +49,7 @@ export async function marketingMetadata(path: string, locale: Locale): Promise<M
       description,
       path: alternates.canonical,
       locale,
-      image: marketingSocialImage(path, locale),
+      image: marketingSocialImage(path),
     }),
   }
 }

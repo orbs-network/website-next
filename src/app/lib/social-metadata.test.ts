@@ -25,7 +25,7 @@ describe('page sharing metadata', () => {
     }
     const metadata = withSocialMetadata(original, {
       locale: 'ko',
-      image: { url: '/social/dspot.png', width: 1200, height: 630 },
+      image: { url: '/social/dtwap.png', width: 1200, height: 630 },
     })
     expect(metadata.alternates).toEqual(original.alternates)
     expect(metadata.robots).toEqual(original.robots)
@@ -35,18 +35,17 @@ describe('page sharing metadata', () => {
       description: '설명',
       locale: 'ko_KR',
       url: original.alternates.canonical,
-      images: [{ url: 'https://www.orbs.com/social/dspot.png', width: 1200, height: 630, alt: '제목' }],
+      images: [{ url: 'https://www.orbs.com/social/dtwap.png', width: 1200, height: 630, alt: '제목' }],
     })
     expect(metadata.twitter).toMatchObject({
       title: '제목 | Orbs',
       description: '설명',
-      images: [{ url: 'https://www.orbs.com/social/dspot.png', alt: '제목' }],
+      images: [{ url: 'https://www.orbs.com/social/dtwap.png', alt: '제목' }],
     })
   })
 
-  it('only uses hero artwork where that locale actually displays a hero', () => {
-    expect(marketingSocialImage('/execution-services', 'en')?.url).toBe('/social/execution-services.png')
-    expect(marketingSocialImage('/execution-services', 'ja')).toBeUndefined()
-    expect(marketingSocialImage('/contact', 'en')).toBeUndefined()
+  it('only uses hero artwork for a page that has some', () => {
+    expect(marketingSocialImage('/dtwap')?.url).toBe('/social/dtwap.png')
+    expect(marketingSocialImage('/contact')).toBeUndefined()
   })
 })

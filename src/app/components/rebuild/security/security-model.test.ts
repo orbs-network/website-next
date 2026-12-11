@@ -13,6 +13,7 @@ import { findLocaleMarketingPage } from '@/app/marketing/registry'
 import { RebuildSecurity } from './rebuild-security'
 import { securityMetadata } from './security-metadata'
 import { EARLIER_AUDITS, JUMP_SECTIONS, NETWORK_STATUS, SECURITY_ROUTES, SOURCES, SPOT_AUDITS } from './security-model'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -152,7 +153,7 @@ describe('rebuilt Security and audits page', () => {
     async (locale) => {
       const meta = await securityMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/security-and-audits', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)
