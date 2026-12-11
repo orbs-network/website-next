@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { marketingSocialImage, socialMetadata } from '@/app/lib/social-metadata'
+import { rebuildShareImage, rebuildTabTitle } from '@/app/lib/rebuild-share'
+import { socialMetadata } from '@/app/lib/social-metadata'
 import { localeAlternates, placeholderRobots } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { textTags } from '@/i18n/rebuild/rich'
@@ -10,9 +11,9 @@ const PATH = '/security-and-audits'
 /**
  * Metadata for the three Security and audits pages, from the rebuild catalog.
  *
- * The title is absolute: the catalog's already ends "| Orbs", so the root
- * template (`%s | Orbs`) would say it twice. The share cards get the same
- * title for the same reason. New share images are RB-24's.
+ * The tab gets the reference's short title, in the "dPERPS / Orbs" form
+ * (RB-24); the share cards keep the catalog's long `meta.title`, which already
+ * carries the brand, with the page's share image for this locale.
  */
 export async function securityMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'rb.security-and-audits' })
@@ -24,10 +25,10 @@ export async function securityMetadata(locale: Locale): Promise<Metadata> {
     description,
     locale,
     path: alternates.canonical,
-    image: marketingSocialImage(PATH, locale),
+    image: rebuildShareImage(PATH, locale),
   })
   return {
-    title: { absolute: title },
+    title: { absolute: rebuildTabTitle(PATH, locale) },
     description,
     alternates,
     robots: placeholderRobots(PATH, locale),

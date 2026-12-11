@@ -13,6 +13,7 @@ import { GOVERNANCE_POST_SLUGS } from '@/content/shared/governance'
 import { governanceMetadata } from './governance-metadata'
 import { GOVERNANCE_ROUTES, LEDGER, OIP_DWELL_MS, OIPS_REPO, REEL, SNAPSHOT_SPACE } from './governance-model'
 import { RebuildGovernance } from './rebuild-governance'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -176,7 +177,7 @@ describe('rebuilt Governance page', () => {
     async (locale) => {
       const meta = await governanceMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/governance', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

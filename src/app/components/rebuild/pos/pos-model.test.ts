@@ -23,6 +23,7 @@ import {
   STAKING_APP,
 } from './pos-model'
 import { RebuildPos } from './rebuild-pos'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -167,7 +168,7 @@ describe('rebuilt Proof of Stake page', () => {
     async (locale) => {
       const meta = await posMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/pos', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

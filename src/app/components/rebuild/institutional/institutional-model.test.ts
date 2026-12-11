@@ -21,6 +21,7 @@ import {
   VOLUME_FIGURE,
 } from './institutional-model'
 import { RebuildInstitutional } from './rebuild-institutional'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -174,7 +175,7 @@ describe('rebuilt Institutional page', () => {
     async (locale) => {
       const meta = await institutionalMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/institutional', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

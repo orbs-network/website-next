@@ -11,6 +11,7 @@ import keys from '@/i18n/rebuild/keys.json'
 import { initialChart } from './hero-chart'
 import { homeMetadata } from './home-metadata'
 import { CHAINS, HOME_DOCS, HOME_ROUTES, KO_POSITIONS_MARKET, VENUES } from './home-model'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 
@@ -130,7 +131,7 @@ describe('rebuilt home', () => {
     async (locale) => {
       const meta = await homeMetadata(locale)
       const title = String(lookup(CATALOGS[locale].home, 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/', locale) })
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)
       expect(String(meta.description)).not.toMatch(/<wbr>/)

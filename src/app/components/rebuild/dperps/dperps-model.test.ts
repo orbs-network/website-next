@@ -13,6 +13,7 @@ import { dperpsMetadata } from './dperps-metadata'
 import { CODE_SAMPLES, DPERPS_DOCS, DPERPS_ROUTES, PERPS_VENUES, dexsHeading, sampleText } from './dperps-model'
 import { initialChart } from './perps-chart'
 import { ASKS, BIDS, CANDLES, TRADES } from './perps-hero-data'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 
@@ -103,7 +104,7 @@ describe('rebuilt dPERPS page', () => {
     async (locale) => {
       const meta = await dperpsMetadata(locale)
       const title = String(lookup(CATALOGS[locale].dperps, 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/dperps', locale) })
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)
       expect(String(meta.description)).not.toMatch(/<wbr>/)

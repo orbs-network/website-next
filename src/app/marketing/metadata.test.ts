@@ -11,6 +11,7 @@ import { localeAlternates, localesFor, placeholderRobots } from '@/i18n/availabi
 import type { Locale } from '@/i18n/locales'
 import { DEFAULT_SOCIAL_IMAGE } from '@/app/lib/social-metadata'
 import { marketingMetadata } from './metadata'
+import { REBUILD_SHARE } from '@/app/lib/rebuild-share'
 
 vi.mock('next-intl/server', () => ({
   getTranslations: async ({ locale, namespace }: { locale: Locale; namespace: string }) =>
@@ -25,6 +26,16 @@ vi.mock('next-intl/server', () => ({
     }),
 }))
 
+const RB = { en: rbEn, ja: rbJa, ko: rbKo }
+const RB_NAMESPACES: Record<string, string> = { '/': 'home', '/news': 'news' }
+
+/** The rebuild catalog's long `meta.title`, with its inline tags dropped as the metadata does. */
+async function rebuiltLongTitle(path: string, locale: Locale): Promise<string> {
+  const ns = RB_NAMESPACES[path] ?? path.slice(1)
+  const meta = (RB[locale] as unknown as Record<string, { meta: { title: string } }>)[ns].meta
+  return meta.title.replace(/<[^>]+>/g, '')
+}
+
 const routes = MARKETING_PAGE_PATHS.flatMap((path) => localesFor(path).map((locale) => ({ path, locale })))
 
 describe('marketing social metadata coverage', () => {
@@ -32,12 +43,17 @@ describe('marketing social metadata coverage', () => {
     '$locale $path retains its SEO policy and emits its own sharing metadata',
     async ({ path, locale }) => {
       const metadata = await marketingMetadata(path, locale)
-      // A rebuilt page's catalog title already names the brand, so it is absolute
-      // and shared as it is; the others go through the root `%s | Orbs` template.
-      const shareTitle =
-        typeof metadata.title === 'object' && metadata.title && 'absolute' in metadata.title
-          ? metadata.title.absolute
-          : `${metadata.title} | Orbs`
+      // A rebuilt page has an absolute short tab title ("dPERPS / Orbs") and
+      // shares its catalog's long title, which already names the brand; the
+      // others go through the root `%s | Orbs` template.
+      const share = REBUILD_SHARE[path]
+      const shareTitle = share ? await rebuiltLongTitle(path, locale) : `${metadata.title} | Orbs`
+      if (share) {
+        expect(metadata.title).toEqual({ absolute: share.tab[locale] })
+        expect(metadata.openGraph?.images).toEqual([
+          expect.objectContaining({ url: `https://www.orbs.com/social/${locale}/${share.image}.png`, alt: shareTitle }),
+        ])
+      }
       expect(metadata.title).toBeTruthy()
       expect(metadata.description).toBeTruthy()
       expect(metadata.alternates).toEqual(localeAlternates(path, locale))
@@ -57,12 +73,12 @@ describe('marketing social metadata coverage', () => {
     }
   )
 
-  it('uses Orbs artwork for a page without a hero and the new dPERPS hero where present', async () => {
+  it('uses Orbs artwork for a page without a hero and the Korean share image on the rebuilt dPERPS page', async () => {
     expect((await marketingMetadata('/contact', 'en')).openGraph).toMatchObject({
       images: [{ url: `https://www.orbs.com${DEFAULT_SOCIAL_IMAGE.url}` }],
     })
     expect((await marketingMetadata('/dperps', 'ko')).openGraph).toMatchObject({
-      images: [{ url: 'https://www.orbs.com/social/dperps.png' }],
+      images: [{ url: 'https://www.orbs.com/social/ko/dperps.png', width: 1200, height: 630 }],
     })
   })
 })

@@ -13,6 +13,7 @@ import keys from '@/i18n/rebuild/keys.json'
 import { mediaMetadata } from './media-metadata'
 import { hasPublisherName, mentionDate, pageItems, parseNewsPage, publisherName } from './media-model'
 import { RebuildMediaPage } from './rebuild-media-page'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -278,7 +279,7 @@ describe('Media in every language', () => {
     })
     const first = await mediaMetadata(locale)
     const title = plain(lookup(CATALOGS[locale][NS], 'meta.title'))
-    expect(first.title).toEqual({ absolute: title })
+    expect(first.title).toEqual({ absolute: rebuildTabTitle('/news', locale) })
     expect(first.openGraph?.title).toBe(title)
     expect(first.alternates?.canonical).toBe(`https://www.orbs.com${PREFIX[locale]}/news/`)
     expect(first.robots).toBeUndefined()

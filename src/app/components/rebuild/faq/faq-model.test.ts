@@ -14,6 +14,7 @@ import keys from '@/i18n/rebuild/keys.json'
 import { faqMetadata } from './faq-metadata'
 import { CURRENT_LINE_PX, currentSection, FAQ_ROUTES, FAQ_SECTIONS } from './faq-model'
 import { RebuildFaqPage } from './rebuild-faq-page'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -177,7 +178,7 @@ describe('rebuilt FAQ page', () => {
     async (locale) => {
       const meta = await faqMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/faq', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

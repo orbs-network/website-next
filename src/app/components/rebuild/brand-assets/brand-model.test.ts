@@ -27,6 +27,7 @@ import {
   turnSeconds,
 } from './brand-model'
 import { RebuildBrandAssets } from './rebuild-brand-assets'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -228,7 +229,7 @@ describe('Brand assets in every language', () => {
   it.each(LOCALES)('takes its %s title and description from the catalog, without a second brand', async (locale) => {
     const meta = await brandAssetsMetadata(locale)
     const title = plain(lookup(CATALOGS[locale][NS], 'meta.title'))
-    expect(meta.title).toEqual({ absolute: title })
+    expect(meta.title).toEqual({ absolute: rebuildTabTitle('/brand-assets', locale) })
     expect(title.match(/Orbs$/g)).toHaveLength(1)
     expect(meta.openGraph?.title).toBe(title)
     expect(meta.twitter?.title).toBe(title)

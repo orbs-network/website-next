@@ -13,6 +13,7 @@ import { esMetadata } from './es-metadata'
 import { ES_DOCS, ES_ROUTES, LAMBDA_CODE } from './es-model'
 import { LAMBDA_FRAMES, LAMBDA_LOOP_MS } from './lambda-run'
 import { RebuildExecutionServices } from './rebuild-execution-services'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -150,7 +151,7 @@ describe('rebuilt Execution Services page', () => {
     async (locale) => {
       const meta = await esMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/execution-services', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

@@ -12,6 +12,7 @@ import { findLocaleMarketingPage } from '@/app/marketing/registry'
 import { RebuildEcosystem } from './rebuild-ecosystem'
 import { ecosystemMetadata } from './ecosystem-metadata'
 import { CARDS, ECOSYSTEM_ROUTES, FILTERS, filterCount } from './ecosystem-model'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -227,7 +228,7 @@ describe('rebuilt Ecosystem page', () => {
     async (locale) => {
       const meta = await ecosystemMetadata(locale)
       const title = String(lookup(CATALOGS[locale][NS], 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/ecosystem', locale) })
       expect(title.match(/Orbs$/g)).toHaveLength(1)
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)

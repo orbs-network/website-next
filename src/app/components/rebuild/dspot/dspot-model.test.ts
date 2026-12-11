@@ -16,6 +16,7 @@ import { wavePaths } from './hero-waves'
 import { RebuildDspot } from './rebuild-dspot'
 import { signWindowClass, walkIndex } from './sign-walk'
 import { SPHERE_EDGE_COUNT, SPHERE_POINT_COUNT, SPHERE_START_ANGLE, sphereFrame } from '../sphere-geometry'
+import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -110,7 +111,7 @@ describe('rebuilt dSPOT page', () => {
     async (locale) => {
       const meta = await dspotMetadata(locale)
       const title = String(lookup(CATALOGS[locale].dspot, 'meta.title')).replace(/<\/?wbr>/g, '')
-      expect(meta.title).toEqual({ absolute: title })
+      expect(meta.title).toEqual({ absolute: rebuildTabTitle('/dspot', locale) })
       expect(meta.openGraph?.title).toBe(title)
       expect(meta.twitter?.title).toBe(title)
       expect(String(meta.description)).not.toMatch(/<wbr>/)

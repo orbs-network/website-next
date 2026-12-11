@@ -14,11 +14,11 @@ export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
 }
 
 const OG_LOCALES: Record<Locale, string> = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' }
-const heroes: Record<string, { source: string; locales?: readonly string[] }> = heroImages
+const heroes: Record<string, { source: string }> = heroImages
 
-export function marketingSocialImage(path: string, locale: Locale): SocialImage | undefined {
-  const hero = heroes[path]
-  if (!hero || (hero.locales && !hero.locales.includes(locale))) return undefined
+/** The share image made from a not-yet-rebuilt page's hero artwork; rebuilt pages use `rebuildShareImage`. */
+export function marketingSocialImage(path: string): SocialImage | undefined {
+  if (!heroes[path]) return undefined
   return { url: `/social${path}.png`, width: 1200, height: 630 }
 }
 
