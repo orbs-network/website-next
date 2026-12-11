@@ -11,6 +11,15 @@ function ownAnimations(el: Element): Animation[] {
   return el.getAnimations({ subtree: true }).filter((a) => a.effect instanceof KeyframeEffect && a.effect.target === el)
 }
 
+/**
+ * A block that already pauses its own loops off screen (the brand-assets orbit,
+ * the institutional mesh, the agentic diagrams), and is left to do so. Two
+ * pausers on one set of loops disagree: this would give a child back time its
+ * parent, paused by the component, never got, and the orbit's counter-rotating
+ * wordmarks would tilt.
+ */
+export const PAUSES_ITSELF = 'data-pauses-itself'
+
 const isLoop = (a: Animation) => a.effect?.getTiming().iterations === Infinity
 
 /**
@@ -104,7 +113,8 @@ export function PauseLoopsOffScreen() {
       { threshold: 0 }
     )
     const track = (el: Element) => {
-      if (tracked.has(el) || !main.contains(el) || !ownAnimations(el).some(isLoop)) return
+      if (tracked.has(el) || !main.contains(el) || el.closest(`[${PAUSES_ITSELF}]`)) return
+      if (!ownAnimations(el).some(isLoop)) return
       tracked.add(el)
       const box = watchBox(el, main)
       boxOf.set(el, box)

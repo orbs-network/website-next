@@ -7,7 +7,7 @@ import { OFF_SCREEN_CLASS, PauseLoopsOffScreen, watchBox } from './pause-loops-o
  * paused, one in view is not, a one-shot animation is left alone, and a loop
  * coming back into view rejoins the loops it ran in step with. A loop that
  * carries its element out of view is judged by its container, and a loop that
- * starts late is found when it starts.
+ * starts late is found when it starts. A block that pauses itself is left to.
  */
 const SPIN = { animation: 'pause-story-spin 4s linear infinite', width: 20, height: 20, display: 'block' }
 
@@ -28,6 +28,9 @@ function Harness() {
         <i data-testid="far" style={SPIN} />
         <i data-testid="held" style={{ ...SPIN, animationPlayState: 'paused' }} />
         <i data-testid="late" style={{ width: 20, height: 20, display: 'block' }} />
+        <div data-pauses-itself="">
+          <i data-testid="own" style={SPIN} />
+        </div>
       </section>
       <section style={{ marginTop: 4000 }}>
         <i data-testid="once" style={{ ...SPIN, animationIterationCount: 1 }} />
@@ -52,6 +55,8 @@ export const PausesOnlyLoopsOutOfView: Story = {
       await expect(animation(get('far')).playState).toBe('paused')
     })
     await expect(animation(get('near')).playState).toBe('running')
+    // A block that pauses itself is its own business.
+    await expect(get('own').classList.contains(OFF_SCREEN_CLASS)).toBe(false)
     // A one-shot animation is not a loop: nothing pauses it.
     await expect(get('once').classList.contains(OFF_SCREEN_CLASS)).toBe(false)
     const heldAt = time(get('held'))

@@ -36,7 +36,7 @@ export function HubPause({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div ref={ref} className="r13-arch r21-ihub" data-r13-anim="" aria-hidden="true">
+    <div ref={ref} className="r13-arch r21-ihub" data-r13-anim="" data-pauses-itself="" aria-hidden="true">
       {children}
     </div>
   )

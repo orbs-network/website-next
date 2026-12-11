@@ -64,7 +64,7 @@ export function ScrollToTop({ label, lang }: { label: string; lang?: string }) {
       onClick={scrollToTop}
       aria-label={label}
       lang={lang}
-      className="fixed bottom-6 right-6 z-50 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background text-fg shadow-md transition-colors hover:border-accent-primary hover:text-accent-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      className="fixed bottom-6 right-6 z-50 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background text-fg shadow-md transition-colors hover:border-accent-primary hover:text-accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {/* Decorative: the button is already named by `aria-label`. */}
       <ArrowUp className="size-5" aria-hidden focusable="false" />

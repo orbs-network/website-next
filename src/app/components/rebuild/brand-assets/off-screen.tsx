@@ -41,7 +41,7 @@ export function OffScreenDiv({ className, children }: { className: string; child
   const ref = useRef<HTMLDivElement>(null)
   useOnScreen(ref, (on) => toggleOff(ref.current, on))
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} data-pauses-itself="">
       {children}
     </div>
   )

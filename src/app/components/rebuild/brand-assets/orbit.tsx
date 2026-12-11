@@ -95,7 +95,7 @@ export function Orbit({ label }: { label: Words }) {
   }, [])
 
   return (
-    <div ref={sysRef} className="orbit-sys" role="img" aria-label={label.text} lang={label.lang}>
+    <div ref={sysRef} className="orbit-sys" role="img" aria-label={label.text} lang={label.lang} data-pauses-itself="">
       <div className="plane">
         <svg className="dsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1="0" y1="50" x2="100" y2="50" />

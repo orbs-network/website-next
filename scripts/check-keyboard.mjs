@@ -4,8 +4,10 @@
  * (SPEC RB-26). Tabs from the top of the page to the end and fails when:
  *   - the first Tab does not land on the skip link, or the skip link does not
  *     move focus into `<main>`;
- *   - a focused element shows no focus indicator (no outline and no box-shadow
- *     ring), or its outline is thinner than the 2px ring the spec asks for;
+ *   - a focused element shows no focus indicator, or one thinner than the 2px
+ *     ring the spec asks for. An indicator is a visible outline, or a
+ *     box-shadow shaped like a ring (no offset, a spread, a visible colour); a
+ *     drop shadow is not one;
  *   - focus lands on something invisible (zero size, or `visibility: hidden`)
  *     that is not the skip link;
  *   - focus gets stuck (the same element twice in a row) or trapped (back to
@@ -66,6 +68,7 @@ async function describeFocus() {
     new Promise((resolve) => setTimeout(resolve, 1000)),
   ])
   const cs = getComputedStyle(el)
+  const visible = (color) => !/^rgba\(.*,\s*0\)$/.test(color) && color !== 'transparent'
   const rect = el.getBoundingClientRect()
   const tag = el.tagName.toLowerCase()
   const name = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)
@@ -83,8 +86,15 @@ async function describeFocus() {
     })(),
     skip: el.matches('a[href="#main"]'),
     inMain: !!(el.closest('main') ?? el.getRootNode().host?.closest('main')),
-    outline: cs.outlineStyle !== 'none' ? parseFloat(cs.outlineWidth) : 0,
-    ring: cs.boxShadow !== 'none',
+    outline: cs.outlineStyle !== 'none' && visible(cs.outlineColor) ? parseFloat(cs.outlineWidth) : 0,
+    ring: Math.max(
+      0,
+      ...(cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/)).map((shadow) => {
+        const [x, y, , spread = 0] = [...shadow.matchAll(/(-?[\d.]+)px/g)].map((m) => parseFloat(m[1]))
+        const color = shadow.match(/rgba?\([^)]*\)/)?.[0]
+        return x === 0 && y === 0 && color && visible(color) ? spread : 0
+      })
+    ),
     invisible: rect.width === 0 || rect.height === 0 || cs.visibility === 'hidden',
   }
 }
@@ -155,7 +165,8 @@ for (const theme of THEMES) {
           if (f.skip) continue
           if (f.invisible) problems.push(`focus on an invisible element: ${f.id}`)
           else if (!f.outline && !f.ring) problems.push(`no focus indicator: ${f.id}`)
-          else if (f.outline && f.outline < 2 && !f.ring) problems.push(`focus outline ${f.outline}px: ${f.id}`)
+          else if (Math.max(f.outline, f.ring) < 2)
+            problems.push(`focus ring ${Math.max(f.outline, f.ring)}px: ${f.id}`)
         }
         stopCount = stops
         if (stops === MAX_STOPS) problems.push(`more than ${MAX_STOPS} tab stops; not checked to the end`)
