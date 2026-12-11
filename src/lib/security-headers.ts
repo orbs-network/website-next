@@ -91,6 +91,13 @@ export const ENFORCED_POLICY = "frame-ancestors 'none'"
  * without any page's own headers being checked again. The test checks each
  * path is a file in `public/`, so a rename cannot leave a rule pointing at a
  * 404.
+ *
+ * One gap remains and is accepted: Next matches sources case-insensitively and
+ * config has no case-sensitive form, so a case variant of a PDF path (an HTML
+ * 404) gets the relaxed pair too. Nothing can put it in a frame: `'self'`
+ * requires every ancestor to be this origin, every page refuses all framing,
+ * and the only frames on the site are the exact `paper.pdf` paths. Closing it
+ * would take a `proxy.ts` comparing exact paths.
  */
 export const EMBEDDED_PDFS: readonly string[] = [...new Set(WHITE_PAPERS.map((paper) => paper.pdf))]
 const PDF_EMBED_HEADERS: Header[] = [

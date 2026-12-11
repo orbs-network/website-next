@@ -49,6 +49,15 @@ describe('hostOf', () => {
     expect(hostOf('https://user:pass@tracker.example:8443/pixel.gif?uid=123#f')).toBe('tracker.example:8443')
   })
 
+  it.each([
+    'https://203.0.113.42/private',
+    'http://192.168.1.10:8080/x',
+    'http://2130706433/',
+    'https://[2001:db8::1]/x',
+  ])('reduces the IP-addressed URL %s to ip', (value) => {
+    expect(hostOf(value)).toBe('ip')
+  })
+
   it.each(['inline', 'eval', 'data', 'blob', 'self'])('keeps the CSP keyword %s', (keyword) => {
     expect(hostOf(keyword)).toBe(keyword)
   })

@@ -58,8 +58,15 @@ const BLOCKED_KEYWORDS = new Set([
 ])
 
 const HOST = /^[a-z0-9.-]{1,253}(:\d{1,5})?$/
+/** An IPv4 literal, as `URL` normalises one (IPv6 literals keep their brackets, which `HOST` already refuses). */
+const IPV4 = /^\d{1,3}(\.\d{1,3}){3}(:\d{1,5})?$/
 
-/** A URL's host (with any port), or a CSP keyword; never a path, query, fragment or credentials. */
+/**
+ * A URL's host (with any port), or a CSP keyword; never a path, query,
+ * fragment or credentials. An IP address is `ip`: a resource served from a
+ * bare address can be somebody's own machine, and the address is personal
+ * data the log has no use for.
+ */
 export function hostOf(value: unknown): string {
   if (typeof value !== 'string' || value === '') return 'none'
   const keyword = value.toLowerCase()
@@ -67,6 +74,7 @@ export function hostOf(value: unknown): string {
   try {
     const url = new URL(value)
     if (url.protocol === 'data:' || url.protocol === 'blob:') return url.protocol.slice(0, -1)
+    if (IPV4.test(url.host) || url.host.startsWith('[')) return 'ip'
     return HOST.test(url.host) ? url.host : 'other'
   } catch {
     return 'other'
