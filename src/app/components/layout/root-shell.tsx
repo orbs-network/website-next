@@ -10,6 +10,7 @@ import { textLang } from '@/i18n/script'
 import { Analytics } from '@/app/components/analytics/analytics'
 import { localeHref } from '@/i18n/availability'
 import { SiteHeader } from '@/app/components/rebuild/header/site-header'
+import { PauseLoopsOffScreen } from '@/app/components/rebuild/pause-loops-off-screen'
 import { SiteFooter } from '@/app/components/rebuild/footer/site-footer'
 import { ScrollToTop } from './scroll-to-top'
 import { siteUrl } from '@/app/lib/site'
@@ -121,6 +122,7 @@ export async function RootShell({
             <main id="main">{children}</main>
             <SiteFooter locale={locale} />
             <ScrollToTop label={scrollToTopLabel} lang={textLang(scrollToTopLabel, locale)} />
+            <PauseLoopsOffScreen />
           </ThemeProvider>
         </NextIntlClientProvider>
         {/* Owns the tag AND the consent banner, so the two cannot diverge. */}

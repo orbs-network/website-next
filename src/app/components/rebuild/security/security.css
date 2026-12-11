@@ -186,6 +186,11 @@ html body .rb-sec .rvb-report .meta {
   font-size: 11.5px;
   opacity: 0.75;
 }
+/* On light, the faded muted text is 3.34:1; the same shade as a solid colour, darkened to clear AA. */
+html:not(.dark) body .rb-sec .rvb-report .meta {
+  opacity: 1;
+  color: #6e727a;
+}
 html body .rb-sec .rvb-report .go {
   font-size: 14px;
   font-weight: 600;

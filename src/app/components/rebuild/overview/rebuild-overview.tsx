@@ -87,7 +87,7 @@ export async function RebuildOverview({ locale }: { locale: Locale }) {
 
   const start = commonText('footer.startBuilding')
   /** A tier's title and line, beside it. */
-  const tierLabel = (title: StringProps, body: string, extra?: ReactNode) => (
+  const tierLabel = (title: StringProps & { id?: string }, body: string, extra?: ReactNode) => (
     <div className="tl">
       <b {...title} />
       <span {...s(body)} />
@@ -152,8 +152,14 @@ export async function RebuildOverview({ locale }: { locale: Locale }) {
             </div>
             {WIRE}
             <div className="tier t-chains">
-              {tierLabel(s('map.chains.title'), 'map.chains.body')}
-              <div className="row chains">
+              {tierLabel({ ...s('map.chains.title'), id: 'ovChainsTitle' }, 'map.chains.body')}
+              {/*
+                Focusable and named: in Japanese the chips outgrow the row, which
+                then scrolls sideways, and a scroll area nothing inside can take
+                focus is out of reach from the keyboard (axe
+                scrollable-region-focusable).
+              */}
+              <div className="row chains" tabIndex={0} role="region" aria-labelledby="ovChainsTitle">
                 {OVERVIEW_CHAINS.map((c) => (
                   <span key={c.name} className="ch" lang={textLang(c.name, locale)}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- a 16px mark, as the reference serves it */}

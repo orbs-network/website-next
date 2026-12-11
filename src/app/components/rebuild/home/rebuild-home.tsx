@@ -14,7 +14,6 @@ import { HeroScreen } from './hero-screen'
 import { CHAINS, HOME_DOCS, HOME_ROUTES, KO_POSITIONS_MARKET, VENUES, type Venue } from './home-model'
 import { SpotWidget, type Copy, type SpotWidgetCopy } from './spot-widget'
 import { NewsletterSignup, type NewsletterCopy } from './newsletter-signup'
-import { PauseOffScreen } from './pause-off-screen'
 import { SwipeRow } from '../swipe-row'
 import './home.css'
 
@@ -244,7 +243,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <PauseOffScreen className="section line-top why-orbs" id="why">
+      <section className="section line-top why-orbs" id="why">
         <div className="rb-wrap">
           <div className="why-head">
             <span className="eyebrow pink" {...s('why.eyebrow')} />
@@ -401,7 +400,7 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
             <Link className="link-arrow" href={route(HOME_ROUTES.dperps)} {...s('why.explore')} />
           </div>
         </div>
-      </PauseOffScreen>
+      </section>
 
       <section className="section line-top" id="spot">
         <div className="rb-wrap two-col spot-cols">

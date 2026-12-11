@@ -170,6 +170,8 @@ export function useStepWalk<L extends HTMLElement>(
       ? {
           role: 'button' as const,
           tabIndex: 0,
+          // Which step the picture shows, for a reader who cannot see the highlight.
+          'aria-current': i === k ? ('step' as const) : undefined,
           onClick: () => go(i),
           onKeyDown: (e: KeyboardEvent<HTMLElement>) => onKey(e, i),
         }

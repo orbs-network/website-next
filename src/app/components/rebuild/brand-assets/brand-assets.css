@@ -29,6 +29,11 @@
   --mute: #59595a;
   --ok: #0f8f5f;
   --no: #d6384a;
+  /* Text in the do/don't colours: a shade darker than the swatches so small labels clear AA. */
+  --ok-ink: #0d7f54;
+  --no-ink: #d32c3f;
+  /* #b8860b in the reference: 3.25:1 on white, but it is the dark theme's value. */
+  --amber-ink: #966d09;
   --cyan: #2cedfc;
   --peri: #7a89e9;
   --pink: #dc8ae0;
@@ -74,6 +79,18 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 500;
+}
+/*
+  Not in the reference, which left the page to the browser's 1px ring: the
+  site's 2px Orbs-blue ring (SPEC RB-26). Lighter in dark, where indigo is
+  under 3:1 on the page, as the other pages' dark bands do.
+*/
+.rb-bk :focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+html.dark .rb-bk :focus-visible {
+  outline-color: var(--rb-peri-300);
 }
 .rb-bk .btn {
   display: inline-flex;
@@ -337,10 +354,10 @@
   margin-bottom: 8px;
 }
 .rb-bk .mrow .words .y b {
-  color: var(--ok);
+  color: var(--ok-ink);
 }
 .rb-bk .mrow .words .n b {
-  color: var(--no);
+  color: var(--no-ink);
 }
 @media (max-width: 56.25em) {
   .rb-bk .mrow {
@@ -887,13 +904,13 @@
   margin-bottom: 16px;
 }
 .rb-bk .perm .y h4 {
-  color: var(--ok);
+  color: var(--ok-ink);
 }
 .rb-bk .perm .a h4 {
-  color: #b8860b;
+  color: var(--amber-ink);
 }
 .rb-bk .perm .n h4 {
-  color: var(--no);
+  color: var(--no-ink);
 }
 .rb-bk .perm li {
   list-style: none;
@@ -1583,6 +1600,9 @@
   --mute: #a2a2ad;
   --ok: #3ccf91;
   --no: #ff6b7a;
+  --ok-ink: var(--ok);
+  --no-ink: var(--no);
+  --amber-ink: #b8860b;
   color-scheme: dark;
 }
 :root.dark .rb-bk .xdef,

@@ -58,7 +58,17 @@ export function SignWalk({
   return (
     <div className="rvb-sign">
       <div className="r23-col">
-        <ol ref={listRef} className={live ? 'rvb-steps r16-steps-on' : 'rvb-steps'} id="rvbSteps">
+        {/*
+          Once the steps are buttons they are no longer list items, so the list
+          role goes with them: an `<ol>` of buttons is a broken list (axe `list`).
+          Before the script runs it is the reference's plain ordered list.
+        */}
+        <ol
+          ref={listRef}
+          className={live ? 'rvb-steps r16-steps-on' : 'rvb-steps'}
+          id="rvbSteps"
+          role={live ? 'none' : undefined}
+        >
           {steps.map((s, i) => (
             <li
               key={i}

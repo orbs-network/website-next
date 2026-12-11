@@ -1053,3 +1053,16 @@ html:lang(ko) main .uppercase {
     }
   }
 }
+
+/*
+  Not in the reference: a looping element stops while it is off screen or the
+  tab is hidden (`PauseLoopsOffScreen`, SPEC RB-26). The element only, not its
+  children: each looping child is watched on its own, and one still on screen
+  keeps moving. Unlayered and `!important` so no page's own animation rule can
+  keep a loop running.
+*/
+.rb-off,
+.rb-off::before,
+.rb-off::after {
+  animation-play-state: paused !important;
+}

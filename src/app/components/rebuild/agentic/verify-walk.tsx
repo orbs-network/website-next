@@ -59,7 +59,7 @@ export function VerifyWalk({
 
   return (
     <>
-      <div ref={diagramRef} className="r10-vf" data-r10-follow=".ip-flow > div">
+      <div ref={diagramRef} className="r10-vf" data-r10-follow=".ip-flow > div" data-pauses-itself="">
         {children}
       </div>
       <div

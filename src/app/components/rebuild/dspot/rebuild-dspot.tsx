@@ -237,7 +237,8 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
               <ul>
                 {MARQUEE.map(({ solver, labelled }, i) =>
                   labelled && solver.name === 'Magpie' ? (
-                    <li key={i} className="r16b-mp">
+                    // `data-logotype`: the name set as a wordmark, exempt from contrast (WCAG 1.4.3); see check-a11y.mjs.
+                    <li key={i} className="r16b-mp" data-logotype="">
                       {/* eslint-disable-next-line @next/next/no-img-element -- a 26px logo in a CSS marquee */}
                       <img src={solver.src} alt="" loading="lazy" />
                       <span lang={textLang(solver.name, locale)}>{solver.name}</span>
