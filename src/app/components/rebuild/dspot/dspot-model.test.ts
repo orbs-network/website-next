@@ -9,7 +9,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { dspotMetadata } from './dspot-metadata'
 import { DSPOT_DOCS, DSPOT_ROUTES, FULL_ROWS, KEY_ROWS, MARQUEE, SOLVERS } from './dspot-model'
 import { wavePaths } from './hero-waves'
@@ -93,7 +93,7 @@ describe('rebuilt dSPOT page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/dspot')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/dspot', locale)
+      const entry = findLocalePageMeta('/dspot', locale)
       expect(entry?.namespace).toBe('rb.dspot')
       expect(entry?.metadata).toBe(dspotMetadata)
       expect(placeholderRobots('/dspot', locale)).toBeUndefined()

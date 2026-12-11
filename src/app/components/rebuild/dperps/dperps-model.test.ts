@@ -7,7 +7,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import keys from '@/i18n/rebuild/keys.json'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { KO_POSITIONS_MARKET } from '../home/home-model'
 import { dperpsMetadata } from './dperps-metadata'
 import { CODE_SAMPLES, DPERPS_DOCS, DPERPS_ROUTES, PERPS_VENUES, dexsHeading, sampleText } from './dperps-model'
@@ -86,7 +86,7 @@ describe('rebuilt dPERPS page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/dperps')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/dperps', locale)
+      const entry = findLocalePageMeta('/dperps', locale)
       expect(entry?.namespace).toBe('rb.dperps')
       expect(entry?.metadata).toBe(dperpsMetadata)
       expect(placeholderRobots('/dperps', locale)).toBeUndefined()

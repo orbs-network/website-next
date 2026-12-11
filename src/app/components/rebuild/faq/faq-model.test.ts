@@ -4,7 +4,7 @@ import { createTranslator, type AbstractIntlMessages } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { DOCS_ORIGIN, PORTAL_URL } from '@/app/lib/site'
-import { findLocaleMarketingPage } from '@/app/marketing/registry'
+import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { JAPANESE_SOCIAL_LINKS, KOREAN_SOCIAL_LINKS } from '@/content/shared/socials'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import en from '@/i18n/messages/rebuild/en.json'
@@ -160,7 +160,7 @@ describe('rebuilt FAQ page', () => {
   it('is reachable in all three languages through the registry, with its own metadata', () => {
     expect(translatedLocalesFor('/faq')).toEqual(['en', 'ja', 'ko'])
     for (const locale of ['en', 'ja', 'ko'] as const) {
-      const entry = findLocaleMarketingPage('/faq', locale)
+      const entry = findLocalePageMeta('/faq', locale)
       expect(entry?.namespace).toBe('rb.faq')
       expect(entry?.metadata).toBe(faqMetadata)
       expect(placeholderRobots('/faq', locale)).toBeUndefined()

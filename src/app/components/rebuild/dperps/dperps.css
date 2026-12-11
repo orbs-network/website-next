@@ -2188,21 +2188,41 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   color: var(--up);
   font-weight: 600;
   font-size: 11px;
+  /* So the pulse ring below (z-index -1) paints over this background and under the label, as a box-shadow did. */
+  isolation: isolate;
 }
 .rb-dperps .ppx-bar .live i {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--up);
-  box-shadow: 0 0 0 0 rgba(46, 189, 133, 0.6);
+}
+/*
+  The pulse ring, as the reference's spreading box-shadow (0 to 7px, 0.6 to 0
+  alpha) drawn by a 20px disc scaled from the dot's 6px: transform and opacity
+  only, so the compositor runs the loop (SPEC RB-27). Behind the dot, as the
+  shadow was.
+*/
+.rb-dperps .ppx-bar .live i::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border-radius: 50%;
+  background: #2ebd85;
+  opacity: 0.6;
+  transform: scale(0.3);
   animation: rbp-ppx-pulse 1.6s ease-out infinite;
 }
 @keyframes rbp-ppx-pulse {
   70% {
-    box-shadow: 0 0 0 7px rgba(46, 189, 133, 0);
+    transform: scale(1);
+    opacity: 0;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 189, 133, 0);
+    transform: scale(0.3);
+    opacity: 0;
   }
 }
 .rb-dperps .ppx-nav {
@@ -3262,6 +3282,11 @@ html.dark .rb-dperps .ppx-win {
   .rb-dperps .ppx * {
     transition: none !important;
     animation: none !important;
+  }
+  /* A pseudo-element, which `*` does not reach; at rest it would only sit behind the dot. */
+  .rb-dperps .ppx .live i::after {
+    animation: none;
+    display: none;
   }
 }
 .rb-dperps .pph .pph-top {

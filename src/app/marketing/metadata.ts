@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { localeAlternates, placeholderRobots } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
-import { findLocaleMarketingPage } from './registry'
+import { findLocalePageMeta } from './page-meta'
 import { marketingSocialImage, socialMetadata } from '@/app/lib/social-metadata'
 
 /**
@@ -23,7 +23,7 @@ import { marketingSocialImage, socialMetadata } from '@/app/lib/social-metadata'
  * stays a catalog-only change.
  */
 export async function marketingMetadata(path: string, locale: Locale): Promise<Metadata> {
-  const entry = findLocaleMarketingPage(path, locale)
+  const entry = findLocalePageMeta(path, locale)
 
   // Not a marketing path in this locale — the route is about to render a 404,
   // which supplies its own title.
