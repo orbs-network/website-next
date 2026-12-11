@@ -113,7 +113,7 @@ describe('rebuilt Institutional page', () => {
 
   it('renders the hero mesh running, with the lit route the packet follows', async () => {
     const html = await render('en')
-    expect(html).toContain('<div class="r13-arch r21-ihub" data-r13-anim="" aria-hidden="true">')
+    expect(html).toContain('<div class="r13-arch r21-ihub" data-r13-anim="" data-pauses-itself="" aria-hidden="true">')
     expect(html).not.toContain('r13-off')
     expect(html.match(/<line class="ih-ax"/g)).toHaveLength(6)
     expect(html.match(/<g class="ih-mesh">([^]*?)<\/g>/)?.[1].match(/<line /g)).toHaveLength(24)

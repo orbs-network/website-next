@@ -158,7 +158,7 @@ describe('rebuilt Agentic page', () => {
 
   it('renders the verification steps unlit and the diagram whole, as the reference markup does', async () => {
     const html = await render('en')
-    expect(html).toContain('<div class="r10-vf" data-r10-follow=".ip-flow &gt; div">')
+    expect(html).toContain('<div class="r10-vf" data-r10-follow=".ip-flow &gt; div" data-pauses-itself="">')
     expect(html).toContain('<div class="ip-flow" data-ip-cycle=".ip-flow &gt; div" data-ms="2400">')
     expect(html.match(/<svg class="sg[^"]*"/g)).toHaveLength(2)
     expect(html).not.toMatch(/data-step=/)
