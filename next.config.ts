@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import { expandedRedirects, expandedTemporaryRedirects } from './src/lib/redirects'
+import { securityHeaders } from './src/lib/security-headers'
 
 // Points at the request config rather than the default `./i18n/request.ts`,
 // because this project keeps source under `src/`.
@@ -15,16 +16,6 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
   Next transpiles this itself; see `next-config-ts/transpile-config`.
 */
-/**
- * The OIP-10 burn tracker's pages, in each locale. They render in the site
- * layout (RB-19), so they take the site's CSP when RB-25 adds one; until then
- * the headers below keep what the standalone page had that the site does not
- * yet send. Its old page-only CSP is gone: `script-src 'self'` would block
- * Next's inline scripts, and it allowed Google Fonts, which the site does not
- * load. `frame-ancestors 'none'` is the one directive kept, alone, so the
- * pages still cannot be framed; on its own it restricts nothing else.
- */
-const BURN_TRACKER_PAGES = ['/oip10-burn', '/ko/oip10-burn', '/jp/oip10-burn']
 
 const nextConfig: NextConfig = {
   // Production serves post URLs with a trailing slash (`/Some-Post/`), and
@@ -85,39 +76,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [...expandedRedirects(), ...expandedTemporaryRedirects()]
   },
+  // Not advertised: the header names the framework and version for nothing.
+  poweredByHeader: false,
   /**
-   * Security headers for the OIP-10 burn tracker only; the rest of the site
-   * waits for RB-25. HSTS is already sent by Vercel and is deliberately not
-   * set here. No `noindex`: the pages are public. The price route keeps its
-   * own Cache-Control and gets no CORS header (it is consumed same-origin
-   * only).
+   * Security headers and CSP for every response (SPEC RB-25): see
+   * `src/lib/security-headers.ts`, which `security-headers.test.ts` also reads.
    */
   async headers() {
-    const burnTrackerHeaders = [
-      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
-      { key: 'X-Content-Type-Options', value: 'nosniff' },
-      { key: 'Referrer-Policy', value: 'no-referrer' },
-      { key: 'X-Frame-Options', value: 'DENY' },
-      {
-        key: 'Permissions-Policy',
-        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
-      },
-      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-      { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-    ]
-    return [
-      ...BURN_TRACKER_PAGES.flatMap((page) => [
-        { source: page, headers: burnTrackerHeaders },
-        { source: `${page}/`, headers: burnTrackerHeaders },
-      ]),
-      {
-        source: '/api/oip10-burn/:path*',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-        ],
-      },
-    ]
+    return securityHeaders()
   },
 }
 
