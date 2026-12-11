@@ -23,8 +23,9 @@ export async function bypassPreview(target, base) {
   const origin = new URL(base).origin
   await target.route('**/*', async (route, request) => {
     if (new URL(request.url()).origin !== origin) return route.continue()
+    let response
     try {
-      const response = await route.fetch({
+      response = await route.fetch({
         // The cookie lets through a same-origin redirect's next hop, which Playwright does not route.
         headers: { ...request.headers(), 'x-vercel-protection-bypass': secret, 'x-vercel-set-bypass-cookie': 'true' },
         maxRedirects: 0,
@@ -37,6 +38,9 @@ export async function bypassPreview(target, base) {
       // Anything else fails the request in the page, where the check reports it.
       console.error(`preview-bypass: ${request.url()}: ${message.split('\n')[0]}`)
       await route.abort('failed').catch(() => {})
+    } finally {
+      // Playwright keeps every fetched body until the context closes; check:overflow fetches hundreds of pages in one.
+      await response?.dispose().catch(() => {})
     }
   })
 }
