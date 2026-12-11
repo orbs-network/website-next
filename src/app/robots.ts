@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 /**
  * Preview deployments are blocked from indexing entirely.
  *
- * Every Vercel preview gets its own *.vercel.app hostname serving identical
+ * Every Vercel preview gets its own Vercel hostname serving identical
  * content. Left crawlable, that is duplicate content on a second domain
  * competing with the real site — and a preview URL outranking orbs.com for its
  * own article is a genuinely bad outcome that is slow to undo.
