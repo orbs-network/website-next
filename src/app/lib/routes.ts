@@ -84,6 +84,23 @@ export function encodedPostPath(slug: string): string {
   return `/${encodeURIComponent(slug)}/`
 }
 
+/**
+ * The post slug from a `[slug]` route param, which is the reverse of
+ * `encodedPostPath`: Next hands an on-demand route its param still
+ * percent-encoded, so `Orbs-Farming-&-…` arrives as `Orbs-Farming-%26-…` and
+ * the hair-space slugs as `…%E2%80%8A…`. Looked up as-is, those posts 404
+ * (#416). A prerendered param is already decoded, and decoding it again
+ * changes nothing; a slug that is not valid percent-encoding is returned as
+ * it came.
+ */
+export function slugFromParam(param: string): string {
+  try {
+    return decodeURIComponent(param)
+  } catch {
+    return param
+  }
+}
+
 export const BLOG_INDEX_PATH = '/blog/'
 /** Not under trailingSlash — a file, not a page route. */
 export const RSS_PATH = '/blog/rss.xml'
