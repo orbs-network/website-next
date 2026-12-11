@@ -11,6 +11,25 @@ function ownAnimations(el: Element): Animation[] {
   return el.getAnimations({ subtree: true }).filter((a) => a.effect instanceof KeyframeEffect && a.effect.target === el)
 }
 
+const isLoop = (a: Animation) => a.effect?.getTiming().iterations === Infinity
+
+/**
+ * What is watched to decide whether a loop is on screen: the closest ancestor
+ * its animation cannot move. Not the element itself: a loop that carries it
+ * out of view (a dot dropping down a wire) would be paused out there, never
+ * reach the iteration that brings it back, and leave its diagram empty. Not an
+ * SVG child either, whose box follows the shapes inside it, nor an ancestor
+ * that loops itself.
+ */
+export function watchBox(el: Element, main: Element): Element {
+  for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
+    if (p instanceof SVGElement && !(p instanceof SVGSVGElement)) continue
+    if (ownAnimations(p).some(isLoop)) continue
+    return p
+  }
+  return el
+}
+
 /**
  * Pauses every looping CSS animation in `<main>` while it is off screen or
  * the tab is hidden (SPEC RB-26), each element by itself: a diagram half on
@@ -28,11 +47,11 @@ function ownAnimations(el: Element): Animation[] {
  * the sections someone remembered to wrap. A loop the compositor cannot run
  * alone costs a main-thread frame every vsync even out of sight (RB-27).
  *
- * Server-rendered running, so a page looks the same before script. Reduced
- * motion is each page's CSS: those loops never start, so there is nothing to
- * find. Re-scanned on every client navigation, since the shell that mounts
- * this outlives the page, and once more after client components have started
- * their own loops.
+ * Loops already running are found on mount; any that start later (a client
+ * component mounting, a reveal on scroll, reduced motion switched off) are
+ * found by their `animationstart`. Server-rendered running, so a page looks
+ * the same before script. Re-run on every client navigation, since the shell
+ * that mounts this outlives the page.
  */
 export function PauseLoopsOffScreen() {
   const pathname = usePathname()
@@ -41,7 +60,10 @@ export function PauseLoopsOffScreen() {
     const main = document.getElementById('main')
     if (!main || !('IntersectionObserver' in window) || !document.getAnimations) return
 
-    const targets = new Set<Element>()
+    const tracked = new Set<Element>()
+    /** Each watched box and the looping elements it decides for. */
+    const boxes = new Map<Element, Set<Element>>()
+    const boxOf = new Map<Element, Element>()
     const onScreen = new Map<Element, boolean>()
     /** When this paused each animation, for those the page had running. */
     const heldSince = new WeakMap<Animation, number>()
@@ -64,36 +86,54 @@ export function PauseLoopsOffScreen() {
         a.currentTime = Number(a.currentTime) + (now - since)
       }
     }
-    const sync = (el: Element) => (document.hidden || !onScreen.get(el) ? pause(el) : resume(el))
+    const sync = (el: Element) => {
+      const box = boxOf.get(el)
+      // Not yet reported on: the observer's first callback will decide.
+      if (!box || !onScreen.has(box)) return
+      if (document.hidden || !onScreen.get(box)) pause(el)
+      else resume(el)
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           onScreen.set(entry.target, entry.isIntersecting)
-          sync(entry.target)
+          boxes.get(entry.target)?.forEach(sync)
         }
       },
       { threshold: 0 }
     )
-    const scan = () => {
-      for (const animation of document.getAnimations()) {
-        const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null
-        if (!target || targets.has(target) || !main.contains(target)) continue
-        if (animation.effect?.getTiming().iterations !== Infinity) continue
-        targets.add(target)
-        io.observe(target)
+    const track = (el: Element) => {
+      if (tracked.has(el) || !main.contains(el) || !ownAnimations(el).some(isLoop)) return
+      tracked.add(el)
+      const box = watchBox(el, main)
+      boxOf.set(el, box)
+      const members = boxes.get(box)
+      if (members) {
+        members.add(el)
+        sync(el)
+      } else {
+        boxes.set(box, new Set([el]))
+        io.observe(box)
       }
     }
-    scan()
-    const rescan = window.setTimeout(scan, 2000)
-    const onVisibility = () => targets.forEach(sync)
+
+    for (const animation of document.getAnimations()) {
+      const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null
+      if (target && isLoop(animation)) track(target)
+    }
+    const onStart = (event: AnimationEvent) => {
+      if (event.target instanceof Element) track(event.target)
+    }
+    const onVisibility = () => tracked.forEach(sync)
+    document.addEventListener('animationstart', onStart, true)
     document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
-      window.clearTimeout(rescan)
       io.disconnect()
+      document.removeEventListener('animationstart', onStart, true)
       document.removeEventListener('visibilitychange', onVisibility)
-      targets.forEach((el) => el.classList.remove(OFF_SCREEN_CLASS))
+      tracked.forEach((el) => el.classList.remove(OFF_SCREEN_CLASS))
     }
   }, [pathname])
 

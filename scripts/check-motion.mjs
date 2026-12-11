@@ -11,6 +11,8 @@
  *             script keeps changing the DOM. (Browsers already stop rAF and
  *             CSS in a hidden tab; timers are the thing that carries on.)
  *
+ * A page that does not answer 200 fails, rather than passing for being still.
+ *
  *   npm run check:motion [-- --base <url>] [--pages home,dspot] [--locales en]
  *
  * Theme does not change what moves, so one theme is checked. Figures fetched
@@ -146,7 +148,8 @@ for (const p of PAGES) {
     try {
       // reduced: settled, then still
       const a = await reduced.newPage()
-      await a.goto(url, { waitUntil: 'load', timeout: 45_000 })
+      const ra = await a.goto(url, { waitUntil: 'load', timeout: 45_000 })
+      if (ra?.status() !== 200) throw new Error(`HTTP ${ra?.status()}`)
       await a.waitForTimeout(SETTLE_MS)
       const r = await a.evaluate(watch, WATCH_MS)
       if (r.looping.length) problems.push(`reduced: looping CSS animation: ${list(r.looping)}`)
@@ -157,7 +160,8 @@ for (const p of PAGES) {
 
       // offscreen, then hidden, in one page with motion allowed
       const b = await full.newPage()
-      await b.goto(url, { waitUntil: 'load', timeout: 45_000 })
+      const rb = await b.goto(url, { waitUntil: 'load', timeout: 45_000 })
+      if (rb?.status() !== 200) throw new Error(`HTTP ${rb?.status()}`)
       await b.waitForTimeout(SETTLE_MS)
       const o = await b.evaluate(watch, WATCH_MS)
       if (o.offscreen.length) problems.push(`offscreen: looping CSS animation out of view: ${list(o.offscreen)}`)

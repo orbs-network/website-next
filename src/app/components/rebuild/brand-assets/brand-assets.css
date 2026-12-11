@@ -80,6 +80,18 @@
   text-transform: uppercase;
   font-weight: 500;
 }
+/*
+  Not in the reference, which left the page to the browser's 1px ring: the
+  site's 2px Orbs-blue ring (SPEC RB-26). Lighter in dark, where indigo is
+  under 3:1 on the page, as the other pages' dark bands do.
+*/
+.rb-bk :focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+html.dark .rb-bk :focus-visible {
+  outline-color: var(--rb-peri-300);
+}
 .rb-bk .btn {
   display: inline-flex;
   align-items: center;
@@ -1014,11 +1026,6 @@
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-}
-/* Not in the reference, which left these to the browser's 1px ring: the site's 2px ring (SPEC RB-26). */
-.rb-bk .gi:focus-visible {
-  outline: 2px solid var(--indigo);
-  outline-offset: 2px;
 }
 .rb-bk .gi i {
   display: block;

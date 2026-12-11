@@ -8,7 +8,9 @@
  *     ring), or its outline is thinner than the 2px ring the spec asks for;
  *   - focus lands on something invisible (zero size, or `visibility: hidden`)
  *     that is not the skip link;
- *   - focus gets stuck: the same element twice in a row.
+ *   - focus gets stuck (the same element twice in a row) or trapped (back to
+ *     an earlier element that is not where the walk began);
+ *   - the page does not answer 200.
  *
  *   npm run check:keyboard [-- --base <url>] [--pages dperps,faq] [--themes dark]
  *
@@ -52,11 +54,17 @@ const THEMES = arg('themes', 'light,dark').split(',')
 const MAX_STOPS = 400
 
 /** Runs in the page: what has focus and how it is drawn. */
-function describeFocus() {
+async function describeFocus() {
   // Into open shadow roots: the burn tracker renders in one, and the host alone says nothing.
   let el = document.activeElement
   while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement
   if (!el || el === document.body) return null
+  // A ring that eases in (`transition: 0.2s` on every property) is measured once it has arrived.
+  const transitions = el.getAnimations().filter((a) => a instanceof CSSTransition)
+  await Promise.race([
+    Promise.all(transitions.map((a) => a.finished.catch(() => {}))),
+    new Promise((resolve) => setTimeout(resolve, 1000)),
+  ])
   const cs = getComputedStyle(el)
   const rect = el.getBoundingClientRect()
   const tag = el.tagName.toLowerCase()
@@ -108,7 +116,8 @@ for (const theme of THEMES) {
       const problems = []
       let stopCount = 0
       try {
-        await page.goto(url, { waitUntil: 'load', timeout: 45_000 })
+        const response = await page.goto(url, { waitUntil: 'load', timeout: 45_000 })
+        if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`)
         await page.waitForTimeout(500)
 
         await page.keyboard.press('Tab')
@@ -124,17 +133,23 @@ for (const theme of THEMES) {
         }
 
         const seen = new Set()
+        let start = null
         let previous = null
         let stops = 0
         for (; stops < MAX_STOPS; stops++) {
           await page.keyboard.press('Tab')
           const f = await page.evaluate(describeFocus)
           if (!f) break // focus left the document: the end of the page
-          if (seen.has(f.path) && stops > 0) break // wrapped round to the start
           if (previous === f.path) {
             problems.push(`focus stuck on ${f.id}`)
             break
           }
+          if (f.path === start) break // wrapped round to the start
+          if (seen.has(f.path)) {
+            problems.push(`focus trapped: Tab returns to ${f.id}`)
+            break
+          }
+          start ??= f.path
           seen.add(f.path)
           previous = f.path
           if (f.skip) continue
