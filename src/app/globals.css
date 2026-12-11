@@ -596,9 +596,13 @@
   }
 }
 
-/* Keep Korean words intact; very long identifiers may still wrap on small screens. */
-html:lang(ko) main :is(h1, h2, h3, h4, p, li, summary):lang(ko),
-html:lang(ko) footer p:lang(ko) {
+/*
+  Keep Korean words intact; very long identifiers may still wrap on small screens.
+  Pages not yet rebuilt only: rebuilt markup (`.rb`) takes the reference's rule
+  below, which this one, being unlayered, would otherwise override.
+*/
+html:lang(ko) main :is(h1, h2, h3, h4, p, li, summary):lang(ko):not(.rb *),
+html:lang(ko) footer p:lang(ko):not(.rb *) {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -725,6 +729,10 @@ html:lang(ko) main .uppercase {
 
   `overflow-wrap: anywhere` is the safety net for a string with no hint that
   is still wider than its box, so it wraps rather than scrolling sideways.
+  Korean takes `break-word` instead, as the reference's r19.css does: Korean
+  breaks at spaces, so it needs no net that deep, and `anywhere` also lowers
+  an element's min-content width, which lets a flex row squeeze a short word
+  like dSPOT's 체결됨 badge until it breaks mid-word.
 */
 @layer base {
   html:lang(ja) .rb {
@@ -748,7 +756,7 @@ html:lang(ko) main .uppercase {
 
   html:lang(ko) .rb {
     word-break: keep-all;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   html:lang(ko) .rb :is(h4, .lbl, .who) {
     text-wrap: balance;
