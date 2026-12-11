@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import { expandedRedirects, expandedTemporaryRedirects } from './src/lib/redirects'
 import { securityHeaders } from './src/lib/security-headers'
+import { cacheHeaders } from './src/lib/cache-headers'
 
 // Points at the request config rather than the default `./i18n/request.ts`,
 // because this project keeps source under `src/`.
@@ -81,9 +82,10 @@ const nextConfig: NextConfig = {
   /**
    * Security headers and CSP for every response (SPEC RB-25): see
    * `src/lib/security-headers.ts`, which `security-headers.test.ts` also reads.
+   * Then long caching for the content-hashed fonts (`src/lib/cache-headers.ts`).
    */
   async headers() {
-    return securityHeaders()
+    return [...securityHeaders(), ...cacheHeaders()]
   },
 }
 

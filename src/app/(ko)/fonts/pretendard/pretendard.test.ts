@@ -18,7 +18,8 @@ describe('Pretendard, sliced by Unicode range (SPEC RB-27)', () => {
 
   it('points every slice at a file that is here, and leaves no file unused', () => {
     const urls = slices.map((f) => f.match(/url\(\.\/([^)]+)\)/)?.[1])
-    const files = readdirSync(DIR).filter((f) => f.endsWith('.woff2'))
+    // The site's Hangul subset is declared in its own file, `hangul-site.css` (see `hangul-subset.test.ts`).
+    const files = readdirSync(DIR).filter((f) => /^PretendardVariable\.subset\.\d+\.woff2$/.test(f))
     expect(new Set(urls)).toEqual(new Set(files))
   })
 

@@ -12,6 +12,10 @@ src/contentful-types/
 # machine-written JSON, regenerated wholesale and never edited by hand.
 src/app/lib/contentful-snapshot/
 
+# Written by `npm run subset-hangul`: one @font-face whose unicode-range lists
+# every Hangul syllable in the copy, regenerated wholesale when the copy changes.
+src/app/(ko)/fonts/pretendard/hangul-site.css
+
 # LEGAL DOCUMENTS. Deliberately not style-managed.
 #
 # These are the privacy policy, terms of use, accessibility declaration and
