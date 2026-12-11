@@ -157,3 +157,46 @@ export const ScopedToRebuiltMarkup: Story = {
     withLang('en', () => expect(getComputedStyle(inside).wordBreak).toBe('normal'))
   },
 }
+
+/**
+ * Korean wraps as the reference's r19.css does: `overflow-wrap: break-word`,
+ * not `anywhere`. The two differ in min-content width, so in a flex row
+ * `anywhere` lets a long neighbour squeeze a short word until it breaks
+ * mid-word. dSPOT's signing walkthrough at 320px is the case it was found in:
+ * its 체결됨 badge was cut to 40px and wrapped. Pages not yet rebuilt keep
+ * their own rule.
+ */
+export const KoreanWordsHoldInAFlexRow: Story = {
+  render: () => (
+    <main>
+      <div className="rb" style={{ width: 270 }}>
+        <div
+          style={{ display: 'flex', gap: 12, alignItems: 'center', font: '500 12.5px monospace', padding: '0 18px' }}
+        >
+          <span>체결 6,018 USDC ≥ 서명된 최소 수령액 6,000</span>
+          <b
+            data-testid="badge"
+            lang="ko"
+            style={{ font: '600 11px sans-serif', letterSpacing: '0.12em', padding: '5px 9px' }}
+          >
+            체결됨
+          </b>
+        </div>
+        <p data-testid="rebuilt" lang="ko">
+          체결됨
+        </p>
+      </div>
+      <p data-testid="legacy" lang="ko">
+        체결됨
+      </p>
+    </main>
+  ),
+  play: async ({ canvasElement }) => {
+    const get = (id: string) => canvasElement.querySelector<HTMLElement>(`[data-testid="${id}"]`)!
+    withLang('ko', () => {
+      expect(new Set(lineTops(get('badge'))).size).toBe(1)
+      expect(getComputedStyle(get('rebuilt')).overflowWrap).toBe('break-word')
+      expect(getComputedStyle(get('legacy')).overflowWrap).toBe('anywhere')
+    })
+  },
+}
