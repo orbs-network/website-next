@@ -4,17 +4,21 @@
  *
  * Three blocks from the reference, in the order its page runs them:
  *
- *  1. The "Show all N burns" toggle, from the reference's inline mount script.
- *     Its two labels come from the rebuild catalog (`rb.common.script`), passed
- *     in, where the reference read them from its site dictionary.
+ *  1. (The reference's "Show all N burns" toggle is gone: the history shows
+ *     the last four weeks and folds older burns into an "Older burns (N)" row,
+ *     drawn by the app's `rows` slot. Its label comes from the rebuild catalog
+ *     (`rb.common.script.burnOlder`), passed in.)
  *  2. The app's dictionary code, from the reference's `assets/burn/i18n.js`.
  *     The language follows the page's `<html lang>`. Its strings are in
  *     `burn-dict.js`, which the server's markup shares.
  *  3. The app, from the reference's `assets/burn/app.js`. Its data code (RPC
  *     reads through `/api/oip10-burn/rpc/`, prices through
  *     `/api/oip10-burn/prices/`, and all their validation) is the reference's,
- *     which is today's `public/oip10-burn/app.js` unchanged: the reference's
- *     only changes are UI (shadow root scoping, theme, no top bar or footer).
+ *     except where the history comes from: the reference scanned Ethereum
+ *     from the deployment block on every visit, and this reads it from
+ *     `/api/oip10-burn/history/` (cached on the server) and scans only from
+ *     the head that names. Its other changes are UI (shadow root scoping,
+ *     theme, no top bar or footer).
  *
  * Both reference files are kept as written, reformatted only. Changes:
  *
@@ -34,13 +38,14 @@
 import { BURN_CSS } from './burn-styles'
 import { BURN_MARKUP } from './burn-markup'
 import { BURN_DICT } from './burn-dict'
+import { parseHistory, splitRecent } from './burn-history'
 
 /**
  * @param {HTMLElement} container holding the server-rendered `#bt-host`, or
  *   where to add one
  * @param {AbortSignal} signal aborting it tears the app down
- * @param {{ showAll: string, showLatest: string }} labels the history toggle's
- *   labels, in the page's language; `{n}` in `showAll` is the burn count
+ * @param {{ older: string }} labels the older burns row's label, in the
+ *   page's language; `{n}` in it is how many burns the row holds
  */
 export function mountBurnTracker(container, signal, labels) {
   /*
@@ -169,49 +174,6 @@ export function mountBurnTracker(container, signal, labels) {
   var MutationObserver = stopOnAbort(window.MutationObserver)
   var IntersectionObserver = window.IntersectionObserver && stopOnAbort(window.IntersectionObserver)
 
-  /* 1. The history toggle (reference inline mount script). */
-  ;(function () {
-    var T = function (s, o) {
-      return o
-        ? s.replace(/\{(\w+)\}/g, function (m, k) {
-            return k in o ? String(o[k]) : m
-          })
-        : s
-    }
-    var rows = R.getElementById('rows'),
-      wrap = rows && rows.closest('.tablewrap'),
-      open = false,
-      box = null
-    function clip() {
-      var n = rows.querySelectorAll('tr').length,
-        data = !rows.querySelector('td.empty')
-      if (!data || n <= 5) {
-        rows.classList.remove('bt-clip')
-        if (box) box.hidden = true
-        return
-      }
-      if (!box) {
-        box = document.createElement('div')
-        box.className = 'bt-more'
-        box.innerHTML = '<button type="button"></button>'
-        wrap.after(box)
-        box.firstChild.addEventListener('click', function () {
-          open = !open
-          clip()
-          if (!open) wrap.scrollIntoView({ block: 'nearest' })
-        })
-      }
-      box.hidden = false
-      rows.classList.toggle('bt-clip', !open)
-      box.firstChild.textContent = open ? T(labels.showLatest) : T(labels.showAll, { n })
-      box.firstChild.setAttribute('aria-expanded', open)
-    }
-    if (rows && wrap && window.MutationObserver) {
-      new MutationObserver(clip).observe(rows, { childList: true })
-      clip()
-    }
-  })()
-
   /* 2. The dictionary (reference assets/burn/i18n.js). */
   ;(function () {
     'use strict'
@@ -284,6 +246,15 @@ export function mountBurnTracker(container, signal, labels) {
           .replace(' at', ',') + ' UTC'
       )
     }
+    /* The date alone, in the form `date` uses for the language: one date format per page. */
+    function day(ms) {
+      var d = new Date(ms)
+      if (cur === 'ko')
+        return d.getUTCFullYear() + '\uB144 ' + (d.getUTCMonth() + 1) + '\uC6D4 ' + d.getUTCDate() + '\uC77C'
+      if (cur === 'ja')
+        return d.getUTCFullYear() + '\u5E74' + (d.getUTCMonth() + 1) + '\u6708' + d.getUTCDate() + '\u65E5'
+      return d.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })
+    }
     function meta(sel2, v) {}
     var MQ = window.matchMedia ? matchMedia('(max-width:760px)') : null
     function labels() {
@@ -335,6 +306,7 @@ export function mountBurnTracker(container, signal, labels) {
     window.OIP10I18N = {
       t,
       date,
+      day,
       lang: function () {
         return cur
       },
@@ -426,6 +398,9 @@ export function mountBurnTracker(container, signal, labels) {
       date: function (ms) {
         return new Date(ms).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
       },
+      day: function (ms) {
+        return new Date(ms).toISOString().slice(0, 10)
+      },
     }
     function t(k, p) {
       return I18N.t(k, p)
@@ -472,6 +447,32 @@ export function mountBurnTracker(container, signal, labels) {
     function call(to, data, tag) {
       return rpc('eth_call', [{ to, data }, tag])
     }
+    /*
+      The history up to a recent head, from the server's cache, checked as
+      strictly as an RPC reply (`burn-history.ts`). The live head is then
+      reached through the RPC route, as every later poll does.
+    */
+    function history() {
+      var ctl = new AbortController(),
+        t2 = setTimeout(function () {
+          ctl.abort()
+        }, RPCMS)
+      return fetch('/api/oip10-burn/history/', {
+        credentials: 'omit',
+        signal: ctl.signal,
+        headers: { Accept: 'application/json' },
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('history ' + r.status)
+          return r.json()
+        })
+        .then(function (j) {
+          return parseHistory(j, DEPLOY)
+        })
+        .finally(function () {
+          clearTimeout(t2)
+        })
+    }
     function fmt(wei) {
       var w = BigInt(wei),
         i = w / 10n ** 18n,
@@ -481,9 +482,6 @@ export function mountBurnTracker(container, signal, labels) {
     }
     function short(a) {
       return a.slice(0, 6) + '\u2026' + a.slice(-4)
-    }
-    function d10(ms) {
-      return new Date(ms).toISOString().slice(0, 10)
     }
     var ARR =
       '<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
@@ -507,6 +505,31 @@ export function mountBurnTracker(container, signal, labels) {
       tr.appendChild(c)
       r.textContent = ''
       r.appendChild(tr)
+      older(0)
+    }
+    /*
+      The "Older burns (N)" row under the last four weeks: a button that shows
+      or hides the `#older` rows, in the site's expandable row style (a blue +
+      that turns into a cross). Open or closed survives each refresh's redraw.
+    */
+    var OPEN = false
+    function older(n) {
+      var more = $('more'),
+        rest = $('older'),
+        b = $('morebtn')
+      more.hidden = !n
+      rest.hidden = !n || !OPEN
+      if (!n) rest.textContent = ''
+      b.setAttribute('aria-expanded', String(!!n && OPEN))
+      b.firstChild.textContent = labels.older.replace('{n}', String(n))
+    }
+    $('morebtn').addEventListener('click', function () {
+      OPEN = !OPEN
+      $('older').hidden = !OPEN
+      $('morebtn').setAttribute('aria-expanded', String(OPEN))
+    })
+    function nf(n) {
+      return n.toLocaleString(I18N.lang())
     }
     function td(lbl, cls) {
       var c = document.createElement('td')
@@ -675,8 +698,14 @@ export function mountBurnTracker(container, signal, labels) {
           return hex(v, WORD)
         })
       })
-      var from = ST.head ? Math.max(DEPLOY, ST.head - REORG) : DEPLOY
-      var logs = ST.logs
+      /*
+        What is already known: this page's last read, or on the first read the
+        server's history. Either is rescanned from `REORG` blocks below its
+        head (never above the live head, should the server's node be ahead).
+      */
+      var prior = ST.head ? ST : await retry(history)
+      var from = Math.min(head, Math.max(DEPLOY, prior.head - REORG))
+      var logs = prior.logs
         .filter(function (l) {
           return parseInt(l.blockNumber, 16) < from
         })
@@ -691,8 +720,8 @@ export function mountBurnTracker(container, signal, labels) {
         l.v = BigInt(l.data)
       })
       var ts = {}
-      Object.keys(ST.ts).forEach(function (b) {
-        if (parseInt(b, 16) < from) ts[b] = ST.ts[b]
+      Object.keys(prior.ts).forEach(function (b) {
+        if (parseInt(b, 16) < from) ts[b] = prior.ts[b]
       })
       var bn = Array.from(
         new Set(
@@ -773,44 +802,50 @@ export function mountBurnTracker(container, signal, labels) {
           $('latesthint').appendChild(link('https://etherscan.io/tx/' + L.transactionHash, t('viewTx')))
         })
       } else {
-        var nf = BigInt(bal) === 0n
+        var unfunded = BigInt(bal) === 0n
         slot('latest', function () {
           $('latest').textContent = t('noneYet')
-          $('latesthint').textContent = nf ? t('firstNf') : t('first')
+          $('latesthint').textContent = unfunded ? t('firstNf') : t('first')
         })
       }
       slot('rows', function () {
-        var rows = $('rows')
-        if (logs.length) {
+        if (!logs.length) return emptyRow(t('noBurns'))
+        var split = splitRecent(
+          logs.slice().reverse(),
+          function (l) {
+            return ts[l.blockNumber]
+          },
+          Date.now()
+        )
+        function fill(body, list) {
           var fr = document.createDocumentFragment()
-          logs
-            .slice()
-            .reverse()
-            .forEach(function (l) {
-              var tr = document.createElement('tr'),
-                c = td(t('thExec'))
-              c.textContent = I18N.date(ts[l.blockNumber])
-              tr.appendChild(c)
-              c = td(t('thBurned'))
-              c.textContent = fmt(l.v)
-              tr.appendChild(c)
-              var bnum = parseInt(l.blockNumber, 16)
-              c = td(t('thBlock'))
-              c.textContent = String(bnum)
-              tr.appendChild(c)
-              c = td(t('thEvidence'))
-              c.appendChild(link('https://etherscan.io/tx/' + l.transactionHash, t('viewExec')))
-              tr.appendChild(c)
-              fr.appendChild(tr)
-            })
-          rows.textContent = ''
-          rows.appendChild(fr)
-        } else emptyRow(t('noBurns'))
+          list.forEach(function (l) {
+            var tr = document.createElement('tr'),
+              c = td(t('thExec'))
+            c.textContent = I18N.date(ts[l.blockNumber])
+            tr.appendChild(c)
+            c = td(t('thBurned'))
+            c.textContent = fmt(l.v)
+            tr.appendChild(c)
+            c = td(t('thBlock'))
+            c.textContent = nf(parseInt(l.blockNumber, 16))
+            tr.appendChild(c)
+            c = td(t('thEvidence'))
+            c.appendChild(link('https://etherscan.io/tx/' + l.transactionHash, t('viewExec')))
+            tr.appendChild(c)
+            fr.appendChild(tr)
+          })
+          body.textContent = ''
+          body.appendChild(fr)
+        }
+        fill($('rows'), split.recent)
+        fill($('older'), split.older)
+        older(split.older.length)
       })
       slot('blockinfo', function () {
         var bi = $('blockinfo')
         bi.textContent = t('blockPre')
-        bi.appendChild(link('https://etherscan.io/block/' + head, head.toLocaleString('en-US')))
+        bi.appendChild(link('https://etherscan.io/block/' + head, nf(head)))
         var post = t('blockPost')
         if (post) bi.appendChild(document.createTextNode(post))
       })
@@ -936,26 +971,23 @@ export function mountBurnTracker(container, signal, labels) {
           return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)
         })
         .join(' ')
-      var g = ''
+      /*
+        Day labels are HTML over the chart, not SVG text: the SVG stretches to
+        its box (`preserveAspectRatio="none"`), which squeezed 10-unit text to
+        about 5px wide on a phone. Placed where the reference's SVG text was.
+      */
+      var g = '',
+        days = ''
       for (var k = 0; k <= 7; k++) {
         var x = X(s + k * DAY)
-        g +=
-          '<line x1="' +
-          x +
-          '" x2="' +
-          x +
-          '" y1="8" y2="' +
-          (H - 22) +
-          '" stroke="#e2e2e2" class="cg"/>' +
-          (k < 7
-            ? '<text x="' +
-              (x + 4) +
-              '" y="' +
-              (H - 6) +
-              '" font-size="10" fill="#59595a" class="ct">' +
-              t('days').split(',')[k] +
-              '</text>'
-            : '')
+        g += '<line x1="' + x + '" x2="' + x + '" y1="8" y2="' + (H - 22) + '" stroke="#e2e2e2" class="cg"/>'
+        if (k < 7)
+          days +=
+            '<span class="ct" style="left:' +
+            (((x + 4) / W) * 100).toFixed(3) +
+            '%">' +
+            t('days').split(',')[k] +
+            '</span>'
       }
       el.innerHTML =
         '<svg viewBox="0 0 ' +
@@ -974,14 +1006,17 @@ export function mountBurnTracker(container, signal, labels) {
         Y(r.avg) +
         '" y2="' +
         Y(r.avg) +
-        '" stroke="#da88de" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>'
+        '" stroke="#da88de" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>' +
+        '<div class="cx" aria-hidden="true">' +
+        days +
+        '</div>'
     }
     async function pricing() {
       var s = weekStart(Date.now()),
         e = s + WEEK
       var url = '/api/oip10-burn/prices/'
       slot('weeklbl', function () {
-        $('weeklbl').textContent = t('week', { s: d10(s), e: d10(e) })
+        $('weeklbl').textContent = t('week', { s: I18N.day(s), e: I18N.day(e) })
       })
       $('srclink').href = url
       var key = 'orbsburn:cg:' + s,
@@ -1278,8 +1313,13 @@ export function mountBurnTracker(container, signal, labels) {
         }
         cx.globalAlpha = 1
         cx.globalCompositeOperation = 'destination-in'
+        /*
+          Faded in over the top 48px as well as out at the bottom: the front
+          and its glow used to end in a hard line at the hero's top edge.
+        */
         var m = cx.createLinearGradient(0, 0, 0, B)
-        m.addColorStop(0, 'rgba(0,0,0,1)')
+        m.addColorStop(0, 'rgba(0,0,0,0)')
+        m.addColorStop(Math.min(0.3, 48 / B), 'rgba(0,0,0,1)')
         m.addColorStop(0.55, 'rgba(0,0,0,.9)')
         m.addColorStop(1, 'rgba(0,0,0,0)')
         cx.fillStyle = m
@@ -1351,23 +1391,12 @@ export function mountBurnTracker(container, signal, labels) {
         n = bx.length,
         k = 0,
         tm = 0,
-        on = false,
-        fl = f.querySelector('.fl'),
-        cs = []
-      function meas() {
-        var r = fl.getBoundingClientRect()
-        cs = []
-        for (var j = 0; j < n; j++) {
-          var b = bx[j].querySelector('i').getBoundingClientRect()
-          cs.push(b.top + b.height / 2 - r.top)
-        }
-        fl.style.setProperty('--t0', cs[0] + 'px')
-        fl.style.setProperty('--len', cs[n - 1] - cs[0] + 'px')
-        fl.style.setProperty('--fill', (cs[k] || cs[0]) - cs[0] + 'px')
-      }
-      meas()
-      window.addEventListener('resize', meas, untilLeft)
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(meas)
+        on = false
+      /*
+        The site's numbered step style (design system section 2): each step's
+        rule and number mark it upcoming, current or completed. The reference's
+        circles and the connector line they sat on, measured here, are gone.
+      */
       function show(i) {
         for (var j = 0; j < n; j++) {
           bx[j].classList.toggle('cur', j === i)
@@ -1375,11 +1404,9 @@ export function mountBurnTracker(container, signal, labels) {
         }
         lbl.textContent = t('step', { i: i + 1, n })
         k = i
-        if (cs.length) fl.style.setProperty('--fill', cs[i] - cs[0] + 'px')
       }
       I18N.on(function () {
         lbl.textContent = RM ? t('steps', { n }) : t('step', { i: k + 1, n })
-        requestAnimationFrame(meas)
       })
       if (RM) {
         f.classList.add('static')

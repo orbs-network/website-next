@@ -1,0 +1,283 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { CHUNK, CONFIRMATIONS, DEPLOY, openWindow, type History } from './history'
+
+/**
+ * Next's data cache, in memory: an entry per key parts and arguments, kept
+ * until `expire` (a revalidate window ending) and never written for a failed
+ * read, as `unstable_cache` behaves.
+ */
+const cache = vi.hoisted(() => {
+  const store = new Map<string, unknown>()
+  return {
+    store,
+    unstable_cache<A extends unknown[], R>(fn: (...args: A) => Promise<R>, parts: string[]) {
+      return async (...args: A): Promise<R> => {
+        const key = JSON.stringify([parts, args])
+        if (store.has(key)) return store.get(key) as R
+        const value = await fn(...args)
+        store.set(key, value)
+        return value
+      }
+    },
+    expire(part: string) {
+      for (const key of [...store.keys()]) if (key.includes(part)) store.delete(key)
+    },
+  }
+})
+vi.mock('next/cache', () => ({ unstable_cache: cache.unstable_cache }))
+
+const KEY = 'test-rpcman-key-do-not-log'
+const TOKEN = '0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa'
+const TOPICS = [
+  '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',
+  '0x000000000000000000000000189a5caf060b94961f0d4f3e56ad0d678ebb6c12',
+  '0x000000000000000000000000000000000000000000000000000000000000dead',
+]
+const word = (n: number | bigint) => '0x' + BigInt(n).toString(16).padStart(64, '0')
+const hex = (n: number) => '0x' + n.toString(16)
+/** Base units per ORBS. */
+const WEI = BigInt(10) ** BigInt(18)
+
+type Burn = { block: number; orbs: number; time: number }
+
+/**
+ * A chain for the stand-in rpcman: its head, its burns, and per-method call
+ * counts. `blockHash` can be changed to stage a reorg between the two reads.
+ */
+function chain(head: number, burns: Burn[]) {
+  const calls: Record<string, number> = {}
+  const state = {
+    head,
+    burns,
+    calls,
+    urls: [] as string[],
+    blockHash: (block: number) => word(block),
+    fail: null as null | (() => Response | Promise<Response>),
+  }
+  vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
+    state.urls.push(String(input))
+    if (state.fail) return state.fail()
+    const { id, method, params } = JSON.parse(String(init.body)) as { id: number; method: string; params: unknown[] }
+    calls[method] = (calls[method] ?? 0) + 1
+    const reply = (result: unknown) => Response.json({ jsonrpc: '2.0', id, result })
+    if (method === 'eth_blockNumber') return reply(hex(state.head))
+    if (method === 'eth_getLogs') {
+      const { fromBlock, toBlock } = params[0] as { fromBlock: string; toBlock: string }
+      const [from, to] = [parseInt(fromBlock, 16), parseInt(toBlock, 16)]
+      return reply(
+        state.burns
+          .filter((b) => b.block >= from && b.block <= to)
+          .map((b) => ({
+            address: TOKEN,
+            topics: TOPICS,
+            data: word(BigInt(b.orbs) * WEI),
+            blockNumber: hex(b.block),
+            blockHash: word(b.block),
+            transactionHash: word(b.block + 1),
+            logIndex: '0x3',
+            removed: false,
+          }))
+      )
+    }
+    if (method === 'eth_getBlockByNumber') {
+      const block = parseInt(params[0] as string, 16)
+      const burn = state.burns.find((b) => b.block === block)
+      return reply({ hash: state.blockHash(block), timestamp: hex(Math.floor((burn?.time ?? 0) / 1000)) })
+    }
+    return Response.json({ jsonrpc: '2.0', id, error: { code: -32601, message: 'no' } })
+  })
+  return state
+}
+
+const sameOrigin = () =>
+  new Request('https://www.orbs.com/api/oip10-burn/history/', { headers: { 'sec-fetch-site': 'same-origin' } })
+
+/** Three final windows, then the open one the head is in. */
+const HEAD = DEPLOY + 3 * CHUNK + 500
+const BURNS: Burn[] = [
+  { block: DEPLOY + 100, orbs: 11_690_081, time: Date.UTC(2026, 10, 25, 9) },
+  { block: DEPLOY + 2 * CHUNK + 7, orbs: 10_840_051, time: Date.UTC(2026, 11, 2, 9) },
+  { block: DEPLOY + 3 * CHUNK + 50, orbs: 9_000_000, time: Date.UTC(2026, 11, 9, 9) },
+]
+
+async function route() {
+  vi.resetModules()
+  return import('./route')
+}
+
+beforeEach(() => {
+  cache.store.clear()
+  vi.stubEnv('RPCMAN_KEY', KEY)
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
+
+describe('openWindow', () => {
+  it('counts a window final once its last block is CONFIRMATIONS below the head', () => {
+    expect(openWindow(DEPLOY)).toBe(0)
+    expect(openWindow(DEPLOY + CHUNK + CONFIRMATIONS - 2)).toBe(0)
+    expect(openWindow(DEPLOY + CHUNK + CONFIRMATIONS - 1)).toBe(1)
+    expect(openWindow(HEAD)).toBe(3)
+  })
+})
+
+describe('GET /api/oip10-burn/history', () => {
+  it('serves every burn in chain order with its block time, CDN cached and varying on Sec-Fetch-Site', async () => {
+    chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    const res = await GET(sameOrigin())
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('public, s-maxage=300, stale-while-revalidate=600')
+    expect(res.headers.get('vary')).toBe('Sec-Fetch-Site')
+    const body = (await res.json()) as History
+    expect(body.head).toBe(HEAD)
+    expect(body.logs.map((l) => parseInt(l.blockNumber, 16))).toEqual(BURNS.map((b) => b.block))
+    expect(body.logs.map((l) => Number(BigInt(l.data) / WEI))).toEqual(BURNS.map((b) => b.orbs))
+    expect(Object.values(body.ts)).toEqual(BURNS.map((b) => b.time))
+    // The page gets the fields it validates, not the server's block hashes.
+    expect(Object.keys(body.logs[0]).sort()).toEqual(['blockNumber', 'data', 'logIndex', 'transactionHash'])
+    expect(JSON.stringify(body)).not.toContain(KEY)
+  })
+
+  it('reads final windows and block times once, and only the tail when its window ends', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    await GET(sameOrigin())
+    // One head, three final windows plus the open one, one time per burn block.
+    expect(rpc.calls).toEqual({ eth_blockNumber: 1, eth_getLogs: 4, eth_getBlockByNumber: 3 })
+
+    await GET(sameOrigin())
+    expect(rpc.calls).toEqual({ eth_blockNumber: 1, eth_getLogs: 4, eth_getBlockByNumber: 3 })
+
+    // The tail's revalidate window ends and the head has moved on, with a new burn.
+    rpc.head = HEAD + 300
+    rpc.burns = [...BURNS, { block: HEAD + 200, orbs: 8_000_000, time: Date.UTC(2026, 11, 14, 9) }]
+    cache.expire('oip10-burn-tail')
+    const body = (await (await GET(sameOrigin())).json()) as History
+    expect(rpc.calls).toEqual({ eth_blockNumber: 2, eth_getLogs: 5, eth_getBlockByNumber: 4 })
+    expect(body.head).toBe(HEAD + 300)
+    expect(body.logs).toHaveLength(4)
+  })
+
+  it('shares one read between concurrent requests', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    const all = await Promise.all([GET(sameOrigin()), GET(sameOrigin()), GET(sameOrigin())])
+    expect(all.map((r) => r.status)).toEqual([200, 200, 200])
+    expect(rpc.calls).toEqual({ eth_blockNumber: 1, eth_getLogs: 4, eth_getBlockByNumber: 3 })
+  })
+
+  it('keeps the key on the server and out of every cache key', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    await GET(sameOrigin())
+    expect(rpc.urls.every((u) => u.startsWith('https://rpcman.orbs.network/rpc?key=' + KEY + '&chainId=1'))).toBe(true)
+    expect(cache.store.size).toBeGreaterThan(0)
+    expect([...cache.store.keys()].some((k) => k.includes(KEY))).toBe(false)
+  })
+
+  it('refuses a cross-site request before reading anything', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    const res = await GET(
+      new Request('https://www.orbs.com/api/oip10-burn/history/', { headers: { 'sec-fetch-site': 'cross-site' } })
+    )
+    expect(res.status).toBe(403)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(rpc.urls).toEqual([])
+  })
+
+  it('answers 503 without a key, reading nothing', async () => {
+    vi.stubEnv('RPCMAN_KEY', '')
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+
+    const res = await GET(sameOrigin())
+    expect(res.status).toBe(503)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(rpc.urls).toEqual([])
+  })
+
+  it('answers 502 no-store when rpcman fails, logs no key, and caches nothing', async () => {
+    vi.useFakeTimers()
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const rpc = chain(HEAD, BURNS)
+    // A thrown error naming the URL, as a fetch failure may: the key must not reach the log.
+    rpc.fail = () => {
+      throw new TypeError(`fetch failed: https://rpcman.orbs.network/rpc?key=${KEY}`)
+    }
+    const { GET } = await route()
+
+    const pending = GET(sameOrigin())
+    await vi.runAllTimersAsync()
+    const res = await pending
+    expect(res.status).toBe(502)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(await res.json()).toEqual({ error: 'Burn history is unavailable' })
+    expect(logged).toHaveBeenCalledWith('oip10-burn history: read failed:', 'eth_blockNumber: unreachable')
+    expect(JSON.stringify(logged.mock.calls)).not.toContain(KEY)
+    expect(cache.store.size).toBe(0)
+
+    // An HTTP error says only its status.
+    rpc.fail = () => new Response('quota', { status: 429 })
+    const again = GET(sameOrigin())
+    await vi.runAllTimersAsync()
+    expect((await again).status).toBe(502)
+    expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', 'eth_blockNumber: HTTP 429')
+
+    // Recovered upstream, the next request reads afresh.
+    rpc.fail = null
+    expect((await GET(sameOrigin())).status).toBe(200)
+  })
+
+  it('fails rather than caches a block time whose block changed under its log', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const rpc = chain(HEAD, BURNS)
+    const moved = BURNS[2].block
+    rpc.blockHash = (block) => (block === moved ? word(1) : word(block))
+    const { GET } = await route()
+
+    const pending = GET(sameOrigin())
+    await vi.runAllTimersAsync()
+    expect((await pending).status).toBe(502)
+    expect([...cache.store.keys()].some((k) => k.includes(hex(moved)) && k.includes('time'))).toBe(false)
+
+    rpc.blockHash = (block) => word(block)
+    const res = await GET(sameOrigin())
+    expect(res.status).toBe(200)
+    expect(((await res.json()) as History).ts[hex(moved)]).toBe(BURNS[2].time)
+  })
+
+  it('drops logs the page would not count: another token, another sender, or removed', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const real = globalThis.fetch
+    vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
+      const res = await real(input, init)
+      const { method } = JSON.parse(String(init.body)) as { method: string }
+      if (method !== 'eth_getLogs') return res
+      const json = (await res.json()) as { id: number; result: Record<string, unknown>[] }
+      const extra = json.result.flatMap((l) => [
+        { ...l, address: '0x' + '1'.repeat(40) },
+        { ...l, topics: [TOPICS[0], word(7), TOPICS[2]] },
+        { ...l, removed: true },
+      ])
+      return Response.json({ ...json, result: [...json.result, ...extra] })
+    })
+    const { GET } = await route()
+
+    const body = (await (await GET(sameOrigin())).json()) as History
+    expect(body.logs).toHaveLength(BURNS.length)
+    expect(rpc.calls.eth_getLogs).toBe(4)
+  })
+})

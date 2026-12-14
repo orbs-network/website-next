@@ -41,16 +41,16 @@ export function burnServerHost(locale: Locale): string {
  * DOM after parsing is not the string (the template has become a shadow root),
  * hence `suppressHydrationWarning`.
  */
-export function BurnTracker({ locale, showAll, showLatest }: { locale: Locale; showAll: string; showLatest: string }) {
+export function BurnTracker({ locale, older }: { locale: Locale; older: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const container = ref.current
     if (!container) return
     const teardown = new AbortController()
-    mountBurnTracker(container, teardown.signal, { showAll, showLatest })
+    mountBurnTracker(container, teardown.signal, { older })
     return () => teardown.abort()
-  }, [showAll, showLatest])
+  }, [older])
 
   return <div ref={ref} dangerouslySetInnerHTML={{ __html: burnServerHost(locale) }} suppressHydrationWarning />
 }

@@ -15,7 +15,13 @@ const script = en.common.script
  * until its signal aborts instead of failing it: before the headers, or after
  * them with the body stalled.
  */
-const api: { calls: number; aborted: number; hang: false | 'headers' | 'body' } = { calls: 0, aborted: 0, hang: false }
+const api: {
+  calls: number
+  aborted: number
+  hang: false | 'headers' | 'body'
+  /** Answers a request with this JSON instead of failing it, where it returns one. */
+  serve: ((url: string, body: unknown) => unknown) | null
+} = { calls: 0, aborted: 0, hang: false, serve: null }
 
 /** The app's shadow root and its `.bt-root`, once mounted. */
 function shadow(canvasElement: HTMLElement) {
@@ -34,7 +40,7 @@ function Leavable() {
       <button type="button" onClick={() => setHere(false)}>
         Leave
       </button>
-      {here && <BurnTracker locale="en" showAll={script.burnShowAll} showLatest={script.burnShowLatest} />}
+      {here && <BurnTracker locale="en" older={script.burnOlder} />}
     </>
   )
 }
@@ -46,16 +52,20 @@ function Leavable() {
  */
 const meta = {
   title: 'Rebuild/Burn tracker',
-  render: () => <BurnTracker locale="en" showAll={script.burnShowAll} showLatest={script.burnShowLatest} />,
+  render: () => <BurnTracker locale="en" older={script.burnOlder} />,
   parameters: { layout: 'fullscreen' },
   beforeEach: () => {
     const original = window.fetch
     api.calls = 0
     api.aborted = 0
     api.hang = false
+    api.serve = null
     window.fetch = (input, init) => {
-      if (String(input instanceof Request ? input.url : input).includes('/api/oip10-burn/')) {
+      const url = String(input instanceof Request ? input.url : input)
+      if (url.includes('/api/oip10-burn/')) {
         api.calls++
+        const served = api.serve?.(url, typeof init?.body === 'string' ? JSON.parse(init.body) : undefined)
+        if (served !== undefined) return Promise.resolve(Response.json(served))
         if (!api.hang) return Promise.reject(new TypeError('stubbed: no API in Storybook'))
         const signal = init?.signal
         if (api.hang === 'body')
@@ -133,7 +143,7 @@ function ServerRendered({ locale }: { locale: Locale }) {
     parsedRoot = container.querySelector('#bt-host')?.shadowRoot ?? null
     parsedCopy = parsedRoot ? copyOf(parsedRoot) : []
     const teardown = new AbortController()
-    mountBurnTracker(container, teardown.signal, { showAll: script.burnShowAll, showLatest: script.burnShowLatest })
+    mountBurnTracker(container, teardown.signal, { older: script.burnOlder })
     // The dictionary pass is synchronous; the first response, which rewrites the block line, is not.
     mountedCopy = parsedRoot ? copyOf(parsedRoot) : []
     return () => teardown.abort()
@@ -288,6 +298,59 @@ export const AbortsAStalledBodyWithoutAny: Story = {
   beforeEach: () => {
     api.hang = 'body'
     return withoutAny()
+  },
+}
+
+/** A burn log at `block`, as the history route and `eth_getLogs` return it. */
+function burnAt(block: number, orbs: number) {
+  const word = (n: bigint) => '0x' + n.toString(16).padStart(64, '0')
+  return {
+    transactionHash: word(BigInt(block)),
+    blockNumber: '0x' + block.toString(16),
+    logIndex: '0x0',
+    data: word(BigInt(orbs) * BigInt(10) ** BigInt(18)),
+  }
+}
+
+/**
+ * The history shows the last four weeks of burns and folds the rest into an
+ * "Older burns (N)" row, which opens and closes them. Block numbers take the
+ * locale's thousands separators.
+ */
+export const FoldsBurnsOlderThanFourWeeks: Story = {
+  beforeEach: () => {
+    const head = 26_480_000
+    const now = Date.now()
+    const logs = [burnAt(26_471_000, 10), burnAt(26_472_000, 20), burnAt(26_479_000, 30)]
+    const ts = Object.fromEntries(
+      logs.map((l, i) => [l.blockNumber, [now - 60 * 864e5, now - 35 * 864e5, now - 2 * 864e5][i]])
+    )
+    api.serve = (url, body) => {
+      if (url.includes('/history/')) return { head, logs, ts }
+      const method = (body as { method?: string } | undefined)?.method
+      if (method === 'eth_blockNumber') return { jsonrpc: '2.0', id: 1, result: '0x' + head.toString(16) }
+      if (method === 'eth_call') return { jsonrpc: '2.0', id: 1, result: '0x' + '0'.repeat(63) + '1' }
+      if (method === 'eth_getLogs') return { jsonrpc: '2.0', id: 1, result: [] }
+      return undefined
+    }
+  },
+  play: async ({ canvasElement }) => {
+    const root = () => shadow(canvasElement).root
+    await waitFor(() => expect(root().querySelector<HTMLElement>('#more')?.hidden).toBe(false), { timeout: 5000 })
+    const button = root().querySelector<HTMLButtonElement>('#morebtn')
+    const older = root().querySelector<HTMLElement>('#older')
+    if (!button || !older) throw new Error('no older-burns row')
+    expect(root().querySelectorAll('#rows tr')).toHaveLength(1)
+    expect(button.textContent).toBe('Older burns (2)')
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(older.hidden).toBe(true)
+    expect(root().querySelector('#rows td[data-l="Block"]')?.textContent).toBe('26,479,000')
+    await userEvent.click(button)
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+    expect(older.hidden).toBe(false)
+    expect(older.querySelectorAll('tr')).toHaveLength(2)
+    await userEvent.click(button)
+    expect(older.hidden).toBe(true)
   },
 }
 

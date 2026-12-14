@@ -542,16 +542,10 @@
    "ja": "N/A",
    "where": "script"
   },
-  "a6ef943eca": {
-   "en": "Show all {n} burns",
-   "ko": "전체 소각 {n}건 보기",
-   "ja": "全{n}件のバーンを表示",
-   "where": "script"
-  },
-  "e7475230da": {
-   "en": "Show latest 5",
-   "ko": "최근 5건 보기",
-   "ja": "最新5件を表示",
+  "7e87076dc4": {
+   "en": "Older burns ({n})",
+   "ko": "이전 소각 ({n}건)",
+   "ja": "過去のバーン（{n}件）",
    "where": "script"
   },
   "395c18e56d": {

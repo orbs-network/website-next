@@ -76,8 +76,7 @@
     },
     "script": {
       "brandShareTitle": "Orbs ブランドアセット",
-      "burnShowAll": "全{n}件のバーンを表示",
-      "burnShowLatest": "最新5件を表示",
+      "burnOlder": "過去のバーン（{n}件）",
       "complete": "完了",
       "copied": "コピーしました",
       "copiedToClipboard": "クリップボードにコピーしました",
