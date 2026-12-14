@@ -22,7 +22,9 @@ import { blockTime, buildHistory, type History, type Rpc, scanTail, scanWindow, 
  *     seconds and every final window and block time for good. A request that
  *     misses the CDN (another region, a query string) reads those, not
  *     Ethereum. A tail past its time is served stale while one read refreshes
- *     it, and a refresh that fails keeps the last good tail.
+ *     it, and a refresh that fails (a reorg under its own reads included:
+ *     the tail checks its burns' block times before it is kept) keeps the
+ *     last good tail.
  *  3. Concurrent misses on one instance share one read (`inflight`).
  *
  * The rpcman key stays on the server, as in the RPC route, and the same

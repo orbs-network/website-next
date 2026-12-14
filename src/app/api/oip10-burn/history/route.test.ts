@@ -190,7 +190,8 @@ describe('GET /api/oip10-burn/history', () => {
     expect(((await (await GET(sameOrigin())).json()) as History).head).toBe(HEAD)
     await cache.settle()
     const body = (await (await GET(sameOrigin())).json()) as History
-    expect(rpc.calls).toEqual({ eth_blockNumber: 2, eth_getLogs: 5, eth_getBlockByNumber: 4 })
+    // The refresh reads the head, the open window, and the times of both burns in it.
+    expect(rpc.calls).toEqual({ eth_blockNumber: 2, eth_getLogs: 5, eth_getBlockByNumber: 5 })
     expect(body.head).toBe(HEAD + 300)
     expect(body.logs).toHaveLength(4)
   })
@@ -299,12 +300,39 @@ describe('GET /api/oip10-burn/history', () => {
     const pending = GET(sameOrigin())
     await vi.runAllTimersAsync()
     expect((await pending).status).toBe(502)
+    // Neither the time nor the tail that named the old block is kept.
     expect([...cache.store.keys()].some((k) => k.includes(hex(moved)) && k.includes('time'))).toBe(false)
+    expect([...cache.store.keys()].some((k) => k.includes('tail'))).toBe(false)
 
     rpc.blockHash = (block) => word(block)
     const res = await GET(sameOrigin())
     expect(res.status).toBe(200)
     expect(((await res.json()) as History).ts[hex(moved)]).toBe(BURNS[2].time)
+  })
+
+  it('keeps the last good tail when a reorg breaks its refresh, and takes the next good one', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+    await GET(sameOrigin())
+
+    // A new burn near the head, reorged between the refresh's log and block reads.
+    const fresh = HEAD + 200
+    rpc.head = HEAD + 300
+    rpc.burns = [...BURNS, { block: fresh, orbs: 8_000_000, time: Date.UTC(2026, 11, 14, 9) }]
+    rpc.blockHash = (block) => (block === fresh ? word(1) : word(block))
+    cache.expire('oip10-burn-tail')
+    expect((await GET(sameOrigin())).status).toBe(200)
+    await cache.settle()
+    const kept = (await (await GET(sameOrigin())).json()) as History
+    expect(kept.head).toBe(HEAD)
+    expect(kept.logs).toHaveLength(BURNS.length)
+
+    // The chain settles and the still-stale tail's next refresh is kept.
+    rpc.blockHash = (block) => word(block)
+    await cache.settle()
+    const body = (await (await GET(sameOrigin())).json()) as History
+    expect(body.head).toBe(HEAD + 300)
+    expect(body.ts[hex(fresh)]).toBe(Date.UTC(2026, 11, 14, 9))
   })
 
   it('drops logs the page would not count: another token, another sender, or removed', async () => {
