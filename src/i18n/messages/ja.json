@@ -782,8 +782,8 @@
         "lastNamePlaceholder": "姓を入力",
         "email": "eメール",
         "emailPlaceholder": "eメールアドレスを入力",
-        "phone": "電話番号（任意）",
-        "phonePlaceholder": "電話番号を入力",
+        "social": "SNSアカウントまたはその他の連絡先（任意）",
+        "socialPlaceholder": "Telegram、XまたはLinkedIn",
         "contactType": "お問い合わせ元の種別（任意）",
         "contactTypePlaceholder": "選択してください",
         "contactTypes": {
@@ -798,7 +798,6 @@
         "submitting": "送信中…",
         "required": "必要な項目を入力",
         "invalidEmail": "正しいeメールアドレスを入力",
-        "invalidPhone": "正しい電話番号を入力",
         "failed": "送信できませんでした。もう一度お試しいただくか、{email} までご連絡ください。",
         "success": {
           "title": "お問い合わせをいただき、ありがとうございます！",

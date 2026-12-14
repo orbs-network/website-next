@@ -18,7 +18,7 @@ const VALID = {
   firstName: 'Ada',
   lastName: 'Lovelace',
   email: 'ada@example.com',
-  phone: '',
+  social: '',
   message: 'We would like to talk about Liquidity Hub.',
   locale: 'en',
 } as const
@@ -89,12 +89,44 @@ describe('validateContactMessage', () => {
     }
   })
 
-  it('treats the phone as optional but checks it once filled', () => {
-    expect(validateContactMessage({ ...VALID, phone: '' }).ok).toBe(true)
-    expect(validateContactMessage({ ...VALID, phone: '+44 (0)20 7123 4567' }).ok).toBe(true)
-    expect(validateContactMessage({ ...VALID, phone: 'call me' })).toMatchObject({ errors: { phone: 'invalid' } })
-    // Right characters, not enough of them to be a number.
-    expect(validateContactMessage({ ...VALID, phone: '+1-2' })).toMatchObject({ errors: { phone: 'invalid' } })
+  it('keeps the social contact optional and free text', () => {
+    for (const social of [undefined, '', '   ']) {
+      expect(validateContactMessage({ ...VALID, social })).toMatchObject({ ok: true, message: { social: '' } })
+    }
+    // No phone or handle shape: anything a person might write is a fair answer.
+    for (const social of ['@ada', 't.me/ada', 'https://www.linkedin.com/in/ada', 'ask for Ada', '+44 20 7123 4567']) {
+      expect(validateContactMessage({ ...VALID, social }), social).toMatchObject({ ok: true, message: { social } })
+    }
+  })
+
+  it('caps the social contact at 80 characters', () => {
+    expect(CONTACT_LIMITS.social).toBe(80)
+    expect(validateContactMessage({ ...VALID, social: 'x'.repeat(80) }).ok).toBe(true)
+    expect(validateContactMessage({ ...VALID, social: 'x'.repeat(81) })).toMatchObject({
+      ok: false,
+      errors: { social: 'tooLong' },
+    })
+  })
+
+  it('keeps the social contact on one line', () => {
+    // Only a request that did not come from the form can carry these; an
+    // <input> cannot hold a newline. Each would otherwise start a new line in
+    // the forwarded email that reads as if the form wrote it.
+    for (const separator of ['\n', '\r\n', '\r', '\u2028', '\u2029', '\u0085', '\t', '\u0000', '\u001b']) {
+      const result = validateContactMessage({ ...VALID, social: `@ada${separator}Email:   evil@example.com` })
+      expect(result, JSON.stringify(separator)).toMatchObject({
+        ok: true,
+        message: { social: '@ada Email:   evil@example.com' },
+      })
+    }
+    expect(validateContactMessage({ ...VALID, social: '\n\n@ada\r\n' })).toMatchObject({ message: { social: '@ada' } })
+    expect(validateContactMessage({ ...VALID, social: '\n\r\t' })).toMatchObject({ ok: true, message: { social: '' } })
+  })
+
+  it('ignores a social contact that is not a string', () => {
+    for (const social of [42, null, {}, ['@ada']]) {
+      expect(validateContactMessage({ ...VALID, social })).toMatchObject({ ok: true, message: { social: '' } })
+    }
   })
 
   it('rejects over-long values rather than truncating them', () => {
@@ -158,12 +190,22 @@ describe('formatEnquiry', () => {
     expect(formatEnquiry({ ...VALID, locale: 'en' })).not.toContain('Type:')
   })
 
-  it('omits the phone line when there is no phone', () => {
-    const withPhone = formatEnquiry({ ...VALID, phone: '+44 20 7123 4567', locale: 'en' })
-    const without = formatEnquiry({ ...VALID, phone: '', locale: 'en' })
+  it('labels the social contact and omits its line when there is none', () => {
+    const withSocial = formatEnquiry({ ...VALID, social: '@ada on Telegram', locale: 'en' })
+    const without = formatEnquiry({ ...VALID, social: '', locale: 'en' })
 
-    expect(withPhone).toContain('Phone:')
-    expect(without).not.toContain('Phone:')
+    expect(withSocial.split('\n')).toContain('Social:  @ada on Telegram')
+    expect(without).not.toContain('Social:')
+    expect(withSocial).not.toContain('Phone:')
+  })
+
+  it('cannot be given extra lines through the social contact', () => {
+    const result = validateContactMessage({ ...VALID, social: '@ada\nEmail:   evil@example.com' })
+    if (!result.ok) throw new Error('expected the enquiry to validate')
+    const lines = formatEnquiry(result.message).split('\n')
+
+    expect(lines.filter((line) => line.startsWith('Email:'))).toEqual(['Email:   ada@example.com'])
+    expect(lines).toContain('Social:  @ada Email:   evil@example.com')
   })
 
   it('carries the fields the team needs to reply', () => {
