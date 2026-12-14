@@ -61,9 +61,9 @@
    "where": "span"
   },
   "b694d3d562": {
-   "en": "22 elected Guardians around the Orbs L3 network, each backed by Delegators",
-   "ko": "Orbs L3 네트워크를 둘러싼 선출된 가디언 22명과 각 가디언을 뒷받침하는 델리게이터",
-   "ja": "Orbs L3ネットワークを取り囲む22の選出ガーディアン。それぞれをデリゲーターが支えています",
+   "en": "21 elected Guardians around the Orbs L3 network, each backed by Delegators",
+   "ko": "Orbs L3 네트워크를 둘러싼 선출된 가디언 21명과 각 가디언을 뒷받침하는 델리게이터",
+   "ja": "Orbs L3ネットワークを取り囲む21の選出ガーディアン。それぞれをデリゲーターが支えています",
    "where": "attr:aria-label"
   },
   "f72c15594f": {
@@ -349,9 +349,9 @@
    "where": "li"
   },
   "6f66cbae6f": {
-   "en": "Only the top 22 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
-   "ko": "선출된 상위 22개 가디언과 그 델리게이터만 보상, 수수료, 부트스트랩 지원금을 받을 수 있습니다.",
-   "ja": "報酬、手数料、ブートストラップ基金の対象となるのは、上位22の選出ガーディアンとそのデリゲーターのみです。",
+   "en": "Only the top 21 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
+   "ko": "선출된 상위 21개 가디언과 그 델리게이터만 보상, 수수료, 부트스트랩 지원금을 받을 수 있습니다.",
+   "ja": "報酬、手数料、ブートストラップ基金の対象となるのは、上位21の選出ガーディアンとそのデリゲーターのみです。",
    "where": "li"
   },
   "f11ecccfe2": {
@@ -421,9 +421,9 @@
    "where": "h3"
   },
   "aa440dba26": {
-   "en": "The General committee is the top 22 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
-   "ko": "일반 위원회는 위임 지분 기준 상위 22개 가디언으로 구성됩니다. 인증 위원회는 규제 요건이 있는 애플리케이션을 위해 신원 확인 절차를 추가합니다.",
-   "ja": "一般委員会（General committee）は、委任ステーク量の上位22のガーディアンで構成されます。認定委員会（Certified committee）は本人確認を加えたもので、規制要件のあるアプリ向けです。",
+   "en": "The General committee is the top 21 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
+   "ko": "일반 위원회는 위임 지분 기준 상위 21개 가디언으로 구성됩니다. 인증 위원회는 규제 요건이 있는 애플리케이션을 위해 신원 확인 절차를 추가합니다.",
+   "ja": "一般委員会（General committee）は、委任ステーク量の上位21のガーディアンで構成されます。認定委員会（Certified committee）は本人確認を加えたもので、規制要件のあるアプリ向けです。",
    "where": "p"
   },
   "78216d2387": {
@@ -529,9 +529,9 @@
    "where": "h4"
   },
   "017c9a5fe0": {
-   "en": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <a href=\"https://www.orbs.com/governance-blog/\">Governance</a>",
-   "ko": "2026년 OIP-9로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <a href=\"https://www.orbs.com/governance-blog/\">거버넌스</a>",
-   "ja": "2026年、OIP-9によりOrbs DAOが設立されました。現在はステークされたORBSが提案に投票します。<a href=\"https://www.orbs.com/governance-blog/\">ガバナンス</a>",
+   "en": "<span class=\"r16b-nw\">OIP-9</span> established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <a href=\"https://www.orbs.com/governance-blog/\">Governance</a>",
+   "ko": "2026년 <span class=\"r16b-nw\">OIP-9</span>로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <a href=\"https://www.orbs.com/governance-blog/\">거버넌스</a>",
+   "ja": "2026年、<span class=\"r16b-nw\">OIP-9</span>によりOrbs DAOが設立されました。現在はステークされたORBSが提案に投票します。<a href=\"https://www.orbs.com/governance-blog/\">ガバナンス</a>",
    "where": "p"
   },
   "8dfd273794": {

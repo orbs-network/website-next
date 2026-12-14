@@ -180,6 +180,20 @@
   margin-top: 28px;
   max-width: 560px;
 }
+/*
+  "Newsroom →" sits inside the lead's sentence, so it stays inline: as a 44px
+  inline-flex box (the touch-width rule for standalone arrow links) it made
+  its line taller than the others. Inline links in a sentence are exempt from
+  the target size (WCAG 2.5.8). `nowrap` keeps the arrow with its word.
+*/
+.rb-news .hero .lead a.link-arrow {
+  display: inline;
+  min-height: 0;
+  white-space: nowrap;
+}
+.rb-news .hero .lead a.link-arrow::after {
+  margin-left: 0.4em;
+}
 @media (max-width: 60em) {
   .rb-news .hero h1 {
     max-width: 14ch;

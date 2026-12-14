@@ -906,6 +906,12 @@ html.dark .rb-home .proof-band::before {
   margin: 24px 0 0;
   padding: 0;
 }
+/* The text above centres on mobile; the chips follow it. */
+@media (max-width: 47.5em) {
+  .rb-home .ai-chips {
+    justify-content: center;
+  }
+}
 .rb-home .ai-chips li {
   border: 1px solid var(--rb-ink-line);
   padding: 7px 12px;
@@ -1036,6 +1042,18 @@ html.dark .rb-home .proof-band::before {
   .rb-home .nl-fields {
     flex-direction: column;
   }
+  /* In a column, `flex: 1` sizes the height from zero: the field fell to 21px. */
+  .rb-home .nl-input {
+    flex: none;
+  }
+}
+/* Tap targets (44px) on touch layouts; desktop keeps the reference's sizes. */
+@media (max-width: 47.5em) {
+  .rb-home .nl-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 .rb-home .nowrap {
   white-space: nowrap;
@@ -1058,6 +1076,12 @@ html.dark .rb-home .proof-band::before {
 }
 .rb-home .why-h .gradient-text {
   display: block;
+}
+/* The longest headline on the page: at the desktop scale it ran 6 lines at 320px. */
+@media (max-width: 37.5em) {
+  .rb-home .why-h {
+    font-size: clamp(1.5rem, 0.6rem + 4.2vw, 2.1rem);
+  }
 }
 .rb-home .why-grid {
   display: grid;
@@ -1769,17 +1793,12 @@ html.dark .rb-home .proof-band::before {
   font-weight: 600;
   color: #e6e6ef;
 }
-.rb-home .tok i {
-  width: 14px;
-  height: 14px;
+.rb-home .tok .tk {
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  display: inline-block;
-}
-.rb-home .tok .t-eth {
-  background: linear-gradient(135deg, #b9c2f5, #5e75e8);
-}
-.rb-home .tok .t-usd {
-  background: linear-gradient(135deg, #7fb2ec, #2f6fcf);
+  display: block;
+  flex: none;
 }
 .rb-home .sw-flip {
   align-self: center;
@@ -2045,6 +2064,11 @@ html.dark .rb-home .proof-band::before {
 @media (max-width: 56.25em) {
   .rb-home .sw {
     justify-self: start;
+  }
+}
+@media (max-width: 47.5em) {
+  .rb-home .sw-tab {
+    min-height: 44px;
   }
 }
 @media (max-width: 32.5em) {
@@ -2324,6 +2348,12 @@ html.dark .rb-home .proof-band .lg-ic:hover img.mono {
 @media (max-width: 35em) {
   .rb-home .ag-file em {
     display: none;
+  }
+}
+@media (max-width: 47.5em) {
+  .rb-home .ag-copy {
+    min-height: 44px;
+    padding: 0 12px;
   }
 }
 /* Not in the reference: its copy button eased colour even under reduced motion. */
@@ -3334,6 +3364,22 @@ html.dark .rb-home .hx {
   }
   .rb-home .hx-prow .c2,
   .rb-home .hx-prow .c3 {
+    display: none;
+  }
+}
+/*
+  At 320 the one tab left ran under Connect, and the positions cut their
+  market and PnL to an ellipsis. Below 360 the nav keeps the brand and Connect,
+  and the positions keep Market and Mark.
+*/
+@media (max-width: 22.4375em) {
+  .rb-home .hx-tabs {
+    visibility: hidden;
+  }
+  .rb-home .hx-prow {
+    grid-template-columns: 1.7fr 1fr;
+  }
+  .rb-home .hx-prow > span:last-child {
     display: none;
   }
 }

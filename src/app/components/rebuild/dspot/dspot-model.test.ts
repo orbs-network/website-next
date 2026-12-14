@@ -15,6 +15,7 @@ import { DSPOT_DOCS, DSPOT_ROUTES, FULL_ROWS, KEY_ROWS, MARQUEE, SOLVERS } from 
 import { wavePaths } from './hero-waves'
 import { RebuildDspot } from './rebuild-dspot'
 import { signWindowClass, walkIndex } from './sign-walk'
+import { FLOAT_INSET, floatsAt } from '../use-step-walk'
 import { SPHERE_EDGE_COUNT, SPHERE_POINT_COUNT, SPHERE_START_ANGLE, sphereFrame } from '../sphere-geometry'
 import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
@@ -134,7 +135,7 @@ describe('rebuilt dSPOT page', () => {
   })
 
   it('serves every logo it names, and names only the reference solvers', () => {
-    expect(SOLVERS.map((s) => s.name)).toEqual(['Velora', 'OpenOcean', 'KyberSwap', 'Lumia', 'Magpie'])
+    expect(SOLVERS.map((s) => s.name)).toEqual(['Velora', 'OpenOcean', 'KyberSwap', 'Lumia', 'Fly'])
     expect(SOLVERS.filter((s) => !existsSync(join(process.cwd(), 'public', s.src)))).toEqual([])
     // Two labelled passes, then two decorative ones for the loop.
     expect(MARQUEE).toHaveLength(20)
@@ -189,5 +190,20 @@ describe('rebuilt dSPOT page', () => {
     expect(signWindowClass(0)).toBe('rvb-signwin play')
     expect(signWindowClass(1)).toBe('rvb-signwin play s2')
     expect(signWindowClass(2)).toBe('rvb-signwin play s2 s3')
+  })
+
+  it('floats the step bar only while it would cover nothing past its section', () => {
+    const vh = 844
+    const away = { top: 1200, bottom: 1262 }
+    // Narrow, section filling the screen, bar's place off screen: it floats.
+    expect(floatsAt({ top: -200, bottom: 1500 }, away, vh, 390)).toBe(true)
+    // Its place on screen: it sits there instead (after a jump on dSPOT, under the panel).
+    expect(floatsAt({ top: -200, bottom: 1500 }, { top: 588, bottom: 650 }, vh, 390)).toBe(false)
+    // The section's foot has risen above the bar: floating would cover what follows.
+    expect(floatsAt({ top: -900, bottom: vh - FLOAT_INSET }, away, vh, 390)).toBe(false)
+    expect(floatsAt({ top: -900, bottom: vh - FLOAT_INSET + 1 }, away, vh, 390)).toBe(true)
+    // Section not yet far enough up, or a wide screen: never.
+    expect(floatsAt({ top: vh * 0.65, bottom: 2000 }, away, vh, 390)).toBe(false)
+    expect(floatsAt({ top: -200, bottom: 1500 }, away, 900, 1440)).toBe(false)
   })
 })

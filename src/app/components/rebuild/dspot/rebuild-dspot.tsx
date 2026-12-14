@@ -235,26 +235,17 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <span className="rvb-cap" {...s('modules.solvers')} />
             <div className="rvb-marq">
               <ul>
-                {MARQUEE.map(({ solver, labelled }, i) =>
-                  labelled && solver.name === 'Magpie' ? (
-                    // `data-logotype`: the name set as a wordmark, exempt from contrast (WCAG 1.4.3); see check-a11y.mjs.
-                    <li key={i} className="r16b-mp" data-logotype="">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- a 26px logo in a CSS marquee */}
-                      <img src={solver.src} alt="" loading="lazy" />
-                      <span lang={textLang(solver.name, locale)}>{solver.name}</span>
-                    </li>
-                  ) : (
-                    <li key={i}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- a 26px logo in a CSS marquee */}
-                      <img
-                        src={solver.src}
-                        alt={labelled ? solver.name : ''}
-                        lang={labelled ? textLang(solver.name, locale) : undefined}
-                        loading="lazy"
-                      />
-                    </li>
-                  )
-                )}
+                {MARQUEE.map(({ solver, labelled }, i) => (
+                  <li key={i}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a 26px logo in a CSS marquee */}
+                    <img
+                      src={solver.src}
+                      alt={labelled ? solver.name : ''}
+                      lang={labelled ? textLang(solver.name, locale) : undefined}
+                      loading="lazy"
+                    />
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -449,9 +440,10 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
 
       <section className="rvb-sec">
         <div className="rb-wrap">
-          <span className="eyebrow" {...s('network.eyebrow')} />
           <div className="rvb-2col mid">
             <div>
+              {/* With the heading, not over the row: the row is centred on the sphere. */}
+              <span className="eyebrow" {...s('network.eyebrow')} />
               <h2 {...s('network.title')} />
               <p className="rvb-desc" {...s('network.body')} />
               <div className="cta-row" style={{ marginTop: '30px' }}>

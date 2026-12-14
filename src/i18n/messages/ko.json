@@ -37,8 +37,7 @@
   },
   "header": {
     "talkToTheTeam": "팀에 문의하기",
-    "homeLink": "Orbs 홈",
-    "scrollToTop": "맨 위로"
+    "homeLink": "Orbs 홈"
   },
   "footer": {
     "homeLink": "Orbs 홈",
@@ -1378,7 +1377,7 @@
         "failed": "오류로 문의를 보내지 못했습니다. 다시 시도하거나 {email}로 이메일을 보내 주세요.",
         "success": {
           "title": "문의해 주셔서 감사합니다!",
-          "body": "빠른 시일 내에 연락드리겠습니다."
+          "body": "Orbs 팀이 곧 연락드릴 예정입니다."
         },
         "orEmail": "또는 <address></address>로 이메일을 보내 주세요."
       },
@@ -1872,11 +1871,11 @@
       },
       "stats": {
         "venues": {
-          "value": "30+",
+          "value": "{count}",
           "label": "거래 플랫폼"
         },
         "chains": {
-          "value": "10+",
+          "value": "{count}",
           "label": "체인"
         },
         "processed": {

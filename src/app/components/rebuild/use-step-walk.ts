@@ -8,6 +8,29 @@ const NARROW_BELOW = 760
 const HEADER = 76
 /** A jump's scroll counts as finished once no scroll event has come for this long. */
 const SETTLE_MS = 150
+/** How far the floating step bar sits above the foot of the screen (its CSS `bottom`). */
+export const FLOAT_INSET = 16
+
+/**
+ * Whether the step bar floats at the foot of a `width` x `viewport` screen
+ * while its section spans `zone` and its place in the page (`slot`, which
+ * keeps its height while the bar floats) is where `slot` says. Only on a
+ * narrow screen, once the section's top has passed 65% of the screen, and:
+ *
+ * - not while its place is on screen: there it sits in place;
+ * - only while the section still runs under the whole bar. Past that the bar
+ *   would sit over whatever follows the section (the Agentic page's "Chain
+ *   details in the docs" link), so it docks.
+ */
+export function floatsAt(
+  zone: { top: number; bottom: number },
+  slot: { top: number; bottom: number } | null,
+  viewport: number,
+  width: number
+): boolean {
+  if (width >= NARROW_BELOW || zone.top >= viewport * 0.65 || zone.bottom <= viewport - FLOAT_INSET) return false
+  return !slot || slot.top < HEADER || slot.bottom > viewport
+}
 
 const noSubscription = () => () => {}
 
@@ -53,11 +76,19 @@ export function walkIndex(tops: readonly number[], box: { top: number; height: n
  *
  * `k` is -1 until the first walk runs (the server render). `visual`, when
  * given, is what a jump on a narrow screen scrolls to; otherwise the step.
+ * `slot` goes on the wrapper round the step bar, which keeps the bar's height
+ * while it floats (see `floatsAt`).
+ *
+ * `narrowFollowsScroll: false` stops the scroll driving the walk on a narrow
+ * screen: there it starts at the first step and moves only when the reader
+ * picks a step or uses the bar. For a picture that sits below its steps, which
+ * the scroll would otherwise walk to the last step before it is on screen.
  */
 export function useStepWalk<L extends HTMLElement>(
   list: RefObject<L | null>,
   count: number,
-  visual?: RefObject<HTMLElement | null>
+  visual?: RefObject<HTMLElement | null>,
+  { narrowFollowsScroll = true }: { narrowFollowsScroll?: boolean } = {}
 ) {
   const [k, setK] = useState(-1)
   const live = useHydrated()
@@ -68,6 +99,8 @@ export function useStepWalk<L extends HTMLElement>(
   const current = useRef(-1)
   /** While a jump's own scroll is under way: ends it early (and is null otherwise). */
   const jumping = useRef<(() => void) | null>(null)
+  /** The step bar's place in the page: the caller's wrapper round `StepNav`. */
+  const slot = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const box = list.current
@@ -75,10 +108,22 @@ export function useStepWalk<L extends HTMLElement>(
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const items = () => Array.from(box.children) as HTMLElement[]
     let raf = 0
+    // The step bar floats at the foot of the screen while the section fills it.
+    const zone = box.closest('section') ?? box.parentElement ?? box
     const walk = () => {
       raf = 0
+      const place = slot.current?.getBoundingClientRect() ?? null
+      setFloat(floatsAt(zone.getBoundingClientRect(), place, window.innerHeight, window.innerWidth))
       // A jump's smooth scroll passes the other steps on the way; they must not take over.
       if (jumping.current) return
+      if (!narrowFollowsScroll && window.innerWidth < NARROW_BELOW) {
+        // Only the reader moves the walk here: it starts at the first step.
+        if (current.current < 0) {
+          current.current = 0
+          setK(0)
+        }
+        return
+      }
       if (pin.current !== null) {
         if (Math.abs(window.scrollY - pin.current) < window.innerHeight * 0.35) return
         pin.current = null
@@ -107,23 +152,14 @@ export function useStepWalk<L extends HTMLElement>(
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     box.addEventListener('pointerdown', onPointer, { passive: true })
-
-    // The step bar floats at the foot of the screen while the section fills its middle.
-    const zone = box.closest('section') ?? box.parentElement ?? box
-    const io = new IntersectionObserver(
-      (entries) => setFloat(entries[entries.length - 1].isIntersecting && window.innerWidth < NARROW_BELOW),
-      { rootMargin: '-35% 0px -35% 0px' }
-    )
-    io.observe(zone)
     return () => {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       box.removeEventListener('pointerdown', onPointer)
       cancelAnimationFrame(raf)
-      io.disconnect()
       jumping.current?.()
     }
-  }, [list])
+  }, [list, narrowFollowsScroll])
 
   const go = (target: number) => {
     const index = Math.max(0, Math.min(count - 1, target))
@@ -177,5 +213,5 @@ export function useStepWalk<L extends HTMLElement>(
         }
       : {}
 
-  return { k, live, float, go, stepProps }
+  return { k, live, float, go, stepProps, slot }
 }

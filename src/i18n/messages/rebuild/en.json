@@ -23,9 +23,8 @@
     "footer": {
       "accessibility": "Accessibility Declaration",
       "audits": "Audits",
-      "backToTop": "Back to top",
       "blog": "Blog",
-      "blurb": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, 30+ venues operate on 10+ chains. The network is secured by <t0>1.1B</t0> ORBS staked. Project live since 2017. Mainnet live since 2019.",
+      "blurb": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, {venueCount} venues operate on {chainCount} chains. The network is secured by <t0>1.1B</t0> ORBS staked. Project live since 2017. Mainnet live since 2019.",
       "brandAssets": "Brand Assets",
       "burnTracker": "Burn Tracker",
       "cookies": "Cookies",
@@ -76,8 +75,7 @@
     },
     "script": {
       "brandShareTitle": "Orbs brand assets",
-      "burnShowAll": "Show all {n} burns",
-      "burnShowLatest": "Show latest 5",
+      "burnOlder": "Older burns ({n})",
       "complete": "Complete",
       "copied": "Copied",
       "copiedToClipboard": "Copied to clipboard",
@@ -378,7 +376,7 @@
         "title": "Who it’s for"
       },
       "boilerplate": {
-        "text": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on 30+ venues across 10+ chains. Mainnet since 2019.",
+        "text": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on {venueCount} venues across {chainCount} chains. Mainnet since 2019.",
         "title": "Boilerplate"
       },
       "copy": "Copy",
@@ -548,8 +546,8 @@
     "api": {
       "copy": "Copy",
       "docs": "Perps API docs",
+      "example": "Example request",
       "eyebrow": "[ Perps API ]",
-      "illustrative": "Illustrative until confirmed.",
       "lead": "Wallets and apps can skip the branded interface and call the Perps API directly.",
       "title": "Bring your own front end"
     },
@@ -561,12 +559,13 @@
     "econ": {
       "custody": "Traders keep custody",
       "custodyLabel": "Custody",
+      "custodyNote": "More on the <t0>Security and audits</t0> page",
       "earnings": "Your own fee",
       "earningsLabel": "Your earnings",
-      "earningsNote": "set in the partner portal, paid to your revenue wallet",
+      "earningsNote": "Set in the partner portal, paid to your revenue wallet",
       "where": "Any EVM chain",
       "whereLabel": "Where",
-      "whereNote": "Perps live on 8+ chains today"
+      "whereNote": "Perps live on {perpsChainCount} chains today"
     },
     "engine": {
       "api": "REST and WebSocket",
@@ -601,7 +600,6 @@
         "a": "It is set per venue and market. QuickSwap perps offer up to 150x.",
         "q": "What leverage is available?"
       },
-      "risk": "dPERPS is in beta. Trading perpetual futures with leverage carries a high risk of loss.",
       "spot": {
         "a": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop loss and take profit through one API. <t0>dSPOT</t0>",
         "q": "Can I add spot trading too?"
@@ -973,25 +971,29 @@
     },
     "card": {
       "chain": "Chain",
-      "solver": "Solver"
+      "liquidity": "Liquidity source",
+      "tool": "Tool",
+      "tradingview": "Charts in the dPERPS trading interface"
     },
     "filter": {
       "all": "All",
       "chains": "Chains",
-      "dsltp": "Stop loss and take profit",
+      "dperps": "dPERPS venues",
+      "dspot": "dSPOT venues",
       "label": "Filter by category",
-      "solvers": "Solvers"
+      "liquidity": "Liquidity sources",
+      "tools": "Tools and integrations"
     },
     "hero": {
       "breadcrumbHome": "Home",
       "breadcrumbLabel": "Breadcrumb",
       "eyebrow": "[ Ecosystem ]",
-      "lead": "The venues, solvers and chains running dPERPS, dSPOT and stop loss and take profit on the Orbs network.",
+      "lead": "The venues, liquidity sources and chains running dSPOT and dPERPS on the Orbs network.",
       "title": "Built on Orbs"
     },
     "meta": {
-      "description": "The DEXs, solvers and chains that run dPERPS, dSPOT and stop loss and take profit on Orbs.",
-      "title": "Ecosystem: venues, solvers and chains running on Orbs | Orbs"
+      "description": "The DEXs, liquidity sources and chains that run dSPOT and dPERPS on Orbs.",
+      "title": "Ecosystem: venues, liquidity sources and chains running on Orbs | Orbs"
     }
   },
   "execution-services": {
@@ -1176,7 +1178,7 @@
       "breadcrumbLabel": "Breadcrumb",
       "eyebrow": "[ Governance ]",
       "github": "Proposals on GitHub",
-      "lead": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
+      "lead": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. <t0>OIP-9</t0> established the Orbs DAO in 2026.",
       "title": "Governed by staked ORBS",
       "vote": "Vote on Snapshot"
     },
@@ -1398,11 +1400,11 @@
       "anyChain": "+ any EVM chain",
       "builtOn": "Built on Orbs",
       "chains": "Any EVM chain",
-      "chainsLabel": "Perps live on 8+ chains today",
+      "chainsLabel": "Perps live on {perpsChainCount} chains today",
       "liveOn": "Perps live on",
       "markets": "700+ markets",
       "marketsLabel": "Crypto, plus tokenized stocks",
-      "venues": "7 perps venues",
+      "venues": "{perpsVenueCount} perps venues",
       "venuesLabel": "Perps exchanges running on Orbs"
     },
     "spot": {
@@ -1486,9 +1488,7 @@
     },
     "custody": {
       "eyebrow": "[ Self custody, always ]",
-      "lead": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
-      "quote": "Your policy engine. Your approval workflows. Your signers. <t0>Orbs integrates and executes.</t0>",
-      "signer": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
+      "lead": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
       "stack": {
         "execution": {
           "body": "Routing, order types and settlement on the Orbs L3 network.",
@@ -1588,7 +1588,6 @@
       "lead": "Since 2017, Orbs has been building onchain infrastructure and has become the standard powering spot swap execution products across decentralized trading venues.",
       "record": {
         "body": "Execution infrastructure, packaged for institutional workflows.",
-        "eyebrow": "[ Track record ]",
         "title": "Proven onchain"
       },
       "title": "Forged in DeFi. Packaged for institutions",
@@ -1663,7 +1662,7 @@
     "proof": {
       "chains": "Any EVM chain",
       "chainsLabel": "Chains live",
-      "line": "$14B+ processed. Spot products live since 2023. 30+ venues across Orbs products.",
+      "line": "$14B+ processed. Spot products live since 2023. {venueCount} venues across Orbs products.",
       "venues": "Venue integrations across Orbs products",
       "volume": "Cumulative volume"
     }
@@ -1800,8 +1799,8 @@
     "security": {
       "body": "Independent Guardians operate the Orbs network, secured through Proof of Stake and ORBS delegation. No single operator runs it, which gives institutional onchain finance the resilience it needs.",
       "eyebrow": "[ Network security ]",
-      "guardians": "22 elected Guardians",
-      "label": "22 independent Guardians, each backed by its own stake and its Delegators'' stake. Bar heights are illustrative",
+      "guardians": "21 elected Guardians",
+      "label": "21 independent Guardians, each backed by its own stake and its Delegators'' stake. Bar heights are illustrative",
       "noSingleOperator": "No single operator",
       "stake": "Stake backing each one (illustrative)",
       "title": "Decentralized execution. Built for institutions."
@@ -1814,7 +1813,7 @@
     },
     "committee": {
       "guardians": "Elected Guardians on Ethereum",
-      "label": "22 elected Guardians around the Orbs L3 network, each backed by Delegators",
+      "label": "21 elected Guardians around the Orbs L3 network, each backed by Delegators",
       "live": "Live",
       "staked": "ORBS staked",
       "title": "Elected committee"
@@ -1839,7 +1838,7 @@
     },
     "history": {
       "dao": {
-        "body": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t0>Governance</t0>",
+        "body": "<t0>OIP-9</t0> established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t1>Governance</t1>",
         "label": "DAO",
         "title": "The Orbs DAO"
       },
@@ -1884,7 +1883,7 @@
         "title": "Staking on Ethereum and Polygon"
       },
       "step5": {
-        "body": "The General committee is the top 22 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
+        "body": "The General committee is the top 21 Guardians by delegated stake. The Certified committee adds identity checks, for apps with regulatory needs.",
         "title": "Two election committees"
       },
       "step6": {
@@ -1908,7 +1907,7 @@
       "note": "Each Guardian sets its own split with its Delegators.",
       "point1": "Rewards are distributed by the protocol continuously, to Guardians and Delegators directly.",
       "point2": "Claim any time from the staking interface. A claim is an onchain transaction, so time it with gas prices.",
-      "point3": "Only the top 22 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
+      "point3": "Only the top 21 elected Guardians, and their Delegators, are eligible for rewards, fees and the bootstrap fund.",
       "pool": "of total delegated stake,<br></br>paid out each year",
       "title": "How staking rewards are split"
     },

@@ -15,7 +15,7 @@ import { BURN_DICT, type BurnLang } from './burn-dict'
 export const BURN_MARKUP = `
 <div class="bt-root"><div class="bt-main">
 <section class="hero" id="hero"><canvas id="embers" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="hline" aria-hidden="true"></div><div class="wrap">
-<p class="eyebrow accent"><i class="ember" aria-hidden="true"></i>[BURN] OIP-10</p>
+<p class="eyebrow accent">[ Burn · OIP-10 ]</p>
 <h1 data-i18n="title">ORBS Burn Tracker</h1>
 <p class="sub" data-i18n="desc">A public record of the OIP-10 weekly ORBS burn.</p>
 <p class="sr" id="live" aria-live="polite"></p><div class="stats">
@@ -27,13 +27,13 @@ export const BURN_MARKUP = `
 </div></section>
 
 <section class="sec" id="history"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[HISTORY]</p><h2 data-i18n="histH">Burn history</h2></div><p class="meta bt-chain"><span class="net"><i class="dot" id="netdot"></i><span id="netlbl"><span class="nl-x">Ethereum </span><span data-i18n="net">mainnet</span></span></span><span class="bt-sep" aria-hidden="true">&middot;</span><span class="meta" id="blockinfo" data-i18n="reading">Reading Ethereum…</span></p></div>
-<div class="tablewrap"><table class="tbl"><thead><tr><th data-i18n="thExec">Executed (UTC)</th><th data-i18n="thBurned">ORBS burned</th><th data-i18n="thBlock">Block</th><th data-i18n="thEvidence">Evidence</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty" data-i18n="loadingHist">Loading burn history…</td></tr></tbody></table></div>
+<div class="head"><div><p class="eyebrow">[ History ]</p><h2 data-i18n="histH">Burn history</h2></div><p class="meta bt-chain"><span class="net"><i class="dot" id="netdot"></i><span id="netlbl"><span class="nl-x">Ethereum </span><span data-i18n="net">mainnet</span></span></span><span class="bt-sep" aria-hidden="true">&middot;</span><span class="meta" id="blockinfo" data-i18n="reading">Reading Ethereum…</span></p></div>
+<div class="tablewrap"><table class="tbl"><thead><tr><th data-i18n="thExec">Executed (UTC)</th><th data-i18n="thBurned">ORBS burned</th><th data-i18n="thBlock">Block</th><th data-i18n="thEvidence">Evidence</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty" data-i18n="loadingHist">Loading burn history…</td></tr></tbody><tbody id="more" class="more" hidden><tr><td colspan="4"><button type="button" id="morebtn" aria-expanded="false" aria-controls="older"><span></span></button></td></tr></tbody><tbody id="older" hidden></tbody></table></div>
 <p class="fine" data-i18n="histFine">Every row is read directly from Ethereum: each transfer of ORBS from the burn controller to the burn address.</p>
 </div></section>
 
 <section class="sec alt" id="pricing"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[PRICING]</p><h2 data-i18n="pricingH">Latest completed pricing week</h2></div><p class="meta" id="weeklbl">…</p></div>
+<div class="head"><div><p class="eyebrow">[ Pricing ]</p><h2 data-i18n="pricingH">Latest completed pricing week</h2></div><p class="meta" id="weeklbl">…</p></div>
 <div class="price-grid">
 <div class="pcard">
 <div class="kv"><span data-i18n="twapK">Time weighted average ORBS/USD</span><b id="twap">…</b></div>
@@ -47,9 +47,9 @@ export const BURN_MARKUP = `
 </div></section>
 
 <section class="sec" id="how"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[PROCESS]</p><h2 data-i18n="howH">How it works</h2></div></div>
+<div class="head"><div><p class="eyebrow">[ Process ]</p><h2 data-i18n="howH">How it works</h2></div></div>
 <ol class="steps">
-<li><span class="n">01</span><h3 data-i18n="s1h">The vote</h3><p data-i18n="s1p">OIP-10 passed a Snapshot vote that closed Nov 18, 2026.</p></li>
+<li><span class="n">01</span><h3 data-i18n="s1h">The vote</h3><p data-i18n="s1p">OIP-10 passed a Snapshot vote that closed 18 Nov 2026.</p></li>
 <li><span class="n">02</span><h3 data-i18n="s2h">The total</h3><p data-i18n="s2p">507,540,603 ORBS will be burned in weekly batches.</p></li>
 <li><span class="n">03</span><h3 data-i18n="s3h">The source</h3><p data-i18n="s3p">The ORBS come from the Orbs Long Term Reserves Pool and are held by the Orbs burn controller.</p></li>
 <li><span class="n">04</span><h3 data-i18n="s4h">The burn</h3><p data-i18n="s4p">Each week the ORBS go to the dead address and the burn is recorded on Ethereum.</p></li>
@@ -57,7 +57,7 @@ export const BURN_MARKUP = `
 </div></section>
 
 <section class="sec alt" id="methodology"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[METHODOLOGY]</p><h2 data-i18n="methH">How the weekly amount is calculated</h2></div></div>
+<div class="head"><div><p class="eyebrow">[ Methodology ]</p><h2 data-i18n="methH">How the weekly amount is calculated</h2></div></div>
 <div class="meth">
 <ol class="mlist">
 <li><span><b data-i18n="m1b">Price the week.</b> <span data-i18n="m1a">Each Tuesday to Tuesday week (UTC) uses hourly ORBS/USD prices from </span><a class="xl" href="https://www.coingecko.com/en/coins/orbs" target="_blank" rel="noopener noreferrer">CoinGecko<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a><span data-i18n="m1c">, with no gap over 2 hours.</span></span></li>
@@ -67,10 +67,10 @@ export const BURN_MARKUP = `
 </ol>
 <aside class="flow" id="flow"><div class="fhead"><p class="lbl" data-i18n="flowLbl">Worked flow</p><p class="fstep" id="fstep" aria-live="off">Step 1 of 4</p></div>
 <ol class="fl">
-<li class="fbox"><i>1</i><span data-i18n="f1">Hourly ORBS/USD prices, Tuesday to Tuesday UTC, no gap over 2 hours</span></li>
-<li class="fbox"><i>2</i><span data-i18n="f2">Time weighted average price (P)</span></li>
-<li class="fbox"><i>3</i><span data-i18n="f3">ORBS amount = weekly USD reference ÷ P</span></li>
-<li class="fbox"><i>4</i><span data-i18n="f4">ORBS sent to the dead address, recorded on Ethereum</span></li>
+<li class="fbox"><i>01</i><span data-i18n="f1">Hourly ORBS/USD prices, Tuesday to Tuesday UTC, no gap over 2 hours</span></li>
+<li class="fbox"><i>02</i><span data-i18n="f2">Time weighted average price (P)</span></li>
+<li class="fbox"><i>03</i><span data-i18n="f3">ORBS amount = weekly USD reference ÷ P</span></li>
+<li class="fbox"><i>04</i><span data-i18n="f4">ORBS sent to the dead address, recorded on Ethereum</span></li>
 </ol>
 </aside>
 </div>
@@ -78,7 +78,7 @@ export const BURN_MARKUP = `
 </div></section>
 
 <section class="sec" id="control"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[CONTROL]</p><h2 data-i18n="ctlH">Key addresses</h2></div></div>
+<div class="head"><div><p class="eyebrow">[ Control ]</p><h2 data-i18n="ctlH">Key addresses</h2></div></div>
 <dl class="ctl">
 <div class="crow"><dt data-i18n="dtCtl">Orbs burn controller</dt><dd><a class="x-link addr" href="https://etherscan.io/address/0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12" target="_blank" rel="noopener noreferrer" title="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12"><span class="a-h">0x189a5caf060b94961f0d4f3e56ad0d678e</span><span class="a-t">bb6c12</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0x189a5caf060b94961f0d4f3e56ad0d678ebb6c12">Copy</button></dd></div>
 <div class="crow"><dt data-i18n="dtToken">ORBS token</dt><dd><a class="x-link addr" href="https://etherscan.io/token/0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa" target="_blank" rel="noopener noreferrer" title="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa"><span class="a-h">0xff56cc6b1e6ded347aa0b7676c85ab0b3d</span><span class="a-t">08b0fa</span></a><button class="copy" type="button" data-i18n="copy" data-copy="0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa">Copy</button></dd></div>
@@ -87,7 +87,7 @@ export const BURN_MARKUP = `
 </div></section>
 
 <section class="sec alt" id="resources"><div class="wrap">
-<div class="head"><div><p class="eyebrow">[RESOURCES]</p><h2 data-i18n="resH">Resources</h2></div></div>
+<div class="head"><div><p class="eyebrow">[ Resources ]</p><h2 data-i18n="resH">Resources</h2></div></div>
 <ul class="res">
 <li><a class="xl" href="https://github.com/orbs-network/OIPs/issues/11" target="_blank" rel="noopener noreferrer"><span data-i18n="r1">OIP-10 proposal</span><svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
 <li><a class="xl" href="https://snapshot.box/#/s:orbs-network.eth/proposal/0xd2af1ee80124e22afb73b4f8871f27abdb8c4008335900b2af1387db3abfed0d" target="_blank" rel="noopener noreferrer"><span data-i18n="r2">Snapshot vote result</span><svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>

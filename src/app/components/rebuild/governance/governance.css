@@ -536,11 +536,6 @@ html:not(.dark) .rb-governance .closing .btn:not(.btn-primary) {
   border-color: var(--rb-fg);
   color: var(--rb-fg);
 }
-@media (max-width: 35em) {
-  body .rb-governance .hero .eyebrow {
-    display: none;
-  }
-}
 @media (max-width: 37.5em) {
   .rb-governance .cta-row .btn,
   .rb-governance .closing .btn,
@@ -1377,4 +1372,44 @@ html:lang(ja) .rb-governance .closing h2 {
 html:lang(ja) .rb-governance :is(h1, h2, h3) {
   word-break: keep-all;
   line-break: strict;
+}
+
+/* "OIP-9" broke after its hyphen at 320 ("OIP-" / "9"). The catalog wraps each OIP-n in this span. */
+.rb-governance :is(.r16b-nw, .oipn, .rvc-ledger .id) {
+  white-space: nowrap;
+}
+/* The reel counter wrapped to "1 / / 10" at 320, worse with the paused prefix in front of it. */
+.rb-governance .rvc-oips .hd .ct {
+  flex: none;
+  white-space: nowrap;
+}
+/* Touch targets (44px): the reel's bars, and Prev / Pause / Next. The bars sit flush, so the
+   whole strip is tappable; each keeps its 4px visual gap as padding. */
+@media (prefers-reduced-motion: no-preference) {
+  html body .rb-governance .rvc-oips.live .prog {
+    gap: 0;
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+}
+html body .rb-governance .rvc-oips .prog button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+}
+html body .rb-governance .rvc-oips .prog button i {
+  flex: 1;
+}
+html body .rb-governance .r7-ctl button {
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+/* The Snapshot link in the reel's foot: a 44px tap target that takes no more room than its line. */
+html body .rb-governance .rvc-oips .ft a {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  margin-top: -13px;
+  margin-bottom: -13px;
 }

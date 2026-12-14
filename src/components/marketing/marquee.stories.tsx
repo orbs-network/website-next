@@ -90,10 +90,37 @@ export const LoopsByExactlyOneCopy: Story = {
   },
 }
 
-export const PhoneLoop: Story = {
-  ...LoopsByExactlyOneCopy,
+/**
+ * On a phone the band does not move: the phrases stack, centred and whole,
+ * and the loop's duplicate is gone. The column shows less than one phrase at
+ * a time, so a loop there only ever showed one cut off at both edges.
+ */
+export const PhoneStacksThePhrases: Story = {
+  args,
   parameters: {
     viewport: { options: { phone: { name: 'Phone', styles: { width: '390px', height: '844px' } } } },
   },
   globals: { viewport: { value: 'phone' } },
+  play: async ({ canvasElement }) => {
+    await document.fonts.ready
+    const track = canvasElement.querySelector('.animate-marquee') as HTMLElement
+    const band = track.parentElement as HTMLElement
+    await waitFor(() => expect(getComputedStyle(track).animationName).toBe('none'))
+    const [first, copy] = [...track.querySelectorAll('ul')]
+    await expect(getComputedStyle(copy.parentElement as HTMLElement).display).toBe('none')
+    const items = [...first.querySelectorAll('li')]
+    const bandBox = band.getBoundingClientRect()
+    for (const item of items) {
+      const box = item.getBoundingClientRect()
+      await expect(box.left).toBeGreaterThanOrEqual(bandBox.left)
+      await expect(box.right).toBeLessThanOrEqual(bandBox.right)
+    }
+    // Stacked: each phrase below the one before.
+    for (let i = 1; i < items.length; i++) {
+      await expect(items[i].getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        items[i - 1].getBoundingClientRect().bottom
+      )
+    }
+    await expect(within(canvasElement).getAllByRole('listitem')).toHaveLength(PHRASES.length)
+  },
 }

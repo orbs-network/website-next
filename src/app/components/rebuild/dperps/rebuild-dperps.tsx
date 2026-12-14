@@ -237,9 +237,7 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
             <div>
               <div className="lbl" {...s('econ.custodyLabel')} />
               <span className="fig light" {...s('econ.custody')} />
-              <p className="small">
-                <Link href={route(DPERPS_ROUTES.security)} {...commonS('nav.securityAndAudits')} />
-              </p>
+              <p className="small" style={{ margin: '10px 0 0' }} {...s('econ.custodyNote')} />
             </div>
           </div>
         </div>
@@ -371,7 +369,7 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
             codeLang={textLang('REST', locale)}
             foot={
               <>
-                <span {...s('api.illustrative')} />
+                <span {...s('api.example')} />
                 {docsLink('x-link')}
               </>
             }
@@ -384,7 +382,6 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
           <div>
             <span className="eyebrow pink" {...s('faq.eyebrow')} />
             <h2 {...s('faq.title')} />
-            <div className="risk" style={{ marginTop: '28px' }} {...s('faq.risk')} />
           </div>
           <RebuildFaq items={FAQ.map((k) => ({ id: k, q: s(`faq.${k}.q`), a: s(`faq.${k}.a`) }))} />
         </div>

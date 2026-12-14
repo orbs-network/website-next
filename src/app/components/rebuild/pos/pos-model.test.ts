@@ -132,7 +132,7 @@ describe('rebuilt Proof of Stake page', () => {
   it('shows the staking fallbacks until the live figures load, in each language', async () => {
     expect(await render('en')).toContain('<span class="fig"><span data-staking="total">1.1B</span></span>')
     expect(await render('ja')).toContain('<span data-staking="total">11億</span>')
-    expect(await render('en')).toContain('<span data-staking="committee">22</span>')
+    expect(await render('en')).toContain('<span data-staking="committee">21</span>')
   })
 
   it('keeps names and figures the same in every language', async () => {

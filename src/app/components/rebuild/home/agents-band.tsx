@@ -8,6 +8,17 @@ import { HOME_DOCS } from './home-model'
 
 const EXTERNAL = { target: '_blank', rel: 'noopener' } as const
 
+/**
+ * Code text with a line-break opportunity after each path `/` (not the `//`
+ * of a scheme), so a narrow screen wraps an address between its segments.
+ * Without one the block's `overflow-wrap: anywhere` was the only way to fit,
+ * and it split words: `api.m` / `d` at 320px. It is still the net for a
+ * segment wider than the line.
+ */
+export function breakAfterSlashes(text: string): ReactNode[] {
+  return text.split(/(?<=[\w.-]\/)(?=[^/\s])/).flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]))
+}
+
 /** Props for an element holding one catalog string: the words and their language. */
 type Props = { lang?: 'en'; children: ReactNode }
 
@@ -67,7 +78,7 @@ export function AgentsBand({
           {file('CLAUDE.md', s('agents.claude.memory'), claudeSetup)}
           <pre className="ag-setup" lang={code}>
             <span className="tk-c">## Orbs Perps API</span>
-            {`\nRead ${llms} before trading code.\nPerps API reference: ${apiMd}`}
+            {breakAfterSlashes(`\nRead ${llms} before trading code.\nPerps API reference: ${apiMd}`)}
           </pre>
           {file('terminal', 'claude', claudePrompt)}
           <pre lang={code}>
@@ -75,7 +86,7 @@ export function AgentsBand({
             {' Build an order ticket for my perps exchange\n  on the Orbs Perps API.\n\n'}
             <span className="dim">&#9679; Reading CLAUDE.md</span>
             {'\n'}
-            <span className="dim">&#9679; Fetching {host}/llms.txt, /dperps/api.md</span>
+            <span className="dim">&#9679; Fetching {breakAfterSlashes(`${host}/llms.txt, /dperps/api.md`)}</span>
             {'\n'}
             <span className="dim">&#9679; Editing src/trade/PerpsTicket.tsx</span>
             {'\n'}
@@ -94,7 +105,7 @@ export function AgentsBand({
           {file('AGENTS.md', s('agents.codex.memory'), codexSetup)}
           <pre className="ag-setup" lang={code}>
             <span className="tk-c">## Orbs</span>
-            {`\nTrading features use the Orbs Perps API.\nStart from ${llms} and\n${apiMd}`}
+            {breakAfterSlashes(`\nTrading features use the Orbs Perps API.\nStart from ${llms} and\n${apiMd}`)}
           </pre>
           {file('terminal', 'codex CLI', codexPrompt)}
           <pre lang={code}>
@@ -102,7 +113,7 @@ export function AgentsBand({
             {' codex "Add a positions table to my perps\n  exchange with the Orbs Perps API. Follow AGENTS.md."\n\n'}
             <span className="dim">&#9679; Read AGENTS.md</span>
             {'\n'}
-            <span className="dim">&#9679; Fetched {host}/dperps/api.md</span>
+            <span className="dim">&#9679; Fetched {breakAfterSlashes(`${host}/dperps/api.md`)}</span>
             {'\n'}
             <span className="dim">&#9679; Edited src/trade/Positions.tsx</span>
             {'\n'}
@@ -120,7 +131,7 @@ export function AgentsBand({
         <>
           {file('.cursor/rules/orbs.mdc', s('agents.cursor.rule'), cursorSetup)}
           <pre className="ag-setup" lang={code}>
-            {cursorSetup}
+            {breakAfterSlashes(cursorSetup)}
           </pre>
           <div className="ag-file">
             <span {...s('agents.cursor.chat')} />
@@ -147,12 +158,12 @@ export function AgentsBand({
         <>
           {file('prompt', s('agents.any.prompt'), anySetup)}
           <pre className="ag-setup" lang={code}>
-            {anySetup}
+            {breakAfterSlashes(anySetup)}
           </pre>
           {file('terminal', s('agents.any.terminal'), anyPrompt)}
           <pre lang={code}>
             <span className="pr">$</span>
-            {` ${anyPrompt}\n\n`}
+            {breakAfterSlashes(` ${anyPrompt}\n\n`)}
             <span className="dim"># Orbs</span>
             {'\n'}
             <span className="dim">&gt; Orbs is trading infrastructure for onchain finance.</span>

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
 import { docsUrl } from '@/app/lib/site'
+import { INTEGRATION_COUNTS } from '@/content/shared/integrations'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { richTags, textTags } from '@/i18n/rebuild/rich'
@@ -205,7 +206,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
               <div className="lbl" {...s('proof.chainsLabel')} />
             </div>
             <div>
-              <span className="fig">30+</span>
+              <span className="fig">{INTEGRATION_COUNTS.venueCount}</span>
               <div className="lbl" {...s('proof.venues')} />
             </div>
           </div>
@@ -221,7 +222,6 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
           <div>
             <p className="lead" style={{ margin: 0 }} {...s('forged.lead')} />
             <div className="rvc-proven">
-              <span className="eyebrow" {...s('forged.record.eyebrow')} />
               <h3 {...s('forged.record.title')} />
               <p {...s('forged.record.body')} />
             </div>
@@ -286,14 +286,12 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section line-top">
-        <div className="rb-wrap two-col" style={{ alignItems: 'start' }}>
+      <section className="section line-top ip-custody">
+        <div className="rb-wrap two-col" style={{ alignItems: 'center' }}>
           <div>
             <span className="eyebrow" {...s('custody.eyebrow')} />
             <h2 {...s('custody.title')} />
             <p className="lead" style={{ marginTop: '20px' }} {...s('custody.lead')} />
-            <p className="rvc-signer" {...s('custody.signer')} />
-            <p className="ip-quote" style={{ marginTop: '30px' }} {...s('custody.quote')} />
           </div>
           <div>
             <div className="ip-stack" aria-label={text('custody.stack.label')} lang={lang('custody.stack.label')}>

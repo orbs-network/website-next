@@ -137,7 +137,7 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
               </span>
               <b>1.50</b>
               <span className="tok">
-                <i className="t-eth" />
+                <TokenMark token="eth" />
                 ETH
               </span>
             </div>
@@ -159,7 +159,7 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
               </span>
               <b className="sw-out">5,184.20</b>
               <span className="tok">
-                <i className="t-usd" />
+                <TokenMark token="usdc" />
                 USDC
               </span>
             </div>
@@ -194,7 +194,7 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
               </span>
               <b>3,700.00</b>
               <span className="tok">
-                <i className="t-usd" />
+                <TokenMark token="usdc" />
                 USDC
               </span>
             </div>
@@ -240,7 +240,7 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
               </span>
               <b>40.00</b>
               <span className="tok">
-                <i className="t-eth" />
+                <TokenMark token="eth" />
                 ETH
               </span>
             </div>
@@ -282,7 +282,7 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
               </span>
               <b>2.00</b>
               <span className="tok">
-                <i className="t-eth" />
+                <TokenMark token="eth" />
                 ETH
               </span>
             </div>
@@ -330,6 +330,16 @@ export function SpotWidget({ copy }: { copy: SpotWidgetCopy }) {
       </div>
     </div>
   )
+}
+
+/**
+ * A token's mark, round, beside its ticker. Decorative: the ticker follows as
+ * text, and the panels are `aria-hidden` anyway. Plain `<img>` because
+ * next/image does not optimise SVG.
+ */
+function TokenMark({ token }: { token: 'eth' | 'usdc' }) {
+  // eslint-disable-next-line @next/next/no-img-element -- 15px SVG mark; next/image would not optimise it
+  return <img className="tk" src={`/rebuild/home/tokens/${token}.svg`} alt="" width={15} height={15} />
 }
 
 /** Vertical position (%) of each of the eight TWAP fills on the price line. */

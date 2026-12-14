@@ -1,15 +1,15 @@
 {
  "segments": {
   "9745387dfe": {
-   "en": "Ecosystem: venues, solvers and chains running on Orbs | Orbs",
-   "ko": "생태계: Orbs 기반으로 운영되는 거래 플랫폼, 솔버, 체인 | Orbs",
-   "ja": "エコシステム：Orbs上で稼働する取引所、ソルバー、チェーン | Orbs",
+   "en": "Ecosystem: venues, liquidity sources and chains running on Orbs | Orbs",
+   "ko": "생태계: Orbs 기반으로 운영되는 거래 플랫폼, 유동성 공급원, 체인 | Orbs",
+   "ja": "エコシステム：Orbs上で稼働する取引所、流動性ソース、チェーン | Orbs",
    "where": "title"
   },
   "b77ebae323": {
-   "en": "The DEXs, solvers and chains that run dPERPS, dSPOT and stop loss and take profit on Orbs.",
-   "ko": "Orbs에서 dPERPS, dSPOT, 손절·익절을 운영하는 DEX, 솔버, 체인을 소개합니다.",
-   "ja": "Orbs上でdPERPS、dSPOT、損切り・利確注文を稼働させているDEX、ソルバー、チェーンをご紹介します。",
+   "en": "The DEXs, liquidity sources and chains that run dSPOT and dPERPS on Orbs.",
+   "ko": "Orbs에서 dSPOT과 dPERPS를 운영하는 DEX, 유동성 공급원, 체인을 소개합니다.",
+   "ja": "Orbs上でdSPOTとdPERPSを稼働させているDEX、流動性ソース、チェーンをご紹介します。",
    "where": "desc"
   },
   "c766e66518": {
@@ -37,9 +37,9 @@
    "where": "h1"
   },
   "d3502c3b75": {
-   "en": "The venues, solvers and chains running dPERPS, dSPOT and stop loss and take profit on the Orbs network.",
-   "ko": "Orbs 네트워크에서 dPERPS, dSPOT, 손절·익절을 운영하는 거래 플랫폼, 솔버, 체인입니다.",
-   "ja": "Orbsネットワーク上でdPERPS、dSPOT、損切り・利確注文を稼働させている取引所、ソルバー、チェーンです。",
+   "en": "The venues, liquidity sources and chains running dSPOT and dPERPS on the Orbs network.",
+   "ko": "Orbs 네트워크에서 dSPOT과 dPERPS를 운영하는 거래 플랫폼, 유동성 공급원, 체인입니다.",
+   "ja": "Orbsネットワーク上でdSPOTとdPERPSを稼働させている取引所、流動性ソース、チェーンです。",
    "where": "p"
   },
   "459a08e4a2": {
@@ -54,16 +54,28 @@
    "ja": "すべて",
    "where": "button"
   },
-  "4a04f797eb": {
-   "en": "Stop loss and take profit",
-   "ko": "손절·익절",
-   "ja": "損切り・利確注文",
+  "041ed938b8": {
+   "en": "dSPOT venues",
+   "ko": "dSPOT 거래 플랫폼",
+   "ja": "dSPOT取引所",
+   "where": "button"
+  },
+  "e51c99a3fd": {
+   "en": "dPERPS venues",
+   "ko": "dPERPS 거래 플랫폼",
+   "ja": "dPERPS取引所",
    "where": "button"
   },
   "fde68155d3": {
-   "en": "Solvers",
-   "ko": "솔버",
-   "ja": "ソルバー",
+   "en": "Liquidity sources",
+   "ko": "유동성 공급원",
+   "ja": "流動性ソース",
+   "where": "button"
+  },
+  "2d5e8d77a4": {
+   "en": "Tools and integrations",
+   "ko": "도구 및 연동",
+   "ja": "ツールと連携",
    "where": "button"
   },
   "2b81308032": {
@@ -73,9 +85,21 @@
    "where": "button"
   },
   "2212b12df6": {
-   "en": "Solver",
-   "ko": "솔버",
-   "ja": "ソルバー",
+   "en": "Liquidity source",
+   "ko": "유동성 공급원",
+   "ja": "流動性ソース",
+   "where": "span"
+  },
+  "9a830c714b": {
+   "en": "Tool",
+   "ko": "도구",
+   "ja": "ツール",
+   "where": "span"
+  },
+  "1ba467a629": {
+   "en": "Charts in the dPERPS trading interface",
+   "ko": "dPERPS 거래 화면의 차트",
+   "ja": "dPERPS取引画面のチャート",
    "where": "span"
   },
   "d81f3692d7": {

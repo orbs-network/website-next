@@ -1187,6 +1187,13 @@ html.dark .rb-overview .rvc-map .prods a {
 .rb-overview .rvc-lens-row + .rvc-lens-row {
   border-top: 1px solid var(--rb-line);
 }
+/* The section already pads its top and bottom; the outer rows' own padding stacked on it. */
+.rb-overview .rvc-lens-row:first-child {
+  padding-top: 0;
+}
+.rb-overview .rvc-lens-row:last-child {
+  padding-bottom: 0;
+}
 .rb-overview .rvc-lens-row.flip .txt {
   order: 2;
 }
@@ -1603,5 +1610,31 @@ html:lang(ja) .rb-overview .closing h2 {
 @media (max-width: 37.5em) {
   html:lang(ja) .rb-overview .closing h2 {
     font-size: min(2rem, 7.2vw);
+  }
+}
+
+/*
+ * Phones. The section number sat top left above the centred eyebrow and
+ * heading; it centres with them. The track record rail is a left aligned list
+ * under a centred heading and centred links; the rail itself centres as a
+ * block. At 320 the product links go inline, which dropped the gap before the
+ * arrow; a no-break space keeps it, and keeps the arrow with the last word.
+ */
+@media (max-width: 37.5em) {
+  html:not(#r21):not(#r24-idx) body .rb-overview .rvc-idx {
+    display: block !important;
+    margin: 0 0 12px !important;
+    text-align: center;
+  }
+  .rb-overview .rvc-run {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 22.5em) {
+  html body .rb-overview .rvc-rail .go::after {
+    content: '\00a0\2192';
   }
 }

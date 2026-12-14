@@ -67,7 +67,7 @@ const config: Config = {
       Outside `extend` on purpose: this REPLACES Tailwind's default container,
       which stepped its max-width through every breakpoint (640, 768, ... 1536)
       and so jumped width five times while resizing. The design is fluid with
-      fixed gutters: 33px either side from `lg`, 20px on a phone, content capped
+      fixed gutters: 33px either side from `lg`, 24px on a phone, content capped
       at 1374px — which is a 1440 frame minus its gutters, so the cap is the
       frame and the padding sits inside it.
 

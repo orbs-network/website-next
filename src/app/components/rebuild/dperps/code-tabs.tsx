@@ -53,7 +53,7 @@ export function CodeTabs({
   copyLabels: CopyLabels
   /** `en` on a Korean or Japanese page: the tab names and samples are English (#103). */
   codeLang?: string
-  /** The "Illustrative until confirmed." note and the docs link, rendered on the server. */
+  /** The "Example request" note and the docs link, rendered on the server. */
   foot: ReactNode
 }) {
   const { selected, setSelected, buttonRef, onKeyDown } = useRovingTabs(TABS.length)

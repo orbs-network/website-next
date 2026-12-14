@@ -151,8 +151,8 @@ describe('rebuilt dPERPS page', () => {
     }
   })
 
-  it('keeps the Perps API sample illustrative and labelled so', () => {
-    expect(lookup(en.dperps, 'api.illustrative')).toBe('Illustrative until confirmed.')
+  it('labels the Perps API sample an example', () => {
+    expect(lookup(en.dperps, 'api.example')).toBe('Example request')
     for (const lines of Object.values(CODE_SAMPLES))
       expect(sampleText(lines).split('\n')[0]).toBe('# Illustrative example')
     expect(sampleText(CODE_SAMPLES.rest)).toBe(

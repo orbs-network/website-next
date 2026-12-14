@@ -20,7 +20,8 @@ export interface FlowStep {
  * The steps walk with the scroll (reference `r16a.js`, which takes over the
  * `[data-ip-cycle]` box on this page and stops `inner.js` cycling it): the
  * current step is the one the reader has scrolled to, and clicking a step,
- * Enter or Space on it, or the Previous / Next bar jumps to it. The diagram
+ * Enter or Space on it, or the Previous / Next bar jumps to it (on a phone,
+ * scrolling the diagram into view, as dSPOT's `SignWalk` does). The diagram
  * follows the current step (reference `r10.js`, `[data-r10-follow]`), except
  * under `prefers-reduced-motion`, where it stays whole; its animations pause
  * while it is off screen.
@@ -40,7 +41,8 @@ export function VerifyWalk({
 }) {
   const listRef = useRef<HTMLDivElement>(null)
   const diagramRef = useRef<HTMLDivElement>(null)
-  const { k, live, float, go, stepProps } = useStepWalk(listRef, steps.length)
+  // On a phone a jump scrolls to the diagram, not the step, so the reader sees it change.
+  const { k, live, float, go, stepProps, slot } = useStepWalk(listRef, steps.length, diagramRef)
 
   useEffect(() => {
     const box = diagramRef.current
@@ -81,7 +83,11 @@ export function VerifyWalk({
           </div>
         ))}
       </div>
-      {live ? <StepNav at={Math.max(0, k)} count={steps.length} float={float} prev={prev} next={next} go={go} /> : null}
+      {live ? (
+        <div ref={slot} className={float ? 'r23-slot r23-held' : 'r23-slot'}>
+          <StepNav at={Math.max(0, k)} count={steps.length} float={float} prev={prev} next={next} go={go} />
+        </div>
+      ) : null}
     </>
   )
 }

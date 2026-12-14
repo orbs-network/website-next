@@ -7,7 +7,7 @@ import { richTags, textTags } from '@/i18n/rebuild/rich'
 import { textLang } from '@/i18n/script'
 import type { StringProps } from '../string-props'
 import { EcoFilter } from './eco-filter'
-import { CARDS, CHIPS, ECOSYSTEM_ROUTES, FILTERS, filterCount } from './ecosystem-model'
+import { CARDS, ECOSYSTEM_ROUTES, FILTERS, filterCount } from './ecosystem-model'
 import './ecosystem.css'
 
 const NS = 'ecosystem'
@@ -42,23 +42,17 @@ export async function RebuildEcosystem({ locale }: { locale: Locale }) {
   /** An accessible name from the catalog, with its language. */
   const label = (key: string) => ({ 'aria-label': text(key), lang: lang(key) })
 
-  const filters = FILTERS.map(({ id, name }) => ({
-    id,
-    count: filterCount(id),
-    label: name ? literal(name) : s(`filter.${id}`),
-  }))
-  const cards = CARDS.map(({ id, name, href, logo, categories }) => ({
+  const filters = FILTERS.map(({ id }) => ({ id, count: filterCount(id), label: s(`filter.${id}`) }))
+  const cards = CARDS.map(({ id, name, href, logo, categories, chips, noteKey }) => ({
     id,
     name: literal(name),
     ...(href ? { href } : {}),
     logo,
     categories,
-    chips: categories.map((category) => {
-      const chip = CHIPS[category]
-      return 'name' in chip
-        ? { className: chip.className, label: literal(chip.name) }
-        : { label: s(`card.${chip.key}`) }
-    }),
+    chips: chips.map((chip) =>
+      'name' in chip ? { className: chip.className, label: literal(chip.name) } : { label: s(`card.${chip.key}`) }
+    ),
+    ...(noteKey ? { note: s(`card.${noteKey}`) } : {}),
   }))
 
   return (

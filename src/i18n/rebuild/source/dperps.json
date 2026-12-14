@@ -451,7 +451,7 @@
    "where": "span"
   },
   "73f7e896cd": {
-   "en": "set in the partner portal, paid to your revenue wallet",
+   "en": "Set in the partner portal, paid to your revenue wallet",
    "ko": "파트너 포털에서 설정하며, 수익 지갑으로 지급됩니다",
    "ja": "パートナーポータルで手数料を設定し、収益を指定のウォレットで受け取れます",
    "where": "p"
@@ -469,9 +469,9 @@
    "where": "span"
   },
   "cdd9a868bb": {
-   "en": "Perps live on 8+ chains today",
-   "ko": "현재 8개 이상의 체인에서 무기한 선물 운영 중",
-   "ja": "すでに8つ以上のチェーンで無期限先物取引が稼働中",
+   "en": "Perps live on {perpsChainCount} chains today",
+   "ko": "현재 {perpsChainCount}개 체인에서 무기한 선물 운영 중",
+   "ja": "すでに{perpsChainCount}のチェーンで無期限先物取引が稼働中",
    "where": "p"
   },
   "2e6ac4f739": {
@@ -485,6 +485,12 @@
    "ko": "자산은 트레이더가 직접 보관",
    "ja": "トレーダー自身が資産を管理",
    "where": "span"
+  },
+  "ae55588f99": {
+   "en": "More on the <a href=\"security-and-audits.html\">Security and audits</a> page",
+   "ko": "<a href=\"security-and-audits.html\">보안·감사</a> 페이지에서 자세히 안내합니다",
+   "ja": "詳しくは<a href=\"security-and-audits.html\">セキュリティと監査</a>のページで紹介しています",
+   "where": "p"
   },
   "b52124127d": {
    "en": "[ Who launches ]",
@@ -757,9 +763,9 @@
    "where": "button"
   },
   "d64d7c4d51": {
-   "en": "Illustrative until confirmed.",
-   "ko": "확정 전까지는 예시입니다.",
-   "ja": "確定するまでは参考例です。",
+   "en": "Example request",
+   "ko": "요청 예시",
+   "ja": "リクエスト例",
    "where": "span"
   },
   "db2be0f927": {
@@ -773,12 +779,6 @@
    "ko": "dPERPS 자주 묻는 질문",
    "ja": "dPERPSに関するよくある質問",
    "where": "h2"
-  },
-  "d153064a40": {
-   "en": "dPERPS is in beta. Trading perpetual futures with leverage carries a high risk of loss.",
-   "ko": "dPERPS는 베타 버전입니다. 레버리지를 이용한 무기한 선물 거래에는 높은 손실 위험이 따릅니다.",
-   "ja": "dPERPSはベータ版です。レバレッジを用いた無期限先物取引には、大きな損失を被るリスクがあります。",
-   "where": "div"
   },
   "1381faf018": {
    "en": "How do I launch my own perps exchange?",

@@ -23,9 +23,8 @@
     "footer": {
       "accessibility": "접근성 선언문",
       "audits": "보안 감사",
-      "backToTop": "맨 위로",
       "blog": "블로그",
-      "blurb": "Orbs는 온체인 금융을 위한 거래 인프라를 제공합니다. 탈중앙화 L3 네트워크가 dPERPS, dSPOT, Execution Services를 지원합니다. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼이 10개 이상의 체인에서 운영되고 있습니다. 네트워크는 스테이킹된 <t0>1.1B</t0> ORBS로 보호됩니다. 프로젝트는 2017년에 출범했고, 메인넷은 2019년부터 운영 중입니다.",
+      "blurb": "Orbs는 온체인 금융을 위한 거래 인프라를 제공합니다. 탈중앙화 L3 네트워크가 dPERPS, dSPOT, Execution Services를 지원합니다. Orbs 제품 전반에 걸쳐 {venueCount}개의 거래 플랫폼이 {chainCount}개 체인에서 운영되고 있습니다. 네트워크는 스테이킹된 <t0>1.1B</t0> ORBS로 보호됩니다. 프로젝트는 2017년에 출범했고, 메인넷은 2019년부터 운영 중입니다.",
       "brandAssets": "브랜드 자료",
       "burnTracker": "소각 트래커",
       "cookies": "쿠키",
@@ -76,8 +75,7 @@
     },
     "script": {
       "brandShareTitle": "Orbs 브랜드 자료",
-      "burnShowAll": "전체 소각 {n}건 보기",
-      "burnShowLatest": "최근 5건 보기",
+      "burnOlder": "이전 소각 ({n}건)",
       "complete": "완료",
       "copied": "복사됨",
       "copiedToClipboard": "클립보드에 복사되었습니다",
@@ -378,7 +376,7 @@
         "title": "대상"
       },
       "boilerplate": {
-        "text": "Orbs는 온체인 금융을 위한 화이트라벨 거래 인프라를 구축합니다. dPERPS를 이용하면 누구나 자체 브랜드로 무기한 선물 거래소를 출시할 수 있습니다. dSPOT은 모든 DEX, 지갑, 앱에 통합 유동성과 고급 주문(지정가, TWAP, 손절, 익절)을 더합니다. 같은 스택이 Orbs Agentic을 통해 AI 에이전트를, Orbs Institutional을 통해 기관을 지원합니다. Orbs는 스테이킹된 ORBS로 보안을 유지하는 자체 탈중앙화 L3 네트워크에서 운영되며, 10개 이상의 체인에 걸쳐 30개 이상의 거래 플랫폼에서 가동 중입니다. 2019년부터 메인넷을 운영하고 있습니다.",
+        "text": "Orbs는 온체인 금융을 위한 화이트라벨 거래 인프라를 구축합니다. dPERPS를 이용하면 누구나 자체 브랜드로 무기한 선물 거래소를 출시할 수 있습니다. dSPOT은 모든 DEX, 지갑, 앱에 통합 유동성과 고급 주문(지정가, TWAP, 손절, 익절)을 더합니다. 같은 스택이 Orbs Agentic을 통해 AI 에이전트를, Orbs Institutional을 통해 기관을 지원합니다. Orbs는 스테이킹된 ORBS로 보안을 유지하는 자체 탈중앙화 L3 네트워크에서 운영되며, {chainCount}개 체인에 걸쳐 {venueCount}개 거래 플랫폼에서 가동 중입니다. 2019년부터 메인넷을 운영하고 있습니다.",
         "title": "회사 소개 문구"
       },
       "copy": "복사",
@@ -548,8 +546,8 @@
     "api": {
       "copy": "복사",
       "docs": "Perps API 문서",
+      "example": "요청 예시",
       "eyebrow": "[ Perps API ]",
-      "illustrative": "확정 전까지는 예시입니다.",
       "lead": "지갑과 앱은 브랜드 인터페이스 없이 Perps API를 직접 호출할 수 있습니다.",
       "title": "자체 프런트엔드를 사용하세요"
     },
@@ -561,12 +559,13 @@
     "econ": {
       "custody": "자산은 트레이더가 직접 보관",
       "custodyLabel": "자산 보관",
+      "custodyNote": "<t0>보안·감사</t0> 페이지에서 자세히 안내합니다",
       "earnings": "자체 수수료",
       "earningsLabel": "나의 수익",
       "earningsNote": "파트너 포털에서 설정하며, 수익 지갑으로 지급됩니다",
       "where": "모든 EVM 체인",
       "whereLabel": "운영 체인",
-      "whereNote": "현재 8개 이상의 체인에서 무기한 선물 운영 중"
+      "whereNote": "현재 {perpsChainCount}개 체인에서 무기한 선물 운영 중"
     },
     "engine": {
       "api": "REST 및 WebSocket",
@@ -601,7 +600,6 @@
         "a": "거래 플랫폼과 마켓별로 설정됩니다. QuickSwap 무기한 선물은 최대 150x를 제공합니다.",
         "q": "레버리지는 얼마까지 가능한가요?"
       },
-      "risk": "dPERPS는 베타 버전입니다. 레버리지를 이용한 무기한 선물 거래에는 높은 손실 위험이 따릅니다.",
       "spot": {
         "a": "네. dSPOT은 하나의 API로 스왑, 지정가 주문, TWAP, 손절·익절을 추가합니다. <t0>dSPOT</t0>",
         "q": "현물 거래도 추가할 수 있나요?"
@@ -973,25 +971,29 @@
     },
     "card": {
       "chain": "체인",
-      "solver": "솔버"
+      "liquidity": "유동성 공급원",
+      "tool": "도구",
+      "tradingview": "dPERPS 거래 화면의 차트"
     },
     "filter": {
       "all": "전체",
       "chains": "체인",
-      "dsltp": "손절·익절",
+      "dperps": "dPERPS 거래 플랫폼",
+      "dspot": "dSPOT 거래 플랫폼",
       "label": "카테고리별 필터",
-      "solvers": "솔버"
+      "liquidity": "유동성 공급원",
+      "tools": "도구 및 연동"
     },
     "hero": {
       "breadcrumbHome": "홈",
       "breadcrumbLabel": "현재 위치",
       "eyebrow": "[ 생태계 ]",
-      "lead": "Orbs 네트워크에서 dPERPS, dSPOT, 손절·익절을 운영하는 거래 플랫폼, 솔버, 체인입니다.",
+      "lead": "Orbs 네트워크에서 dSPOT과 dPERPS를 운영하는 거래 플랫폼, 유동성 공급원, 체인입니다.",
       "title": "Orbs 기반 프로젝트"
     },
     "meta": {
-      "description": "Orbs에서 dPERPS, dSPOT, 손절·익절을 운영하는 DEX, 솔버, 체인을 소개합니다.",
-      "title": "생태계: Orbs 기반으로 운영되는 거래 플랫폼, 솔버, 체인 | Orbs"
+      "description": "Orbs에서 dSPOT과 dPERPS를 운영하는 DEX, 유동성 공급원, 체인을 소개합니다.",
+      "title": "생태계: Orbs 기반으로 운영되는 거래 플랫폼, 유동성 공급원, 체인 | Orbs"
     }
   },
   "execution-services": {
@@ -1176,7 +1178,7 @@
       "breadcrumbLabel": "이동 경로",
       "eyebrow": "[ 거버넌스 ]",
       "github": "GitHub에서 제안 보기",
-      "lead": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크의 방향을 결정합니다. 2026년 OIP-9로 Orbs DAO가 설립되었습니다.",
+      "lead": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크의 방향을 결정합니다. 2026년 <t0>OIP-9</t0>로 Orbs DAO가 설립되었습니다.",
       "title": "스테이킹된 ORBS가 이끄는 거버넌스",
       "vote": "Snapshot에서 투표하기"
     },
@@ -1398,11 +1400,11 @@
       "anyChain": "+ 모든 EVM 체인",
       "builtOn": "Orbs 기반 프로젝트",
       "chains": "모든 EVM 체인",
-      "chainsLabel": "현재 8개 이상의 체인에서 무기한 선물 운영 중",
+      "chainsLabel": "현재 {perpsChainCount}개 체인에서 무기한 선물 운영 중",
       "liveOn": "무기한 선물 운영 체인",
       "markets": "700개 이상의 마켓",
       "marketsLabel": "암호자산과 토큰화 주식",
-      "venues": "무기한 선물 거래 플랫폼 7곳",
+      "venues": "무기한 선물 거래 플랫폼 {perpsVenueCount}곳",
       "venuesLabel": "Orbs 기반으로 운영되는 무기한 선물 거래소"
     },
     "spot": {
@@ -1486,9 +1488,7 @@
     },
     "custody": {
       "eyebrow": "[ 언제나 직접 관리하는 자산 ]",
-      "lead": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다. dPERPS는 자기수탁형 스마트 컨트랙트 거래 모델을 사용하고 관련 컨트랙트가 담보를 처리합니다. 자금 흐름은 제품마다 다릅니다.",
-      "quote": "정책 엔진, 승인 절차, 서명 체계는 그대로. <t0>Orbs가 연동과 실행을 담당합니다.</t0>",
-      "signer": "주요 수탁 서비스, 자체 MPC, EIP-712 호환 서명 도구를 활용할 수 있습니다.",
+      "lead": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다.",
       "stack": {
         "execution": {
           "body": "Orbs L3 네트워크에서 라우팅, 주문 유형, 정산을 처리합니다.",
@@ -1588,7 +1588,6 @@
       "lead": "Orbs는 2017년부터 온체인 인프라를 구축해 왔으며, 탈중앙화 거래 플랫폼의 현물 스왑 실행 제품을 뒷받침하는 표준으로 자리 잡았습니다.",
       "record": {
         "body": "기관의 업무 흐름에 맞춘 실행 인프라입니다.",
-        "eyebrow": "[ 운영 실적 ]",
         "title": "온체인에서 검증된 성능"
       },
       "title": "DeFi에서 검증하고, 기관에 맞게 설계했습니다",
@@ -1663,7 +1662,7 @@
     "proof": {
       "chains": "모든 EVM 체인",
       "chainsLabel": "지원 중인 체인",
-      "line": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼.",
+      "line": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 {venueCount}개 거래 플랫폼.",
       "venues": "Orbs 제품 전반의 거래 플랫폼 연동",
       "volume": "누적 거래량"
     }
@@ -1800,8 +1799,8 @@
     "security": {
       "body": "독립 가디언이 Orbs 네트워크를 운영하며, 지분증명과 ORBS 위임으로 보안을 유지합니다. 단일 운영자가 네트워크를 운영하지 않으므로 기관의 온체인 금융에 필요한 회복력을 제공합니다.",
       "eyebrow": "[ 네트워크 보안 ]",
-      "guardians": "선출된 가디언 22개",
-      "label": "22개의 독립 가디언이 각자의 스테이크와 델리게이터의 스테이크로 뒷받침됩니다. 막대 높이는 예시입니다",
+      "guardians": "선출된 가디언 21개",
+      "label": "21개의 독립 가디언이 각자의 스테이크와 델리게이터의 스테이크로 뒷받침됩니다. 막대 높이는 예시입니다",
       "noSingleOperator": "단일 운영자 없음",
       "stake": "각 가디언을 뒷받침하는 스테이크(예시)",
       "title": "탈중앙화된 실행. 기관을 위한 설계."
@@ -1814,7 +1813,7 @@
     },
     "committee": {
       "guardians": "Ethereum의 선출된 가디언",
-      "label": "Orbs L3 네트워크를 둘러싼 선출된 가디언 22명과 각 가디언을 뒷받침하는 델리게이터",
+      "label": "Orbs L3 네트워크를 둘러싼 선출된 가디언 21명과 각 가디언을 뒷받침하는 델리게이터",
       "live": "운영 중",
       "staked": "스테이킹된 ORBS",
       "title": "선출 위원회"
@@ -1839,7 +1838,7 @@
     },
     "history": {
       "dao": {
-        "body": "2026년 OIP-9로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <t0>거버넌스</t0>",
+        "body": "2026년 <t0>OIP-9</t0>로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <t1>거버넌스</t1>",
         "label": "DAO",
         "title": "Orbs DAO"
       },
@@ -1884,7 +1883,7 @@
         "title": "Ethereum과 Polygon에서 스테이킹"
       },
       "step5": {
-        "body": "일반 위원회는 위임 지분 기준 상위 22개 가디언으로 구성됩니다. 인증 위원회는 규제 요건이 있는 애플리케이션을 위해 신원 확인 절차를 추가합니다.",
+        "body": "일반 위원회는 위임 지분 기준 상위 21개 가디언으로 구성됩니다. 인증 위원회는 규제 요건이 있는 애플리케이션을 위해 신원 확인 절차를 추가합니다.",
         "title": "두 개의 선출 위원회"
       },
       "step6": {
@@ -1908,7 +1907,7 @@
       "note": "각 가디언은 델리게이터와의 배분 비율을 직접 정합니다.",
       "point1": "보상은 프로토콜이 가디언과 델리게이터에게 지속적으로 직접 배분합니다.",
       "point2": "스테이킹 인터페이스에서 언제든 청구할 수 있습니다. 청구는 온체인 트랜잭션이므로 가스 가격을 고려해 시점을 정하세요.",
-      "point3": "선출된 상위 22개 가디언과 그 델리게이터만 보상, 수수료, 부트스트랩 지원금을 받을 수 있습니다.",
+      "point3": "선출된 상위 21개 가디언과 그 델리게이터만 보상, 수수료, 부트스트랩 지원금을 받을 수 있습니다.",
       "pool": "총 위임 지분 대비,<br></br>매년 지급",
       "title": "스테이킹 보상 배분 방식"
     },

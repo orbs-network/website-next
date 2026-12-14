@@ -414,7 +414,7 @@ html.dark:not(#r21) body main .rb-sec a.btn.x-link:not(.btn-ghost):hover {
 }
 .rb-sec .rvb-sec > .rb-wrap > .eyebrow:first-child {
   display: block;
-  margin: 0 0 clamp(44px, 6vw, 92px);
+  margin: 0 0 22px;
 }
 .rb-sec .rvb-2col {
   display: grid;
@@ -640,6 +640,25 @@ html.dark:not(#r21) body main .rb-sec a.btn.x-link:not(.btn-ghost):hover {
     grid-row: auto;
     justify-self: start;
     margin-top: 8px;
+  }
+  /*
+   * Mobile centres each section's eyebrow, heading, intro and links, so the blocks between them centre too:
+   * the 1.2B / 21 stats, and the controls list, whose label sits over its value at this width anyway.
+   */
+  .rb-sec .rvb-facts {
+    justify-content: center;
+    text-align: center;
+  }
+  .rb-sec .rvb-spec > div {
+    text-align: center;
+  }
+  /* The card is the link; its "Read the report" is a plain arrow link here, not an outline button seen nowhere else. */
+  html body .rb-sec .rvb-report .go {
+    border: 0;
+    padding: 0;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
   }
 }
 .rb-sec .rvb-plain {

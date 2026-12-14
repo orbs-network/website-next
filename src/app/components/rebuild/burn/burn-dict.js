@@ -46,7 +46,7 @@ export const BURN_DICT = {
     legAvg: 'Time weighted average',
     howH: 'How it works',
     s1h: 'The vote',
-    s1p: 'OIP-10 passed a Snapshot vote that closed Nov 18, 2026.',
+    s1p: 'OIP-10 passed a Snapshot vote that closed 18 Nov 2026.',
     s2h: 'The total',
     s2p: '507,540,603 ORBS will be burned in weekly batches.',
     s3h: 'The source',
