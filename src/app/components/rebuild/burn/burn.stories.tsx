@@ -354,6 +354,35 @@ export const FoldsBurnsOlderThanFourWeeks: Story = {
   },
 }
 
+/**
+ * The server's history can be minutes old, so the first read rescans its
+ * unfinalised blocks: a burn it holds that a reorg has since removed is
+ * dropped, as the full browser scan would never have found it.
+ */
+export const RescansTheServerHistorysUnfinalisedBlocks: Story = {
+  beforeEach: () => {
+    const head = 26_480_000
+    const now = Date.now()
+    const logs = [burnAt(26_479_000, 30), burnAt(head - 15, 40)]
+    const ts = { [logs[0].blockNumber]: now - 2 * 864e5, [logs[1].blockNumber]: now - 864e5 }
+    api.serve = (url, body) => {
+      if (url.includes('/history/')) return { head, logs, ts }
+      const method = (body as { method?: string } | undefined)?.method
+      if (method === 'eth_blockNumber') return { jsonrpc: '2.0', id: 1, result: '0x' + head.toString(16) }
+      if (method === 'eth_call') return { jsonrpc: '2.0', id: 1, result: '0x' + '0'.repeat(63) + '1' }
+      // The chain no longer has the burn at head - 15.
+      if (method === 'eth_getLogs') return { jsonrpc: '2.0', id: 1, result: [] }
+      return undefined
+    }
+  },
+  play: async ({ canvasElement }) => {
+    const blocks = () =>
+      [...shadow(canvasElement).root.querySelectorAll('#rows td[data-l="Block"]')].map((td) => td.textContent)
+    await waitFor(() => expect(blocks()).not.toHaveLength(0), { timeout: 5000 })
+    expect(blocks()).toEqual(['26,479,000'])
+  },
+}
+
 /** Removes `AbortSignal.any` for a story, as in Safari before 17.4; returns the restore. */
 function withoutAny() {
   const any = Object.getOwnPropertyDescriptor(AbortSignal, 'any')

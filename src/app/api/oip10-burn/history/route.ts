@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { unstable_cache } from 'next/cache'
 import { isSameOrigin } from '@/lib/same-origin'
-import { blockTime, buildHistory, type History, type Rpc, scanTail, scanWindow, UpstreamError } from './history'
+import { buildHistory, type History, type Rpc, scanTail, scanWindow, UpstreamError } from './history'
 
 /**
  * The OIP-10 burn history for the burn tracker (`burn-app.js`), so the browser
@@ -13,19 +13,21 @@ import { blockTime, buildHistory, type History, type Rpc, scanTail, scanWindow, 
  * `trailingSlash: true` 308s the slashless form.
  *
  * Cost per request is bounded three times over, so no request pattern can
- * spend more than a few RPC calls every five minutes:
+ * spend more than a few RPC calls every five minutes per server instance:
  *
  *  1. The CDN serves the response for `S_MAXAGE`, stale for `SWR` after that.
  *  2. Behind it, Next's data cache (`unstable_cache`: this project does not
  *     enable Cache Components, so `use cache` is not available; see Next's
  *     "Caching (Previous Model)" guide) holds the tail for `TAIL_REVALIDATE`
- *     seconds and every final window and block time for good. A request that
- *     misses the CDN (another region, a query string) reads those, not
- *     Ethereum. A tail past its time is served stale while one read refreshes
- *     it, and a refresh that fails (a reorg under its own reads included:
- *     the tail checks its burns' block times before it is kept) keeps the
- *     last good tail.
- *  3. Concurrent misses on one instance share one read (`inflight`).
+ *     seconds and every final window, with its block times, for good. A
+ *     request that misses the CDN (another region, a query string) reads
+ *     those, not Ethereum. A tail past its time is served stale while one
+ *     read refreshes it, and a refresh that fails keeps the last good tail.
+ *     Nothing is cached until its logs and block hashes agree.
+ *  3. On one instance, concurrent misses share one read (`inflight`), each
+ *     entry has one read at a time, and a failed read is not retried for
+ *     `FAIL_COOLDOWN_MS` (`shared`). Instances do not coordinate: a cold
+ *     cache hit on several at once is read once by each.
  *
  * The rpcman key stays on the server, as in the RPC route, and the same
  * same-origin lock refuses cross-site requests before anything is read
@@ -43,6 +45,8 @@ const S_MAXAGE = 300
 const SWR = 600
 /** Seconds the head and open windows are reused before Ethereum is asked again. */
 const TAIL_REVALIDATE = 300
+/** How long this instance waits after a failed read before trying that entry again. */
+const FAIL_COOLDOWN_MS = 30_000
 
 export const dynamic = 'force-dynamic'
 
@@ -94,40 +98,52 @@ const rpc: Rpc = async (method, params) => {
   The data cache outlives deployments, so bump a key's `-v1` when what it
   holds changes meaning (`DEPLOY`, `CHUNK`, the log filter or a shape).
 */
-const cachedTail = unstable_cache(() => shared('tail', () => scanTail(rpc)), ['oip10-burn-tail-v1'], {
+const cachedTail = unstable_cache(() => shared('tail', () => scanTail(rpc)), ['oip10-burn-tail-v2'], {
   revalidate: TAIL_REVALIDATE,
 })
 const cachedWindow = unstable_cache(
   (k: number) => shared(`window:${k}`, () => scanWindow(rpc, k)),
-  ['oip10-burn-window-v1'],
-  { revalidate: false }
-)
-const cachedTime = unstable_cache(
-  (n: string, h: string) => shared(`time:${n}:${h}`, () => blockTime(rpc, n, h)),
-  ['oip10-burn-time-v1'],
+  ['oip10-burn-window-v2'],
   { revalidate: false }
 )
 
 /*
-  One Ethereum read per cache entry at a time on this instance. A stale tail
-  is refreshed in the background while the request returns at once, so the
-  request-level `inflight` below has already cleared when the next request
-  finds the tail still stale; Next dedupes that refresh only per request.
+  One Ethereum read per cache entry at a time on this instance, and none for
+  `FAIL_COOLDOWN_MS` after one fails. A stale tail is refreshed in the
+  background while the request returns at once, so the request-level
+  `inflight` below has already cleared when the next request finds the tail
+  still stale; Next dedupes that refresh only per request. Failures are not
+  cached and their responses are `no-store`, so without the cooldown an
+  outage would cost a full read (with retries) per request.
 */
 const reads = new Map<string, Promise<unknown>>()
+const failedAt = new Map<string, number>()
 function shared<T>(key: string, read: () => Promise<T>): Promise<T> {
-  let p = reads.get(key) as Promise<T> | undefined
-  if (!p) {
-    p = read().finally(() => reads.delete(key))
-    reads.set(key, p)
-  }
+  const pending = reads.get(key) as Promise<T> | undefined
+  if (pending) return pending
+  const failed = failedAt.get(key)
+  if (failed !== undefined && Date.now() - failed < FAIL_COOLDOWN_MS)
+    return Promise.reject(new UpstreamError(`${key}: waiting after a failed read`))
+  const p = read()
+    .then(
+      (value) => {
+        failedAt.delete(key)
+        return value
+      },
+      (err: unknown) => {
+        failedAt.set(key, Date.now())
+        throw err
+      }
+    )
+    .finally(() => reads.delete(key))
+  reads.set(key, p)
   return p
 }
 
 let inflight: Promise<History> | null = null
 
 function readHistory(): Promise<History> {
-  inflight ??= buildHistory({ tail: cachedTail, window: cachedWindow, time: cachedTime }).finally(() => {
+  inflight ??= buildHistory({ tail: cachedTail, window: cachedWindow }).finally(() => {
     inflight = null
   })
   return inflight

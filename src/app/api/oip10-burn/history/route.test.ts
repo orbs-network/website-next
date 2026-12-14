@@ -58,6 +58,8 @@ const TOPICS = [
 ]
 const word = (n: number | bigint) => '0x' + BigInt(n).toString(16).padStart(64, '0')
 const hex = (n: number) => '0x' + n.toString(16)
+/** The route's wait after a failed read (`FAIL_COOLDOWN_MS`). */
+const COOLDOWN = 30_000
 /** Base units per ORBS. */
 const WEI = BigInt(10) ** BigInt(18)
 
@@ -277,40 +279,70 @@ describe('GET /api/oip10-burn/history', () => {
     expect(JSON.stringify(logged.mock.calls)).not.toContain(KEY)
     expect(cache.store.size).toBe(0)
 
+    // For the cooldown after a failure, requests fail without reading.
+    const tried = rpc.urls.length
+    for (let i = 0; i < 5; i++) expect((await GET(sameOrigin())).status).toBe(502)
+    expect(rpc.urls).toHaveLength(tried)
+    expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', 'tail: waiting after a failed read')
+
     // An HTTP error says only its status.
+    vi.advanceTimersByTime(COOLDOWN)
     rpc.fail = () => new Response('quota', { status: 429 })
     const again = GET(sameOrigin())
     await vi.runAllTimersAsync()
     expect((await again).status).toBe(502)
     expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', 'eth_blockNumber: HTTP 429')
 
-    // Recovered upstream, the next request reads afresh.
+    // Recovered upstream, the next request after the cooldown reads afresh.
+    vi.advanceTimersByTime(COOLDOWN)
     rpc.fail = null
     expect((await GET(sameOrigin())).status).toBe(200)
   })
 
-  it('fails rather than caches a block time whose block changed under its log', async () => {
+  it.each([
+    ['the tail', 2, 'tail'],
+    ['a final window', 0, 'window'],
+  ])('caches neither %s nor its times when a block changed under its log', async (_, index, part) => {
     vi.useFakeTimers()
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const rpc = chain(HEAD, BURNS)
-    const moved = BURNS[2].block
+    const moved = BURNS[index].block
     rpc.blockHash = (block) => (block === moved ? word(1) : word(block))
     const { GET } = await route()
 
     const pending = GET(sameOrigin())
     await vi.runAllTimersAsync()
     expect((await pending).status).toBe(502)
-    // Neither the time nor the tail that named the old block is kept.
-    expect([...cache.store.keys()].some((k) => k.includes(hex(moved)) && k.includes('time'))).toBe(false)
-    expect([...cache.store.keys()].some((k) => k.includes('tail'))).toBe(false)
+    // Window 0 holds the first burn; the tail holds the last.
+    const holder = part === 'tail' ? 'tail' : 'window-v2"],[0]'
+    expect([...cache.store.keys()].some((k) => k.includes(holder))).toBe(false)
 
+    // The node catches up: after the cooldown, the range is read again.
+    vi.advanceTimersByTime(COOLDOWN)
     rpc.blockHash = (block) => word(block)
     const res = await GET(sameOrigin())
     expect(res.status).toBe(200)
-    expect(((await res.json()) as History).ts[hex(moved)]).toBe(BURNS[2].time)
+    expect(((await res.json()) as History).ts[hex(moved)]).toBe(BURNS[index].time)
+  })
+
+  it('caches no block time the page would refuse', async () => {
+    vi.useFakeTimers()
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const rpc = chain(HEAD, [{ ...BURNS[0], time: 0 }, ...BURNS.slice(1)])
+    const { GET } = await route()
+
+    expect((await GET(sameOrigin())).status).toBe(502)
+    expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', 'bad block time')
+    expect([...cache.store.keys()].some((k) => k.includes('window-v2"],[0]'))).toBe(false)
+
+    vi.advanceTimersByTime(COOLDOWN)
+    rpc.burns = BURNS
+    const res = await GET(sameOrigin())
+    expect(((await res.json()) as History).ts[hex(BURNS[0].block)]).toBe(BURNS[0].time)
   })
 
   it('keeps the last good tail when a reorg breaks its refresh, and takes the next good one', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
     const rpc = chain(HEAD, BURNS)
     const { GET } = await route()
     await GET(sameOrigin())
@@ -323,12 +355,18 @@ describe('GET /api/oip10-burn/history', () => {
     cache.expire('oip10-burn-tail')
     expect((await GET(sameOrigin())).status).toBe(200)
     await cache.settle()
+    // Within the cooldown, the stale tail is served and not read again.
+    const reads = rpc.calls.eth_blockNumber
     const kept = (await (await GET(sameOrigin())).json()) as History
+    await cache.settle()
     expect(kept.head).toBe(HEAD)
     expect(kept.logs).toHaveLength(BURNS.length)
+    expect(rpc.calls.eth_blockNumber).toBe(reads)
 
-    // The chain settles and the still-stale tail's next refresh is kept.
+    // The chain settles, and the first request after the cooldown refreshes the tail.
+    vi.setSystemTime(Date.now() + COOLDOWN)
     rpc.blockHash = (block) => word(block)
+    expect(((await (await GET(sameOrigin())).json()) as History).head).toBe(HEAD)
     await cache.settle()
     const body = (await (await GET(sameOrigin())).json()) as History
     expect(body.head).toBe(HEAD + 300)

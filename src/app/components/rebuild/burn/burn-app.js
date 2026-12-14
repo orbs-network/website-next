@@ -623,6 +623,8 @@ export function mountBurnTracker(container, signal, labels) {
     })
     var ST = { head: 0, bal: '0x0', logs: [], ts: {} },
       REORG = 12,
+      // The server's CONFIRMATIONS: below this depth its history is final.
+      FINAL = 128,
       POLL = 6e4
     function sumOf(logs) {
       var s = 0n
@@ -699,12 +701,15 @@ export function mountBurnTracker(container, signal, labels) {
         })
       })
       /*
-        What is already known: this page's last read, or on the first read the
-        server's history. Either is rescanned from `REORG` blocks below its
-        head (never above the live head, should the server's node be ahead).
+        What is already known: this page's last read, rescanned from `REORG`
+        blocks below its head, or on the first read the server's history,
+        which can be minutes old and is rescanned from `FINAL` blocks below
+        its head, as the full scan it replaces would have read it. Never from
+        above the live head, should the server's node be ahead.
       */
-      var prior = ST.head ? ST : await retry(history)
-      var from = Math.min(head, Math.max(DEPLOY, prior.head - REORG))
+      var first = !ST.head
+      var prior = first ? await retry(history) : ST
+      var from = Math.min(head, Math.max(DEPLOY, prior.head - (first ? FINAL : REORG)))
       var logs = prior.logs
         .filter(function (l) {
           return parseInt(l.blockNumber, 16) < from

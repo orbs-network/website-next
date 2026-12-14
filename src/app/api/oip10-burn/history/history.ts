@@ -48,10 +48,13 @@ export type ScannedLog = BurnLog & { blockHash: string }
 export type History = { head: number; logs: BurnLog[]; ts: Record<string, number> }
 
 /**
- * The part read again as the head moves: everything from window `open` to
- * `head`, with each of its burn blocks' times, read in the same scan.
+ * A scanned range's burns with each of their blocks' times, read and checked
+ * together: a range is cached only once its logs and its blocks agree.
  */
-export type Tail = { head: number; open: number; logs: ScannedLog[]; ts: Record<string, number> }
+export type Scan = { logs: ScannedLog[]; ts: Record<string, number> }
+
+/** The part read again as the head moves: everything from window `open` to `head`. */
+export type Tail = Scan & { head: number; open: number }
 
 export class UpstreamError extends Error {
   override name = 'UpstreamError'
@@ -153,48 +156,45 @@ export async function scanRange(rpc: Rpc, from: number, to: number): Promise<Sca
   return logs
 }
 
-/** Final window `k`. Never changes once final, so the route caches it for good. */
-export function scanWindow(rpc: Rpc, k: number): Promise<ScannedLog[]> {
-  return scanRange(rpc, windowStart(k), windowStart(k + 1) - 1)
-}
-
 /**
- * The head, the open windows up to it, and their burn blocks' times. The
- * times are checked here rather than cached on their own: a burn this close
- * to the head can still be reorged out, and a tail naming a block hash the
- * chain no longer has must fail its scan, not be cached and then fail every
- * request built on it.
+ * Every burn in blocks `from` to `to` and their blocks' times. Each time is
+ * checked against the hash its log named, so logs from a block the chain no
+ * longer has (a reorg near the head, or a node on a stale fork) fail the scan
+ * rather than being cached and failing every request built on them.
  */
-export async function scanTail(rpc: Rpc): Promise<Tail> {
-  const head = await readHead(rpc)
-  const open = openWindow(head)
-  const logs = await scanRange(rpc, windowStart(open), head)
-  return { head, open, logs, ts: await blockTimes(logs, (n, h) => blockTime(rpc, n, h)) }
-}
-
-/** The time of each distinct block in `logs`, keyed by block number. */
-async function blockTimes(
-  logs: ScannedLog[],
-  time: (blockNumber: string, blockHash: string) => Promise<number>
-): Promise<Record<string, number>> {
+async function scanChecked(rpc: Rpc, from: number, to: number): Promise<Scan> {
+  const logs = await scanRange(rpc, from, to)
   const blocks = new Map<string, string>()
   for (const l of logs) blocks.set(l.blockNumber, l.blockHash)
   const times = await limit(
     [...blocks].map(
       ([n, h]) =>
         () =>
-          time(n, h)
+          blockTime(rpc, n, h)
     ),
     CONCURRENCY
   )
   const ts: Record<string, number> = {}
   ;[...blocks.keys()].forEach((n, i) => (ts[n] = times[i]))
-  return ts
+  return { logs, ts }
+}
+
+/** Final window `k`. Never changes once final, so the route caches it for good. */
+export function scanWindow(rpc: Rpc, k: number): Promise<Scan> {
+  return scanChecked(rpc, windowStart(k), windowStart(k + 1) - 1)
+}
+
+/** The head and the open windows up to it. */
+export async function scanTail(rpc: Rpc): Promise<Tail> {
+  const head = await readHead(rpc)
+  const open = openWindow(head)
+  return { head, open, ...(await scanChecked(rpc, windowStart(open), head)) }
 }
 
 /**
- * A block's timestamp in ms, checked against the hash its burn log named, so
- * a reorg between the two reads fails the request instead of being cached.
+ * A block's timestamp in ms, checked against the hash its burn log named, and
+ * in the range the page accepts (`parseHistory`), so nothing it would refuse
+ * is cached.
  */
 export async function blockTime(rpc: Rpc, blockNumber: string, blockHash: string): Promise<number> {
   const block = await retry(() => rpc('eth_getBlockByNumber', [blockNumber, false]))
@@ -202,31 +202,26 @@ export async function blockTime(rpc: Rpc, blockNumber: string, blockHash: string
     throw new UpstreamError('bad block')
   if (typeof block.hash !== 'string' || block.hash.toLowerCase() !== blockHash.toLowerCase())
     throw new UpstreamError('block changed under its log')
-  return parseInt(block.timestamp, 16) * 1000
+  const ms = parseInt(block.timestamp, 16) * 1000
+  if (!(ms > 0) || !Number.isSafeInteger(ms)) throw new UpstreamError('bad block time')
+  return ms
 }
 
 /** The reads `buildHistory` makes, each cached by the route as suits it. */
 export type HistorySource = {
   tail: () => Promise<Tail>
-  window: (k: number) => Promise<ScannedLog[]>
-  time: (blockNumber: string, blockHash: string) => Promise<number>
+  window: (k: number) => Promise<Scan>
 }
 
-/**
- * The full history: final windows, then the tail, in chain order, with each
- * burn block's time: the final windows' through `source.time`, the tail's as
- * its scan read them.
- */
+/** The full history: final windows, then the tail, in chain order, with each burn block's time. */
 export async function buildHistory(source: HistorySource): Promise<History> {
   const tail = await source.tail()
-  const windows = (
-    await limit(
-      Array.from({ length: tail.open }, (_, k) => () => source.window(k)),
-      CONCURRENCY
-    )
-  ).flat()
-  const ts = { ...(await blockTimes(windows, source.time)), ...tail.ts }
-  const scanned = windows.concat(tail.logs)
+  const windows = await limit(
+    Array.from({ length: tail.open }, (_, k) => () => source.window(k)),
+    CONCURRENCY
+  )
+  const ts: Record<string, number> = Object.assign({}, ...windows.map((w) => w.ts), tail.ts)
+  const scanned = windows.flatMap((w) => w.logs).concat(tail.logs)
   scanned.sort(
     (a, b) =>
       parseInt(a.blockNumber, 16) - parseInt(b.blockNumber, 16) || parseInt(a.logIndex, 16) - parseInt(b.logIndex, 16)
