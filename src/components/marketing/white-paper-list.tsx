@@ -66,6 +66,8 @@ export function WhitePaperList({
                       Fixed intrinsic size: every thumbnail is a page-one render
                       at the same aspect, so the box can be reserved before the
                       file loads rather than reflowing the list as each arrives.
+                      160px on a phone, where it sits above the text and at
+                      112px the page was too small to recognise.
                     */}
                     <Link href={paper.href} className="shrink-0" tabIndex={-1} aria-hidden>
                       <Image
@@ -73,8 +75,8 @@ export function WhitePaperList({
                         alt=""
                         width={140}
                         height={198}
-                        sizes="140px"
-                        className="w-28 rounded-sm border border-border sm:w-[140px]"
+                        sizes="160px"
+                        className="w-40 rounded-sm border border-border sm:w-[140px]"
                       />
                     </Link>
 
@@ -86,11 +88,15 @@ export function WhitePaperList({
                           with `tabIndex={-1}`, so a keyboard user tabs once per
                           paper and a screen reader hears one link, not two
                           identical ones.
+
+                          On touch widths it is a block with 11px of padding
+                          above and below, a 44px target for a one-line title,
+                          and the same negative margin so nothing moves.
                         */}
                         <Link
                           href={paper.href}
                           lang={textLang(paper.title, locale)}
-                          className="text-fg transition-colors hover:text-accent-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                          className="text-fg transition-colors hover:text-accent-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring max-md:-my-[11px] max-md:block max-md:py-[11px]"
                         >
                           {paper.title}
                         </Link>

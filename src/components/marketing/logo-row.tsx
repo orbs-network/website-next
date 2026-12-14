@@ -203,7 +203,12 @@ function LogoMarquee({
         // Extra space is shared equally between marks and across the copy seam.
         'flex min-w-[100cqw] shrink-0 items-center justify-around gap-x-16 px-8',
         'motion-reduce:w-full motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-8',
-        duplicate && 'motion-reduce:hidden'
+        // Below `sm`, still too: two columns, every mark whole. A phone's
+        // column holds about one and a half marks, so the loop always showed
+        // one cut off at an edge (feedback 2026-12-14).
+        'max-sm:grid max-sm:w-full max-sm:min-w-0 max-sm:shrink max-sm:grid-cols-2 max-sm:gap-x-6 max-sm:gap-y-8 max-sm:px-0',
+        'max-sm:[&>li]:min-w-0 max-sm:[&>li]:justify-center max-sm:[&_img]:max-w-full',
+        duplicate && 'motion-reduce:hidden max-sm:hidden'
       )}
     >
       {items.map((item) => (
@@ -231,7 +236,7 @@ function LogoMarquee({
           'overflow-hidden [container-type:inline-size]',
           // Marks fade in and out at the column edges rather than being cut off.
           '[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]',
-          'motion-reduce:[mask-image:none]'
+          'motion-reduce:[mask-image:none] max-sm:[mask-image:none]'
         )}
       >
         {/*
@@ -244,7 +249,7 @@ function LogoMarquee({
           className={cn(
             'flex w-max animate-marquee-slow',
             'group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]',
-            'motion-reduce:w-full motion-reduce:animate-none'
+            'motion-reduce:w-full motion-reduce:animate-none max-sm:w-full max-sm:animate-none'
           )}
         >
           {copy(false)}

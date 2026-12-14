@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
  * Shared states: default / disabled / hover (border + text + arrow all switch
  * to the accent colour on hover, or `fg-muted` when disabled).
  *
- * Sized to the design system (#229): 33px tall, 11px regular uppercase at the
+ * Sized to the design system (#229): 33px tall (44px on touch widths), 11px regular uppercase at the
  * `detail` token's 0.08em tracking, 10px side padding, and a thin 12x9 arrow.
  * The previous 42px semibold button with a `lg` step came from the 3.4 page
  * frames; the system that replaced them has one CTA size, so `lg` is gone.
@@ -94,8 +94,11 @@ const buttonVariants = cva(
           `min-h`, not `h`: a label that wraps on a phone (see above) has to be
           allowed to grow. 16px line + 12px padding + 2px border is 30, so the
           33px floor is what sets the height of a one-line button.
+
+          44px below `md`, where it is a finger rather than a pointer (WCAG
+          2.5.5; feedback 2026-12-14). Desktop keeps the design's 33px.
         */
-        default: 'min-h-[2.0625rem] px-2.5 py-1.5 text-detail',
+        default: 'min-h-[2.0625rem] px-2.5 py-1.5 text-detail max-md:min-h-11',
       },
     },
     defaultVariants: {
