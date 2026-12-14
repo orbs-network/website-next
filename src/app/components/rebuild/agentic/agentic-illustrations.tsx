@@ -229,7 +229,8 @@ function TallDiagram({ labels: l }: { labels: VerifyLabels }) {
   return (
     <svg
       className="sg sg-ag v"
-      viewBox="0 0 340 560"
+      // Shifted 15 units so the drawing (stations at 24 to 116, labels to about 286) sits centred.
+      viewBox="-15 0 340 560"
       aria-hidden="true"
       focusable="false"
       style={{ '--g': 'url(#r10gAgV)' } as CSSProperties}

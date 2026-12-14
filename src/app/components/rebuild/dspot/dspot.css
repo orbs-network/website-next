@@ -1101,29 +1101,6 @@ html.dark .rb-dspot .r15-ill .sllab {
     animation: none;
   }
 }
-.rb-dspot .rvb-marq li.r16b-mp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 26px;
-  opacity: 0.5;
-  filter: brightness(0);
-}
-html.dark .rb-dspot .rvb-marq li.r16b-mp {
-  filter: brightness(0) invert(1);
-  opacity: 0.55;
-}
-html body .rb-dspot .rvb-marq li.r16b-mp img {
-  height: 22px;
-  width: auto;
-  opacity: 1;
-  filter: none;
-}
-.rb-dspot .rvb-marq li.r16b-mp span {
-  font: 600 21px/1 var(--rb-sans);
-  letter-spacing: -0.01em;
-  color: #000;
-}
 .rb-dspot .r16b-sx {
   position: relative;
 }
@@ -1334,7 +1311,7 @@ html:not(#r21) body .rb-dspot .eyebrow.pm-label .pmark {
   color: var(--rb-muted);
 }
 .rb-dspot .r23-stepnav button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--rb-line-2);
   background: transparent;
@@ -1353,7 +1330,7 @@ html:not(#r21) body .rb-dspot .eyebrow.pm-label .pmark {
   cursor: default;
 }
 .rb-dspot .r23-stepnav .r23-prev {
-  min-width: 40px;
+  min-width: 44px;
   padding: 0;
 }
 .rb-dspot .r23-stepnav .r23-at {
@@ -1485,9 +1462,11 @@ html.dark .rb-dspot .r23-stepnav button {
   padding: 22px 0 clamp(72px, 8vw, 118px);
   position: relative;
 }
-.rb-dspot .rvb-sec > .rb-wrap > .eyebrow:first-child {
+/* 22px above the heading, as on the other rebuilt pages (feedback 2026-12-14). */
+.rb-dspot .rvb-sec > .rb-wrap > .eyebrow:first-child,
+.rb-dspot .rvb-2col > div > .eyebrow:first-child {
   display: block;
-  margin: 0 0 clamp(44px, 6vw, 92px);
+  margin: 0 0 22px;
 }
 .rb-dspot .rvb-2col {
   display: grid;
@@ -2360,5 +2339,92 @@ html:lang(ja) .rb-dspot .closing h2 {
 @media (max-width: 37.5em) {
   html:lang(ja) .rb-dspot .closing h2 {
     font-size: min(2rem, 7.2vw);
+  }
+}
+
+/*
+  Mobile feedback (2026-12-14). `html:not(#r25)` outranks the reference's
+  `html body` mobile rules; the two grids also need `!important` to beat theirs.
+*/
+@media (max-width: 37.5em) {
+  /* "Built for best execution": one diagram per row, so its labels are readable. */
+  html:not(#r25) body .rb-dspot .feature-grid.r13-fg3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 47.4375em) {
+  /* "Show the full comparison": a 44px tap target. */
+  html:not(#r25) body .rb-dspot .r7-full summary {
+    min-height: 44px;
+  }
+  /*
+    The step bar keeps its place while it floats (its 44px buttons and 18px
+    margin), so nothing moves as it lifts off or docks: moving the section's
+    end moved the point where it docks, and the bar flickered there.
+  */
+  html:not(#r25) body .rb-dspot .r23-slot.r23-held {
+    height: 62px;
+  }
+  /*
+    Inline links reach 44px to the touch without moving the line they sit on:
+    the padding grows the target and the negative margin gives the space back.
+  */
+  html:not(#r25) body .rb-dspot .breadcrumb a {
+    display: inline-block;
+    padding: 13px 2px;
+    margin: -13px -2px;
+  }
+  /*
+    The hero note's link grows its target with an overlay instead: WrapNote
+    reads the link's own box to tell whether the note has wrapped, and padding
+    would move that box's top.
+  */
+  html:not(#r25) body .rb-dspot .sub-note .link-quiet {
+    position: relative;
+  }
+  html:not(#r25) body .rb-dspot .sub-note .link-quiet::before {
+    content: '';
+    position: absolute;
+    inset: -12px -2px;
+  }
+  /*
+    The perps link wraps as text, so its arrow follows the last word instead of
+    standing apart. Inline padding reaches 44px to the touch and moves nothing.
+  */
+  html:not(#r25) body .rb-dspot .closing p > a.link-arrow {
+    display: inline;
+    padding: 13px 0;
+  }
+  html:not(#r25) body .rb-dspot .closing p > a.link-arrow::after {
+    margin-left: 8px;
+  }
+}
+@media (max-width: 60em) {
+  /*
+    In one column the step bar follows the signed order rather than the steps,
+    so a jump, which scrolls the order into view, leaves the bar just under it.
+  */
+  html:not(#r25) body .rb-dspot .rvb-sign > .r23-col {
+    display: contents;
+  }
+  html:not(#r25) body .rb-dspot .rvb-sign .r23-slot {
+    order: 1;
+  }
+}
+@media (max-width: 23.75em) {
+  /* The compare table's label column: three lines, not four. */
+  html:not(#r25) body .rb-dspot table.compare.cm-table {
+    min-width: 500px;
+  }
+  html:not(#r25) body .rb-dspot .compare.cm-table tbody th,
+  html:not(#r25) body .rb-dspot .compare.cm-table thead th:first-child {
+    width: 120px;
+    min-width: 120px;
+  }
+}
+@media (max-width: 22.4375em) {
+  /* "For builders": one column, as two of 130px broke every title. */
+  html:not(#r25) body .rb-dspot .feature-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }

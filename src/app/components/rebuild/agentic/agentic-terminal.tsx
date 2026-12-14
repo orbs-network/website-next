@@ -62,6 +62,10 @@ const kindOf = (step: Element): SessionStepKind =>
  * than 15% of it is on screen or the tab is hidden. Never plays under
  * `prefers-reduced-motion`, which leaves the finished session.
  *
+ * Below the stacked hero the window is capped at 420px and scrolls inside
+ * (agentic.css): there the session follows each new step down, until the
+ * reader scrolls it themselves.
+ *
  * The server renders the finished session, as the reference markup is. The
  * terminal is a picture (`role="img"`) with its own accessible name, so the
  * typing is not announced. The children never re-render, so the beats write
@@ -77,6 +81,21 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
     const steps = Array.from(term.querySelectorAll<HTMLElement>('.cc-s'))
     const typeEl = term.querySelector('.cc-type')
     const prompt = typeEl?.textContent ?? ''
+    const body = term.querySelector<HTMLElement>('.cc-body')
+    /** Set once the reader scrolls the session themselves: it stops following until it plays again. */
+    let readerScrolled = false
+    const onReader = () => {
+      readerScrolled = true
+    }
+    /**
+     * Where the session scrolls inside its window (a phone, where it is capped
+     * at 420px), keeps the step that just appeared in view.
+     */
+    const follow = (step: HTMLElement) => {
+      if (!body || readerScrolled || getComputedStyle(body).overflowY !== 'auto') return
+      const over = step.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom + 12
+      if (over > 0) body.scrollTo({ top: body.scrollTop + over, behavior: 'smooth' })
+    }
     let hover = false
     let inView = true
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -110,6 +129,8 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
         s.classList.remove('cc-pend')
       })
       if (typeEl) typeEl.textContent = ''
+      readerScrolled = false
+      body?.scrollTo({ top: 0 })
     }
     const plan = () => {
       // Read when each run starts, as the reference does: what is hidden depends on the screen size.
@@ -135,12 +156,14 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
         case 'pend':
           steps[beat.step].classList.add('cc-pend')
           steps[beat.step].classList.remove('cc-h')
+          follow(steps[beat.step])
           break
         case 'resolve':
           steps[beat.step].classList.remove('cc-pend')
           break
         case 'show':
           steps[beat.step].classList.remove('cc-h')
+          follow(steps[beat.step])
           break
         case 'again':
           reset()
@@ -167,6 +190,8 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
 
     term.addEventListener('mouseenter', onEnter)
     term.addEventListener('mouseleave', onLeave)
+    body?.addEventListener('touchstart', onReader, { passive: true })
+    body?.addEventListener('wheel', onReader, { passive: true })
     const stopWatching = watchVisible(term, (v) => {
       inView = v
       if (!v) suspend()
@@ -179,6 +204,8 @@ export function AgenticTerminal({ label, lang, children }: { label: string; lang
       stopWatching()
       term.removeEventListener('mouseenter', onEnter)
       term.removeEventListener('mouseleave', onLeave)
+      body?.removeEventListener('touchstart', onReader)
+      body?.removeEventListener('wheel', onReader)
       term.classList.remove('cc-run', 'cc-paused')
       steps.forEach((s) => s.classList.remove('cc-h', 'cc-pend', 'cc-typing'))
       if (typeEl) typeEl.textContent = prompt

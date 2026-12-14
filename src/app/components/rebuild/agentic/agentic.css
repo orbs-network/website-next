@@ -2371,7 +2371,7 @@ html:not(#r22) body .rb-agentic .eyebrow.pm-label .pmark.pm-agentic {
   color: var(--rb-muted);
 }
 .rb-agentic .r23-stepnav button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--rb-line-2);
   background: transparent;
@@ -2390,7 +2390,7 @@ html:not(#r22) body .rb-agentic .eyebrow.pm-label .pmark.pm-agentic {
   cursor: default;
 }
 .rb-agentic .r23-stepnav .r23-prev {
-  min-width: 40px;
+  min-width: 44px;
   padding: 0;
 }
 .rb-agentic .r23-stepnav .r23-at {
@@ -2562,5 +2562,103 @@ html:lang(ja) .rb-agentic .closing h2 {
 @media (max-width: 37.5em) {
   html:lang(ja) .rb-agentic .closing h2 {
     font-size: min(2rem, 7.2vw);
+  }
+}
+
+/*
+  Feedback (2026-12-14). `html:not(#r25)` outranks the reference's
+  `html:not(#r21..24)` and `html body` rules for the same elements.
+*/
+
+/*
+  Verification: the current station turns solid Orbs blue and the segment
+  into it lights whole, so every step visibly changes the diagram (the
+  tool's step used to show only a short moving dash and a faint fill).
+*/
+html:not(#r25) body .rb-agentic .sg-ag[data-step='0'] [data-k='0'] .tp,
+html:not(#r25) body .rb-agentic .sg-ag[data-step='1'] [data-k='1'] .tp,
+html:not(#r25) body .rb-agentic .sg-ag[data-step='3'] [data-k='3'] .tp {
+  fill: var(--sg-ac);
+  stroke: var(--sg-ac);
+  stroke-width: 1.8;
+}
+html:not(#r25) body .rb-agentic .sg-ag[data-step='1'] [data-k='1'] .glyph {
+  fill: #fff;
+}
+html.dark:not(#r25) body .rb-agentic .sg-ag[data-step='1'] [data-k='1'] .glyph {
+  fill: #0b0b10;
+}
+html:not(#r25) body .rb-agentic .sg-ag[data-step='1'] [data-s='1'],
+html:not(#r25) body .rb-agentic .sg-ag[data-step='2'] [data-s='2'],
+html:not(#r25) body .rb-agentic .sg-ag[data-step='3'] [data-s='3'] {
+  stroke-dasharray: none;
+  stroke-width: 2.6;
+  animation: none;
+}
+
+/* Below the stacked hero, the session is a 420px window that scrolls inside, not a screen of empty panel. */
+@media (max-width: 60em) {
+  html:not(#r25) body .rb-agentic .ip-hero .terminal.cc {
+    display: flex;
+    flex-direction: column;
+    max-height: 420px;
+  }
+  html:not(#r25) body .rb-agentic .ip-hero .terminal.cc .cc-tb {
+    flex: none;
+  }
+  html:not(#r25) body .rb-agentic .ip-hero .cc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 47.4375em) {
+  /* "Where agents can trade": the chips sit centred under the centred heading. */
+  html:not(#r25) body .rb-agentic .chains {
+    justify-content: center;
+  }
+  /* Track record: an even grid of logo cells, centred, and centred figures, as on Home. */
+  html:not(#r25) body .rb-agentic .ip-words.lg-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+    justify-items: center;
+  }
+  html:not(#r25) body .rb-agentic .ip-words.lg-row .lg {
+    height: 32px;
+    max-width: 100%;
+  }
+  html:not(#r25) body .rb-agentic .ip-words.lg-row .lg:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  html:not(#r25) body .rb-agentic .ip-words.lg-row .lg img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+  html:not(#r25) body .rb-agentic .ip-stats > div {
+    text-align: center;
+  }
+  /* The step bar keeps its place while it floats, as on dSPOT, so nothing moves as it lifts off or docks. */
+  html:not(#r25) body .rb-agentic .r23-slot.r23-held {
+    height: 62px;
+  }
+  /* Breadcrumb links reach 44px to the touch without moving the line they sit on. */
+  html:not(#r25) body .rb-agentic .breadcrumb a {
+    display: inline-block;
+    padding: 13px 2px;
+    margin: -13px -2px;
+  }
+}
+
+@media (max-width: 37.5em) {
+  /* The bottleneck headline: five lines at 320px, not seven. */
+  html:not(#r25) body .rb-agentic .section-head > h2:has(~ .r7-kick) {
+    font-size: min(2rem, 8vw);
+  }
+  /* Centred, the kicker loses its rule (pink is dPERPS's colour) and its indent. */
+  html:not(#r25) body .rb-agentic .r7-kick {
+    border-left: 0;
+    padding-left: 0;
   }
 }

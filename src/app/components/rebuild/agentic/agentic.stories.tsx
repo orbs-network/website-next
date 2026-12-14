@@ -219,6 +219,41 @@ export const VerificationWalk: Story = {
   },
 }
 
+/**
+ * On a phone the diagram sits above the steps, so a step picked low on the
+ * screen would change a picture the reader cannot see: the jump scrolls the
+ * diagram into view, as dSPOT's signing walk does (it used to scroll to the step).
+ */
+export const VerificationJumpShowsDiagramOnPhone: Story = {
+  parameters: {
+    viewport: { options: { phone390: { name: 'Phone 390', styles: { width: '390px', height: '844px' } } } },
+  },
+  globals: { viewport: { value: 'phone390' } },
+  render: () => (
+    <>
+      <div style={{ height: '60vh' }} />
+      {walk}
+      <div style={{ height: '150vh' }} />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBeLessThan(760)
+    const lis = items(canvasElement)
+    await waitFor(() => expect(lis[3]).toHaveAttribute('role', 'button'))
+    lis[3].scrollIntoView({ block: 'start' })
+    await sleep(300)
+    const diagram = canvasElement.querySelector('.r10-vf') as HTMLElement
+    await expect(diagram.getBoundingClientRect().bottom).toBeLessThan(0)
+
+    await userEvent.click(lis[3])
+    await waitFor(() => expect(diagramSteps(canvasElement)).toEqual(['3', '3']))
+    // Wait for the smooth scroll to land on the diagram, below the site header.
+    await waitFor(() => expect(Math.round(diagram.getBoundingClientRect().top)).toBe(76), { timeout: 3000 })
+    await sleep(400)
+    await expect(diagramSteps(canvasElement)).toEqual(['3', '3'])
+  },
+}
+
 /** Under reduced motion the diagram stays whole, whichever step is picked, and the orb holds still. */
 export const VerificationStillUnderReducedMotion: Story = {
   beforeEach: preferReducedMotion,
