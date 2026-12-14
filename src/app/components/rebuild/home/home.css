@@ -1769,17 +1769,12 @@ html.dark .rb-home .proof-band::before {
   font-weight: 600;
   color: #e6e6ef;
 }
-.rb-home .tok i {
-  width: 14px;
-  height: 14px;
+.rb-home .tok .tk {
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  display: inline-block;
-}
-.rb-home .tok .t-eth {
-  background: linear-gradient(135deg, #b9c2f5, #5e75e8);
-}
-.rb-home .tok .t-usd {
-  background: linear-gradient(135deg, #7fb2ec, #2f6fcf);
+  display: block;
+  flex: none;
 }
 .rb-home .sw-flip {
   align-self: center;
