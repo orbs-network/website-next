@@ -134,7 +134,7 @@ describe('rebuilt dSPOT page', () => {
   })
 
   it('serves every logo it names, and names only the reference solvers', () => {
-    expect(SOLVERS.map((s) => s.name)).toEqual(['Velora', 'OpenOcean', 'KyberSwap', 'Lumia', 'Fly'])
+    expect(SOLVERS.map((s) => s.name)).toEqual(['Velora', 'OpenOcean', 'KyberSwap', 'Lumia', 'Magpie'])
     expect(SOLVERS.filter((s) => !existsSync(join(process.cwd(), 'public', s.src)))).toEqual([])
     // Two labelled passes, then two decorative ones for the loop.
     expect(MARQUEE).toHaveLength(20)

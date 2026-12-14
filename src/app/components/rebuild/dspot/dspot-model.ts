@@ -45,12 +45,12 @@ export const SOLVERS: readonly Solver[] = [
   { name: 'OpenOcean', src: `${S}/openocean-dark.svg` },
   { name: 'KyberSwap', src: `${S}/kyberswap.svg` },
   { name: 'Lumia', src: `${S}/lumia.svg` },
-  { name: 'Fly', src: `${S}/fly.svg` },
+  { name: 'Magpie', src: `${S}/magpie.svg` },
 ]
 
 /**
  * The marquee's four passes over the solvers, as the reference has them: the
- * first two carry names (Fly's, formerly Magpie, as a word beside an unlabelled mark), the
+ * first two carry names (Magpie's as a word beside an unlabelled mark), the
  * last two are unlabelled copies that keep the loop seamless.
  */
 export const MARQUEE: readonly { solver: Solver; labelled: boolean }[] = [0, 1, 2, 3].flatMap((pass) =>

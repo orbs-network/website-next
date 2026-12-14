@@ -236,7 +236,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <div className="rvb-marq">
               <ul>
                 {MARQUEE.map(({ solver, labelled }, i) =>
-                  labelled && solver.name === 'Fly' ? (
+                  labelled && solver.name === 'Magpie' ? (
                     // `data-logotype`: the name set as a wordmark, exempt from contrast (WCAG 1.4.3); see check-a11y.mjs.
                     <li key={i} className="r16b-mp" data-logotype="">
                       {/* eslint-disable-next-line @next/next/no-img-element -- a 26px logo in a CSS marquee */}
