@@ -37,9 +37,9 @@
    "where": "h1"
   },
   "94feed0c72": {
-   "en": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
-   "ko": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크의 방향을 결정합니다. 2026년 OIP-9로 Orbs DAO가 설립되었습니다.",
-   "ja": "ORBSをステーキングしている保有者が、Orbs Improvement Proposals（OIP）とSnapshot投票を通じてOrbsネットワークを統治します。2026年、OIP-9によりOrbs DAOが設立されました。",
+   "en": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. <span class=\"r16b-nw\">OIP-9</span> established the Orbs DAO in 2026.",
+   "ko": "ORBS를 스테이킹한 보유자는 Orbs 개선 제안(OIP)과 Snapshot 투표로 Orbs 네트워크의 방향을 결정합니다. 2026년 <span class=\"r16b-nw\">OIP-9</span>로 Orbs DAO가 설립되었습니다.",
+   "ja": "ORBSをステーキングしている保有者が、Orbs Improvement Proposals（OIP）とSnapshot投票を通じてOrbsネットワークを統治します。2026年、<span class=\"r16b-nw\">OIP-9</span>によりOrbs DAOが設立されました。",
    "where": "p"
   },
   "a9288e7c54": {

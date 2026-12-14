@@ -273,6 +273,13 @@
       }
     },
     "governance": {
+      "hero.lead": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
       "ledger.oip10": {
         "t0": {
           "kind": "el",
@@ -422,13 +429,6 @@
           "className": "r16b-nw"
         }
       },
-      "custody.quote": {
-        "t0": {
-          "kind": "el",
-          "el": "span",
-          "className": "gradient-text"
-        }
-      },
       "features.contracts.body": {
         "t0": {
           "kind": "link",
@@ -471,6 +471,11 @@
       },
       "history.dao.body": {
         "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        },
+        "t1": {
           "kind": "link",
           "to": {
             "route": "/governance/"
@@ -760,6 +765,13 @@
       }
     },
     "governance": {
+      "hero.lead": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
       "ledger.oip10": {
         "t0": {
           "kind": "el",
@@ -909,13 +921,6 @@
           "className": "r16b-nw"
         }
       },
-      "custody.quote": {
-        "t0": {
-          "kind": "el",
-          "el": "span",
-          "className": "gradient-text"
-        }
-      },
       "features.contracts.body": {
         "t0": {
           "kind": "link",
@@ -958,6 +963,11 @@
       },
       "history.dao.body": {
         "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        },
+        "t1": {
           "kind": "link",
           "to": {
             "route": "/governance/"
@@ -1247,6 +1257,13 @@
       }
     },
     "governance": {
+      "hero.lead": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        }
+      },
       "ledger.oip10": {
         "t0": {
           "kind": "el",
@@ -1396,13 +1413,6 @@
           "className": "r16b-nw"
         }
       },
-      "custody.quote": {
-        "t0": {
-          "kind": "el",
-          "el": "span",
-          "className": "gradient-text"
-        }
-      },
       "features.contracts.body": {
         "t0": {
           "kind": "link",
@@ -1445,6 +1455,11 @@
       },
       "history.dao.body": {
         "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "r16b-nw"
+        },
+        "t1": {
           "kind": "link",
           "to": {
             "route": "/governance/"

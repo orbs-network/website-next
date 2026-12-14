@@ -1176,7 +1176,7 @@
       "breadcrumbLabel": "パンくずリスト",
       "eyebrow": "[ ガバナンス ]",
       "github": "GitHubの<wbr></wbr>提案一覧",
-      "lead": "ORBSを<wbr></wbr>ステーキングしている<wbr></wbr>保有者が、Orbs Improvement Proposals<wbr></wbr>（OIP）と<wbr></wbr>Snapshot投票を<wbr></wbr>通じて<wbr></wbr>Orbsネットワークを<wbr></wbr>統治します。2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。",
+      "lead": "ORBSを<wbr></wbr>ステーキングしている<wbr></wbr>保有者が、Orbs Improvement Proposals<wbr></wbr>（OIP）と<wbr></wbr>Snapshot投票を<wbr></wbr>通じて<wbr></wbr>Orbsネットワークを<wbr></wbr>統治します。2026年、<t0>OIP-9</t0>に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。",
       "title": "ステークされた<wbr></wbr>ORBSによる<wbr></wbr>ガバナンス",
       "vote": "Snapshotで<wbr></wbr>投票"
     },
@@ -1486,9 +1486,7 @@
     },
     "custody": {
       "eyebrow": "[ 常に<wbr></wbr>セルフカストディ ]",
-      "lead": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。dPERPSは<wbr></wbr>セルフカストディ型の<wbr></wbr>スマートコントラクト取引モデルを<wbr></wbr>採用しており、担保は<wbr></wbr>該当する<wbr></wbr>コントラクトで<wbr></wbr>管理されます。資金の<wbr></wbr>流れは<wbr></wbr>プロダクトごとに<wbr></wbr>異なります。",
-      "quote": "ポリシーエンジンも、承認フローも、署名者も<wbr></wbr>自社の<wbr></wbr>まま。<t0>連携と<wbr></wbr>執行は<wbr></wbr>Orbsが<wbr></wbr>担います。</t0>",
-      "signer": "主要な<wbr></wbr>カストディプロバイダー、自社運用の<wbr></wbr>MPC、または<wbr></wbr>EIP-712対応の<wbr></wbr>署名者に<wbr></wbr>対応します。",
+      "lead": "dSPOTの<wbr></wbr>注文は<wbr></wbr>自社ウォレットから<wbr></wbr>署名され、資金は<wbr></wbr>執行まで<wbr></wbr>ウォレットに<wbr></wbr>残ります。",
       "stack": {
         "execution": {
           "body": "Orbs L3ネットワーク上での<wbr></wbr>ルーティング、注文タイプ、決済。",
@@ -1588,7 +1586,6 @@
       "lead": "Orbsは<wbr></wbr>2017年から<wbr></wbr>オンチェーンインフラを<wbr></wbr>構築しており、分散型取引所に<wbr></wbr>おける<wbr></wbr>現物スワップ執行プロダクトを<wbr></wbr>支える<wbr></wbr>標準と<wbr></wbr>なっています。",
       "record": {
         "body": "執行インフラを、機関投資家の<wbr></wbr>ワークフローに<wbr></wbr>合わせて<wbr></wbr>パッケージ化。",
-        "eyebrow": "[ トラックレコード ]",
         "title": "オンチェーンで<wbr></wbr>実証済み"
       },
       "title": "DeFiで<wbr></wbr>鍛えられ、機関投資家向けに",
@@ -1839,7 +1836,7 @@
     },
     "history": {
       "dao": {
-        "body": "2026年、OIP-9に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。現在は<wbr></wbr>ステークされた<wbr></wbr>ORBSが<wbr></wbr>提案に<wbr></wbr>投票します。<t0>ガバナンス</t0>",
+        "body": "2026年、<t0>OIP-9</t0>に<wbr></wbr>より<wbr></wbr>Orbs DAOが<wbr></wbr>設立されました。現在は<wbr></wbr>ステークされた<wbr></wbr>ORBSが<wbr></wbr>提案に<wbr></wbr>投票します。<t1>ガバナンス</t1>",
         "label": "DAO",
         "title": "Orbs DAO"
       },

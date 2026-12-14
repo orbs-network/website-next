@@ -863,15 +863,6 @@ html.dark .rb-institutional .band-dark .ip-stats .lbl {
     gap: 6px;
   }
 }
-.rb-institutional .ip-quote {
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  max-width: 30ch;
-}
-.rb-institutional .ip-quote em {
-  font-style: normal;
-}
 .rb-institutional .ip-hero.wide h1 {
   font-size: clamp(2.4rem, 1rem + 3.5vw, 4.1rem);
   max-width: 14ch;
@@ -1388,14 +1379,6 @@ html.dark .rb-institutional .r15-ill .sllab {
   html body .rb-institutional.rb-institutional .ip-layer .ip-chips .chip {
     margin: 0;
   }
-  html body .rb-institutional.rb-institutional .rvc-signer {
-    margin-top: 18px;
-    line-height: 1.5;
-  }
-  html body .rb-institutional.rb-institutional .ip-quote {
-    margin-top: 22px !important;
-    margin-bottom: 26px;
-  }
 }
 html:not(.dark) body .rb-institutional .btn-primary:not(.site-header .btn-primary) {
   background: #5161dc;
@@ -1558,6 +1541,12 @@ html:not(#r21) body .rb-institutional .r13-arch.r21-ihub svg {
     max-width: 360px;
   }
 }
+/* On a phone the mesh is decoration between the hero copy and the execution flow card: keep it small. */
+@media (max-width: 37.5em) {
+  html:not(#r21) body .rb-institutional .r13-arch.r21-ihub svg {
+    max-width: 200px;
+  }
+}
 .rb-institutional .r21-ihub line,
 .rb-institutional .r21-ihub polyline {
   vector-effect: non-scaling-stroke;
@@ -1637,14 +1626,13 @@ html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row {
     margin-bottom: 20px;
     line-height: 1.6;
   }
+  /* One centred column: two columns left five logos ragged (2/2/1) and squeezed the wide
+     Blackhole wordmark below its set height at 320. */
   html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: 26px 16px;
-  }
-  html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+    gap: 24px;
   }
 }
 @media (min-width: 47.5625em) and (max-width: 68.75em) {
@@ -1710,7 +1698,14 @@ html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row {
     justify-content: center;
     align-items: center;
   }
-  html:not(#r24) body main .rb-institutional > section:not(:first-of-type) p:has(> a.link-arrow:only-child) {
+  /* CSS cannot see text nodes, so :only-child also matched a feature body ending in a link
+     ("No admin keys. Reports"); those are prose, left aligned like the other cards. */
+  html:not(#r24)
+    body
+    main
+    .rb-institutional
+    > section:not(:first-of-type)
+    p:has(> a.link-arrow:only-child):not(.feature-grid p) {
     text-align: center;
   }
   html:not(#r24) body main .rb-institutional > section:not(:first-of-type) .two-col > div > p.lead,
@@ -1720,36 +1715,17 @@ html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row {
   html:not(#r24) body main .rb-institutional > section:not(:first-of-type) .rb-wrap > h3 {
     text-align: center;
   }
-}
-@media (max-width: 47.4375em) {
-  html:not(#r24) body main .rb-institutional > section:not(:first-of-type) .ip-quote {
-    text-align: center;
-  }
-  html:not(#r24) body main .rb-institutional > section:not(:first-of-type) .rvc-signer {
-    text-align: center;
-    border-left: 0;
-    padding-left: 0;
-    padding-top: 14px;
-    position: relative;
-  }
-  html:not(#r24) body main .rb-institutional > section:not(:first-of-type) .rvc-signer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 32px;
-    height: 2px;
-    margin-left: -16px;
-    background: var(--rb-accent);
+  /* Self custody: the head reads with the stack cards beneath it, so it aligns left like them. */
+  html:not(#r24):not(#r24-custody) body main .rb-institutional > section.ip-custody .two-col > div > * {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 .rb-institutional .rvc-proven {
   margin-top: 34px;
   padding-top: 26px;
   border-top: 1px solid var(--rb-line);
-}
-.rb-institutional .rvc-proven .eyebrow {
-  margin-bottom: 12px;
 }
 .rb-institutional .rvc-proven h3 {
   font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.8rem);
@@ -1758,13 +1734,6 @@ html:not(#r21) body .rb-institutional .r21-venues .ip-words.lg-row {
   margin: 8px 0 0;
   color: var(--rb-muted);
   font-size: 15px;
-}
-.rb-institutional .rvc-signer {
-  margin: 22px 0 0;
-  font-size: 14.5px;
-  color: var(--rb-fg-2);
-  padding-left: 14px;
-  border-left: 2px solid var(--rb-accent);
 }
 .rb-institutional .rvc-who {
   display: block;
@@ -2065,5 +2034,17 @@ html:lang(ja) .rb-institutional .closing h2 {
   html body .rb-institutional .feature-grid > div {
     padding-left: 10px;
     padding-right: 10px;
+  }
+}
+
+/* Key features: two columns were too narrow at 390 and overflowed at 320. One column below 600px. */
+@media (max-width: 37.5em) {
+  html:not(#r25) body .rb-institutional .feature-grid.r7-fg {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html:not(#r25) body .rb-institutional .feature-grid.r7-fg > div {
+    min-width: 0;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }

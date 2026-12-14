@@ -529,9 +529,9 @@
    "where": "h4"
   },
   "017c9a5fe0": {
-   "en": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <a href=\"https://www.orbs.com/governance-blog/\">Governance</a>",
-   "ko": "2026년 OIP-9로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <a href=\"https://www.orbs.com/governance-blog/\">거버넌스</a>",
-   "ja": "2026年、OIP-9によりOrbs DAOが設立されました。現在はステークされたORBSが提案に投票します。<a href=\"https://www.orbs.com/governance-blog/\">ガバナンス</a>",
+   "en": "<span class=\"r16b-nw\">OIP-9</span> established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <a href=\"https://www.orbs.com/governance-blog/\">Governance</a>",
+   "ko": "2026년 <span class=\"r16b-nw\">OIP-9</span>로 Orbs DAO가 설립되었습니다. 이제 스테이킹된 ORBS로 제안에 투표합니다. <a href=\"https://www.orbs.com/governance-blog/\">거버넌스</a>",
+   "ja": "2026年、<span class=\"r16b-nw\">OIP-9</span>によりOrbs DAOが設立されました。現在はステークされたORBSが提案に投票します。<a href=\"https://www.orbs.com/governance-blog/\">ガバナンス</a>",
    "where": "p"
   },
   "8dfd273794": {
