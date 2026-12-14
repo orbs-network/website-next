@@ -8,6 +8,7 @@ import ko from '@/i18n/messages/rebuild/ko.json'
 import { localeAlternates, placeholderRobots, translatedLocalesFor } from '@/i18n/availability'
 import { OVERVIEW_LINKS } from '@/content/pages/overview'
 import keys from '@/i18n/rebuild/keys.json'
+import { breakAfterSlashes } from './agents-band'
 import { initialChart } from './hero-chart'
 import { homeMetadata } from './home-metadata'
 import { CHAINS, HOME_DOCS, HOME_ROUTES, KO_POSITIONS_MARKET, VENUES } from './home-model'
@@ -140,4 +141,24 @@ describe('rebuilt home', () => {
       )
     }
   )
+})
+
+describe('Build with AI code', () => {
+  /** The text runs of `breakAfterSlashes`, with `|` where it allows a break. */
+  const runs = (text: string) =>
+    breakAfterSlashes(text)
+      .map((part) => (typeof part === 'string' ? part : '|'))
+      .join('')
+
+  it('lets an address wrap after a path slash, never inside the scheme', () => {
+    expect(runs('Read https://docs.example.org/dperps/api.md first')).toBe(
+      'Read https://docs.example.org/|dperps/|api.md first'
+    )
+  })
+
+  it('leaves a leading slash, a trailing slash and plain text alone', () => {
+    expect(runs('host.xyz/llms.txt, /dperps/api.md')).toBe('host.xyz/|llms.txt, /dperps/|api.md')
+    expect(runs('https://docs.example.org/')).toBe('https://docs.example.org/')
+    expect(runs('no address here')).toBe('no address here')
+  })
 })
