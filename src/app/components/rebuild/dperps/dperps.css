@@ -767,13 +767,6 @@ html.dark .rb-dperps .band-dark .feature-grid h4 svg {
     border-bottom: 1px solid var(--rb-ink-line);
   }
 }
-.rb-dperps .risk {
-  border: 1px solid #cc8788;
-  background: #fff6f5;
-  padding: 18px 22px;
-  font-size: 14px;
-  color: #5a2b2b;
-}
 .rb-dperps .split-head {
   display: flex;
   justify-content: space-between;
@@ -852,11 +845,6 @@ html.dark .rb-dperps .card:hover {
 html.dark .rb-dperps .code {
   border-color: var(--rb-line);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
-}
-html.dark .rb-dperps .risk {
-  background: #221416;
-  border-color: #6e3a3c;
-  color: #f1caca;
 }
 html.dark .rb-dperps .band-dark,
 html.dark .rb-dperps .closing {
@@ -1225,8 +1213,54 @@ html.dark .rb-dperps .r9-vw .vw-mk {
     width: auto;
     bottom: 34px;
   }
+  /*
+    The toast sat over Est. Liquidation Price and Order Value. On a phone the
+    order panel ends in a strip as tall as one toast, the toast lands there,
+    and only the newest one shows.
+  */
+  .rb-dperps .pph .ppx .ppx-ord {
+    padding-bottom: 76px;
+  }
+  .rb-dperps .pph .ppx .ppx-toast:not(:last-child) {
+    display: none;
+  }
+  .rb-dperps .pph .ppx .ppx-toast > div {
+    min-width: 0;
+  }
+  .rb-dperps .pph .ppx .ppx-toast span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The address gives way to the Live pill instead of running under it. */
+  .rb-dperps .pph .ppx .ppx-bar .url {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .rb-dperps .pph .ppx .ppx-bar .url .sk {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rb-dperps .pph .ppx .ppx-bar .url .sk > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .rb-dperps .pph .ppx .ppx-halo {
     inset: -4% -4% -4%;
+  }
+}
+/*
+  Below 360 the wallet chip ran off the window's edge and the status bar cut
+  "Example values" short: the nav keeps the brand, and the status bar drops the
+  Online dot, which says nothing the Live pill above does not.
+*/
+@media (max-width: 22.4375em) {
+  .rb-dperps .pph .ppx .ppx-nav .conn {
+    display: none;
+  }
+  .rb-dperps .pph .ppx .ppx-st .on {
+    display: none;
   }
 }
 @media (max-width: 37.5em) {
@@ -1308,6 +1342,30 @@ html.dark .rb-dperps .r9-vw .vw-mk {
   }
   html body .rb-dperps .feature-grid > div h4 {
     font-size: 14px !important;
+  }
+}
+/* Two 135px columns at 320 ran each body to six lines. */
+@media (max-width: 22.4375em) {
+  html body .rb-dperps .feature-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+/* Tap targets (44px) on touch layouts; desktop keeps the reference's sizes. */
+@media (max-width: 47.5em) {
+  .rb-dperps .copy-btn {
+    min-height: 44px;
+    margin: 2px 6px;
+    padding: 0 12px;
+  }
+  .rb-dperps .code .foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .rb-dperps .code .foot {
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
   }
 }
 .rb-dperps .r9-vw .r11-mkt {
@@ -1921,6 +1979,14 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-yt {
 }
 html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   margin: 0;
+}
+/* Half a 320px row broke the tile one word per line; it takes the whole row. */
+@media (max-width: 24.9375em) {
+  html:not(#r24) body .rb-dperps .venue-wall .vw-c.vw-you {
+    grid-column: 1 / -1;
+    justify-content: start;
+    text-align: left;
+  }
 }
 @media (max-width: 47.4375em) {
   html:not(#r24) body main .rb-dperps > section:not(:first-of-type) :is(.cta-row, .net-links, .links, .rvb-links) {

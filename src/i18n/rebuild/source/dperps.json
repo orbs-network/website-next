@@ -757,9 +757,9 @@
    "where": "button"
   },
   "d64d7c4d51": {
-   "en": "Illustrative until confirmed.",
-   "ko": "확정 전까지는 예시입니다.",
-   "ja": "確定するまでは参考例です。",
+   "en": "Example request",
+   "ko": "요청 예시",
+   "ja": "リクエスト例",
    "where": "span"
   },
   "db2be0f927": {
@@ -773,12 +773,6 @@
    "ko": "dPERPS 자주 묻는 질문",
    "ja": "dPERPSに関するよくある質問",
    "where": "h2"
-  },
-  "d153064a40": {
-   "en": "dPERPS is in beta. Trading perpetual futures with leverage carries a high risk of loss.",
-   "ko": "dPERPS는 베타 버전입니다. 레버리지를 이용한 무기한 선물 거래에는 높은 손실 위험이 따릅니다.",
-   "ja": "dPERPSはベータ版です。レバレッジを用いた無期限先物取引には、大きな損失を被るリスクがあります。",
-   "where": "div"
   },
   "1381faf018": {
    "en": "How do I launch my own perps exchange?",
