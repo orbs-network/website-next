@@ -62,7 +62,7 @@ export function dexsHeading(locale: Locale): string {
 
 /**
  * The code sample in the Perps API section, exactly as the reference shows it.
- * Illustrative until the API is confirmed, and labelled so on the page.
+ * Labelled "Example request" on the page; the endpoints are illustrative.
  * Each line is a list of `[class, text]` runs; the class is the token colour.
  */
 export type CodeRun = [cls: '' | 'tk-c' | 'tk-s' | 'tk-n', text: string]

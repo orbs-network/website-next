@@ -767,13 +767,6 @@ html.dark .rb-dperps .band-dark .feature-grid h4 svg {
     border-bottom: 1px solid var(--rb-ink-line);
   }
 }
-.rb-dperps .risk {
-  border: 1px solid #cc8788;
-  background: #fff6f5;
-  padding: 18px 22px;
-  font-size: 14px;
-  color: #5a2b2b;
-}
 .rb-dperps .split-head {
   display: flex;
   justify-content: space-between;
@@ -852,11 +845,6 @@ html.dark .rb-dperps .card:hover {
 html.dark .rb-dperps .code {
   border-color: var(--rb-line);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
-}
-html.dark .rb-dperps .risk {
-  background: #221416;
-  border-color: #6e3a3c;
-  color: #f1caca;
 }
 html.dark .rb-dperps .band-dark,
 html.dark .rb-dperps .closing {

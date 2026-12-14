@@ -31,7 +31,7 @@ const meta = {
     },
     foot: (
       <>
-        <span>{en.dperps.api.illustrative}</span>
+        <span>{en.dperps.api.example}</span>
         <a className="x-link" href="#docs">
           {en.dperps.api.docs}
         </a>

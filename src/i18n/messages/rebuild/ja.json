@@ -548,8 +548,8 @@
     "api": {
       "copy": "コピー",
       "docs": "Perps APIドキュメント",
+      "example": "リクエスト例",
       "eyebrow": "[ Perps API ]",
-      "illustrative": "確定するまでは<wbr></wbr>参考例です。",
       "lead": "ウォレットや<wbr></wbr>アプリは、Orbsが<wbr></wbr>提供する<wbr></wbr>独自ブランドの<wbr></wbr>UIを<wbr></wbr>使用せず、Perps APIを<wbr></wbr>直接利用できます。",
       "title": "独自の<wbr></wbr>フロントエンドで<wbr></wbr>無期限先物取引を<wbr></wbr>提供"
     },
@@ -601,7 +601,6 @@
         "a": "レバレッジは<wbr></wbr>取引所や<wbr></wbr>マーケットごとに<wbr></wbr>設定されます。QuickSwapの<wbr></wbr>無期限先物取引では、最大150倍の<wbr></wbr>レバレッジを<wbr></wbr>利用できます。",
         "q": "利用可能な<wbr></wbr>レバレッジは<wbr></wbr>何倍ですか？"
       },
-      "risk": "dPERPSは<wbr></wbr>ベータ版です。レバレッジを<wbr></wbr>用いた<wbr></wbr>無期限先物取引には、大きな<wbr></wbr>損失を<wbr></wbr>被る<wbr></wbr>リスクが<wbr></wbr>あります。",
       "spot": {
         "a": "はい。dSPOTを<wbr></wbr>利用すれば、スワップ、指値注文、TWAP、損切り・利確注文を<wbr></wbr>1つの<wbr></wbr>APIで<wbr></wbr>追加できます。<t0>dSPOT</t0>",
         "q": "現物取引も<wbr></wbr>追加できますか？"

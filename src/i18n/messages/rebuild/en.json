@@ -548,8 +548,8 @@
     "api": {
       "copy": "Copy",
       "docs": "Perps API docs",
+      "example": "Example request",
       "eyebrow": "[ Perps API ]",
-      "illustrative": "Illustrative until confirmed.",
       "lead": "Wallets and apps can skip the branded interface and call the Perps API directly.",
       "title": "Bring your own front end"
     },
@@ -601,7 +601,6 @@
         "a": "It is set per venue and market. QuickSwap perps offer up to 150x.",
         "q": "What leverage is available?"
       },
-      "risk": "dPERPS is in beta. Trading perpetual futures with leverage carries a high risk of loss.",
       "spot": {
         "a": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop loss and take profit through one API. <t0>dSPOT</t0>",
         "q": "Can I add spot trading too?"
