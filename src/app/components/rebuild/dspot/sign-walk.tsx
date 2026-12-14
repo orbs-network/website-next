@@ -23,10 +23,13 @@ export function signWindowClass(k: number): string {
 /**
  * "How signing works": three steps beside the signed order they build up
  * (reference `r16a.js`, which takes over the `[data-rvb-sign]` window on this
- * page). The step follows the scroll position; clicking a step, Enter or Space
- * on it, or the Previous / Next bar under the list jumps to it and holds it
- * until the reader scrolls on. The window shows the order, then the execution
- * line, then the contract's check, as the step advances.
+ * page). On a wide screen the step follows the scroll position; clicking a
+ * step, Enter or Space on it, or the Previous / Next bar under the list jumps
+ * to it and holds it until the reader scrolls on. On a phone, where the window
+ * sits under the steps, the scroll does not drive it: it starts at the first
+ * step, and a pick or the bar moves it and scrolls the window into view. The
+ * window shows the order, then the execution line, then the contract's check,
+ * as the step advances.
  *
  * Rendered finished (all three stages shown) by the server, as the reference
  * markup is; the steps become controls and the bar appears once this runs.
@@ -50,7 +53,11 @@ export function SignWalk({
 }) {
   const listRef = useRef<HTMLOListElement>(null)
   const windowRef = useRef<HTMLDivElement>(null)
-  const { k, live, float, go, stepProps } = useStepWalk(listRef, steps.length, windowRef)
+  // On a phone the order sits below the steps, so the scroll would walk to the last step before
+  // it is on screen: there the walk starts at the first step and moves when the reader asks.
+  const { k, live, float, go, stepProps, slot } = useStepWalk(listRef, steps.length, windowRef, {
+    narrowFollowsScroll: false,
+  })
 
   // Before the script runs, the first step is lit and every stage is shown (the reference markup).
   const on = k < 0 ? 0 : k
@@ -82,7 +89,11 @@ export function SignWalk({
             </li>
           ))}
         </ol>
-        {live ? <StepNav at={at} count={steps.length} float={float} prev={prev} next={next} go={go} /> : null}
+        {live ? (
+          <div ref={slot} className={float ? 'r23-slot r23-held' : 'r23-slot'}>
+            <StepNav at={at} count={steps.length} float={float} prev={prev} next={next} go={go} />
+          </div>
+        ) : null}
       </div>
       <div
         ref={windowRef}

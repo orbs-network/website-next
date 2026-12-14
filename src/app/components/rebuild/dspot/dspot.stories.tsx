@@ -141,6 +141,55 @@ export const SigningJumpHoldsOnPhone: Story = {
   },
 }
 
+/**
+ * On a phone the signed order sits below its steps, so the scroll does not
+ * drive the walk (it would reach step 3 before the order is on screen): it
+ * holds at step 1 however far the reader scrolls, and Next moves it.
+ */
+export const SigningIgnoresScrollOnPhone: Story = {
+  render: () => (
+    <>
+      <div style={{ height: '60vh' }} />
+      <SignWalk
+        steps={STEPS}
+        windowLabel={en.dspot.sign.window.label}
+        prev={{ text: en.common.script.previousStep }}
+        next={{ text: en.common.script.nextStep }}
+      >
+        <div className="bar">
+          <span className="t">{en.dspot.sign.window.title}</span>
+        </div>
+        <div style={{ height: 420 }} />
+      </SignWalk>
+      <div style={{ height: '150vh' }} />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBeLessThan(760)
+    const lis = steps(canvasElement)
+    await waitFor(() => expect(lis[0]).toHaveAttribute('role', 'button'))
+    await waitFor(() => expect(signWindow(canvasElement).className).toBe('rvb-signwin play'))
+    // Scroll the steps up past the middle of the screen, then the order into view.
+    for (const li of lis) {
+      li.scrollIntoView({ block: 'start' })
+      await new Promise((r) => setTimeout(r, 200))
+    }
+    signWindow(canvasElement).scrollIntoView({ block: 'center' })
+    await new Promise((r) => setTimeout(r, 300))
+    await expect(signWindow(canvasElement).className).toBe('rvb-signwin play')
+    await expect(canvasElement.querySelector('.r23-at')).toHaveTextContent('1 / 3')
+
+    const next = within(canvasElement).getByRole('button', { name: new RegExp(en.common.script.nextStep) })
+    await userEvent.click(next)
+    await waitFor(() => expect(signWindow(canvasElement).className).toBe('rvb-signwin play s2'))
+    // The jump brings the order on screen, where the reader sees the stage change.
+    await new Promise((r) => setTimeout(r, 1200))
+    const box = signWindow(canvasElement).getBoundingClientRect()
+    await expect(box.top).toBeGreaterThanOrEqual(0)
+    await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight)
+  },
+}
+
 /** The Swap Aggregator's routes take turns as the best quote, with their labels. */
 export const RoutesCycle: Story = {
   render: () => (
