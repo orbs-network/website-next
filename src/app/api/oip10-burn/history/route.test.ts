@@ -2,25 +2,48 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CHUNK, CONFIRMATIONS, DEPLOY, openWindow, type History } from './history'
 
 /**
- * Next's data cache, in memory: an entry per key parts and arguments, kept
- * until `expire` (a revalidate window ending) and never written for a failed
- * read, as `unstable_cache` behaves.
+ * Next's data cache, in memory, as `unstable_cache` behaves: an entry per key
+ * parts and arguments, never written for a failed read. `expire` ends an
+ * entry's revalidate window: the next read returns it stale at once and
+ * refreshes it in the background, keeping the old value if that fails. Like
+ * Next across requests, it does not dedupe those refreshes itself.
  */
 const cache = vi.hoisted(() => {
   const store = new Map<string, unknown>()
+  const stale = new Set<string>()
+  const refreshes: Promise<unknown>[] = []
   return {
     store,
     unstable_cache<A extends unknown[], R>(fn: (...args: A) => Promise<R>, parts: string[]) {
       return async (...args: A): Promise<R> => {
         const key = JSON.stringify([parts, args])
-        if (store.has(key)) return store.get(key) as R
+        if (store.has(key)) {
+          if (stale.has(key))
+            refreshes.push(
+              fn(...args).then(
+                (value) => {
+                  store.set(key, value)
+                  stale.delete(key)
+                },
+                () => {}
+              )
+            )
+          return store.get(key) as R
+        }
         const value = await fn(...args)
         store.set(key, value)
         return value
       }
     },
     expire(part: string) {
-      for (const key of [...store.keys()]) if (key.includes(part)) store.delete(key)
+      for (const key of store.keys()) if (key.includes(part)) stale.add(key)
+    },
+    /** Waits for every background refresh started so far. */
+    settle: () => Promise.all(refreshes.splice(0)),
+    reset() {
+      store.clear()
+      stale.clear()
+      refreshes.length = 0
     },
   }
 })
@@ -53,9 +76,12 @@ function chain(head: number, burns: Burn[]) {
     urls: [] as string[],
     blockHash: (block: number) => word(block),
     fail: null as null | (() => Response | Promise<Response>),
+    /** While set, every read waits for it: a slow upstream. */
+    hold: null as null | Promise<void>,
   }
   vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
     state.urls.push(String(input))
+    if (state.hold) await state.hold
     if (state.fail) return state.fail()
     const { id, method, params } = JSON.parse(String(init.body)) as { id: number; method: string; params: unknown[] }
     calls[method] = (calls[method] ?? 0) + 1
@@ -106,7 +132,7 @@ async function route() {
 }
 
 beforeEach(() => {
-  cache.store.clear()
+  cache.reset()
   vi.stubEnv('RPCMAN_KEY', KEY)
 })
 
@@ -160,10 +186,32 @@ describe('GET /api/oip10-burn/history', () => {
     rpc.head = HEAD + 300
     rpc.burns = [...BURNS, { block: HEAD + 200, orbs: 8_000_000, time: Date.UTC(2026, 11, 14, 9) }]
     cache.expire('oip10-burn-tail')
+    // That request is answered from the stale tail while it refreshes.
+    expect(((await (await GET(sameOrigin())).json()) as History).head).toBe(HEAD)
+    await cache.settle()
     const body = (await (await GET(sameOrigin())).json()) as History
     expect(rpc.calls).toEqual({ eth_blockNumber: 2, eth_getLogs: 5, eth_getBlockByNumber: 4 })
     expect(body.head).toBe(HEAD + 300)
     expect(body.logs).toHaveLength(4)
+  })
+
+  it('starts one tail refresh however many requests find it stale', async () => {
+    const rpc = chain(HEAD, BURNS)
+    const { GET } = await route()
+    await GET(sameOrigin())
+
+    rpc.head = HEAD + 300
+    let release = () => {}
+    rpc.hold = new Promise((resolve) => (release = resolve))
+    cache.expire('oip10-burn-tail')
+    // Sequential, so the request-level share has cleared between them, and
+    // all while the first refresh is still waiting on the upstream.
+    for (let i = 0; i < 5; i++) expect((await GET(sameOrigin())).status).toBe(200)
+    rpc.hold = null
+    release()
+    await cache.settle()
+    expect(rpc.calls.eth_blockNumber).toBe(2)
+    expect(rpc.calls.eth_getLogs).toBe(5)
   })
 
   it('shares one read between concurrent requests', async () => {

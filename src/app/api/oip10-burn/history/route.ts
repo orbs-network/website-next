@@ -87,14 +87,40 @@ const rpc: Rpc = async (method, params) => {
   return json.result
 }
 
-/* Cached reads, never nested: a nested `unstable_cache` skips its own cache. */
-const cachedTail = unstable_cache(() => scanTail(rpc), ['oip10-burn-tail-v1'], { revalidate: TAIL_REVALIDATE })
-const cachedWindow = unstable_cache((k: number) => scanWindow(rpc, k), ['oip10-burn-window-v1'], {
-  revalidate: false,
+/*
+  Cached reads, never nested: a nested `unstable_cache` skips its own cache.
+  The data cache outlives deployments, so bump a key's `-v1` when what it
+  holds changes meaning (`DEPLOY`, `CHUNK`, the log filter or a shape).
+*/
+const cachedTail = unstable_cache(() => shared('tail', () => scanTail(rpc)), ['oip10-burn-tail-v1'], {
+  revalidate: TAIL_REVALIDATE,
 })
-const cachedTime = unstable_cache((n: string, h: string) => blockTime(rpc, n, h), ['oip10-burn-time-v1'], {
-  revalidate: false,
-})
+const cachedWindow = unstable_cache(
+  (k: number) => shared(`window:${k}`, () => scanWindow(rpc, k)),
+  ['oip10-burn-window-v1'],
+  { revalidate: false }
+)
+const cachedTime = unstable_cache(
+  (n: string, h: string) => shared(`time:${n}:${h}`, () => blockTime(rpc, n, h)),
+  ['oip10-burn-time-v1'],
+  { revalidate: false }
+)
+
+/*
+  One Ethereum read per cache entry at a time on this instance. A stale tail
+  is refreshed in the background while the request returns at once, so the
+  request-level `inflight` below has already cleared when the next request
+  finds the tail still stale; Next dedupes that refresh only per request.
+*/
+const reads = new Map<string, Promise<unknown>>()
+function shared<T>(key: string, read: () => Promise<T>): Promise<T> {
+  let p = reads.get(key) as Promise<T> | undefined
+  if (!p) {
+    p = read().finally(() => reads.delete(key))
+    reads.set(key, p)
+  }
+  return p
+}
 
 let inflight: Promise<History> | null = null
 
