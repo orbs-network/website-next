@@ -395,3 +395,31 @@ export const DspotSolvers: Story = {
     }
   },
 }
+
+/**
+ * On a phone the venue strip stands still: two columns with every mark whole.
+ * A 272px column holds about one and a half wordmarks, so the loop always
+ * showed one cut off at an edge (PancakeSwap, then Sushi at 320).
+ */
+export const VenuesStandStillOnAPhone: Story = {
+  parameters: {
+    viewport: { options: { phone320: { name: 'Phone 320', styles: { width: '320px', height: '700px' } } } },
+  },
+  globals: { viewport: { value: 'phone320' } },
+  args: { ...marqueeArgs, items: VENUES_PARTNERS },
+  play: async ({ canvasElement }) => {
+    const track = canvasElement.querySelector('[data-testid="logo-marquee-track"]') as HTMLElement
+    await waitFor(() => expect(getComputedStyle(track).animationName).toBe('none'))
+    const [first, copy] = [...track.querySelectorAll(':scope > ul')] as HTMLElement[]
+    await expect(getComputedStyle(copy).display).toBe('none')
+    const strip = track.parentElement!.getBoundingClientRect()
+    const marks = [...first.querySelectorAll('img')].filter((img) => img.getClientRects().length > 0)
+    await expect(marks).toHaveLength(VENUES_PARTNERS.length)
+    for (const mark of marks) {
+      const box = mark.getBoundingClientRect()
+      await expect(box.left).toBeGreaterThanOrEqual(strip.left)
+      await expect(box.right).toBeLessThanOrEqual(strip.right)
+    }
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth)
+  },
+}

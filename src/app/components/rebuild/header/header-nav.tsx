@@ -164,10 +164,13 @@ export function HeaderNav({
   }
 
   return (
-    <div
-      ref={bar}
-      className="bar h-[60px] bg-[color-mix(in_srgb,var(--rb-bg)_90%,transparent)] dark:bg-[color-mix(in_srgb,var(--rb-bg)_86%,transparent)] [@media_not_all_and_(max-width:75em)]:h-16"
-    >
+    <div ref={bar} className="bar h-[60px] bg-rb-bg [@media_not_all_and_(max-width:75em)]:h-16">
+      {/*
+        Solid, not translucent. At 86 to 90% the page showed through the logo
+        and menus while scrolling, and a blur behind it is a full-width
+        backdrop filter re-run on every scrolled frame: cost on the phones
+        that can least afford it, for a bar that reads the same either way.
+      */}
       {/*
         The rule is on this row, not the bar, so it stops at the gutters. Its
         colours are the reference's computed values; neither is a token.
@@ -262,7 +265,7 @@ export function HeaderNav({
               target="_blank"
               rel="noopener"
               onClick={closeAll}
-              className="flex h-12 w-full items-center justify-center gap-[10px] border border-rb-fg bg-rb-fg px-5 text-[12px] font-medium uppercase tracking-[.12em] text-white transition-colors dark:text-rb-bg"
+              className="flex h-12 w-full items-center justify-center gap-[10px] border border-rb-btn bg-rb-btn px-5 text-[12px] font-medium uppercase tracking-[.12em] text-rb-on-btn transition-colors hover:border-rb-btn-hover hover:bg-rb-btn-hover"
             >
               {cta.label}
               <Arrow />
@@ -321,7 +324,8 @@ function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: bo
   const className = cn(
     'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] [transition-duration:120ms]',
     'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent dark:hover:bg-[#22222a] dark:focus-visible:bg-[#22222a]',
-    '[@media(max-width:75em)]:py-[10px] [@media(max-width:75em)]:text-[15px]',
+    // py-3: 44px rows, a full tap target, in the mobile panel.
+    '[@media(max-width:75em)]:py-3 [@media(max-width:75em)]:text-[15px]',
     current &&
       '[@media(max-width:75em)]:rounded-none [@media(max-width:75em)]:bg-rb-accent-soft [@media(max-width:75em)]:font-semibold [@media(max-width:75em)]:text-rb-accent [@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-accent)] dark:[@media(max-width:75em)]:bg-[rgba(149,161,237,.12)] dark:[@media(max-width:75em)]:text-rb-peri-300 dark:[@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-peri-300)]'
   )

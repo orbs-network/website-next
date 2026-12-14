@@ -28,11 +28,11 @@ import { HOME_VENUES } from '@/content/pages/home'
  * here inside a column the width of a phone's, and the column must not
  * overflow.
  *
- * 320px is the column on a 360px phone once the page's 20px gutters come off,
+ * 312px is the column on a 360px phone once the page's 24px gutters come off,
  * which is the narrowest common width and the one that caught the tab list.
  */
 
-const COLUMN = 320
+const COLUMN = 312
 
 const meta = {
   title: 'Foundations/MobileOverflow',

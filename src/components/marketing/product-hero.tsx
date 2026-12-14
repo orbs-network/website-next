@@ -75,6 +75,7 @@ export function ProductHero({
   locale,
   eyebrow,
   devLink,
+  headlineClassName,
 }: HeroImage &
   HeroCta &
   HeroSecondaryCta & {
@@ -100,6 +101,8 @@ export function ProductHero({
      * `PRODUCT_DEV_DOCS`; resolve it with `getDevDocsLink`.
      */
     devLink?: SectionLink
+    /** A page-specific headline size, e.g. a smaller one on the narrowest phones. */
+    headlineClassName?: string
   }) {
   return (
     <section className="container pt-16 pb-24">
@@ -122,7 +125,10 @@ export function ProductHero({
             </p>
           )}
 
-          <H1 lang={textLang(headline, locale)} className="whitespace-pre-line text-balance break-words">
+          <H1
+            lang={textLang(headline, locale)}
+            className={cn('whitespace-pre-line text-balance break-words', headlineClassName)}
+          >
             {headline}
           </H1>
 

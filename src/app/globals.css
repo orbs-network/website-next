@@ -175,7 +175,7 @@
     --line-height-field: 1.4; /* 28/20 */
 
     /* Page gutter — see `container` in tailwind.config.ts (#229). */
-    --gutter: 1.25rem; /* 20px */
+    --gutter: 1.5rem; /* 24px, as the rebuilt pages and the footer */
 
     --tracking-tight: -0.01em;
     --tracking-wide: 0.08em;
@@ -557,6 +557,23 @@
 }
 
 @layer components {
+  /*
+    `CodeBlock`'s sideways-scroll cue: a soft shadow at the right edge while
+    there is more code to the right. A phone shows no scrollbar until the
+    reader is already scrolling, so without it a cut-off line looks like the
+    end of the line. No script: the surface-coloured cover is attached to the
+    content (`local`) and only reaches the shadow, attached to the box
+    (`scroll`), once the reader has scrolled to the end, or when the code fits
+    and there is nothing to scroll.
+  */
+  .code-scroll-cue {
+    background:
+      linear-gradient(to left, var(--color-surface) 45%, transparent) right center / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--color-fg) 22%, transparent), transparent)
+        right center / 16px 100% no-repeat scroll,
+      var(--color-surface);
+  }
+
   /* The 954px Figma glow extends above the 518px CTA, without affecting flow. */
   .closing-cta-glow {
     height: max(100%, calc(100cqw * 954 / 1612));
@@ -664,9 +681,9 @@ html:lang(ko) main .uppercase {
     --rb-eyebrow: #33333a;
     --rb-step-off: #6b6f7a;
 
-    /* Primary button in page content: periwinkle in both themes ("Decisions
-       2 Dec"). The header's button is a different element: --rb-fg fill,
-       --rb-bg label. */
+    /* Primary button: periwinkle in both themes ("Decisions 2 Dec"), in page
+       content and in the mobile menu. The header bar's own button is an
+       outline. */
     --rb-btn: #5161dc;
     --rb-btn-hover: #3346f2;
     --rb-on-btn: #ffffff;
@@ -793,6 +810,20 @@ html:lang(ko) main .uppercase {
     font-size: 12.6px;
     opacity: 0.6;
   }
+  /*
+    The rebuilt pages' breadcrumbs ("Home / Page"), shared here rather than in
+    each page's stylesheet. On touch widths each link is a 44px tap target
+    (its text line is 18px); the negative margin gives the extra height back,
+    so the row and everything below it stay where they were.
+  */
+  @media (max-width: 47.5em) {
+    .rb .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block: -13px;
+    }
+  }
   /* 1 x 16px between language and theme, on the toggle's leading edge. */
   .rb-header .rb-lang + .rb-theme::before {
     content: '';
@@ -818,39 +849,6 @@ html:lang(ko) main .uppercase {
   columns that no longer fit, as in the header.
 */
 @layer components {
-  /* "Back to top" above the footer: the reference's r16a.css `.r16-top`. */
-  .rb-to-top {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 28px;
-  }
-  .rb-to-top[hidden] {
-    display: none;
-  }
-  .rb-to-top a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--rb-muted);
-    transition: color 0.15s;
-  }
-  .rb-to-top a:hover,
-  .rb-to-top a:focus-visible {
-    color: var(--rb-accent);
-  }
-  .dark .rb-to-top a:hover {
-    color: #aab4f2; /* the reference's dark --peri-300 */
-  }
-  .rb-to-top svg {
-    width: 13px;
-    height: 13px;
-    transform: rotate(-90deg);
-  }
   .rb-footer {
     --ft-bg: var(--rb-bg);
     --ft-fg: #121214;
@@ -1039,25 +1037,44 @@ html:lang(ko) main .uppercase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  /* Tap targets: 40px rows and 40 x 40 icons on touch widths. */
+  /*
+    Touch widths: 12px labels rather than the desktop's 11px, and 44px tap
+    targets (WCAG 2.5.5) on every link and icon. Less padding under the last
+    rule than on desktop: 64px there was a screenful of nothing at the end of
+    every page (feedback 2026-12-14).
+  */
   @media (max-width: 47.5em) {
+    .rb-footer {
+      padding-bottom: 24px;
+    }
+    .rb-footer nav li a,
+    .rb-ft-legal a {
+      font-size: 12px;
+    }
     .rb-footer nav li a {
-      min-height: 40px;
-      padding: 11px 0;
+      min-height: 44px;
+      padding: 13px 0;
     }
     .rb-ft-legal a {
-      min-height: 40px;
+      min-height: 44px;
+    }
+    .rb-ft-social {
+      padding-bottom: 20px;
     }
     .rb-ft-social a {
-      min-width: 40px;
-      min-height: 40px;
+      min-width: 44px;
+      min-height: 44px;
       justify-content: center;
       align-items: center;
     }
   }
+  /* Six 44px icons and their gaps are wider than a 320px column: spread them instead. */
   @media (max-width: 22.5em) {
     .rb-ft-social ul {
-      gap: 4px;
+      flex: 1;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
     }
   }
 }

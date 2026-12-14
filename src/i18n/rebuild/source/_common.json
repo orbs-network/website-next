@@ -386,12 +386,6 @@
    "ja": "スワイプして比較",
    "where": "script"
   },
-  "d9c883a905": {
-   "en": "Back to top",
-   "ko": "맨 위로",
-   "ja": "ページトップへ",
-   "where": "script"
-  },
   "7b0cbe3540": {
    "en": "Fill 6,018 USDC &ge; 6,000 signed minimum",
    "ko": "6,018 USDC 체결 &ge; 서명된 최소 금액 6,000",

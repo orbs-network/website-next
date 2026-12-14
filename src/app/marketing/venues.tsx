@@ -28,6 +28,9 @@ export async function VenuesPage({ locale }: { locale: Locale }) {
         secondaryCta={{ label: t('hero.secondaryCta'), href: SDK_DOCS_URL }}
         graphic={VENUES_GRAPHICS.hero}
         locale={locale}
+        // Stacked, the diagram's own whitespace plus 100px of section padding
+        // and the stats row's 80px left a blank screen-third before the stats.
+        className="max-lg:pb-0"
       />
       <StatsRow
         columns={3}

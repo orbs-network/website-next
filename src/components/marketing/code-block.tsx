@@ -65,12 +65,13 @@ export function CodeBlock({ code, labels, className }: { code: string; labels: C
         overlapped the first line on a narrow viewport. A row is simpler and
         cannot collide with anything.
       */}
-      <div className="flex justify-end border-b border-border bg-surface px-3 py-2">
+      <div className="flex justify-end border-b border-border bg-surface px-3 py-2 max-md:py-0">
+        {/* 44px tall on touch widths, where the bar's own padding gives way to it. */}
         <button
           type="button"
           onClick={copy}
           className={cn(
-            'rounded-sm px-3 py-1 text-detail font-medium transition-colors',
+            'rounded-sm px-3 py-1 text-detail font-medium transition-colors max-md:min-h-11',
             'hover:text-accent-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
         >
@@ -93,8 +94,10 @@ export function CodeBlock({ code, labels, className }: { code: string; labels: C
         className={cn(
           // Same surface as the toolbar above it, so the box reads as one card.
           // Leaving the `pre` transparent showed the page colour through and
-          // made the code area look like a gap in the card.
-          'overflow-x-auto bg-surface p-5',
+          // made the code area look like a gap in the card. `code-scroll-cue`
+          // (globals.css) paints that surface plus a shadow at the right edge
+          // while there is more code to scroll to.
+          'code-scroll-cue overflow-x-auto p-5',
           'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring'
         )}
       >

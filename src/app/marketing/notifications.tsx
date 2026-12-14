@@ -38,6 +38,9 @@ export async function NotificationsPage({ locale }: { locale: Locale }) {
         image={NOTIFICATION_IMAGES.hero}
         imageAlt=""
         locale={locale}
+        // 30px below 400px: at 40px "Open notification" cannot fit a 320px
+        // phone's column and the headline ran four lines.
+        headlineClassName="max-[399px]:text-[1.875rem]"
       />
 
       <section className="container py-20" lang={lang('contribute.title')}>
