@@ -39,8 +39,8 @@ export type ContactFormLabels = {
   lastNamePlaceholder: string
   email: string
   emailPlaceholder: string
-  phone: string
-  phonePlaceholder: string
+  social: string
+  socialPlaceholder: string
   contactType: string
   contactTypePlaceholder: string
   contactTypes: Record<ContactType, string>
@@ -50,7 +50,6 @@ export type ContactFormLabels = {
   submitting: string
   required: string
   invalidEmail: string
-  invalidPhone: string
   invalidContactType: string
   /** Shown when the request itself failed. Already carries the fallback address. */
   failed: string
@@ -69,7 +68,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed'
  */
 function fieldError(field: ContactField, reason: ContactFieldError, labels: ContactFormLabels): string {
   if (reason === 'invalid' && field === 'email') return labels.invalidEmail
-  if (reason === 'invalid' && field === 'phone') return labels.invalidPhone
   if (reason === 'invalid' && field === 'contactType') return labels.invalidContactType
 
   return labels.required
@@ -100,7 +98,7 @@ function submitted(form: HTMLFormElement, locale: Locale) {
     firstName: field('firstName'),
     lastName: field('lastName'),
     email: field('email'),
-    phone: field('phone'),
+    social: field('social'),
     contactType: field('contactType'),
     message: field('message'),
     locale,
@@ -219,14 +217,13 @@ export function ContactForm({ labels, locale }: { labels: ContactFormLabels; loc
           disabled={sending}
         />
         <Field
-          type="tel"
-          name="phone"
-          autoComplete="tel"
-          maxLength={CONTACT_LIMITS.phone}
-          label={labels.phone}
-          placeholder={labels.phonePlaceholder}
-          onChange={clearError('phone')}
-          error={errors.phone && fieldError('phone', errors.phone, labels)}
+          name="social"
+          autoComplete="off"
+          maxLength={CONTACT_LIMITS.social}
+          label={labels.social}
+          placeholder={labels.socialPlaceholder}
+          onChange={clearError('social')}
+          error={errors.social && fieldError('social', errors.social, labels)}
           disabled={sending}
         />
       </div>

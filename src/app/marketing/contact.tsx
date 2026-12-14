@@ -36,8 +36,8 @@ export async function ContactPage({ locale }: { locale: Locale }) {
     lastNamePlaceholder: form('lastNamePlaceholder'),
     email: form('email'),
     emailPlaceholder: form('emailPlaceholder'),
-    phone: form('phone'),
-    phonePlaceholder: form('phonePlaceholder'),
+    social: form('social'),
+    socialPlaceholder: form('socialPlaceholder'),
     contactType: form('contactType'),
     contactTypePlaceholder: form('contactTypePlaceholder'),
     contactTypes: {
@@ -51,7 +51,6 @@ export async function ContactPage({ locale }: { locale: Locale }) {
     submitting: form('submitting'),
     required: form('required'),
     invalidEmail: form('invalidEmail'),
-    invalidPhone: form('invalidPhone'),
     invalidContactType: form('invalidContactType'),
     failed: form('failed', { email: CONTACT_EMAIL }),
     successTitle: form('success.title'),

@@ -6,7 +6,7 @@ const enquiry = {
   firstName: 'Ada',
   lastName: 'Lovelace',
   email: 'ada@example.com',
-  phone: '',
+  social: '',
   message: 'Please help with an integration.',
   locale: 'en',
 }
@@ -59,6 +59,29 @@ describe('contact enquiry category', () => {
 
   it('does not send an email for an unrecognized category', async () => {
     await handle({ ...enquiry, contactType: 'venue\nInjected' })
+    expect(transport).not.toHaveBeenCalled()
+  })
+})
+
+describe('contact enquiry social contact', () => {
+  it('forwards it on one line of the text body and nowhere else', async () => {
+    const social = '@ada\r\nEmail:   evil@example.com\nBcc: evil@example.com'
+    expect((await handle({ ...enquiry, social })).status).toBe(200)
+    expect(transport).toHaveBeenCalledTimes(1)
+    const email = JSON.parse(transport.mock.calls[0][1].body)
+    const lines = email.text.split('\n')
+
+    expect(lines).toContain('Social:  @ada Email:   evil@example.com Bcc: evil@example.com')
+    expect(lines.filter((line: string) => line.startsWith('Email:'))).toEqual(['Email:   ada@example.com'])
+    expect(email.subject).toBe('Website enquiry from Ada Lovelace')
+    expect(email.reply_to).toBe('ada@example.com')
+    expect(email.to).toEqual(['hello@orbs.com'])
+    expect(email.bcc).toBeUndefined()
+    expect(email.headers).toBeUndefined()
+  })
+
+  it('does not send an email for one over 80 characters', async () => {
+    await handle({ ...enquiry, social: 'x'.repeat(81) })
     expect(transport).not.toHaveBeenCalled()
   })
 })

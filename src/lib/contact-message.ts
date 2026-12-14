@@ -25,14 +25,14 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/locales'
 export const CONTACT_LIMITS = {
   name: 100,
   email: 254, // RFC 5321 maximum for a forward path
-  phone: 40,
+  social: 80,
   message: 5000,
 } as const
 
 export const CONTACT_TYPES = ['venue', 'institution', 'developer'] as const
 export type ContactType = (typeof CONTACT_TYPES)[number]
 
-export type ContactField = 'firstName' | 'lastName' | 'email' | 'phone' | 'contactType' | 'message'
+export type ContactField = 'firstName' | 'lastName' | 'email' | 'social' | 'contactType' | 'message'
 
 /** Why a field was rejected. Maps to a catalog string in the form. */
 export type ContactFieldError = 'required' | 'invalid' | 'tooLong'
@@ -43,8 +43,11 @@ export type ContactMessage = {
   firstName: string
   lastName: string
   email: string
-  /** Optional on the legacy form, and kept optional. */
-  phone: string
+  /**
+   * Optional: a social handle or any other way to reach the sender (Telegram, X,
+   * LinkedIn). Free text, always a single line. See `singleLine`.
+   */
+  social: string
   /** Optional so general enquiries and forms loaded before this field still work. */
   contactType?: ContactType
   message: string
@@ -65,18 +68,24 @@ export type ContactValidation = { ok: true; message: ContactMessage } | { ok: fa
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
- * Phone numbers are checked for shape, not for validity.
+ * Control characters and Unicode line and paragraph separators.
  *
- * Only the characters people actually type, and at least six digits so a single
- * stray character is caught. No country-code or length rules: numbering plans
- * differ per country, the field is optional, and rejecting a real number that
- * someone chose to give us is a worse outcome than accepting a malformed one we
- * were never going to dial automatically.
+ * The social field has no shape to check: a handle, a profile URL and "ask for
+ * Dana on Telegram" are all fair answers. What it must never do is break a line,
+ * because `formatEnquiry` gives it a line of its own in the forwarded email, and
+ * a value carrying a newline could append lines that look like the form wrote
+ * them ("Email: someone-else@..."). An `<input>` cannot hold a newline, so only
+ * a request that did not come from the form can send one.
  */
-const PHONE_SHAPE = /^[0-9+().\-\s/]+$/
+const LINE_BREAKING = /[\p{Cc}\u2028\u2029]+/gu
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
+}
+
+/** `text`, with anything that could break the line replaced by a space. */
+function singleLine(value: unknown): string {
+  return text(typeof value === 'string' ? value.replace(LINE_BREAKING, ' ') : value)
 }
 
 function checkRequired(value: string, limit: number): ContactFieldError | undefined {
@@ -95,7 +104,7 @@ export function validateContactMessage(body: unknown): ContactValidation {
   const firstName = text(raw.firstName)
   const lastName = text(raw.lastName)
   const email = text(raw.email)
-  const phone = text(raw.phone)
+  const social = singleLine(raw.social)
   const contactType = CONTACT_TYPES.find((type) => type === text(raw.contactType))
   const message = text(raw.message)
 
@@ -118,12 +127,8 @@ export function validateContactMessage(body: unknown): ContactValidation {
   if (emailError) errors.email = emailError
   else if (!EMAIL.test(email)) errors.email = 'invalid'
 
-  // Optional, so an empty value is not an error — but a filled one still has to
-  // look like a phone number.
-  if (phone !== '') {
-    if (phone.length > CONTACT_LIMITS.phone) errors.phone = 'tooLong'
-    else if (!PHONE_SHAPE.test(phone) || (phone.match(/\d/g)?.length ?? 0) < 6) errors.phone = 'invalid'
-  }
+  // Optional and free text, so the only rule is the length cap.
+  if (social.length > CONTACT_LIMITS.social) errors.social = 'tooLong'
 
   const messageError = checkRequired(message, CONTACT_LIMITS.message)
   if (messageError) errors.message = messageError
@@ -138,7 +143,7 @@ export function validateContactMessage(body: unknown): ContactValidation {
       firstName,
       lastName,
       email,
-      phone,
+      social,
       contactType,
       // Never trusted from the client beyond being one of the three we serve.
       locale: typeof raw.locale === 'string' && isLocale(raw.locale) ? raw.locale : DEFAULT_LOCALE,
@@ -164,7 +169,7 @@ export const HONEYPOT_FIELD = 'company'
  * There WAS a second signal here: reject anything submitted within three
  * seconds of hydration, on the theory that nobody reads five labels and types a
  * message that fast. It is removed, and should not come back in that form.
- * Someone whose browser autofills their name, address and phone and who pastes
+ * Someone whose browser autofills their name and address and who pastes
  * a prepared message can beat three seconds honestly — and because a rejection
  * deliberately answers 200, they would be shown the success screen while their
  * enquiry was discarded. Silently losing a real enquiry is the exact failure
@@ -182,7 +187,7 @@ export function formatEnquiry(message: ContactMessage): string {
   return [
     `Name:    ${message.firstName} ${message.lastName}`,
     `Email:   ${message.email}`,
-    message.phone ? `Phone:   ${message.phone}` : null,
+    message.social ? `Social:  ${message.social}` : null,
     message.contactType ? `Type:    ${message.contactType}` : null,
     `Locale:  ${message.locale}`,
     '',

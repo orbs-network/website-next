@@ -1228,8 +1228,8 @@
         "lastNamePlaceholder": "Last name",
         "email": "Email",
         "emailPlaceholder": "Email",
-        "phone": "Phone Number (optional)",
-        "phonePlaceholder": "Phone number",
+        "social": "Social handle or other contact (optional)",
+        "socialPlaceholder": "Telegram, X or LinkedIn",
         "contactType": "Who are you? (optional)",
         "contactTypePlaceholder": "Select an option",
         "contactTypes": {
@@ -1244,7 +1244,6 @@
         "submitting": "Sending…",
         "required": "Please fill the field",
         "invalidEmail": "Please insert valid email",
-        "invalidPhone": "Please insert valid phone number",
         "failed": "Something went wrong and your message was not sent. Please try again, or email {email}.",
         "success": {
           "title": "Thank you for reaching out!",

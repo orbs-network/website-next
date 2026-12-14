@@ -19,8 +19,8 @@ const LABELS: ContactFormLabels = {
   lastNamePlaceholder: 'Last name',
   email: 'Email',
   emailPlaceholder: 'Email',
-  phone: 'Phone Number (optional)',
-  phonePlaceholder: 'Phone number',
+  social: 'Social handle or other contact (optional)',
+  socialPlaceholder: 'Telegram, X or LinkedIn',
   contactType: 'Who are you? (optional)',
   contactTypePlaceholder: 'Select an option',
   contactTypes: { venue: 'Venue', institution: 'Institution', developer: 'Developer' },
@@ -30,7 +30,6 @@ const LABELS: ContactFormLabels = {
   submitting: 'Sending…',
   required: 'Please fill the field',
   invalidEmail: 'Please insert valid email',
-  invalidPhone: 'Please insert valid phone number',
   invalidContactType: 'Please select a valid option',
   failed: 'Something went wrong and your message was not sent.',
   successTitle: 'Thank you for reaching out!',
@@ -79,7 +78,7 @@ export const SelectedCategoryTravelsWithTheEnquiry: Story = {
 }
 
 /**
- * Four errors: phone and category are optional and must not be reported as missing.
+ * Four errors: the social contact and category are optional and must not be reported as missing.
  */
 export const EmptySubmitReportsEveryMissingField: Story = {
   args,
@@ -89,7 +88,45 @@ export const EmptySubmitReportsEveryMissingField: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
 
     await expect(await canvas.findAllByText(LABELS.required)).toHaveLength(4)
-    await expect(canvas.queryByText(LABELS.invalidPhone)).toBeNull()
+  },
+}
+
+/**
+ * The social contact replaced the phone number: free text, capped at 80 by the
+ * input itself, and sent with the enquiry under its own name.
+ */
+export const SocialContactTravelsWithTheEnquiry: Story = {
+  args,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const social = canvas.getByLabelText(LABELS.social)
+
+    await expect(social).toHaveAttribute('type', 'text')
+    await expect(social).toHaveAttribute('maxlength', '80')
+    await expect(social).toHaveAttribute('placeholder', LABELS.socialPlaceholder)
+    await expect(canvasElement.querySelector('input[type="tel"], [name="phone"]')).toBeNull()
+
+    await userEvent.type(canvas.getByLabelText(LABELS.firstName), 'Ada')
+    await userEvent.type(canvas.getByLabelText(LABELS.lastName), 'Lovelace')
+    await userEvent.type(canvas.getByLabelText(LABELS.email), 'ada@example.com')
+    await userEvent.type(social, '@ada on Telegram')
+    await userEvent.type(canvas.getByLabelText(LABELS.message), 'Please help with an integration.')
+
+    let payload: unknown
+    const originalFetch = window.fetch
+    window.fetch = async (input, init) => {
+      if (input !== '/api/contact/') return originalFetch(input, init)
+      payload = JSON.parse(String(init?.body))
+      return Response.json({ ok: false }, { status: 502 })
+    }
+    try {
+      await userEvent.click(canvas.getByRole('button', { name: LABELS.submit }))
+      await expect(await canvas.findByRole('alert')).toBeInTheDocument()
+      await expect(payload).toMatchObject({ social: '@ada on Telegram' })
+      await expect(payload).not.toHaveProperty('phone')
+    } finally {
+      window.fetch = originalFetch
+    }
   },
 }
 
