@@ -86,7 +86,7 @@ function BrandWidgets() {
             </section>
             <section id="colour">
               <div className="wrap">
-                <AccCarousel label={w('Show secondary colors')}>
+                <AccCarousel label={w(b.colour.secondary)}>
                   <div>
                     <h3 className="s sub-h">{b.colour.primary}</h3>
                     <div className="big3">{PRIMARY_SWATCHES.map(swatch)}</div>
@@ -242,8 +242,10 @@ export const ColourScroller: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const acc = canvasElement.querySelector<HTMLElement>('.acc')!
-    const next = canvas.getByRole('button', { name: 'Show secondary colors' })
+    const next = canvas.getByRole('button', { name: b.colour.secondary })
     await waitFor(() => expect(acc.scrollWidth).toBeGreaterThan(acc.clientWidth))
+    // A labelled control, not a bare arrow (feedback 14 Dec).
+    await expect(next.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
     await expect(next).not.toHaveClass('end')
     await expect(next.inert).toBe(false)
     next.focus()

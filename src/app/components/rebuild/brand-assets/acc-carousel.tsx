@@ -9,8 +9,9 @@ const DRAG_PX = 3
 
 /**
  * The primary and secondary colour groups. On a narrow screen they are a
- * sideways scroller (brand-assets.css), with an arrow beside the first heading
- * that scrolls on to the secondary colours and fades once it has (reference
+ * sideways scroller (brand-assets.css), with a control beside the first heading,
+ * labelled with the second heading's own words, that scrolls on to the
+ * secondary colours and fades once it has (after the reference
  * script, `.accw`). A mouse can drag it too; a drag does not copy the swatch
  * it started on. Touch scrolls natively.
  */
@@ -31,7 +32,7 @@ export function AccCarousel({ label, children }: { label: Words; children: React
       if (heading) {
         const h = heading.getBoundingClientRect()
         const w = wrap.getBoundingClientRect()
-        if (h.height) next.style.top = `${Math.round(h.top - w.top + h.height / 2 - 9)}px`
+        if (h.height) next.style.top = `${Math.round(h.top - w.top + (h.height - next.offsetHeight) / 2)}px`
       }
       const end = acc.scrollLeft > acc.clientWidth * 0.25 || acc.scrollWidth <= acc.clientWidth + 4
       next.classList.toggle('end', end)
@@ -106,14 +107,8 @@ export function AccCarousel({ label, children }: { label: Words; children: React
       <div className="acc" ref={accRef}>
         {children}
       </div>
-      <button
-        ref={nextRef}
-        type="button"
-        className="acc-next"
-        aria-label={label.text}
-        lang={label.lang}
-        onClick={scrollOn}
-      >
+      <button ref={nextRef} type="button" className="acc-next" lang={label.lang} onClick={scrollOn}>
+        {label.text}
         <NextArrow />
       </button>
     </div>
