@@ -75,8 +75,7 @@
     },
     "script": {
       "brandShareTitle": "Orbs brand assets",
-      "burnShowAll": "Show all {n} burns",
-      "burnShowLatest": "Show latest 5",
+      "burnOlder": "Older burns ({n})",
       "complete": "Complete",
       "copied": "Copied",
       "copiedToClipboard": "Copied to clipboard",

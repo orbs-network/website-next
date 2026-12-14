@@ -88,8 +88,7 @@
     "207bf8d625": "script.gradientCopied",
     "bd5acbff63": "script.copyFailed",
     "369b32a172": "css.copiedSuffix",
-    "a6ef943eca": "script.burnShowAll",
-    "e7475230da": "script.burnShowLatest"
+    "7e87076dc4": "script.burnOlder"
   },
   "home": {
     "48ee0c5b5b": "meta.title",

@@ -75,8 +75,7 @@
     },
     "script": {
       "brandShareTitle": "Orbs 브랜드 자료",
-      "burnShowAll": "전체 소각 {n}건 보기",
-      "burnShowLatest": "최근 5건 보기",
+      "burnOlder": "이전 소각 ({n}건)",
       "complete": "완료",
       "copied": "복사됨",
       "copiedToClipboard": "클립보드에 복사되었습니다",
