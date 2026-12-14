@@ -237,9 +237,7 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
             <div>
               <div className="lbl" {...s('econ.custodyLabel')} />
               <span className="fig light" {...s('econ.custody')} />
-              <p className="small">
-                <Link href={route(DPERPS_ROUTES.security)} {...commonS('nav.securityAndAudits')} />
-              </p>
+              <p className="small" style={{ margin: '10px 0 0' }} {...s('econ.custodyNote')} />
             </div>
           </div>
         </div>

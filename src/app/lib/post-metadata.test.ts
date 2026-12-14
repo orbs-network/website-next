@@ -59,7 +59,7 @@ describe('article sharing metadata', () => {
     expect(
       postMetadata(post({ heroImage: { sys: { type: 'Link', linkType: 'Asset', id: 'unpublished' } } }), 'post')
         .openGraph
-    ).toMatchObject({ images: [{ url: 'https://www.orbs.com/blog/placeholder.png' }] })
+    ).toMatchObject({ images: [{ url: 'https://www.orbs.com/social/en/home.png' }] })
   })
 
   it('derives an absent description from the article body without replacing an editorial description', () => {

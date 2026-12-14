@@ -56,8 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return withSocialMetadata({
-    title: `Blog — page ${pageNumber}`,
-    description: 'Read our latest blog posts',
+    title: `Blog, page ${pageNumber}`,
+    description: 'Read the latest posts from the Orbs blog',
     alternates: {
       // Self-canonical, deliberately. Canonicalising pages 2+ back to /blog
       // would mark them duplicates and drop everything but the newest 12 posts

@@ -22,6 +22,7 @@ import {
 } from './institutional-model'
 import { RebuildInstitutional } from './rebuild-institutional'
 import { rebuildTabTitle } from '@/app/lib/rebuild-share'
+import { INTEGRATION_COUNTS } from '@/content/shared/integrations'
 
 const CATALOGS = { en, ja, ko } as const
 type CatalogLocale = keyof typeof CATALOGS
@@ -46,8 +47,12 @@ const lookup = (messages: unknown, path: string) =>
     .split('.')
     .reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), messages)
 
-/** A catalog string as it reads on the page: tags dropped, ICU quotes unescaped. */
-const plain = (value: string) => value.replace(/<\/?[a-z0-9]+>/g, '').replace(/''/g, "'")
+/** A catalog string as it reads on the page: tags dropped, ICU quotes unescaped, counts filled in. */
+const plain = (value: string) =>
+  value
+    .replace(/<\/?[a-z0-9]+>/g, '')
+    .replace(/''/g, "'")
+    .replace(/\{(\w+)\}/g, (_, name: keyof typeof INTEGRATION_COUNTS) => String(INTEGRATION_COUNTS[name]))
 
 const decode = (s: string) =>
   s

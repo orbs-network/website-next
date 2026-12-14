@@ -1166,7 +1166,7 @@
     "notifications": {
       "meta": {
         "title": "DeFi Notifications",
-        "description": "An open, community-built notification protocol for DeFi — with a free iOS and Android app."
+        "description": "An open, community-built notification protocol for DeFi, with a free iOS and Android app."
       },
       "hero": {
         "eyebrow": "DeFi Notifications",
@@ -1215,12 +1215,12 @@
     },
     "contact": {
       "meta": {
-        "title": "Contact Us",
-        "description": "Get in touch with Orbs — about building on the network, running a guardian, or anything else. Plus every official channel, by language."
+        "title": "Contact",
+        "description": "Get in touch with Orbs about building on the network, running a guardian, or anything else. Plus every official channel, by language."
       },
       "hero": {
-        "title": "Contact Us",
-        "subtitle": "We'd love to hear from you. Here's how you can reach us."
+        "title": "Contact",
+        "subtitle": "Here's how to reach the Orbs team."
       },
       "form": {
         "firstName": "First Name",
@@ -1240,18 +1240,18 @@
         },
         "invalidContactType": "Please select a valid option",
         "message": "Message",
-        "messagePlaceholder": "Something you want to tell us? Or maybe to ask?",
+        "messagePlaceholder": "What would you like to tell or ask the Orbs team?",
         "submit": "Submit",
         "submitting": "Sending…",
         "required": "Please fill the field",
         "invalidEmail": "Please insert valid email",
         "invalidPhone": "Please insert valid phone number",
-        "failed": "Something went wrong and your message was not sent. Please try again, or email us at {email}.",
+        "failed": "Something went wrong and your message was not sent. Please try again, or email {email}.",
         "success": {
           "title": "Thank you for reaching out!",
-          "body": "We will contact you soon."
+          "body": "The Orbs team will be in touch soon."
         },
-        "orEmail": "Or email us at <address></address>."
+        "orEmail": "Or email <address></address>."
       },
       "channels": {
         "title": "Social Channels",
@@ -1309,8 +1309,8 @@
         },
         "wideSupport": {
           "title": "Wide Support",
-          "summary": "Supports all RPC API flavors — HTTP v2, v4, raw ADNL",
-          "body": "The TON ecosystem has different RPC API flavors, each with its own tradeoffs — HTTP v2 by TonCenter, HTTP v4 by TonHub and raw ADNL. TON Access supports all three."
+          "summary": "Supports all RPC API flavors: HTTP v2, v4, raw ADNL",
+          "body": "The TON ecosystem has different RPC API flavors, each with its own tradeoffs: HTTP v2 by TonCenter, HTTP v4 by TonHub and raw ADNL. TON Access supports all three."
         }
       },
       "example": {
@@ -1330,7 +1330,7 @@
         "body": "Orbs Network has dozens of independent validators running Proof-of-Stake consensus with 1.1B ORBS staked. The network has been running in mainnet since 2019. By routing your dapp RPC requests through Orbs validators, you maintain decentralized access to the chain without relying on a single centralized business."
       },
       "voices": {
-        "title": "What are our developers saying?",
+        "title": "What are developers saying?",
         "talKol": {
           "role": "TON ambassador and Orbs founder",
           "quote": "We created TON Access by learning from the failings of Ethereum. Most EVM dapps access the chain through Infura, a centralized business. By depending on Orbs validators, we can guarantee decentralized access, similar to what pokt.network is doing on EVM."
@@ -1590,7 +1590,7 @@
     "smartContracts": {
       "meta": {
         "title": "Smart Contracts",
-        "description": "The key Orbs contracts deployed on Ethereum — the PoS registry, staking, elections, rewards and subscription contracts, with their roles and addresses."
+        "description": "The key Orbs contracts deployed on Ethereum: the PoS registry, staking, elections, rewards and subscription contracts, with their roles and addresses."
       },
       "hero": {
         "headline": "Orbs Smart Contracts Overview",
@@ -1741,11 +1741,11 @@
       },
       "stats": {
         "venues": {
-          "value": "30+",
+          "value": "{count}",
           "label": "Venues"
         },
         "chains": {
-          "value": "10+",
+          "value": "{count}",
           "label": "Chains"
         },
         "processed": {

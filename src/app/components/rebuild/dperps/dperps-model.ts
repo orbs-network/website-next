@@ -39,7 +39,6 @@ export const DPERPS_DOCS = { perpsApi: '/dperps/api' } as const
 /** Site pages the page links to, through `localeHref`. */
 export const DPERPS_ROUTES = {
   home: '/',
-  security: '/security-and-audits/',
   contact: '/contact/',
 } as const
 

@@ -7,16 +7,15 @@ import {
   SPOT_INTEGRATIONS,
   SLTP_INTEGRATIONS,
 } from '@/content/shared/integrations'
-import { ECOSYSTEM_CARDS, type EcosystemCategory } from './ecosystem-cards'
+import { DSPOT_FEATURES, ECOSYSTEM_CARDS, type EcosystemCategory } from './ecosystem-cards'
 
 describe('published ecosystem cards', () => {
   it('deduplicates multi-product venues without changing the approved product membership', () => {
-    expect(ECOSYSTEM_CARDS).toHaveLength(39)
-    expect(new Set(ECOSYSTEM_CARDS.map((card) => card.id)).size).toBe(39)
+    expect(ECOSYSTEM_CARDS).toHaveLength(38)
+    expect(new Set(ECOSYSTEM_CARDS.map((card) => card.id)).size).toBe(38)
     for (const [category, ids] of Object.entries({
       dperps: PERPS_INTEGRATIONS,
       dspot: SPOT_INTEGRATIONS,
-      dsltp: SLTP_INTEGRATIONS,
     })) {
       const actual = ECOSYSTEM_CARDS.filter((card) => card.categories.includes(category as EcosystemCategory)).map(
         (card) => card.id.replace('partner:', '')
@@ -27,21 +26,38 @@ describe('published ecosystem cards', () => {
     expect(ECOSYSTEM_CARDS.filter((card) => card.categories.includes('chains')).map((card) => card.name)).toEqual(
       Object.values(INTEGRATION_CHAINS).map((chain) => chain.name)
     )
-    expect(ECOSYSTEM_CARDS.filter((card) => card.categories.includes('solvers')).map((card) => card.name)).toEqual([
-      'Odos',
+    expect(ECOSYSTEM_CARDS.filter((card) => card.categories.includes('liquidity')).map((card) => card.name)).toEqual([
       'Velora',
       'OpenOcean',
       'KyberSwap',
-      'Rango',
-      'DODO',
       'Lumia',
-      'Magpie',
+      'Fly',
+    ])
+    expect(ECOSYSTEM_CARDS.filter((card) => card.categories.includes('tools')).map((card) => card.name)).toEqual([
+      'TradingView',
     ])
   })
 
+  it('gives dSPOT venues their dSPOT features, and only the ones on record', () => {
+    expect(DSPOT_FEATURES).toEqual(['swapAggregator', 'dlimit', 'dtwap', 'dsltp'])
+    const sltp = ECOSYSTEM_CARDS.filter((card) => card.features?.includes('dsltp')).map((card) =>
+      card.id.replace('partner:', '')
+    )
+    expect(sltp.toSorted()).toEqual([...SLTP_INTEGRATIONS].sort())
+    for (const card of ECOSYSTEM_CARDS) {
+      if (card.features) expect(card.categories, card.name).toContain('dspot')
+    }
+  })
+
   it('links directly to project profiles, with the Carbon venue identity kept distinct', () => {
+    // TradingView links its own site (its attribution), Robinhood Chain its official page: it has no X profile of its own.
+    const ownSites: Record<string, string> = {
+      TradingView: 'https://www.tradingview.com/',
+      'Robinhood Chain': 'https://robinhood.com/us/en/chain/',
+    }
     for (const card of ECOSYSTEM_CARDS.filter((card) => card.name !== 'DragonSwap')) {
-      expect(card.xUrl, card.name).toMatch(/^https:\/\/x\.com\/[A-Za-z0-9_]+$/)
+      if (ownSites[card.name]) expect(card.xUrl, card.name).toBe(ownSites[card.name])
+      else expect(card.xUrl, card.name).toMatch(/^https:\/\/x\.com\/[A-Za-z0-9_]+$/)
     }
     expect(ECOSYSTEM_CARDS.find((card) => card.name === 'Carbon')?.xUrl).toBe('https://x.com/CarbonTerminal')
   })

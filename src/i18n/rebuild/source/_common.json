@@ -175,9 +175,9 @@
    "where": "attr:aria-label"
   },
   "a5fca45add": {
-   "en": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, 30+ venues operate on 10+ chains. The network is secured by <span data-staking=\"total\">1.1B</span> ORBS staked. Project live since 2017. Mainnet live since 2019.",
-   "ko": "Orbs는 온체인 금융을 위한 거래 인프라를 제공합니다. 탈중앙화 L3 네트워크가 dPERPS, dSPOT, Execution Services를 지원합니다. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼이 10개 이상의 체인에서 운영되고 있습니다. 네트워크는 스테이킹된 <span data-staking=\"total\">1.1B</span> ORBS로 보호됩니다. 프로젝트는 2017년에 출범했고, 메인넷은 2019년부터 운영 중입니다.",
-   "ja": "Orbsは、オンチェーン金融向けの取引インフラを提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを支えています。Orbsの各プロダクトを通じて、30以上の取引所が10以上のブロックチェーン上で稼働しています。<span data-staking=\"total\">11億</span>ORBSのステーキングによって、ネットワークのセキュリティが確保されています。プロジェクトは2017年に始動し、メインネットは2019年から稼働しています。",
+   "en": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, {venueCount} venues operate on {chainCount} chains. The network is secured by <span data-staking=\"total\">1.1B</span> ORBS staked. Project live since 2017. Mainnet live since 2019.",
+   "ko": "Orbs는 온체인 금융을 위한 거래 인프라를 제공합니다. 탈중앙화 L3 네트워크가 dPERPS, dSPOT, Execution Services를 지원합니다. Orbs 제품 전반에 걸쳐 {venueCount}개의 거래 플랫폼이 {chainCount}개 체인에서 운영되고 있습니다. 네트워크는 스테이킹된 <span data-staking=\"total\">1.1B</span> ORBS로 보호됩니다. 프로젝트는 2017년에 출범했고, 메인넷은 2019년부터 운영 중입니다.",
+   "ja": "Orbsは、オンチェーン金融向けの取引インフラを提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを支えています。Orbsの各プロダクトを通じて、{venueCount}の取引所が{chainCount}のブロックチェーン上で稼働しています。<span data-staking=\"total\">11億</span>ORBSのステーキングによって、ネットワークのセキュリティが確保されています。プロジェクトは2017年に始動し、メインネットは2019年から稼働しています。",
    "where": "p"
   },
   "4fa8cc860c": {

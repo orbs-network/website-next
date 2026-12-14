@@ -25,7 +25,7 @@ export async function whitePaperMetadata(slug: string, locale: Locale): Promise<
       title,
       // Stripped: a meta description is text, and several abstracts contain
       // markdown links that would otherwise be published as raw syntax.
-      description: plainText(t(`items.${slug}.abstract`)).trim() || `${title} — ${t('meta.description')}`,
+      description: plainText(t(`items.${slug}.abstract`)).trim() || `${title}: ${t('meta.description')}`,
       alternates: localeAlternates(`/white-papers/${slug}`, locale),
       robots: placeholderRobots(`/white-papers/${slug}`, locale),
     },

@@ -193,9 +193,9 @@
    "where": "div"
   },
   "09d9a88409": {
-   "en": "$14B+ processed. Spot products live since 2023. 30+ venues across Orbs products.",
-   "ko": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 30개 이상의 거래 플랫폼.",
-   "ja": "累計処理額140億ドル以上。現物プロダクトは2023年から稼働。Orbsの全プロダクトで30以上の取引所に導入。",
+   "en": "$14B+ processed. Spot products live since 2023. {venueCount} venues across Orbs products.",
+   "ko": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 {venueCount}개 거래 플랫폼.",
+   "ja": "累計処理額140億ドル以上。現物プロダクトは2023年から稼働。Orbsの全プロダクトで{venueCount}の取引所に導入。",
    "where": "p"
   },
   "7a4af5f1b5": {

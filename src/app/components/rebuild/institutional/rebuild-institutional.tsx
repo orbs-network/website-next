@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties, ReactNode } from 'react'
 import { docsUrl } from '@/app/lib/site'
+import { INTEGRATION_COUNTS } from '@/content/shared/integrations'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { richTags, textTags } from '@/i18n/rebuild/rich'
@@ -205,7 +206,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
               <div className="lbl" {...s('proof.chainsLabel')} />
             </div>
             <div>
-              <span className="fig">30+</span>
+              <span className="fig">{INTEGRATION_COUNTS.venueCount}</span>
               <div className="lbl" {...s('proof.venues')} />
             </div>
           </div>

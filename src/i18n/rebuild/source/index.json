@@ -265,9 +265,9 @@
    "where": "span"
   },
   "e3c7f34a55": {
-   "en": "7 perps venues",
-   "ko": "무기한 선물 거래 플랫폼 7곳",
-   "ja": "7つの無期限先物取引所",
+   "en": "{perpsVenueCount} perps venues",
+   "ko": "무기한 선물 거래 플랫폼 {perpsVenueCount}곳",
+   "ja": "{perpsVenueCount}の無期限先物取引所",
    "where": "span"
   },
   "4984cfffea": {
@@ -295,9 +295,9 @@
    "where": "span"
   },
   "cdd9a868bb": {
-   "en": "Perps live on 8+ chains today",
-   "ko": "현재 8개 이상의 체인에서 무기한 선물 운영 중",
-   "ja": "すでに8つ以上のチェーンで無期限先物取引が稼働中",
+   "en": "Perps live on {perpsChainCount} chains today",
+   "ko": "현재 {perpsChainCount}개 체인에서 무기한 선물 운영 중",
+   "ja": "すでに{perpsChainCount}のチェーンで無期限先物取引が稼働中",
    "where": "div"
   },
   "7ca79b6791": {

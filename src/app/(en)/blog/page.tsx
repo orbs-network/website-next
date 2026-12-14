@@ -10,7 +10,7 @@ export const revalidate = 86400
 
 export const metadata: Metadata = withSocialMetadata({
   title: 'Blog',
-  description: 'Read our latest blog posts',
+  description: 'Read the latest posts from the Orbs blog',
   alternates: {
     // Each page in the series is its own canonical. Pointing every page at
     // /blog would tell crawlers pages 2+ are duplicates and drop those posts
