@@ -12,7 +12,6 @@ import { localeHref } from '@/i18n/availability'
 import { SiteHeader } from '@/app/components/rebuild/header/site-header'
 import { PauseLoopsOffScreen } from '@/app/components/rebuild/pause-loops-off-screen'
 import { SiteFooter } from '@/app/components/rebuild/footer/site-footer'
-import { ScrollToTop } from './scroll-to-top'
 import { siteUrl } from '@/app/lib/site'
 import { socialMetadata } from '@/app/lib/social-metadata'
 
@@ -69,14 +68,9 @@ export async function RootShell({
   // Explicit locale: with no `[locale]` segment and no middleware, next-intl
   // cannot infer it. See src/i18n/request.ts.
   //
-  // Resolved here rather than inside `ScrollToTop`, which is a client
-  // component: reading it there would mean shipping the whole namespace in the
-  // RSC payload of every page for one string.
-  const t = await getTranslations({ locale, namespace: 'header' })
-  const scrollToTopLabel = t('scrollToTop')
-
-  // Same reasoning as `scrollToTopLabel`: resolved here so the `consent`
-  // namespace stays out of every page's RSC payload for a banner shown once.
+  // Resolved here rather than inside the banner, which is a client component:
+  // reading it there would ship the whole `consent` namespace in every page's
+  // RSC payload for a banner shown once.
   const consent = await getTranslations({ locale, namespace: 'consent' })
   const consentLabels = {
     message: consent('message'),
@@ -118,7 +112,6 @@ export async function RootShell({
             <SiteHeader locale={locale} />
             <main id="main">{children}</main>
             <SiteFooter locale={locale} />
-            <ScrollToTop label={scrollToTopLabel} lang={textLang(scrollToTopLabel, locale)} />
             <PauseLoopsOffScreen />
           </ThemeProvider>
         </NextIntlClientProvider>
