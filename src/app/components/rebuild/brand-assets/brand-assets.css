@@ -40,7 +40,8 @@
   --coral: #ffadae;
   --lilac: #a17ae9;
   --indigo: #3346f2;
-  --pad: clamp(20px, 5vw, 72px);
+  /* 24px at the narrowest, the side padding of every other page (was 20px). */
+  --pad: clamp(24px, 5vw, 72px);
   --max: 1240px;
   --sub: 0px;
 }
@@ -1431,9 +1432,20 @@ html.dark .rb-bk :focus-visible {
     white-space: normal;
   }
 }
+/* Do and don't stay two across on a phone (the 56.25em rule): one across made the page 18,000px long. */
 @media (max-width: 35em) {
   .rb-bk .dd {
-    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .rb-bk .d .demo {
+    height: 120px;
+  }
+  /* Samples drawn for a 300px tile, scaled whole (a stretched or rotated logo keeps its distortion) to fit ~130. */
+  .rb-bk .d .demo > :not(.mk) {
+    zoom: 0.7;
+  }
+  .rb-bk .d .txt {
+    padding: 12px;
   }
   .rb-bk .sec-h {
     gap: 14px;
@@ -1537,7 +1549,14 @@ html.dark .rb-bk :focus-visible {
   .rb-bk .btn,
   .rb-bk .btn.sm {
     padding: 11px 14px;
-    min-height: 42px;
+    min-height: 44px;
+  }
+  /* "Get Montserrat on Google Fonts" ran 2px past its card at 320: the font links wrap, full width. */
+  .rb-bk .wts .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
   }
   .rb-bk .seg button {
     min-height: 44px;
@@ -1547,9 +1566,6 @@ html.dark .rb-bk :focus-visible {
   }
 }
 @media (max-width: 35em) {
-  .rb-bk .dd {
-    grid-template-columns: 1fr !important;
-  }
   .rb-bk .panel > div {
     min-height: 260px;
     padding: 48px 12px 24px;
@@ -1589,7 +1605,7 @@ html.dark .rb-bk :focus-visible {
     align-self: start;
     width: auto;
     padding: 8px 16px;
-    min-height: 36px;
+    min-height: 44px;
   }
 }
 :root.dark .rb-bk {
@@ -1621,6 +1637,10 @@ html.dark .rb-bk :focus-visible {
 :root.dark .rb-bk .d .txt {
   background: var(--card);
   border-color: var(--line);
+}
+/* The dark sample is the page's own colour on the dark theme, so its frame carries it. */
+:root.dark .rb-bk .d .demo.dk {
+  border-color: rgba(255, 255, 255, 0.34);
 }
 :root.dark .rb-bk .d.ok .txt {
   border-bottom: 2px solid var(--ok);
@@ -2053,15 +2073,24 @@ html.dark .rb-bk :focus-visible {
 .rb-bk #permission {
   padding-bottom: clamp(56px, 7vw, 88px);
 }
+/* Labelled with the secondary heading and 44px tall, not a bare 18px arrow: only the arrow nudges. */
 @media (max-width: 56.25em) {
   .rb-bk .acc-next {
-    width: 18px !important;
-    height: 18px !important;
-    right: var(--pad, 20px) !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    height: 44px !important;
+    right: 0 !important;
     background: none !important;
     border: 0 !important;
     color: var(--mute) !important;
-    animation: accnudge 2.6s ease-in-out infinite;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: normal;
+    white-space: nowrap;
   }
   .rb-bk .acc-next:hover {
     color: var(--fg) !important;
@@ -2069,6 +2098,8 @@ html.dark .rb-bk :focus-visible {
   .rb-bk .acc-next svg {
     width: 16px !important;
     height: 14px !important;
+    flex: none;
+    animation: accnudge 2.6s ease-in-out infinite;
   }
 }
 @keyframes accnudge {
@@ -2081,7 +2112,8 @@ html.dark .rb-bk :focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rb-bk .acc-next {
+  .rb-bk .acc-next,
+  .rb-bk .acc-next svg {
     animation: none !important;
   }
 }

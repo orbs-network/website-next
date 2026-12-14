@@ -631,7 +631,7 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
 }
 .rb-es .rvb-sec > .rb-wrap > .eyebrow:first-child {
   display: block;
-  margin: 0 0 clamp(44px, 6vw, 92px);
+  margin: 0 0 22px;
 }
 .rb-es .rvb-2col {
   display: grid;
@@ -639,8 +639,10 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
   gap: clamp(28px, 6vw, 110px);
   align-items: start;
 }
+/* Top aligned: centring the text column against the taller app card pushed the headline
+   ~100px below its eyebrow. The eyebrow sits 22px above the headline on every page. */
 .rb-es .rvb-2col.mid {
-  align-items: center;
+  align-items: start;
 }
 .rb-es .rvb-2col > div > h2 {
   max-width: 13ch;
@@ -1042,5 +1044,30 @@ html:lang(ja) .rb-es .closing h2 {
 @media (max-width: 37.5em) {
   html:lang(ja) .rb-es .closing h2 {
     font-size: min(2rem, 7.2vw);
+  }
+}
+
+/*
+ * 320px: the hero headline ran four lines, "Go" wrapped to a row of its own and
+ * the run line ("Running your function") wrapped beside the progress dots.
+ */
+@media (max-width: 22.5em) {
+  html body .rb-es .rvb-hero h1 {
+    font-size: 2rem;
+    max-width: none;
+  }
+  html body .rb-es .rvb-lang {
+    gap: 6px;
+  }
+  html body .rb-es .rvb-lang span {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  html body .rb-es .rvb-run {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  html body .rb-es .rvb-run .rvb-dots {
+    flex-basis: 100%;
   }
 }

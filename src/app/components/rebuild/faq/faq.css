@@ -447,6 +447,21 @@ html:not(.dark) .rb-faq :is(section.section.band-dark, .proof-band, .closing) {
     font-weight: 500;
     border: 0;
   }
+  /*
+   * Snapping lands a pill 24px in rather than flush at the screen edge, the right edge fades so the row reads as
+   * one that scrolls, and the chips are square like every other control. 6px above and below the pills leaves
+   * room for the 2px focus ring and its 3px offset, which the scroller would otherwise clip.
+   */
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav {
+    scroll-padding-inline: 24px;
+    padding-top: 6px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav a {
+    border-radius: 0;
+    min-height: 44px;
+  }
 }
 html:not(.dark)
   .rb-faq

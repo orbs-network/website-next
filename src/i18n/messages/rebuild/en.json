@@ -1179,7 +1179,7 @@
       "breadcrumbLabel": "Breadcrumb",
       "eyebrow": "[ Governance ]",
       "github": "Proposals on GitHub",
-      "lead": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. OIP-9 established the Orbs DAO in 2026.",
+      "lead": "ORBS holders who stake govern the Orbs network through Orbs Improvement Proposals (OIPs) and Snapshot votes. <t0>OIP-9</t0> established the Orbs DAO in 2026.",
       "title": "Governed by staked ORBS",
       "vote": "Vote on Snapshot"
     },
@@ -1489,9 +1489,7 @@
     },
     "custody": {
       "eyebrow": "[ Self custody, always ]",
-      "lead": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
-      "quote": "Your policy engine. Your approval workflows. Your signers. <t0>Orbs integrates and executes.</t0>",
-      "signer": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
+      "lead": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
       "stack": {
         "execution": {
           "body": "Routing, order types and settlement on the Orbs L3 network.",
@@ -1591,7 +1589,6 @@
       "lead": "Since 2017, Orbs has been building onchain infrastructure and has become the standard powering spot swap execution products across decentralized trading venues.",
       "record": {
         "body": "Execution infrastructure, packaged for institutional workflows.",
-        "eyebrow": "[ Track record ]",
         "title": "Proven onchain"
       },
       "title": "Forged in DeFi. Packaged for institutions",
@@ -1842,7 +1839,7 @@
     },
     "history": {
       "dao": {
-        "body": "OIP-9 established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t0>Governance</t0>",
+        "body": "<t0>OIP-9</t0> established the Orbs DAO in 2026. Staked ORBS now votes on proposals. <t1>Governance</t1>",
         "label": "DAO",
         "title": "The Orbs DAO"
       },

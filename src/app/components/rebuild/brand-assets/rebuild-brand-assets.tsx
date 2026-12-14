@@ -392,7 +392,7 @@ export async function RebuildBrandAssets({ locale }: { locale: Locale }) {
               <div className="wrap">
                 {head('colour')}
                 <div className="core">{CORE_SWATCHES.map(swatch)}</div>
-                <AccCarousel label={{ text: 'Show secondary colors', lang: textLang('Show secondary colors', locale) }}>
+                <AccCarousel label={words('colour.secondary')}>
                   <div>
                     <h3 className="s sub-h" {...s('colour.primary')} />
                     <div className="big3">{PRIMARY_SWATCHES.map(swatch)}</div>

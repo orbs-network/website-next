@@ -196,9 +196,14 @@ describe('rebuilt Brand assets page', () => {
     else {
       expect(html).toContain('<h2 lang="en">Montserrat</h2>')
       expect(html).toContain('<h5 lang="en">dPERPS</h5>')
-      // The reference's carousel button is labelled in English on every page.
-      expect(html).toMatch(/aria-label="Show secondary colors" lang="en"/)
     }
+  })
+
+  it.each(LOCALES)('labels the %s colour scroller with the secondary heading, in the page language', async (locale) => {
+    const html = await render(locale)
+    const label = lookup(CATALOGS[locale][NS], 'colour.secondary')
+    // Visible words are its name, so it carries no aria-label (and no English one on a KO or JA page).
+    expect(html).toContain(`<button type="button" class="acc-next">${label}<svg`)
   })
 
   it('links the contact page in the reader locale', async () => {

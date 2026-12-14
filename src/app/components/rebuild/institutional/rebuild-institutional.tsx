@@ -222,7 +222,6 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
           <div>
             <p className="lead" style={{ margin: 0 }} {...s('forged.lead')} />
             <div className="rvc-proven">
-              <span className="eyebrow" {...s('forged.record.eyebrow')} />
               <h3 {...s('forged.record.title')} />
               <p {...s('forged.record.body')} />
             </div>
@@ -287,14 +286,12 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section line-top">
-        <div className="rb-wrap two-col" style={{ alignItems: 'start' }}>
+      <section className="section line-top ip-custody">
+        <div className="rb-wrap two-col" style={{ alignItems: 'center' }}>
           <div>
             <span className="eyebrow" {...s('custody.eyebrow')} />
             <h2 {...s('custody.title')} />
             <p className="lead" style={{ marginTop: '20px' }} {...s('custody.lead')} />
-            <p className="rvc-signer" {...s('custody.signer')} />
-            <p className="ip-quote" style={{ marginTop: '30px' }} {...s('custody.quote')} />
           </div>
           <div>
             <div className="ip-stack" aria-label={text('custody.stack.label')} lang={lang('custody.stack.label')}>

@@ -240,12 +240,6 @@
    "ja": "Orbsは2017年からオンチェーンインフラを構築しており、分散型取引所における現物スワップ執行プロダクトを支える標準となっています。",
    "where": "p"
   },
-  "11987239f8": {
-   "en": "[ Track record ]",
-   "ko": "[ 운영 실적 ]",
-   "ja": "[ トラックレコード ]",
-   "where": "span"
-  },
   "370f3aba26": {
    "en": "Proven onchain",
    "ko": "온체인에서 검증된 성능",
@@ -391,21 +385,9 @@
    "where": "h2"
   },
   "ef8721e90e": {
-   "en": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. Funding flows differ by product.",
-   "ko": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다. dPERPS는 자기수탁형 스마트 컨트랙트 거래 모델을 사용하고 관련 컨트랙트가 담보를 처리합니다. 자금 흐름은 제품마다 다릅니다.",
-   "ja": "dSPOTの注文は自社ウォレットから署名され、資金は執行までウォレットに残ります。dPERPSはセルフカストディ型のスマートコントラクト取引モデルを採用しており、担保は該当するコントラクトで管理されます。資金の流れはプロダクトごとに異なります。",
-   "where": "p"
-  },
-  "191a3cb733": {
-   "en": "Any major custody provider, in house MPC or an EIP-712 compatible signer.",
-   "ko": "주요 수탁 서비스, 자체 MPC, EIP-712 호환 서명 도구를 활용할 수 있습니다.",
-   "ja": "主要なカストディプロバイダー、自社運用のMPC、またはEIP-712対応の署名者に対応します。",
-   "where": "p"
-  },
-  "af69136245": {
-   "en": "Your policy engine. Your approval workflows. Your signers. <span class=\"gradient-text\">Orbs integrates and executes.</span>",
-   "ko": "정책 엔진, 승인 절차, 서명 체계는 그대로. <span class=\"gradient-text\">Orbs가 연동과 실행을 담당합니다.</span>",
-   "ja": "ポリシーエンジンも、承認フローも、署名者も自社のまま。<span class=\"gradient-text\">連携と執行はOrbsが担います。</span>",
+   "en": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
+   "ko": "dSPOT 주문은 사용자 지갑에서 서명하며, 자금은 실행 시점까지 지갑에 남아 있습니다.",
+   "ja": "dSPOTの注文は自社ウォレットから署名され、資金は執行までウォレットに残ります。",
    "where": "p"
   },
   "59126cfa3e": {
