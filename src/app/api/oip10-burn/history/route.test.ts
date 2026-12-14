@@ -314,8 +314,7 @@ describe('GET /api/oip10-burn/history', () => {
     await vi.runAllTimersAsync()
     expect((await pending).status).toBe(502)
     // Window 0 holds the first burn; the tail holds the last.
-    const holder = part === 'tail' ? 'tail' : 'window-v2"],[0]'
-    expect([...cache.store.keys()].some((k) => k.includes(holder))).toBe(false)
+    expect([...cache.store.keys()].some(part === 'tail' ? (k) => k.includes('tail') : holdsWindow(0))).toBe(false)
 
     // The node catches up: after the cooldown, the range is read again.
     vi.advanceTimersByTime(COOLDOWN)
@@ -333,7 +332,7 @@ describe('GET /api/oip10-burn/history', () => {
 
     expect((await GET(sameOrigin())).status).toBe(502)
     expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', 'bad block time')
-    expect([...cache.store.keys()].some((k) => k.includes('window-v2"],[0]'))).toBe(false)
+    expect([...cache.store.keys()].some(holdsWindow(0))).toBe(false)
 
     vi.advanceTimersByTime(COOLDOWN)
     rpc.burns = BURNS
@@ -394,4 +393,66 @@ describe('GET /api/oip10-burn/history', () => {
     expect(body.logs).toHaveLength(BURNS.length)
     expect(rpc.calls.eth_getLogs).toBe(4)
   })
+
+  it.each([
+    ['a log from outside the range it was asked for', 'log outside its range'],
+    ['the same log twice', 'duplicate log'],
+  ])('fails rather than caches %s', async (_, reason) => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    chain(HEAD, BURNS)
+    const real = globalThis.fetch
+    vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
+      const res = await real(input, init)
+      const { method, params } = JSON.parse(String(init.body)) as { method: string; params: { fromBlock: string }[] }
+      // Window 1 has no burns; serve it window 0's, or window 0 its own twice.
+      const target = reason === 'duplicate log' ? DEPLOY : DEPLOY + CHUNK
+      if (method !== 'eth_getLogs' || parseInt(params[0].fromBlock, 16) !== target) return res
+      const json = (await res.json()) as { id: number; result: Record<string, unknown>[] }
+      const first = (await (await real(input, { ...init, body: windowZero(json.id) })).json()) as typeof json
+      return Response.json({ ...json, result: [...json.result, ...first.result] })
+    })
+    const { GET } = await route()
+
+    expect((await GET(sameOrigin())).status).toBe(502)
+    expect(logged).toHaveBeenLastCalledWith('oip10-burn history: read failed:', reason)
+    expect([...cache.store.keys()].some(holdsWindow(reason === 'duplicate log' ? 0 : 1))).toBe(false)
+  })
+
+  it('caches final windows a week deep for good, and rereads newer ones daily', async () => {
+    const head = DEPLOY + 10 * CHUNK + 500
+    const rpc = chain(head, BURNS)
+    const { GET } = await route()
+
+    await GET(sameOrigin())
+    const keys = [...cache.store.keys()]
+    const windows = (part: string) =>
+      keys
+        .filter((k) => k.includes(part))
+        .map((k) => (JSON.parse(k) as [string[], number[]])[1][0])
+        .sort((a, b) => a - b)
+    expect(windows('"oip10-burn-window-')).toEqual([0, 1, 2])
+    expect(windows('"oip10-burn-recent-window-')).toEqual([3, 4, 5, 6, 7, 8, 9])
+    expect(rpc.calls.eth_getLogs).toBe(11)
+
+    // A day on, the newer windows are read again in the background; the settled ones are not.
+    cache.expire('oip10-burn-recent-window')
+    await GET(sameOrigin())
+    await cache.settle()
+    expect(rpc.calls.eth_getLogs).toBe(18)
+  })
 })
+
+/** Whether a cache key holds final window `k`, settled or recent. */
+const holdsWindow = (k: number) => (key: string) => key.includes('window') && key.endsWith(`[${k}]]`)
+
+/** An `eth_getLogs` body for window 0. */
+function windowZero(id: number) {
+  const fromBlock = hex(DEPLOY)
+  const toBlock = hex(DEPLOY + CHUNK - 1)
+  return JSON.stringify({
+    jsonrpc: '2.0',
+    id,
+    method: 'eth_getLogs',
+    params: [{ address: TOKEN, fromBlock, toBlock, topics: TOPICS }],
+  })
+}

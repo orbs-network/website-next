@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { unstable_cache } from 'next/cache'
 import { isSameOrigin } from '@/lib/same-origin'
-import { buildHistory, type History, type Rpc, scanTail, scanWindow, UpstreamError } from './history'
+import { buildHistory, type History, isSettled, type Rpc, scanTail, scanWindow, UpstreamError } from './history'
 
 /**
  * The OIP-10 burn history for the burn tracker (`burn-app.js`), so the browser
@@ -19,10 +19,11 @@ import { buildHistory, type History, type Rpc, scanTail, scanWindow, UpstreamErr
  *  2. Behind it, Next's data cache (`unstable_cache`: this project does not
  *     enable Cache Components, so `use cache` is not available; see Next's
  *     "Caching (Previous Model)" guide) holds the tail for `TAIL_REVALIDATE`
- *     seconds and every final window, with its block times, for good. A
+ *     seconds, each final window from the last week (`SETTLED`), with its
+ *     block times, for `RECENT_REVALIDATE`, and each older one for good. A
  *     request that misses the CDN (another region, a query string) reads
- *     those, not Ethereum. A tail past its time is served stale while one
- *     read refreshes it, and a refresh that fails keeps the last good tail.
+ *     those, not Ethereum. An entry past its time is served stale while one
+ *     read refreshes it, and a refresh that fails keeps the last good entry.
  *     Nothing is cached until its logs and block hashes agree.
  *  3. On one instance, concurrent misses share one read (`inflight`), each
  *     entry has one read at a time, and a failed read is not retried for
@@ -45,6 +46,8 @@ const S_MAXAGE = 300
 const SWR = 600
 /** Seconds the head and open windows are reused before Ethereum is asked again. */
 const TAIL_REVALIDATE = 300
+/** Seconds a final window less than `SETTLED` deep is reused before it is read again. */
+const RECENT_REVALIDATE = 86_400
 /** How long this instance waits after a failed read before trying that entry again. */
 const FAIL_COOLDOWN_MS = 30_000
 
@@ -106,6 +109,12 @@ const cachedWindow = unstable_cache(
   ['oip10-burn-window-v2'],
   { revalidate: false }
 )
+const cachedRecentWindow = unstable_cache(
+  (k: number) => shared(`recent-window:${k}`, () => scanWindow(rpc, k)),
+  ['oip10-burn-recent-window-v1'],
+  { revalidate: RECENT_REVALIDATE }
+)
+const readWindow = (k: number, head: number) => (isSettled(k, head) ? cachedWindow(k) : cachedRecentWindow(k))
 
 /*
   One Ethereum read per cache entry at a time on this instance, and none for
@@ -143,7 +152,7 @@ function shared<T>(key: string, read: () => Promise<T>): Promise<T> {
 let inflight: Promise<History> | null = null
 
 function readHistory(): Promise<History> {
-  inflight ??= buildHistory({ tail: cachedTail, window: cachedWindow }).finally(() => {
+  inflight ??= buildHistory({ tail: cachedTail, window: readWindow }).finally(() => {
     inflight = null
   })
   return inflight

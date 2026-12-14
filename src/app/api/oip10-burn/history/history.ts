@@ -11,18 +11,26 @@
  * What makes it cheap is that history does not change once it is final. The
  * scan is cut into fixed windows from the deployment block; a window that ends
  * more than `CONFIRMATIONS` blocks below the head is final, and the route
- * caches it for good. Only the open tail (at most two windows) is read again
- * when the head moves, so a refresh costs two or three RPC calls, plus one per
- * burn block still in the tail (a day or two after each burn), however long
- * the program has run.
+ * caches it: for a day while it is less than `SETTLED` blocks deep, then for
+ * good. Only the open tail (at most two windows) is read again when the head
+ * moves, so a refresh costs two or three RPC calls, plus one per burn block
+ * still in the tail (a day or two after each burn), however long the program
+ * has run.
  */
 
 /** The burn controller's deployment block: nothing to find before it. */
 export const DEPLOY = 26470738
 /** Blocks per `eth_getLogs` call; the RPC proxy allows no wider. */
 export const CHUNK = 7200
-/** Depth below the head after which a window is final and cached for good (about 25 minutes). */
+/** Depth below the head after which a window counts as final (about 25 minutes, past Ethereum's usual finality). */
 export const CONFIRMATIONS = 128
+/**
+ * Depth below the head after which a final window is cached for good (about a
+ * week). Above it a window is reread daily, so a reorg deeper than
+ * `CONFIRMATIONS`, possible only while Ethereum's finality stalls, is
+ * corrected rather than kept.
+ */
+export const SETTLED = 7 * CHUNK
 /** Parallel RPC calls at most, as the browser used. */
 const CONCURRENCY = 4
 /** Retries per RPC call, after the first try. */
@@ -132,7 +140,11 @@ function burnLog(l: unknown): ScannedLog | null {
   return ours ? { transactionHash, blockNumber, blockHash, logIndex, data } : null
 }
 
-/** Every burn in blocks `from` to `to` inclusive, in `CHUNK` windows. */
+/**
+ * Every burn in blocks `from` to `to` inclusive, in `CHUNK` windows, in chain
+ * order. A log from outside the range, or one served twice, fails the scan:
+ * cached, either would be counted twice.
+ */
 export async function scanRange(rpc: Rpc, from: number, to: number): Promise<ScannedLog[]> {
   const jobs: (() => Promise<unknown[]>)[] = []
   for (let a = from; a <= to; a += CHUNK) {
@@ -151,10 +163,20 @@ export async function scanRange(rpc: Rpc, from: number, to: number): Promise<Sca
   for (const batch of await limit(jobs, CONCURRENCY))
     for (const l of batch) {
       const kept = burnLog(l)
-      if (kept) logs.push(kept)
+      if (!kept) continue
+      const block = parseInt(kept.blockNumber, 16)
+      if (block < from || block > to) throw new UpstreamError('log outside its range')
+      logs.push(kept)
     }
+  // One event, one burn: a log served twice would be counted twice.
+  logs.sort(chainOrder)
+  for (let i = 1; i < logs.length; i++)
+    if (chainOrder(logs[i - 1], logs[i]) === 0) throw new UpstreamError('duplicate log')
   return logs
 }
+
+const chainOrder = (a: BurnLog, b: BurnLog) =>
+  parseInt(a.blockNumber, 16) - parseInt(b.blockNumber, 16) || parseInt(a.logIndex, 16) - parseInt(b.logIndex, 16)
 
 /**
  * Every burn in blocks `from` to `to` and their blocks' times. Each time is
@@ -210,22 +232,23 @@ export async function blockTime(rpc: Rpc, blockNumber: string, blockHash: string
 /** The reads `buildHistory` makes, each cached by the route as suits it. */
 export type HistorySource = {
   tail: () => Promise<Tail>
-  window: (k: number) => Promise<Scan>
+  /** Final window `k`, read while the head is at `head`. */
+  window: (k: number, head: number) => Promise<Scan>
 }
+
+/** Whether final window `k` is `SETTLED` deep at `head`, so caching it for good is safe. */
+export const isSettled = (k: number, head: number) => windowStart(k + 1) - 1 <= head - SETTLED
 
 /** The full history: final windows, then the tail, in chain order, with each burn block's time. */
 export async function buildHistory(source: HistorySource): Promise<History> {
   const tail = await source.tail()
   const windows = await limit(
-    Array.from({ length: tail.open }, (_, k) => () => source.window(k)),
+    Array.from({ length: tail.open }, (_, k) => () => source.window(k, tail.head)),
     CONCURRENCY
   )
   const ts: Record<string, number> = Object.assign({}, ...windows.map((w) => w.ts), tail.ts)
   const scanned = windows.flatMap((w) => w.logs).concat(tail.logs)
-  scanned.sort(
-    (a, b) =>
-      parseInt(a.blockNumber, 16) - parseInt(b.blockNumber, 16) || parseInt(a.logIndex, 16) - parseInt(b.logIndex, 16)
-  )
+  scanned.sort(chainOrder)
   return {
     head: tail.head,
     logs: scanned.map(({ transactionHash, blockNumber, logIndex, data }) => ({
