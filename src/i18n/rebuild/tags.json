@@ -66,6 +66,14 @@
           "src": "assets/orbs-mark.svg"
         }
       },
+      "econ.custodyNote": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
       "faq.spot.a": {
         "t0": {
           "kind": "link",
@@ -553,6 +561,14 @@
           "src": "assets/orbs-mark.svg"
         }
       },
+      "econ.custodyNote": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
+        }
+      },
       "faq.spot.a": {
         "t0": {
           "kind": "link",
@@ -1038,6 +1054,14 @@
         "t0": {
           "kind": "img",
           "src": "assets/orbs-mark.svg"
+        }
+      },
+      "econ.custodyNote": {
+        "t0": {
+          "kind": "link",
+          "to": {
+            "route": "/security-and-audits/"
+          }
         }
       },
       "faq.spot.a": {

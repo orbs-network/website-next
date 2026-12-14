@@ -768,12 +768,12 @@
     },
     "contact": {
       "meta": {
-        "title": "Contact Us",
+        "title": "Contact",
         "description": "Orbsへのお問い合わせ。ネットワーク上での開発、ガーディアンの運営、その他のご相談はこちらから。言語別の公式チャンネル一覧も掲載しています。"
       },
       "hero": {
         "title": "問い合わせ",
-        "subtitle": "たくさんのお問い合わせをお待ちしています。ご連絡方法はこちらです。"
+        "subtitle": "Orbsチームへのご連絡方法はこちらです。"
       },
       "form": {
         "firstName": "名",
@@ -802,7 +802,7 @@
         "failed": "送信できませんでした。もう一度お試しいただくか、{email} までご連絡ください。",
         "success": {
           "title": "お問い合わせをいただき、ありがとうございます！",
-          "body": "なるべく早くご連絡させていただきます。"
+          "body": "Orbsチームから近日中にご連絡します。"
         },
         "orEmail": "または <address></address> までメールでご連絡ください。"
       },
@@ -862,8 +862,8 @@
         },
         "wideSupport": {
           "title": "Wide Support",
-          "summary": "Supports all RPC API flavors — HTTP v2, v4, raw ADNL",
-          "body": "The TON ecosystem has different RPC API flavors, each with its own tradeoffs — HTTP v2 by TonCenter, HTTP v4 by TonHub and raw ADNL. TON Access supports all three."
+          "summary": "Supports all RPC API flavors: HTTP v2, v4, raw ADNL",
+          "body": "The TON ecosystem has different RPC API flavors, each with its own tradeoffs: HTTP v2 by TonCenter, HTTP v4 by TonHub and raw ADNL. TON Access supports all three."
         }
       },
       "example": {
@@ -883,7 +883,7 @@
         "body": "Orbs Network has dozens of independent validators running Proof-of-Stake consensus with over $100 million staked. The network has been running in mainnet since 2019. By routing your dapp RPC requests through Orbs validators, you maintain decentralized access to the chain without relying on a single centralized business."
       },
       "voices": {
-        "title": "What are our developers saying?",
+        "title": "What are developers saying?",
         "talKol": {
           "role": "TON ambassador and Orbs founder",
           "quote": "We created TON Access by learning from the failings of Ethereum. Most EVM dapps access the chain through Infura, a centralized business. By depending on Orbs validators, we can guarantee decentralized access, similar to what pokt.network is doing on EVM."
@@ -1109,7 +1109,7 @@
     "smartContracts": {
       "meta": {
         "title": "スマートコントラクト",
-        "description": "イーサリアム上に展開される主要なOrbsコントラクト — PoSレジストリ、ステーキング、選挙、報酬、サブスクリプションの各コントラクトとその役割およびアドレス。"
+        "description": "イーサリアム上に展開される主要なOrbsコントラクト：PoSレジストリ、ステーキング、選挙、報酬、サブスクリプションの各コントラクトとその役割およびアドレス。"
       },
       "hero": {
         "headline": "Orbsスマートコントラクトの概要",

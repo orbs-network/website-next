@@ -125,6 +125,24 @@ function escapeIcu(text: string): string {
 }
 
 /**
+ * The counts copy may carry as `{name}`, filled at render time from the
+ * integration inventory (`INTEGRATION_COUNTS` in `integrations.ts`, passed by
+ * `rich.tsx`), so a venue or chain count cannot drift from the list it counts.
+ * Any other brace in copy still throws.
+ */
+export const COPY_ARGUMENTS = ['venueCount', 'chainCount', 'perpsVenueCount', 'perpsChainCount'] as const
+
+const COPY_ARGUMENT = new RegExp(`(\\{(?:${COPY_ARGUMENTS.join('|')})\\})`)
+
+/** Copy text: the known count arguments pass through as ICU arguments, everything else is escaped. */
+function copyText(text: string): string {
+  return text
+    .split(COPY_ARGUMENT)
+    .map((part, i) => (i % 2 ? part : escapeIcu(part)))
+    .join('')
+}
+
+/**
  * Script text (`where: "script"`): plain text whose `{name}` placeholders the
  * reference fills in at run time. They become ICU arguments; everything else
  * is escaped as copy.
@@ -208,7 +226,7 @@ export function compileFragment(html: string): { message: string; tags: Record<s
   let last = 0
   const tagRe = /<(\/?)([a-z0-9]+)((?:\s[^>]*?)?)\s*(\/?)>/gi
   for (const m of html.matchAll(tagRe)) {
-    out += escapeIcu(decodeEntities(html.slice(last, m.index)))
+    out += copyText(decodeEntities(html.slice(last, m.index)))
     last = m.index + m[0].length
     const closing = m[1] === '/'
     const tag = m[2].toLowerCase()
@@ -232,7 +250,7 @@ export function compileFragment(html: string): { message: string; tags: Record<s
     }
   }
   if (stack.length) throw new Error(`Unclosed <${stack[stack.length - 1].tag}> in: ${html}`)
-  out += escapeIcu(decodeEntities(html.slice(last)))
+  out += copyText(decodeEntities(html.slice(last)))
   return { message: out, tags }
 }
 

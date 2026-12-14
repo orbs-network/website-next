@@ -23,7 +23,6 @@ import { generateMetadata as japaneseNewsPage } from '@/app/(jp)/jp/news/page/[n
 import { generateMetadata as koreanNewsPage } from '@/app/(ko)/ko/news/page/[n]/page'
 import { generateMetadata as article } from '@/app/(en)/[slug]/page'
 import { whitePaperMetadata } from '@/app/marketing/white-paper'
-import { DEFAULT_SOCIAL_IMAGE } from './social-metadata'
 
 const draft = vi.hoisted(() => ({ enabled: false }))
 vi.mock('next/headers', () => ({ draftMode: async () => ({ isEnabled: draft.enabled }) }))
@@ -55,9 +54,9 @@ describe('metadata entry points outside the marketing registry', () => {
   it('covers all three homepages: a short tab title, the long title and their own image to share', async () => {
     const homes = { en: await home(), ja: await japaneseHome(), ko: await koreanHome() }
     expect(Object.values(homes).map((page) => page.title)).toEqual([
-      { absolute: 'Home / Orbs' },
-      { absolute: 'ホーム / Orbs' },
-      { absolute: '홈 / Orbs' },
+      { absolute: 'Home | Orbs' },
+      { absolute: 'ホーム | Orbs' },
+      { absolute: '홈 | Orbs' },
     ])
     for (const [locale, page] of Object.entries(homes)) {
       const title = (page.openGraph as { title: string }).title
@@ -80,14 +79,21 @@ describe('metadata entry points outside the marketing registry', () => {
       await japaneseNewsPage(page2),
       await koreanNewsPage(page2),
     ]
-    // The Media archive's later pages share its image in their locale; the blog has none of its own.
-    const images = ['', '', '/social/en/news.png', '/social/ja/news.png', '/social/ko/news.png']
+    // The Media archive's later pages share its image in their locale; the blog
+    // has none of its own, so shares the home page's.
+    const images = [
+      '/social/en/home.png',
+      '/social/en/home.png',
+      '/social/en/news.png',
+      '/social/ja/news.png',
+      '/social/ko/news.png',
+    ]
     for (const [i, page] of metadata.entries()) {
       expect(page.openGraph).toMatchObject({
         title: `${page.title} | Orbs`,
         description: page.description,
         url: page.alternates?.canonical,
-        images: [{ url: `https://www.orbs.com${images[i] || DEFAULT_SOCIAL_IMAGE.url}` }],
+        images: [{ url: `https://www.orbs.com${images[i]}`, width: 1200, height: 630 }],
       })
       expect(page.twitter).toMatchObject({ card: 'summary_large_image', description: page.description })
     }
@@ -102,9 +108,9 @@ describe('metadata entry points outside the marketing registry', () => {
   it('gives the first Media page a short tab title and shares the long catalog title, in every language', async () => {
     const pages = [await news(), await japaneseNews(), await koreanNews()]
     expect(pages.map((page) => page.title)).toEqual([
-      { absolute: 'News / Orbs' },
-      { absolute: 'ニュース / Orbs' },
-      { absolute: '뉴스 / Orbs' },
+      { absolute: 'News | Orbs' },
+      { absolute: 'ニュース | Orbs' },
+      { absolute: '뉴스 | Orbs' },
     ])
     for (const page of pages) {
       const title = (page.openGraph as { title: string }).title
@@ -123,7 +129,7 @@ describe('metadata entry points outside the marketing registry', () => {
           title: `${metadata.title} | Orbs`,
           description: metadata.description,
           url: metadata.alternates?.canonical,
-          images: [{ url: `https://www.orbs.com${DEFAULT_SOCIAL_IMAGE.url}` }],
+          images: [{ url: `https://www.orbs.com/social/${locale}/home.png` }],
         })
         expect(metadata.description).not.toMatch(/\[[^\]]+\]\(/)
       }

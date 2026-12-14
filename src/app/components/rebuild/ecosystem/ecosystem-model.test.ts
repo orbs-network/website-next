@@ -11,7 +11,13 @@ import keys from '@/i18n/rebuild/keys.json'
 import { findLocalePageMeta } from '@/app/marketing/page-meta'
 import { RebuildEcosystem } from './rebuild-ecosystem'
 import { ecosystemMetadata } from './ecosystem-metadata'
-import { CARDS, ECOSYSTEM_ROUTES, FILTERS, filterCount } from './ecosystem-model'
+import { CARDS, ECOSYSTEM_ROUTES, FEATURE_CHIPS, FILTERS, filterCount } from './ecosystem-model'
+import {
+  INTEGRATION_CHAINS,
+  INTEGRATION_COUNTS,
+  SLTP_INTEGRATIONS,
+  SPOT_INTEGRATIONS,
+} from '@/content/shared/integrations'
 import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
 const CATALOGS = { en, ja, ko } as const
@@ -52,6 +58,9 @@ const decode = (s: string) =>
 /** The rendered page's text, entities decoded, tags dropped. */
 const pageText = (html: string) => decode(html.replace(/<[^>]+>/g, ''))
 
+/** A card's place on the page. */
+const order = (id: string) => CARDS.findIndex((card) => card.id === id)
+
 const render = async (locale: CatalogLocale) => renderToStaticMarkup(await RebuildEcosystem({ locale }))
 
 /** The cards in the rendered grid, in order: element, link, categories and name. */
@@ -62,7 +71,12 @@ const renderedCards = (html: string) =>
     ),
   ].map(([, tag, href, cats, name]) => ({ tag, href, cats, name: decode(name) }))
 
-/** The reference's 39 cards, in its order, with the profiles it links (ecosystem.html). */
+/**
+ * The page's 38 cards, in order, with where each links: the reference's 39
+ * (ecosystem.html) as the 14 December 2026 review left them. Odos, Rango and
+ * DODO are gone, Magpie is Fly, Polygon PoS is Polygon, PancakeSwap's handle is
+ * its own; TradingView and Robinhood Chain are new, and link their own sites.
+ */
 const REFERENCE = [
   ['Carbon', 'https://x.com/CarbonTerminal'],
   ['THENA', 'https://x.com/thenafi_'],
@@ -72,7 +86,7 @@ const REFERENCE = [
   ['Gryps', 'https://x.com/gryps_finance'],
   ['Atlantis', 'https://x.com/atlantisdex_xyz'],
   ['SushiSwap', 'https://x.com/SushiSwap'],
-  ['PancakeSwap', 'https://x.com/pancakeswap'],
+  ['PancakeSwap', 'https://x.com/PancakeSwap'],
   ['SwapX', 'https://x.com/SwapXfi'],
   ['Lynex', 'https://x.com/LynexFi'],
   ['Ramses', 'https://x.com/RamsesExchange'],
@@ -83,17 +97,15 @@ const REFERENCE = [
   ['Shadow', 'https://x.com/ShadowOnSonic'],
   ['Blackhole', 'https://x.com/BlackHoleDEX'],
   ['Ring', 'https://x.com/ProtocolRing'],
-  ['Odos', 'https://x.com/odosprotocol'],
   ['Velora', 'https://x.com/VeloraDex'],
   ['OpenOcean', 'https://x.com/de1_ai'],
   ['KyberSwap', 'https://x.com/KyberNetwork'],
-  ['Rango', 'https://x.com/RangoExchange'],
-  ['DODO', 'https://x.com/DodoResearch'],
   ['Lumia', 'https://x.com/BuildOnLumia'],
-  ['Magpie', 'https://x.com/flytrade_'],
+  ['Fly', 'https://x.com/flytrade_'],
+  ['TradingView', 'https://www.tradingview.com/'],
   ['Ethereum', 'https://x.com/ethereum'],
   ['BNB Chain', 'https://x.com/BNBChain'],
-  ['Polygon PoS', 'https://x.com/0xPolygon'],
+  ['Polygon', 'https://x.com/0xPolygon'],
   ['Base', 'https://x.com/base'],
   ['Arbitrum', 'https://x.com/arbitrum'],
   ['Linea', 'https://x.com/LineaBuild'],
@@ -104,6 +116,7 @@ const REFERENCE = [
   ['Flare', 'https://x.com/FlareNetworks'],
   ['Katana', 'https://x.com/katana'],
   ['Monad', 'https://x.com/monad'],
+  ['Robinhood Chain', 'https://robinhood.com/us/en/chain/'],
 ] as const
 
 describe('rebuilt Ecosystem page', () => {
@@ -133,7 +146,7 @@ describe('rebuilt Ecosystem page', () => {
     expect(decode(html)).not.toMatch(/aria-label="[^"]*—/)
   })
 
-  it('shows the reference cards, in its order, linking the same profiles except DragonSwap', async () => {
+  it('shows the cards in order, linking each profile except DragonSwap', async () => {
     const cards = renderedCards(await render('en'))
     expect(cards.map(({ name, href }) => [name, href])).toEqual(REFERENCE.map(([name, href]) => [name, href]))
     for (const card of cards) expect(card.tag, card.name).toBe(card.href ? 'a' : 'div')
@@ -157,53 +170,84 @@ describe('rebuilt Ecosystem page', () => {
     }
   })
 
-  it('counts each filter as the reference does, with All pressed until a reader picks another', async () => {
+  it('counts each filter from the inventory, with All pressed until a reader picks another', async () => {
     expect(FILTERS.map(({ id }) => [id, filterCount(id)])).toEqual([
-      ['all', 39],
-      ['dperps', 7],
-      ['dspot', 15],
-      ['dsltp', 4],
-      ['solvers', 8],
-      ['chains', 13],
+      ['all', CARDS.length],
+      ['dspot', SPOT_INTEGRATIONS.length],
+      ['dperps', INTEGRATION_COUNTS.perpsVenueCount],
+      ['liquidity', 5],
+      ['tools', 1],
+      ['chains', Object.keys(INTEGRATION_CHAINS).length],
     ])
+    expect(FILTERS.map(({ id }) => filterCount(id))).toEqual([38, 15, 7, 5, 1, 14])
     const html = await render('en')
     const buttons = [...html.matchAll(/<button type="button" aria-pressed="(true|false)"[^>]*>(.*?)<\/button>/g)]
     expect(buttons.map(([, pressed, inner]) => [pressed, pageText(inner)])).toEqual([
-      ['true', 'All 39'],
-      ['false', 'dPERPS 7'],
-      ['false', 'dSPOT 15'],
-      ['false', 'Stop loss and take profit 4'],
-      ['false', 'Solvers 8'],
-      ['false', 'Chains 13'],
+      ['true', 'All 38'],
+      ['false', 'dSPOT venues 15'],
+      ['false', 'dPERPS venues 7'],
+      ['false', 'Liquidity sources 5'],
+      ['false', 'Tools and integrations 1'],
+      ['false', 'Chains 14'],
     ])
     // Every card shows until script filters.
     expect(html).not.toMatch(/hidden=""/)
     expect(html).toContain('<div class="ip-filter" role="group" aria-label="Filter by category">')
   })
 
-  it('labels each card with its products, Solver or Chain, in the reference colours', async () => {
+  it('labels each card with its products and dSPOT features, Liquidity source, Tool or Chain', async () => {
     const html = await render('en')
     const chips = (name: string) => {
       const card = html.match(
-        new RegExp(`<span class="nm"[^>]*>${name}</span><span class="cats">(.*?)</span></(a|div)>`)
+        new RegExp(
+          `<span class="nm"[^>]*>${name}</span>(?:<span class="note"[^>]*>[^<]*</span>)?<span class="cats">(.*?)</span></(a|div)>`
+        )
       )
       return [...card![1].matchAll(/<span class="([^"]+)"[^>]*>([^<]*)<\/span>/g)].map(([, c, t]) => `${c}:${t}`)
     }
-    expect(chips('THENA')).toEqual(['chip perps:dPERPS', 'chip spot:dSPOT', 'chip spot:dSLTP'])
+    expect(chips('THENA')).toEqual(['chip spot:dSPOT', 'chip spot:dSLTP', 'chip perps:dPERPS'])
     expect(chips('Kodiak')).toEqual(['chip spot:dSPOT', 'chip spot:dSLTP'])
-    expect(chips('Odos')).toEqual(['chip:Solver'])
+    expect(chips('SparkDEX')).toEqual(['chip spot:dSPOT', 'chip spot:dSLTP'])
+    expect(chips('PancakeSwap')).toEqual(['chip spot:dSPOT'])
+    expect(chips('Carbon')).toEqual(['chip perps:dPERPS'])
+    expect(chips('Fly')).toEqual(['chip:Liquidity source'])
+    expect(chips('TradingView')).toEqual(['chip:Tool'])
     expect(chips('Monad')).toEqual(['chip:Chain'])
-    expect(pageText(await render('ko'))).toContain('솔버')
+    expect(pageText(await render('ko'))).toContain('유동성 공급원')
     expect(pageText(await render('ja'))).toContain('チェーン')
+  })
+
+  it('credits TradingView for the dPERPS charts, under its name', async () => {
+    expect(await render('en')).toContain(
+      '<span class="nm">TradingView</span><span class="note">Charts in the dPERPS trading interface</span>'
+    )
+    // In Korean and Japanese the name stays English, marked as such; the note is translated.
+    for (const locale of ['ko', 'ja'] as const) {
+      expect(await render(locale)).toContain('<span class="nm" lang="en">TradingView</span><span class="note">dPERPS')
+    }
+  })
+
+  it('names the dSPOT features as the review does, and shows only the ones on record', () => {
+    expect(Object.values(FEATURE_CHIPS).map((chip) => ('name' in chip ? chip.name : chip.key))).toEqual([
+      'Swap Aggregator',
+      'dLIMIT',
+      'dTWAP',
+      'dSLTP',
+    ])
+    const withSltp = CARDS.filter((card) => card.chips.includes(FEATURE_CHIPS.dsltp)).map((card) => card.id)
+    expect(withSltp).toEqual(SLTP_INTEGRATIONS.map((id) => `partner:${id}`).sort((a, b) => order(a) - order(b)))
+    for (const card of CARDS) {
+      if (!card.categories.includes('dspot')) expect(card.chips, card.name).not.toContain(FEATURE_CHIPS.dsltp)
+    }
   })
 
   it('keeps names the same in every language, marked as English on Korean and Japanese pages', async () => {
     for (const locale of ['ko', 'ja'] as const) {
       const html = await render(locale)
       expect(renderedCards(html).map(({ name }) => name)).toEqual(REFERENCE.map(([name]) => name))
-      expect(html).toContain('<span class="nm" lang="en">Polygon PoS</span>')
+      expect(html).toContain('<span class="nm" lang="en">Polygon</span>')
       expect(html).toContain('<span class="chip perps" lang="en">dPERPS</span>')
-      expect(html).toMatch(/<button type="button" aria-pressed="false" lang="en">dSPOT /)
+      expect(html).not.toContain('Polygon PoS')
     }
   })
 
@@ -258,7 +302,7 @@ describe('rebuilt Ecosystem page', () => {
     for (const a of external) expect(a).toMatch(/target="_blank" rel="noopener"/)
     const hrefs = external.map((a) => decode(a.match(/href="([^"]+)"/)?.[1] ?? ''))
     expect(hrefs).toEqual(REFERENCE.flatMap(([, href]) => (href ? [href] : [])))
-    expect(hrefs).toHaveLength(38)
+    expect(hrefs).toHaveLength(37)
   })
 
   it('links no preview hosts directly', () => {

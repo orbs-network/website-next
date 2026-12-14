@@ -5,12 +5,15 @@ import { siteUrl } from './site'
 
 export type SocialImage = { url: string; width?: number; height?: number; alt?: string }
 
-/** The existing branded Orbs cover, also used by blog cards without artwork. */
-export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
-  url: '/blog/placeholder.png',
-  width: 1541,
-  height: 869,
-  alt: 'Orbs — Bringing CeFi-level execution to DeFi',
+/**
+ * The share image of a page without one of its own (Contact, the blog, legal
+ * pages, a post without artwork): the home page's, in the reader's locale.
+ * It replaced the blog's placeholder cover after the review of 14 December
+ * 2026. Like the rebuilt pages' images it has no alt of its own, so the alt is
+ * the page title.
+ */
+export function defaultSocialImage(locale: Locale): SocialImage {
+  return { url: `/social/${locale}/home.png`, width: 1200, height: 630 }
 }
 
 const OG_LOCALES: Record<Locale, string> = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' }
@@ -41,7 +44,7 @@ export function socialMetadata({
   image,
   article,
 }: SocialMetadataInput): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const artwork = image ?? DEFAULT_SOCIAL_IMAGE
+  const artwork = image ?? defaultSocialImage(locale)
   const url = new URL(artwork.url, siteUrl).href
   const shareTitle = title === 'Orbs' ? title : `${title} | Orbs`
   const common = {

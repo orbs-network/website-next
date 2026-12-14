@@ -9,7 +9,6 @@ import rbKo from '@/i18n/messages/rebuild/ko.json'
 import { MARKETING_PAGE_PATHS } from '@/content/pages'
 import { localeAlternates, localesFor, placeholderRobots } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
-import { DEFAULT_SOCIAL_IMAGE } from '@/app/lib/social-metadata'
 import { marketingMetadata } from './metadata'
 import { REBUILD_SHARE } from '@/app/lib/rebuild-share'
 
@@ -43,7 +42,7 @@ describe('marketing social metadata coverage', () => {
     '$locale $path retains its SEO policy and emits its own sharing metadata',
     async ({ path, locale }) => {
       const metadata = await marketingMetadata(path, locale)
-      // A rebuilt page has an absolute short tab title ("dPERPS / Orbs") and
+      // A rebuilt page has an absolute short tab title ("dPERPS | Orbs") and
       // shares its catalog's long title, which already names the brand; the
       // others go through the root `%s | Orbs` template.
       const share = REBUILD_SHARE[path]
@@ -73,10 +72,23 @@ describe('marketing social metadata coverage', () => {
     }
   )
 
-  it('uses Orbs artwork for a page without a hero and the Korean share image on the rebuilt dPERPS page', async () => {
-    expect((await marketingMetadata('/contact', 'en')).openGraph).toMatchObject({
-      images: [{ url: `https://www.orbs.com${DEFAULT_SOCIAL_IMAGE.url}` }],
-    })
+  it('uses the home share image for a page without a hero and the Korean share image on the rebuilt dPERPS page', async () => {
+    // The pages the review of 14 December 2026 found sharing the blog's placeholder cover.
+    const pages = [
+      '/contact',
+      '/white-papers',
+      '/privacy-policy',
+      '/terms-of-use',
+      '/cookies',
+      '/accessibility-declaration',
+    ]
+    for (const path of pages)
+      for (const locale of localesFor(path)) {
+        const { openGraph } = await marketingMetadata(path, locale)
+        expect(openGraph, `${locale} ${path}`).toMatchObject({
+          images: [{ url: `https://www.orbs.com/social/${locale}/home.png`, width: 1200, height: 630 }],
+        })
+      }
     expect((await marketingMetadata('/dperps', 'ko')).openGraph).toMatchObject({
       images: [{ url: 'https://www.orbs.com/social/ko/dperps.png', width: 1200, height: 630 }],
     })

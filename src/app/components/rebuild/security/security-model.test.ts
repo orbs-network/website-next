@@ -128,7 +128,7 @@ describe('rebuilt Security and audits page', () => {
     // The body copy's figure and the facts row's two.
     expect(pageText(html)).toContain('1.1B ORBS is staked')
     expect(html.match(/<span data-staking="total">1\.1B<\/span>/g)).toHaveLength(2)
-    expect(html).toContain('<span class="fig"><span data-staking="committee">22</span></span>')
+    expect(html).toContain('<span class="fig"><span data-staking="committee">21</span></span>')
     expect(pageText(await render('ja'))).toContain('11億ORBS')
   })
 

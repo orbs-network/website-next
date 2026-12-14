@@ -14,6 +14,8 @@ export type FilterCard = {
   logo: string
   categories: readonly EcosystemCategory[]
   chips: readonly Chip[]
+  /** A line under the name: TradingView's attribution. */
+  note?: StringProps
 }
 
 /**
@@ -55,6 +57,7 @@ export function EcoFilter({
                 <img src={card.logo} alt="" loading="lazy" />
               </span>
               <span className="nm" {...card.name} />
+              {card.note ? <span className="note" {...card.note} /> : null}
               <span className="cats">
                 {card.chips.map(({ className, label }, i) => (
                   <span key={i} className={className ? `chip ${className}` : 'chip'} {...label} />

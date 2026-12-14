@@ -121,9 +121,10 @@ export type HomeFeatureId = (typeof HOME_FEATURES)[number]
  *
  * Each has an `-on-light` twin: the 09-30 export draws every venue in #121214
  * as well as white, and the white files alone vanished on the light theme
- * (#220). Cut from the same component set at the same crop. DefiZoo's white
- * file was re-cut from that export too — the earlier one was framed tighter,
- * and a pair that differs in shape would reflow the row on a theme switch.
+ * (#220). Cut from the same component set at the same crop.
+ *
+ * DefiZoo left the row after the review of 14 December 2026: it built Ionex
+ * and is not a venue. The rebuilt home page's strip never carried it.
  *
  * Carbon, TradingView and SwapX (#274) follow, in the order of the design's
  * "Additional Partner Logos Area" (2144:137567). Each is cut from its component
@@ -139,7 +140,6 @@ export const HOME_VENUES: readonly LogoRowItem[] = [
   { name: 'QuickSwap', logo: venue('quickswap', 153, 36), wordmark: true },
   { name: 'THENA', logo: venue('thena', 129, 30), wordmark: true },
   { name: 'SpookySwap', logo: venue('spookyswap', 167, 40), wordmark: true },
-  { name: 'DefiZoo', logo: venue('defizoo', 148, 37), wordmark: true },
   { name: 'Carbon', logo: venue('carbon', 149, 32), wordmark: true },
   { name: 'TradingView', logo: venue('tradingview', 166, 24), wordmark: true },
   { name: 'SwapX', logo: venue('swapx', 128, 30), wordmark: true },

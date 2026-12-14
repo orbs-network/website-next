@@ -12,7 +12,7 @@ const NS = 'news'
 /**
  * Metadata for the Media pages, from the rebuild catalog, in any locale.
  *
- * Page 1's tab gets the reference's short title ("News / Orbs", RB-24) and its
+ * Page 1's tab gets the reference's short title ("News | Orbs", RB-24) and its
  * share cards the catalog's long `meta.title`. Later pages need titles of
  * their own, or every page of the archive shares one: the heading plus the
  * page number, with the root template adding "| Orbs". Every page shares the

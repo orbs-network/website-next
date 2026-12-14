@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SOCIAL_IMAGE, marketingSocialImage, socialMetadata, withSocialMetadata } from './social-metadata'
+import { marketingSocialImage, socialMetadata, withSocialMetadata } from './social-metadata'
 
 describe('page sharing metadata', () => {
-  it('supplies the generic Orbs cover and complete OG/X cards without inventing a layout URL', () => {
+  it("supplies the home page's share image and complete OG/X cards without inventing a layout URL", () => {
     const metadata = socialMetadata({ title: 'Orbs', description: 'Site description' })
     expect(metadata.openGraph).toMatchObject({
       title: 'Orbs',
@@ -10,10 +10,19 @@ describe('page sharing metadata', () => {
       description: 'Site description',
       type: 'website',
       locale: 'en_US',
-      images: [{ ...DEFAULT_SOCIAL_IMAGE, url: 'https://www.orbs.com/blog/placeholder.png' }],
+      images: [{ url: 'https://www.orbs.com/social/en/home.png', width: 1200, height: 630, alt: 'Orbs' }],
     })
     expect(metadata.openGraph).not.toHaveProperty('url')
     expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', site: '@orbs_network', title: 'Orbs' })
+  })
+
+  it("shares the default image in the reader's locale, never the blog's placeholder cover", () => {
+    for (const locale of ['en', 'ko', 'ja'] as const) {
+      const { openGraph, twitter } = socialMetadata({ title: 'Contact', description: 'd', locale })
+      const url = `https://www.orbs.com/social/${locale}/home.png`
+      expect(openGraph).toMatchObject({ images: [{ url, alt: 'Contact' }] })
+      expect(twitter).toMatchObject({ images: [{ url, alt: 'Contact' }] })
+    }
   })
 
   it('keeps canonical/hreflang and robots intact while giving a Korean page its own metadata', () => {

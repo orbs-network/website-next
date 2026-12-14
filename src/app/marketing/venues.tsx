@@ -6,9 +6,14 @@ import { SplitHero } from '@/components/marketing/split-hero'
 import { SplitStatement } from '@/components/marketing/split-statement'
 import { StatsRow } from '@/components/marketing/stats-row'
 import { VENUES_GRAPHICS, VENUES_LINKS, VENUES_MARQUEE, VENUES_PARTNERS } from '@/content/pages/venues'
-import { SUSHISWAP_SLTP_CHAINS, INTEGRATION_CHAINS } from '@/content/shared/integrations'
+import { SUSHISWAP_SLTP_CHAINS, INTEGRATION_CHAINS, INTEGRATION_COUNTS } from '@/content/shared/integrations'
 import { SDK_DOCS_URL } from '@/content/shared/sdk'
 import type { Locale } from '@/i18n/locales'
+
+const STAT_COUNTS: Partial<Record<'venues' | 'chains' | 'processed', number>> = {
+  venues: INTEGRATION_COUNTS.venueCount,
+  chains: INTEGRATION_COUNTS.chainCount,
+}
 
 /** English venue handoff, using the approved inner-page layout and assets. */
 export async function VenuesPage({ locale }: { locale: Locale }) {
@@ -28,7 +33,8 @@ export async function VenuesPage({ locale }: { locale: Locale }) {
         columns={3}
         stats={(['venues', 'chains', 'processed'] as const).map((id) => ({
           id,
-          value: t(`stats.${id}.value`),
+          // Venue and chain counts come from the integration inventory, never typed into the copy.
+          value: t(`stats.${id}.value`, { count: STAT_COUNTS[id] ?? 0 }),
           label: t(`stats.${id}.label`),
         }))}
         locale={locale}

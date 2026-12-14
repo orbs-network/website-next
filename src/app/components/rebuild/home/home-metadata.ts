@@ -10,7 +10,7 @@ import { textTags } from '@/i18n/rebuild/rich'
 /**
  * Metadata for the three homes, from the rebuild catalog.
  *
- * The tab gets the reference's short title, in the "dPERPS / Orbs" form
+ * The tab gets the reference's short title, in the "dPERPS | Orbs" form
  * (RB-24); the share cards keep the catalog's long `meta.title`, which already
  * carries the brand, with the page's share image for this locale.
  */

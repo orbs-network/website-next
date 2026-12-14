@@ -20,6 +20,12 @@
  * takes the card box and the hidden state (`> :is(a, div)`), but not the hover
  * or the arrow after the name, which say the card goes somewhere.
  *
+ * Changed from the reference after the 14 December 2026 review (mobile P3):
+ * the arrow after a card's name is `--rb-muted`, not the faint `--rb-line-2`;
+ * the filter buttons are at least 44px tall on touch screens and narrow
+ * viewports; and at 360px and below a card is one compact row, mark beside name. The
+ * `.note` line under a name is new, for TradingView's attribution.
+ *
  * Dropped: the generic `.lg` logo rules, which every rule for the grid's tiles
  * overrides here.
  *
@@ -290,8 +296,15 @@ html.dark .rb-eco .chip.spot {
 }
 .rb-eco .ip-eco > a .nm::after {
   content: '\2197';
-  color: var(--rb-line-2);
+  /* --rb-muted, not the reference's --rb-line-2: the arrow is the only sign the card is a link (mobile P3). */
+  color: var(--rb-muted);
   font-size: 14px;
+}
+.rb-eco .ip-eco .note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--rb-fg-2);
+  margin-top: -6px;
 }
 .rb-eco .ip-eco > a:hover .nm::after {
   color: var(--rb-accent);
@@ -385,9 +398,37 @@ html:not(.dark) body .rb-eco .ip-filter button[aria-pressed='true'] {
     padding-bottom: 56px;
   }
 }
+@media (pointer: coarse), (max-width: 37.5em) {
+  .rb-eco .ip-filter button {
+    min-height: 44px;
+  }
+}
+/* At 360px and below: one compact row per card, the mark beside the name and chips (mobile P3). */
 @media (max-width: 22.5em) {
   html body .rb-eco .ip-eco {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  html body .rb-eco .ip-eco > :is(a, div) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: center;
+    padding: 12px;
+  }
+  html body .rb-eco .ip-eco > :is(a, div) > .lg {
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  html body .rb-eco .ip-eco > :is(a, div) > :not(.lg) {
+    grid-column: 2;
+  }
+  html body .rb-eco .ip-eco .note {
+    margin-top: 0;
+  }
+  html body .rb-eco .ip-eco .cats {
+    margin-top: 0;
   }
 }
 html:not(#r21) body main .rb-eco .eyebrow,
@@ -468,10 +509,6 @@ html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/ring.svg'] {
   width: 71.4%;
   height: 71.4%;
 }
-html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/odos.jpg'] {
-  width: 60.7%;
-  height: 60.7%;
-}
 html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/velora.svg'] {
   width: 60.7%;
   height: 60.7%;
@@ -484,19 +521,11 @@ html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/kyberswap.png'] {
   width: 85.7%;
   height: 85.7%;
 }
-html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/rango.png'] {
-  width: 69.5%;
-  height: 69.5%;
-}
-html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/dodo.png'] {
-  width: 64.1%;
-  height: 64.1%;
-}
 html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/lumia.svg'] {
   width: 62.6%;
   height: 62.6%;
 }
-html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/magpie.png'] {
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/fly.png'] {
   width: 62.1%;
   height: 62.1%;
 }
@@ -556,6 +585,14 @@ html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/kodiak.svg'] {
 html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/ethereum-colour.png'] {
   width: 94%;
   height: 94%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/robinhood-chain.png'] {
+  width: 62%;
+  height: 62%;
+}
+html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/tradingview.svg'] {
+  width: 66%;
+  height: 66%;
 }
 html:not(#r21) body .rb-eco .ip-eco .lg img[src$='/sparkdex.svg'] {
   width: 108%;

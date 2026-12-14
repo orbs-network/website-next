@@ -50,6 +50,10 @@ export function phraseBreaks(text: string, rules: Pick<LineBreakRules, 'keepToge
     breaks.push(at)
   }
   const blocked = new Set<number>()
+  // An ICU argument (`{venueCount}`) is one value, not text: never break inside it.
+  for (const { index, 0: arg } of text.matchAll(/\{\w+\}/g)) {
+    for (let j = index + 1; j < index + arg.length; j++) blocked.add(j)
+  }
   for (const word of rules.keepTogether) {
     for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) {
       for (let j = i + 1; j < i + word.length; j++) blocked.add(j)

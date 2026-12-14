@@ -7,8 +7,8 @@ The root layouts set `metadataBase` and generic sharing defaults. They deliberat
 ## Image selection
 
 - Marketing pages with a hero use the artwork listed in `src/content/social-images.json`. Japanese Execution Services has no hero and uses the generic fallback.
-- The homepage, legal/contact pages, indexes and white-paper detail pages have no hero image and use the existing `/blog/placeholder.png` Orbs cover. White-paper thumbnails belong to the listing, rather than the detail page's hero.
-- Blog articles use their resolved Contentful hero image and dimensions, with the same Orbs fallback if an image is missing or unresolved. Article metadata uses the actual publication date and resolved author. If an editorial description is missing, an excerpt comes from the article body.
+- Legal/contact pages, the blog index and white-paper detail pages have no hero image and share the home page's image in their locale (`/social/<locale>/home.png`, `defaultSocialImage`). Until the review of 14 December 2026 they used the blog's `/blog/placeholder.png` cover. White-paper thumbnails belong to the listing, rather than the detail page's hero.
+- Blog articles use their resolved Contentful hero image and dimensions, with the same fallback if an image is missing or unresolved. Article metadata uses the actual publication date and resolved author. If an editorial description is missing, an excerpt comes from the article body.
 - The preserved Tetra tutorial uses its opening image and remains undated and noindex.
 
 SVG hero artwork is rendered onto an opaque dark 1200×630 PNG canvas so sharing crawlers can load it directly. Original artwork is kept in place; only the social derivatives are generated. Rebuild the committed PNGs after a hero changes:

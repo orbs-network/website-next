@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { LiveStat } from '@/app/components/rebuild/live-stat'
 import { OrbsMark } from '@/components/icons'
 import { docsUrl, PORTAL_URL } from '@/app/lib/site'
+import { INTEGRATION_COUNTS } from '@/content/shared/integrations'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import type { LinkTarget, TagSpec, TagSpecs } from './compile'
@@ -22,6 +23,12 @@ import tagsJson from './tags.json'
  */
 
 type Renderer = (chunks: ReactNode) => ReactNode
+
+/*
+ * Both maps below also carry the counts the copy may name as `{venueCount}`
+ * and the like (`COPY_ARGUMENTS` in compile.ts), from the integration
+ * inventory, so a count is never typed into the copy by hand.
+ */
 
 const SPECS = tagsJson as Record<Locale, TagSpecs>
 
@@ -87,14 +94,14 @@ function renderSpec(locale: Locale, spec: TagSpec, chunks: ReactNode): ReactNode
   }
 }
 
-export function richTagsFromSpecs(locale: Locale, specs: Record<string, TagSpec>): Record<string, Renderer> {
+export function richTagsFromSpecs(locale: Locale, specs: Record<string, TagSpec>): Record<string, Renderer | number> {
   const map: Record<string, Renderer> = { ...PLAIN }
   for (const [name, spec] of Object.entries(specs)) map[name] = (chunks) => renderSpec(locale, spec, chunks)
-  return map
+  return { ...map, ...INTEGRATION_COUNTS }
 }
 
-/** Renderer map for one message: pass it as the second argument to `t.rich`. */
-export function richTags(locale: Locale, page: string, key: string): Record<string, Renderer> {
+/** Renderer map for one message, with the copy's counts: pass it as the second argument to `t.rich`. */
+export function richTags(locale: Locale, page: string, key: string): Record<string, Renderer | number> {
   return richTagsFromSpecs(locale, SPECS[locale][page]?.[key] ?? {})
 }
 
@@ -102,11 +109,11 @@ type TextRenderer = (chunks: string) => string
 
 /**
  * Handlers for `t.markup` where only text can go: metadata, `alt`,
- * `aria-label`. Keeps the words and drops every tag, including the `<wbr>`
+ * `aria-label`, plus the copy's counts. Keeps the words and drops every tag, including the `<wbr>`
  * break hints in the Japanese messages (`linebreak.ts`), which `t()` alone
  * would refuse to format.
  */
-export function textTags(locale: Locale, page: string, key: string): Record<string, TextRenderer> {
+export function textTags(locale: Locale, page: string, key: string): Record<string, TextRenderer | number> {
   const map: Record<string, TextRenderer> = {
     b: (c) => c,
     em: (c) => c,
@@ -115,5 +122,5 @@ export function textTags(locale: Locale, page: string, key: string): Record<stri
     wbr: () => '',
   }
   for (const name of Object.keys(SPECS[locale][page]?.[key] ?? {})) map[name] = (c) => c
-  return map
+  return { ...map, ...INTEGRATION_COUNTS }
 }

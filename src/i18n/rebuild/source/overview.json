@@ -211,15 +211,15 @@
    "where": "p"
   },
   "6f212e84c1": {
-   "en": "22 independent Guardians, each backed by its own stake and its Delegators' stake. Bar heights are illustrative",
-   "ko": "22개의 독립 가디언이 각자의 스테이크와 델리게이터의 스테이크로 뒷받침됩니다. 막대 높이는 예시입니다",
-   "ja": "22の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
+   "en": "21 independent Guardians, each backed by its own stake and its Delegators' stake. Bar heights are illustrative",
+   "ko": "21개의 독립 가디언이 각자의 스테이크와 델리게이터의 스테이크로 뒷받침됩니다. 막대 높이는 예시입니다",
+   "ja": "21の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
    "where": "attr:aria-label"
   },
   "4f12bdeb03": {
-   "en": "22 elected Guardians",
-   "ko": "선출된 가디언 22개",
-   "ja": "選出された22のガーディアン",
+   "en": "21 elected Guardians",
+   "ko": "선출된 가디언 21개",
+   "ja": "選出された21のガーディアン",
    "where": "span"
   },
   "8918329544": {

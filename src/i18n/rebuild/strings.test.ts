@@ -212,9 +212,10 @@ describe('richTags', () => {
           const key = keys[ns]?.[hash] ?? `_${hash}`
           const m = compiled.messages[locale][ns][key]
           const args = Object.fromEntries([...m.matchAll(/\{(\w+)\}/g)].map(([whole, name]) => [name, whole]))
+          // Arguments last: a count renders as its placeholder, so the text compares with the source.
           const text = createTranslator({ locale, messages: { m } }).markup('m', {
-            ...args,
             ...textTags(locale, ns, key),
+            ...args,
           })
           if (text.replace(/\s+/g, '') !== visible(segment[locale]).replace(/\s+/g, ''))
             bad.push(`${locale} ${ns}.${key}`)

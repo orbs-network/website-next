@@ -25,7 +25,7 @@
       "audits": "セキュリティ監査",
       "backToTop": "ページトップへ",
       "blog": "ブログ",
-      "blurb": "Orbsは、オンチェーン金融向けの<wbr></wbr>取引インフラを<wbr></wbr>提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支えています。Orbsの<wbr></wbr>各プロダクトを<wbr></wbr>通じて、30以上の<wbr></wbr>取引所が<wbr></wbr>10以上の<wbr></wbr>ブロックチェーン上で<wbr></wbr>稼働しています。<t0>11億</t0>ORBSの<wbr></wbr>ステーキングに<wbr></wbr>よって、ネットワークの<wbr></wbr>セキュリティが<wbr></wbr>確保されています。プロジェクトは<wbr></wbr>2017年に<wbr></wbr>始動し、メインネットは<wbr></wbr>2019年から<wbr></wbr>稼働しています。",
+      "blurb": "Orbsは、オンチェーン金融向けの<wbr></wbr>取引インフラを<wbr></wbr>提供しています。分散型レイヤー3ネットワークが、dPERPS、dSPOT、Execution Servicesを<wbr></wbr>支えています。Orbsの<wbr></wbr>各プロダクトを<wbr></wbr>通じて、{venueCount}の<wbr></wbr>取引所が<wbr></wbr>{chainCount}の<wbr></wbr>ブロックチェーン上で<wbr></wbr>稼働しています。<t0>11億</t0>ORBSの<wbr></wbr>ステーキングに<wbr></wbr>よって、ネットワークの<wbr></wbr>セキュリティが<wbr></wbr>確保されています。プロジェクトは<wbr></wbr>2017年に<wbr></wbr>始動し、メインネットは<wbr></wbr>2019年から<wbr></wbr>稼働しています。",
       "brandAssets": "ブランドアセット",
       "burnTracker": "バーントラッカー",
       "cookies": "Cookieポリシー",
@@ -378,7 +378,7 @@
         "title": "対象"
       },
       "boilerplate": {
-        "text": "Orbsは、オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラを<wbr></wbr>構築しています。dPERPSを<wbr></wbr>使えば、誰でも<wbr></wbr>自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げられます。dSPOTは、あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>注文<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>追加します。同じ<wbr></wbr>スタックが、Orbs Agenticを<wbr></wbr>通じて<wbr></wbr>AIエージェントに、Orbs Institutionalを<wbr></wbr>通じて<wbr></wbr>機関投資家にも<wbr></wbr>提供されています。Orbsは<wbr></wbr>ステークされた<wbr></wbr>ORBSに<wbr></wbr>よって<wbr></wbr>保護された<wbr></wbr>独自の<wbr></wbr>分散型L3ネットワーク上で<wbr></wbr>稼働し、10以上の<wbr></wbr>チェーンに<wbr></wbr>またがる<wbr></wbr>30以上の<wbr></wbr>取引所で<wbr></wbr>利用されています。2019年から<wbr></wbr>メインネット稼働。",
+        "text": "Orbsは、オンチェーン金融の<wbr></wbr>ための<wbr></wbr>ホワイトラベル取引インフラを<wbr></wbr>構築しています。dPERPSを<wbr></wbr>使えば、誰でも<wbr></wbr>自社ブランドで<wbr></wbr>無期限先物取引所を<wbr></wbr>立ち上げられます。dSPOTは、あらゆる<wbr></wbr>DEX、ウォレット、アプリに<wbr></wbr>集約された<wbr></wbr>流動性と<wbr></wbr>高度な<wbr></wbr>注文<wbr></wbr>（指値、TWAP、ストップロス、テイクプロフィット）を<wbr></wbr>追加します。同じ<wbr></wbr>スタックが、Orbs Agenticを<wbr></wbr>通じて<wbr></wbr>AIエージェントに、Orbs Institutionalを<wbr></wbr>通じて<wbr></wbr>機関投資家にも<wbr></wbr>提供されています。Orbsは<wbr></wbr>ステークされた<wbr></wbr>ORBSに<wbr></wbr>よって<wbr></wbr>保護された<wbr></wbr>独自の<wbr></wbr>分散型L3ネットワーク上で<wbr></wbr>稼働し、{chainCount}の<wbr></wbr>チェーンに<wbr></wbr>またがる<wbr></wbr>{venueCount}の<wbr></wbr>取引所で<wbr></wbr>利用されています。2019年から<wbr></wbr>メインネット稼働。",
         "title": "ボイラープレート"
       },
       "copy": "コピー",
@@ -561,12 +561,13 @@
     "econ": {
       "custody": "トレーダー自身が<wbr></wbr>資産を<wbr></wbr>管理",
       "custodyLabel": "カストディ",
+      "custodyNote": "詳しくは<wbr></wbr><t0>セキュリティと<wbr></wbr>監査</t0>の<wbr></wbr>ページで<wbr></wbr>紹介しています",
       "earnings": "手数料を<wbr></wbr>自由に<wbr></wbr>設定",
       "earningsLabel": "あなたの<wbr></wbr>収益",
       "earningsNote": "パートナーポータルで<wbr></wbr>手数料を<wbr></wbr>設定し、収益を<wbr></wbr>指定の<wbr></wbr>ウォレットで<wbr></wbr>受け取れます",
       "where": "すべての<wbr></wbr>EVMチェーンに<wbr></wbr>対応",
       "whereLabel": "対応チェーン",
-      "whereNote": "すでに<wbr></wbr>8つ以上の<wbr></wbr>チェーンで<wbr></wbr>無期限先物取引が<wbr></wbr>稼働中"
+      "whereNote": "すでに<wbr></wbr>{perpsChainCount}の<wbr></wbr>チェーンで<wbr></wbr>無期限先物取引が<wbr></wbr>稼働中"
     },
     "engine": {
       "api": "REST・WebSocket",
@@ -973,25 +974,29 @@
     },
     "card": {
       "chain": "チェーン",
-      "solver": "ソルバー"
+      "liquidity": "流動性ソース",
+      "tool": "ツール",
+      "tradingview": "dPERPS取引画面の<wbr></wbr>チャート"
     },
     "filter": {
       "all": "すべて",
       "chains": "チェーン",
-      "dsltp": "損切り・利確注文",
+      "dperps": "dPERPS取引所",
+      "dspot": "dSPOT取引所",
       "label": "カテゴリーで絞り込み",
-      "solvers": "ソルバー"
+      "liquidity": "流動性ソース",
+      "tools": "ツールと<wbr></wbr>連携"
     },
     "hero": {
       "breadcrumbHome": "ホーム",
       "breadcrumbLabel": "パンくずリスト",
       "eyebrow": "[ エコシステム ]",
-      "lead": "Orbsネットワーク上で<wbr></wbr>dPERPS、dSPOT、損切り・利確注文を<wbr></wbr>稼働させている<wbr></wbr>取引所、ソルバー、チェーンです。",
+      "lead": "Orbsネットワーク上で<wbr></wbr>dSPOTと<wbr></wbr>dPERPSを<wbr></wbr>稼働させている<wbr></wbr>取引所、流動性ソース、チェーンです。",
       "title": "Orbs上に<wbr></wbr>構築"
     },
     "meta": {
-      "description": "Orbs上でdPERPS、dSPOT、損切り・利確注文を稼働させているDEX、ソルバー、チェーンをご紹介します。",
-      "title": "エコシステム：Orbs上で稼働する取引所、ソルバー、チェーン | Orbs"
+      "description": "Orbs上でdSPOTとdPERPSを稼働させているDEX、流動性ソース、チェーンをご紹介します。",
+      "title": "エコシステム：Orbs上で稼働する取引所、流動性ソース、チェーン | Orbs"
     }
   },
   "execution-services": {
@@ -1398,11 +1403,11 @@
       "anyChain": "+ あらゆる<wbr></wbr>EVMチェーン",
       "builtOn": "Orbs上に<wbr></wbr>構築",
       "chains": "あらゆる<wbr></wbr>EVMチェーンに<wbr></wbr>対応",
-      "chainsLabel": "すでに<wbr></wbr>8つ以上の<wbr></wbr>チェーンで<wbr></wbr>無期限先物取引が<wbr></wbr>稼働中",
+      "chainsLabel": "すでに<wbr></wbr>{perpsChainCount}の<wbr></wbr>チェーンで<wbr></wbr>無期限先物取引が<wbr></wbr>稼働中",
       "liveOn": "無期限先物取引の<wbr></wbr>対応チェーン",
       "markets": "700以上の<wbr></wbr>取引市場",
       "marketsLabel": "暗号資産から<wbr></wbr>トークン化株式まで",
-      "venues": "7つの<wbr></wbr>無期限先物取引所",
+      "venues": "{perpsVenueCount}の<wbr></wbr>無期限先物取引所",
       "venuesLabel": "Orbsの<wbr></wbr>インフラを<wbr></wbr>活用する<wbr></wbr>無期限先物取引所"
     },
     "spot": {
@@ -1663,7 +1668,7 @@
     "proof": {
       "chains": "あらゆる<wbr></wbr>EVMチェーンに<wbr></wbr>対応",
       "chainsLabel": "稼働チェーン数",
-      "line": "累計処理額140億ドル以上。現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働。Orbsの<wbr></wbr>全プロダクトで<wbr></wbr>30以上の<wbr></wbr>取引所に<wbr></wbr>導入。",
+      "line": "累計処理額140億ドル以上。現物プロダクトは<wbr></wbr>2023年から<wbr></wbr>稼働。Orbsの<wbr></wbr>全プロダクトで<wbr></wbr>{venueCount}の<wbr></wbr>取引所に<wbr></wbr>導入。",
       "venues": "Orbs全プロダクトでの<wbr></wbr>取引所導入数",
       "volume": "累計取引量"
     }
@@ -1800,8 +1805,8 @@
     "security": {
       "body": "Orbsネットワークは<wbr></wbr>独立した<wbr></wbr>ガーディアンが<wbr></wbr>運用し、Proof of Stakeと<wbr></wbr>ORBSの<wbr></wbr>委任に<wbr></wbr>よって<wbr></wbr>保護されています。単一の<wbr></wbr>運用者に<wbr></wbr>依存しないため、機関投資家向けオンチェーンファイナンスに<wbr></wbr>必要な<wbr></wbr>レジリエンスを<wbr></wbr>提供します。",
       "eyebrow": "[ ネットワークセキュリティ ]",
-      "guardians": "選出された<wbr></wbr>22の<wbr></wbr>ガーディアン",
-      "label": "22の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
+      "guardians": "選出された<wbr></wbr>21の<wbr></wbr>ガーディアン",
+      "label": "21の独立したガーディアン。それぞれが自身のステークとデリゲーターのステークに支えられている。棒の高さはイメージです",
       "noSingleOperator": "単一の<wbr></wbr>運用者なし",
       "stake": "各ガーディアンを<wbr></wbr>支える<wbr></wbr>ステーク<wbr></wbr>（イメージ）",
       "title": "分散型の<wbr></wbr>執行。機関投資家の<wbr></wbr>ために。"
@@ -1814,7 +1819,7 @@
     },
     "committee": {
       "guardians": "Ethereum上の<wbr></wbr>選出ガーディアン",
-      "label": "Orbs L3ネットワークを取り囲む22の選出ガーディアン。それぞれをデリゲーターが支えています",
+      "label": "Orbs L3ネットワークを取り囲む21の選出ガーディアン。それぞれをデリゲーターが支えています",
       "live": "稼働中",
       "staked": "ステーク済みORBS",
       "title": "選出委員会"
@@ -1884,7 +1889,7 @@
         "title": "Ethereumと<wbr></wbr>Polygonでの<wbr></wbr>ステーキング"
       },
       "step5": {
-        "body": "一般委員会<wbr></wbr>（General committee）は、委任ステーク量の<wbr></wbr>上位22の<wbr></wbr>ガーディアンで<wbr></wbr>構成されます。認定委員会<wbr></wbr>（Certified committee）は<wbr></wbr>本人確認を<wbr></wbr>加えた<wbr></wbr>もので、規制要件の<wbr></wbr>ある<wbr></wbr>アプリ向けです。",
+        "body": "一般委員会<wbr></wbr>（General committee）は、委任ステーク量の<wbr></wbr>上位21の<wbr></wbr>ガーディアンで<wbr></wbr>構成されます。認定委員会<wbr></wbr>（Certified committee）は<wbr></wbr>本人確認を<wbr></wbr>加えた<wbr></wbr>もので、規制要件の<wbr></wbr>ある<wbr></wbr>アプリ向けです。",
         "title": "2つの<wbr></wbr>選挙委員会"
       },
       "step6": {
@@ -1908,7 +1913,7 @@
       "note": "各ガーディアンが、デリゲーターとの<wbr></wbr>分配比率を<wbr></wbr>独自に<wbr></wbr>設定します。",
       "point1": "報酬は<wbr></wbr>プロトコルに<wbr></wbr>よって、ガーディアンと<wbr></wbr>デリゲーターに<wbr></wbr>直接、継続的に<wbr></wbr>分配されます。",
       "point2": "ステーキング画面から<wbr></wbr>いつでも<wbr></wbr>請求できます。請求は<wbr></wbr>オンチェーントランザクションなので、ガス代を<wbr></wbr>見て<wbr></wbr>タイミングを<wbr></wbr>選びましょう。",
-      "point3": "報酬、手数料、ブートストラップ基金の<wbr></wbr>対象と<wbr></wbr>なるのは、上位22の<wbr></wbr>選出ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターのみです。",
+      "point3": "報酬、手数料、ブートストラップ基金の<wbr></wbr>対象と<wbr></wbr>なるのは、上位21の<wbr></wbr>選出ガーディアンと<wbr></wbr>その<wbr></wbr>デリゲーターのみです。",
       "pool": "委任ステーク総額に<wbr></wbr>対し、<br></br>毎年<wbr></wbr>支払い",
       "title": "ステーキング報酬の<wbr></wbr>分配方法"
     },

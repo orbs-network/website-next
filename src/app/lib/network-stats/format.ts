@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/locales'
  * `1.1B` to Japanese readers, where the copy writes 11億).
  */
 export const STAKE_FALLBACK = 1.1e9
-export const GUARDIANS_FALLBACK = '22'
+export const GUARDIANS_FALLBACK = '21'
 
 /**
  * The stake figure as the copy writes it (SPEC Appendix B): `1.2B` in
