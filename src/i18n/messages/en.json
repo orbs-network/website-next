@@ -1731,7 +1731,9 @@
         "description": "Bring aggregated liquidity, advanced spot orders and perpetual futures into your venue. Explore Orbs execution and the SushiSwap case study."
       },
       "hero": {
-        "eyebrow": "[Venues]",
+        "eyebrow": "[ Venues ]",
+        "breadcrumbHome": "Home",
+        "breadcrumbLabel": "Breadcrumb",
         "headline": "Your venue. More ways to trade.",
         "intro": "Give professional traders, institutional desks and asset managers the execution tools they expect within your platform. Orbs combines aggregated liquidity, advanced spot orders and perpetual futures, so your team can focus on its clients and trading experience rather than building the underlying stack.",
         "cta": "Talk to us",
@@ -1752,10 +1754,10 @@
         }
       },
       "partners": {
-        "title": "[Partner venues]"
+        "title": "[ Partner venues ]"
       },
       "caseStudy": {
-        "eyebrow": "[Case study / SushiSwap]",
+        "eyebrow": "[ Case study / SushiSwap ]",
         "title": "Advanced spot execution, inside SushiSwap.",
         "body": "SushiSwap brings Orbs-powered spot execution into its trading experience, combining liquidity aggregation with advanced order types. Traders can place limit orders, spread trades over time and set automated stop loss and take profit conditions from the venue they already use.\n\nControl over price, timing and exits is central to professional execution. Within SushiSwap, dSPOT lets traders set a target price, split larger orders over time to help reduce price impact, and automate exit conditions without moving to a separate application.",
         "rollout": "SushiSwap’s stop loss and take profit rollout covered {chains}.",
