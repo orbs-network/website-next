@@ -1,0 +1,814 @@
+/*
+ * The rebuilt Venues page ("For Exchanges & Wallets"), on the Institutional
+ * page's system (design QA, 16 Dec 2026: "use the Institutional page as the
+ * design reference"). The shared rules are institutional.css's, at the values
+ * they resolve to there after its cascade, under this page's scope: type
+ * scale, eyebrows, buttons, section rhythm, the stats band (`ip-stats`), the
+ * logo row (`r21-venues`), the two-column split and the closing band. Only
+ * the bow tie (`.vb`), the logo grid (`.vn-logo-row`) and the case-study card
+ * (`.vn-card`) are this page's own.
+ *
+ * Route CSS: imported by `rebuild-venues.tsx`, so it ships with this page
+ * only. Everything is scoped under `.rb-venues`, which must sit directly
+ * inside `<main id="main">` with the sections as its direct children.
+ * Media queries in em (px / 16), so they follow the reader's text size.
+ */
+
+.rb-venues {
+  font-family: var(--rb-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rb-fg);
+  background: var(--rb-bg);
+  -webkit-font-smoothing: antialiased;
+  /* Step numbers and rules, as institutional.css (reference r21a.css). */
+  --r21-num: #3346f2;
+  --r21-rule: #d4d5da;
+}
+html.dark .rb-venues {
+  --r21-num: #8e9bff;
+  --r21-rule: #3a3a44;
+}
+.rb-venues *,
+.rb-venues *::before,
+.rb-venues *::after {
+  box-sizing: border-box;
+}
+.rb-venues img,
+.rb-venues svg {
+  display: block;
+  max-width: 100%;
+}
+.rb-venues a {
+  color: inherit;
+  text-decoration: none;
+}
+.rb-venues p {
+  margin: 0 0 1em;
+}
+.rb-venues h1,
+.rb-venues h2,
+.rb-venues h3 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rb-venues h1 {
+  font-size: clamp(2.4rem, 1rem + 3.5vw, 4.1rem);
+  line-height: 1.06;
+}
+.rb-venues h2 {
+  font-size: clamp(2rem, 1.1rem + 2.4vw, 3.15rem);
+}
+.rb-venues :focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 3px;
+}
+.rb-venues .rb-wrap {
+  width: 100%;
+  max-width: var(--rb-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.rb-venues .section {
+  padding: var(--rb-section) 0;
+  position: relative;
+}
+.rb-venues .section.tight {
+  padding: calc(var(--rb-section) * 0.6) 0;
+}
+.rb-venues .section.line-top {
+  border-top: 1px solid var(--rb-line);
+}
+.rb-venues .lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--rb-fg-2);
+  max-width: 720px;
+  text-wrap: pretty;
+}
+.rb-venues .eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rb-eyebrow);
+  margin-bottom: 22px;
+}
+.rb-venues > section:first-of-type .eyebrow {
+  color: var(--rb-accent);
+}
+.rb-venues .dots {
+  background-image: radial-gradient(circle, rgba(18, 18, 20, 0.22) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+}
+html.dark .rb-venues .dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1.3px);
+}
+
+/* Buttons and links (institutional.css, as resolved there in each theme). */
+.rb-venues .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--rb-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+  border: 1px solid var(--rb-fg);
+  background: transparent;
+  color: var(--rb-fg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.rb-venues .btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.rb-venues .btn:hover svg {
+  transform: translateX(3px);
+}
+.rb-venues .btn-primary {
+  background: #5161dc;
+  border-color: #5161dc;
+  color: #fff;
+}
+.rb-venues .btn-primary:hover {
+  background: #3346f2;
+  border-color: #3346f2;
+  color: #fff;
+}
+html.dark .rb-venues .btn-primary:hover {
+  background: #6f7ff0;
+  border-color: #6f7ff0;
+}
+.rb-venues .btn-ghost:hover {
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+html.dark .rb-venues .closing .btn-ghost {
+  border-color: #fff;
+  color: #fff;
+}
+html.dark .rb-venues .closing .btn-ghost:hover {
+  border-color: var(--rb-peri-300);
+  color: var(--rb-peri-300);
+}
+.rb-venues .link-quiet {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.rb-venues .link-quiet:hover {
+  color: var(--rb-accent);
+}
+.rb-venues a.x-link::after {
+  content: '\2197';
+  display: inline-block;
+  margin-left: 0.28em;
+  font-size: 0.82em;
+  line-height: 1;
+  font-weight: 400;
+  opacity: 0.72;
+  transition: transform 0.15s;
+}
+.rb-venues a.x-link:hover::after {
+  transform: translate(1px, -1px);
+}
+.rb-venues .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 36px;
+}
+@media (max-width: 37.5em) {
+  .rb-venues .btn {
+    min-height: 46px;
+  }
+  .rb-venues .cta-row .link-quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Hero: copy and the bow tie, the art leading on desktop as Institutional's mesh does. */
+.rb-venues .hero {
+  position: relative;
+  overflow: hidden;
+  /* The stats band follows with no top padding of its own, so this is the whole gap. */
+  padding: clamp(28px, 3.6vw, 56px) 0 clamp(36px, 4vw, 60px);
+}
+.rb-venues .hero.dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(246, 246, 246, 0) 55%, var(--rb-bg));
+  pointer-events: none;
+}
+html.dark .rb-venues .hero.dots::after {
+  background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
+}
+.rb-venues .hero .rb-wrap {
+  position: relative;
+  z-index: 1;
+}
+.rb-venues .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+@media (min-width: 60.0625em) {
+  .rb-venues .hero-grid {
+    /* Even columns, not Institutional's 0.8/1.2: the bow tie is twice as wide as it is tall. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .rb-venues .hero-grid > .vb {
+    order: -1;
+  }
+}
+.rb-venues .hero h1 {
+  max-width: 14ch;
+}
+.rb-venues .hero .lead {
+  margin-top: 28px;
+  max-width: 62ch;
+}
+.rb-venues .breadcrumb {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rb-venues .breadcrumb a:hover {
+  color: var(--rb-accent);
+}
+@media (max-width: 37.5em) {
+  .rb-venues.rb-venues .vn-hero {
+    padding-top: 16px;
+  }
+  .rb-venues.rb-venues .vn-hero .breadcrumb {
+    margin-bottom: 14px;
+  }
+  .rb-venues.rb-venues .vn-hero .eyebrow {
+    margin-bottom: 12px;
+  }
+  .rb-venues.rb-venues .vn-hero h1 {
+    font-size: clamp(26px, 7.9vw, 32px);
+    line-height: 1.1;
+    max-width: none;
+  }
+  .rb-venues.rb-venues .vn-hero .lead {
+    margin-top: 16px;
+  }
+  .rb-venues.rb-venues .vn-hero .cta-row {
+    margin-top: 22px;
+  }
+  .rb-venues.rb-venues .vn-hero .hero-grid {
+    gap: 28px;
+  }
+}
+
+/*
+ * The bow tie (venues-bowtie.tsx). Lines and nodes in the page's ink, the
+ * wings in the Orbs gradient (its cyan deepened on light, where #2cedfc all
+ * but vanished), packets in Orbs blue.
+ */
+.rb-venues .vb {
+  --vb-ax: rgba(18, 18, 20, 0.42);
+  --vb-g3: #13a9c4;
+  color: var(--rb-fg);
+}
+html.dark .rb-venues .vb {
+  --vb-ax: rgba(250, 250, 251, 0.42);
+  --vb-g3: #2cedfc;
+}
+.rb-venues .vb svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.rb-venues .vb :is(line, path) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rb-venues .vb .ax {
+  stroke: var(--vb-ax);
+  stroke-dasharray: 2 4;
+  opacity: 0.8;
+}
+.rb-venues .vb .ax-v {
+  opacity: 0.55;
+}
+.rb-venues .vb .drop {
+  stroke: var(--vb-ax);
+  stroke-dasharray: 2 4;
+  opacity: 0.45;
+}
+.rb-venues .vb .wing {
+  stroke: url(#rbv-wing);
+  stroke-width: 1.3;
+}
+.rb-venues .vb .g1 {
+  stop-color: #3346f2;
+}
+.rb-venues .vb .g2 {
+  stop-color: #dc8ae0;
+}
+.rb-venues .vb .g3 {
+  stop-color: var(--vb-g3);
+}
+.rb-venues .vb .nd,
+.rb-venues .vb .hub {
+  fill: var(--rb-fg);
+}
+.rb-venues .vb .ring {
+  fill: none;
+  stroke: var(--rb-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  /* One pulse per packet reaching the venue: each spends 1.3s on its way in, one leaves every 1.8s. */
+  animation: rbv-ring 1.8s ease-out 1.3s infinite;
+}
+.rb-venues .vb .pk {
+  fill: var(--rb-accent);
+  opacity: 0;
+  transform-box: view-box;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--rb-accent) 55%, transparent));
+  /* Longhands: the build rewrites a shorthand with no name in it to `animation: none`. */
+  animation-duration: 7.2s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.rb-venues .vb .pk-a {
+  animation-name: rbv-run-a;
+}
+.rb-venues .vb .pk-b {
+  animation-name: rbv-run-b;
+  animation-delay: 1.8s;
+}
+.rb-venues .vb .pk-c {
+  animation-name: rbv-run-c;
+  animation-delay: 3.6s;
+}
+.rb-venues .vb .pk-d {
+  animation-name: rbv-run-d;
+  animation-delay: 5.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-venues .vb .pk {
+    display: none;
+  }
+  .rb-venues .vb .ring {
+    animation: none;
+  }
+}
+@media (max-width: 60em) {
+  .rb-venues .vb svg {
+    max-width: 520px;
+  }
+}
+
+/* Each packet: in along one wing edge to the venue (327, 170), out along another. */
+@keyframes rbv-run-a {
+  0% {
+    transform: translate(51px, 54px);
+    opacity: 0;
+  }
+  3%,
+  33% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate(327px, 170px);
+  }
+  36%,
+  100% {
+    transform: translate(613px, 294px);
+    opacity: 0;
+  }
+}
+@keyframes rbv-run-b {
+  0% {
+    transform: translate(165px, 236px);
+    opacity: 0;
+  }
+  3%,
+  33% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate(327px, 170px);
+  }
+  36%,
+  100% {
+    transform: translate(491px, 100px);
+    opacity: 0;
+  }
+}
+@keyframes rbv-run-c {
+  0% {
+    transform: translate(51px, 286px);
+    opacity: 0;
+  }
+  3%,
+  33% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate(327px, 170px);
+  }
+  36%,
+  100% {
+    transform: translate(491px, 240px);
+    opacity: 0;
+  }
+}
+@keyframes rbv-run-d {
+  0% {
+    transform: translate(165px, 104px);
+    opacity: 0;
+  }
+  3%,
+  33% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate(327px, 170px);
+  }
+  36%,
+  100% {
+    transform: translate(613px, 46px);
+    opacity: 0;
+  }
+}
+@keyframes rbv-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  55%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Stats band (institutional.css `ip-stats r13-even`), three across at every width. */
+.rb-venues .vn-proof {
+  padding-top: 0;
+}
+.rb-venues .ip-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rb-line-2);
+  background: var(--rb-surface);
+}
+.rb-venues .ip-stats > div {
+  padding: 30px 22px 26px;
+  border-right: 1px solid var(--rb-line);
+  min-width: 0;
+}
+.rb-venues .ip-stats > div:last-child {
+  border-right: 0;
+}
+.rb-venues .ip-stats .fig {
+  display: block;
+  font-size: clamp(1.5rem, 1.05rem + 1.3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--rb-fg);
+  font-variant-numeric: tabular-nums;
+}
+.rb-venues .ip-stats .lbl {
+  margin-top: 14px;
+  font: 500 11px var(--rb-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+}
+/* A phone keeps the three figures in one compact row rather than stacking them a screen tall. */
+@media (max-width: 37.5em) {
+  .rb-venues .ip-stats > div {
+    padding: 18px 12px 16px;
+  }
+  .rb-venues .ip-stats .fig {
+    font-size: clamp(1.3rem, 0.9rem + 2vw, 1.6rem);
+  }
+  .rb-venues .ip-stats .lbl {
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+}
+/* At 320px "Processed" is wider than its cell at the phone tracking; tighten it so it never splits. */
+@media (max-width: 23.75em) {
+  .rb-venues .ip-stats > div {
+    padding-inline: 9px;
+  }
+  .rb-venues .ip-stats .lbl {
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Partner logos (institutional.css `r21-venues`), each wordmark at its own optical height. */
+.rb-venues .vn-logos {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(28px, 3.4vw, 40px);
+  border-top: 1px solid var(--rb-line);
+  text-align: center;
+}
+.rb-venues .vn-logos .ip-words-cap {
+  margin: 0 0 26px;
+  font: 500 11px var(--rb-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+}
+.rb-venues .vn-logo-row {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1040px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.rb-venues .vn-logo-row li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+.rb-venues .lg {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.rb-venues .lg img {
+  height: var(--h, 24px);
+  width: auto;
+  flex: none;
+}
+.rb-venues .vn-logo-row .lg {
+  opacity: 0.9;
+}
+.rb-venues .thm-d {
+  display: none !important;
+}
+html.dark .rb-venues .thm-l {
+  display: none !important;
+}
+html.dark .rb-venues .thm-d {
+  display: block !important;
+}
+@media (max-width: 61.25em) {
+  .rb-venues .vn-logo-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+/* Two even columns on a phone; the marks come down by a sixth so PancakeSwap fits a 320px column. */
+@media (max-width: 37.5em) {
+  .rb-venues .vn-logos .ip-words-cap {
+    margin-bottom: 20px;
+  }
+  .rb-venues .vn-logo-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+  .rb-venues .vn-logo-row .lg img {
+    height: calc(var(--h, 24px) * 0.84);
+  }
+}
+
+/* Case study: the copy beside a card of its three highlights (Institutional's flow card, `rvc-xf`). */
+.rb-venues .two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+@media (max-width: 56.25em) {
+  .rb-venues .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rb-venues .vn-case h2 {
+  max-width: 16ch;
+}
+.rb-venues .vn-case .lead {
+  margin: 24px 0 0;
+}
+.rb-venues .vn-case .lead + p {
+  margin: 16px 0 0;
+  max-width: 720px;
+  color: var(--rb-fg-2);
+  text-wrap: pretty;
+}
+.rb-venues .vn-card {
+  position: relative;
+  background: var(--rb-surface);
+  border: 1px solid var(--rb-line-2);
+  box-shadow: 0 36px 70px -56px rgba(20, 24, 40, 0.4);
+}
+html.dark .rb-venues .vn-card {
+  box-shadow: none;
+}
+.rb-venues .vn-card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 2px;
+  background: var(--rb-grad-line);
+}
+.rb-venues .vn-card .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rb-line);
+}
+.rb-venues .vn-card .chip {
+  font: 500 11px var(--rb-sans);
+  letter-spacing: 0.03em;
+  padding: 6px 10px;
+  border: 1px solid var(--rb-line-2);
+  color: var(--rb-fg-2);
+  white-space: nowrap;
+}
+.rb-venues .vn-points {
+  list-style: none;
+  margin: 0;
+  padding: 4px 24px;
+}
+.rb-venues .vn-points li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px 0;
+}
+.rb-venues .vn-points li + li {
+  border-top: 1px solid var(--r21-rule);
+}
+.rb-venues .vn-points .n {
+  font: 500 12px/1 var(--rb-mono);
+  letter-spacing: 0.04em;
+  color: var(--r21-num);
+  padding-top: 5px;
+}
+.rb-venues .vn-points p {
+  margin: 0;
+}
+.rb-venues .vn-points .t {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--rb-fg);
+}
+.rb-venues .vn-points .m {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rb-muted);
+}
+.rb-venues .vn-card .ft {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--rb-line);
+}
+@media (max-width: 37.5em) {
+  .rb-venues .vn-card .hd {
+    padding: 16px 18px;
+  }
+  .rb-venues .vn-points {
+    padding: 2px 18px;
+  }
+  .rb-venues .vn-points li {
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .rb-venues .vn-points .t {
+    font-size: 15.5px;
+  }
+  .rb-venues .vn-card .ft {
+    padding: 16px 18px 18px;
+  }
+  .rb-venues .vn-card .ft .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Closing band (institutional.css `.closing`): ink in dark, the light surface in light. */
+.rb-venues .closing {
+  background: var(--rb-ink);
+  color: #fff;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: clamp(52px, 5vw, 72px);
+  box-shadow:
+    inset 0 1px 0 var(--rb-line),
+    inset 0 -1px 0 var(--rb-line);
+}
+.rb-venues .closing::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--rb-grad-line);
+}
+.rb-venues .closing .glow {
+  position: absolute;
+  width: 1000px;
+  height: 1000px;
+  left: 50%;
+  top: 115%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(94, 117, 232, 0.38), rgba(218, 136, 222, 0.18) 50%, transparent 72%);
+}
+.rb-venues .closing .rb-wrap {
+  position: relative;
+}
+.rb-venues .closing h2 {
+  max-width: 24ch;
+  margin: 0 auto;
+}
+@media (min-width: 37.5625em) {
+  .rb-venues .closing .vn-phrase {
+    white-space: nowrap;
+  }
+}
+.rb-venues .closing .cta-row {
+  justify-content: center;
+  margin-top: 32px;
+}
+html:not(.dark) .rb-venues .closing {
+  background-color: var(--rb-surface);
+  color: var(--rb-fg);
+  border-top: 1px solid var(--rb-line);
+  border-bottom: 1px solid var(--rb-line);
+  box-shadow: none;
+}
+html:not(.dark) .rb-venues .closing .glow {
+  opacity: 0.35;
+}
+html:not(.dark) .rb-venues .closing .btn-ghost:not(:hover) {
+  border-color: var(--rb-fg);
+  color: var(--rb-fg);
+}
+
+/* Phones: the Institutional page's tighter rhythm, and its centred section heads. */
+@media (max-width: 37.5em) {
+  .rb-venues > section.section:not(.vn-proof) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .rb-venues > section.vn-proof {
+    padding-bottom: 56px;
+  }
+  .rb-venues.rb-venues .closing h2 {
+    font-size: clamp(26px, 7.9vw, 32px);
+  }
+}
+@media (max-width: 47.4375em) {
+  .rb-venues .closing .cta-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
