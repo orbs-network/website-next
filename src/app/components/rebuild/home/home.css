@@ -2380,7 +2380,8 @@ html.dark .rb-home .hero.dots::after {
   now 1.3:1; 1.23:1 in dark, now 1.13:1), and where the text has a column of
   its own the grid fades out behind it, leaving the dots around the screen.
 */
-.rb-home .hero.dots {
+/* `html body`: the theme's `html.dark .rb-home .dots` would otherwise outrank this. */
+html body .rb-home .hero.dots {
   --rb-hero-dot: rgba(18, 18, 20, 0.12);
   background-image: radial-gradient(circle, var(--rb-hero-dot) 1px, transparent 1.3px);
 }
@@ -2388,7 +2389,7 @@ html.dark .rb-home .hero.dots {
   --rb-hero-dot: rgba(255, 255, 255, 0.055);
 }
 @media (min-width: 60.0625em) {
-  .rb-home .hero.dots {
+  html body .rb-home .hero.dots {
     background-image:
       radial-gradient(ellipse 30% 58% at 23% 46%, var(--rb-bg) 45%, transparent 100%),
       radial-gradient(circle, var(--rb-hero-dot) 1px, transparent 1.3px);
@@ -3939,7 +3940,7 @@ html body .rb-home .sw[data-sw][data-k='swap'] .sw-prog i:nth-child(4) {
   wanted here, or the line would float 12px above the cards.
 */
 @media (max-width: 37.5em) {
-  html body .rb-home .why-grid.rb-carousel-row {
+  html body main .rb-home .why-grid {
     row-gap: 0 !important;
   }
   html body .rb-home .why-grid::before {
