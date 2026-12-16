@@ -334,6 +334,35 @@ export const GuidesSwipe: Story = {
   },
 }
 
+/**
+ * "Built for best execution" on a phone: a swipe row with the home page's cue
+ * (design QA, 16 Dec), with no scrollbar of its own; the count follows a swipe.
+ */
+export const BestExecutionSwipe: Story = {
+  render: () => (
+    <SwipeRow className="feature-grid r13-fg3 r15-row rvb-best" swipeLabel={en.common.script.swipe}>
+      {(['pricing', 'custody', 'settlement'] as const).map((id) => (
+        <div key={id}>
+          <div className="r15-ill" />
+          <h4>{en.dspot.best[id].title}</h4>
+          <p>{en.dspot.best[id].body}</p>
+        </div>
+      ))}
+    </SwipeRow>
+  ),
+  play: async ({ canvasElement }) => {
+    const row = canvasElement.querySelector('.rvb-best') as HTMLElement
+    const cue = canvasElement.querySelector('.r16-swipe-cue') as HTMLElement
+    await waitFor(() => expect(cue).toHaveClass('on'))
+    await expect(cue.querySelector('.n')).toHaveTextContent('1 / 3')
+    await expect(getComputedStyle(row).scrollbarWidth).toBe('none')
+    // No room taken by a scrollbar under the cards.
+    await expect(row.offsetHeight - row.clientHeight).toBe(0)
+    row.scrollLeft = row.scrollWidth
+    await waitFor(() => expect(cue.querySelector('.n')).toHaveTextContent('3 / 3'))
+  },
+}
+
 /** The hero note stacks (and drops its "/") once its two parts no longer fit on one line. */
 export const HeroNoteWraps: Story = {
   render: () => (

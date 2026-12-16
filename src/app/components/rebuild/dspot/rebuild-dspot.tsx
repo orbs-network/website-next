@@ -62,8 +62,9 @@ const FAQ = ['liquidityHub', 'wallet', 'minimum', 'trigger', 'apiKey'] as const
  *
  * A server component. The moving parts are client islands: the hero's layers
  * and the Swap Aggregator's routes (`CycleSvg`), the signing steps
- * (`SignWalk`), the sphere (`DspotSphere`), the swipe cues under the guides
- * and tables (`SwipeRow`) and the hero note that stacks when it wraps
+ * (`SignWalk`), the sphere (`DspotSphere`), the swipe cues under the
+ * best-execution diagrams, guides and tables (`SwipeRow`) and the hero note
+ * that stacks when it wraps
  * (`WrapNote`).
  *
  * Layout is dspot.css, transcribed from the reference. It relies on this
@@ -247,7 +248,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <h2 {...s('best.title')} />
             <p className="lead" {...s('best.lead')} />
           </div>
-          <div className="feature-grid r13-fg3 r15-row">
+          <SwipeRow className="feature-grid r13-fg3 r15-row rvb-best" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             <div>
               <div className="r15-ill" aria-hidden="true">
                 <PricingChart
@@ -277,7 +278,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
               <h4 {...s('best.settlement.title')} />
               <p {...s('best.settlement.body')} />
             </div>
-          </div>
+          </SwipeRow>
         </div>
       </section>
 
