@@ -1,10 +1,10 @@
 'use client'
 
 import * as React from 'react'
-import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
+import { FIELD_CONTROL, FIELD_LABEL, Field, fieldBorder } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
-import { H3 } from '@/app/components/typography'
+import { Icon } from '@/app/components/rebuild/line-icons'
+import { RB_BTN_PRIMARY } from '@/components/marketing/rb-page'
 import {
   CONTACT_LIMITS,
   CONTACT_TYPES,
@@ -173,9 +173,9 @@ export function ContactForm({ labels, locale }: { labels: ContactFormLabels; loc
 
   if (status === 'sent') {
     return (
-      <div className="rounded-sm border border-border p-8" role="status">
-        <H3>{labels.successTitle}</H3>
-        <p className="mt-3 text-body text-fg-muted">{labels.successBody}</p>
+      <div className="border border-rb-line-2 bg-rb-surface p-8" role="status">
+        <h3 className="text-rb-h3 text-rb-fg">{labels.successTitle}</h3>
+        <p className="mt-3 text-rb-fg-2">{labels.successBody}</p>
       </div>
     )
   }
@@ -229,32 +229,51 @@ export function ContactForm({ labels, locale }: { labels: ContactFormLabels; loc
       </div>
 
       <div className="flex min-w-0 flex-col gap-2">
-        <label htmlFor={contactTypeId} className="text-detail font-medium text-fg-muted">
+        <label htmlFor={contactTypeId} className={FIELD_LABEL}>
           {labels.contactType}
         </label>
-        <select
-          id={contactTypeId}
-          name="contactType"
-          defaultValue=""
-          disabled={sending}
-          onChange={clearError('contactType')}
-          aria-invalid={errors.contactType ? true : undefined}
-          aria-describedby={contactTypeErrorId}
-          className={cn(
-            'h-12 w-full min-w-0 border-0 border-b bg-transparent px-0 text-field text-fg outline-none transition-colors',
-            'focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-fg-muted',
-            errors.contactType ? 'border-b-[var(--destructive)]' : 'border-border focus:border-accent-primary'
-          )}
-        >
-          <option value="" className="bg-bg text-fg">
-            {labels.contactTypePlaceholder}
-          </option>
-          {CONTACT_TYPES.map((type) => (
-            <option key={type} value={type} className="bg-bg text-fg">
-              {labels.contactTypes[type]}
+        {/*
+          Drawn like the text inputs, so `appearance-none` and an arrow of our
+          own: the native one is a different glyph in every browser and sat
+          flush against the box edge. Still a native `<select>` underneath.
+        */}
+        <div className="relative">
+          <select
+            id={contactTypeId}
+            name="contactType"
+            defaultValue=""
+            disabled={sending}
+            onChange={clearError('contactType')}
+            aria-invalid={errors.contactType ? true : undefined}
+            aria-describedby={contactTypeErrorId}
+            className={cn(
+              FIELD_CONTROL,
+              'h-12 cursor-pointer appearance-none pe-11',
+              fieldBorder(Boolean(errors.contactType))
+            )}
+          >
+            <option value="" className="bg-rb-surface text-rb-fg">
+              {labels.contactTypePlaceholder}
             </option>
-          ))}
-        </select>
+            {CONTACT_TYPES.map((type) => (
+              <option key={type} value={type} className="bg-rb-surface text-rb-fg">
+                {labels.contactTypes[type]}
+              </option>
+            ))}
+          </select>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-rb-muted"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
         {errors.contactType && (
           <p id={contactTypeErrorId} className="text-detail text-coral-500">
             {fieldError('contactType', errors.contactType, labels)}
@@ -294,9 +313,10 @@ export function ContactForm({ labels, locale }: { labels: ContactFormLabels; loc
       ) : null}
 
       <div>
-        <Button type="submit" disabled={sending}>
-          {sending ? labels.submitting : labels.submit}
-        </Button>
+        {/* The rebuilt pages' primary CTA (`.btn.btn-primary`), at its size. */}
+        <button type="submit" disabled={sending} className={RB_BTN_PRIMARY}>
+          {sending ? labels.submitting : labels.submit} <Icon name="arrow" />
+        </button>
       </div>
     </form>
   )

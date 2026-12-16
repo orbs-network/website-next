@@ -104,9 +104,14 @@ export default async function BlogPostPage({ params }: Props) {
   const author = getAuthorInfo(post.author)
 
   return (
-    <div className="container py-5">
+    /*
+      One column for Back and the article, so Back sits on the text's left edge
+      (design QA, 16 Dec 2026). They were a container inside a container: Back
+      on the page gutter, 272px left of the text at 1440 and 24px at 390.
+    */
+    <div className="container max-w-4xl py-5">
       <BackButton />
-      <article className="container py-8 max-w-4xl">
+      <article className="py-8">
         <header className="mb-10">
           <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
           <div className="flex items-center gap-3 text-fg-muted">

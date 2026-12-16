@@ -1,6 +1,6 @@
-import { H1 } from '@/app/components/typography'
 import { cn } from '@/lib/utils'
 import { MarkdownProse } from './markdown-prose'
+import { RB_INTRO_TOP, RB_TITLE_INNER, RB_WRAP } from './rb-page'
 import type { Locale } from '@/i18n/locales'
 import { textLang } from '@/i18n/script'
 
@@ -68,43 +68,59 @@ export function LegalDocument({
   const hasOwnHeading = /^#[ \t]+\S/m.test(markdown)
 
   return (
-    <section className="container pt-16 pb-24">
-      {/*
-        Deliberately OUTSIDE the article, which is where `lang` and `dir` live.
-        The title comes from the message catalog in the ROUTE's language, while
-        the document may be in another — the accessibility declaration is
-        Hebrew but titled in English. Inside the article it would inherit
-        `lang="he" dir="rtl"` and be announced as Hebrew, set right-aligned.
-      */}
-      {!hasOwnHeading && (
-        <H1 className="mx-auto mb-8 max-w-3xl" lang={textLang(title, locale)}>
-          {title}
-        </H1>
-      )}
-
-      <article
-        lang={lang}
-        dir={dir}
-        className={cn(
-          'mx-auto max-w-3xl',
-          // `text-start`, not `text-left`: with `dir="rtl"` the logical property
-          // flips and Hebrew sets from the right, which a physical `left` would
-          // not do.
-          'text-start',
-          // Spacing lives here rather than on each mapped element so the rhythm
-          // is described once, in document order.
-          '[&>*+*]:mt-4 [&>h2]:mt-12 [&>h3]:mt-8 [&>h4]:mt-8 [&>h5]:mt-6 [&>h6]:mt-6 [&>ul]:mt-4 [&>ol]:mt-4'
-        )}
-      >
+    /*
+      On the rebuilt column, ground and title position (design QA, 16 Dec
+      2026): the title starts where FAQ's and Media's does, at the column's
+      left edge, and the text runs beneath it at a reading measure rather than
+      centred in the page.
+    */
+    <section className={cn('bg-rb-bg text-rb-fg', RB_INTRO_TOP, 'pb-rb-section')}>
+      <div className={RB_WRAP}>
         {/*
-          `locale` marks each block of the document with its own language.
-          That is additive to the article's `lang` above rather than a
-          replacement: the article says what the document is, and this catches
-          the runs inside it that are not — English defined terms and company
-          names inside Japanese clauses, which the privacy policy is full of.
+          Deliberately OUTSIDE the article, which is where `lang` and `dir` live.
+          The title comes from the message catalog in the ROUTE's language, while
+          the document may be in another — the accessibility declaration is
+          Hebrew but titled in English. Inside the article it would inherit
+          `lang="he" dir="rtl"` and be announced as Hebrew, set right-aligned.
+
+          The same classes as a document's own `#` (`MarkdownProse`'s document
+          scale), so the four legal pages share one title whichever supplies it.
         */}
-        <MarkdownProse locale={locale}>{markdown}</MarkdownProse>
-      </article>
+        {!hasOwnHeading && (
+          <h1 className={cn(RB_TITLE_INNER, 'mb-10')} lang={textLang(title, locale)}>
+            {title}
+          </h1>
+        )}
+
+        <article
+          lang={lang}
+          dir={dir}
+          className={cn(
+            'max-w-[47.5rem]',
+            // `text-start`, not `text-left`: with `dir="rtl"` the logical property
+            // flips and Hebrew sets from the right, which a physical `left` would
+            // not do.
+            'text-start',
+            // Spacing lives here rather than on each mapped element so the rhythm
+            // is described once, in document order.
+            // A heading straight under another (the Terms' "Last Revised"
+            // under its subtitle) sits with it rather than a section away.
+            '[&>*+*]:mt-4 [&>h2]:mt-12 [&>h3]:mt-8 [&>h4]:mt-8 [&>h5]:mt-6 [&>h6]:mt-6 [&>ul]:mt-4 [&>ol]:mt-4',
+            '[&>h2+h3]:mt-3'
+          )}
+        >
+          {/*
+            `locale` marks each block of the document with its own language.
+            That is additive to the article's `lang` above rather than a
+            replacement: the article says what the document is, and this catches
+            the runs inside it that are not — English defined terms and company
+            names inside Japanese clauses, which the privacy policy is full of.
+          */}
+          <MarkdownProse locale={locale} scale="document">
+            {markdown}
+          </MarkdownProse>
+        </article>
+      </div>
     </section>
   )
 }

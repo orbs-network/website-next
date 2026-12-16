@@ -44,10 +44,19 @@ export function Pagination({ currentPage, totalPages, pathFor, label = 'Paginati
   if (totalPages <= 1) return null
 
   const items = pageItems(currentPage, totalPages)
-  const linkClass = 'px-3 py-2 rounded-[var(--radius)] text-sm transition-colors hover:bg-accent'
+  /*
+    Media's pager (`.news-pages` in media.css), so the two archives page alike
+    (design QA, 16 Dec 2026): 36px boxes (40px on a phone) with a rule that
+    shows on hover in the accent and on the current page in the text colour.
+  */
+  const linkClass = cn(
+    'inline-flex h-10 min-w-10 items-center justify-center border border-transparent px-1.5 sm:h-9 sm:min-w-9',
+    'text-rb-fg-2 transition-colors hover:border-rb-accent hover:text-rb-accent',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rb-accent'
+  )
 
   return (
-    <nav className="flex items-center justify-center gap-1 mt-12" aria-label={label}>
+    <nav className="mt-12 flex flex-wrap items-center gap-1 text-[13px] tabular-nums text-rb-fg-2" aria-label={label}>
       {currentPage > 1 && (
         <Link href={pathFor(currentPage - 1)} className={linkClass} rel="prev">
           {locale === 'ko' ? '이전' : 'Previous'}
@@ -56,14 +65,18 @@ export function Pagination({ currentPage, totalPages, pathFor, label = 'Paginati
 
       {items.map((item, index) =>
         item === 'gap' ? (
-          <span key={`gap-${index}`} className="px-2 text-muted-foreground" aria-hidden="true">
+          <span
+            key={`gap-${index}`}
+            className="inline-flex h-10 min-w-5 items-center justify-center text-rb-muted sm:h-9"
+            aria-hidden="true"
+          >
             …
           </span>
         ) : (
           <Link
             key={item}
             href={pathFor(item)}
-            className={cn(linkClass, item === currentPage && 'bg-accent font-semibold')}
+            className={cn(linkClass, item === currentPage && 'border-rb-fg text-rb-fg')}
             aria-label={locale === 'ko' ? `${item}페이지` : `Page ${item}`}
             aria-current={item === currentPage ? 'page' : undefined}
           >
