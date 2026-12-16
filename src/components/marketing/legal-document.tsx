@@ -103,10 +103,12 @@ export function LegalDocument({
             'text-start',
             // Spacing lives here rather than on each mapped element so the rhythm
             // is described once, in document order.
-            // A heading straight under another (the Terms' "Last Revised"
-            // under its subtitle) sits with it rather than a section away.
             '[&>*+*]:mt-4 [&>h2]:mt-12 [&>h3]:mt-8 [&>h4]:mt-8 [&>h5]:mt-6 [&>h6]:mt-6 [&>ul]:mt-4 [&>ol]:mt-4',
-            '[&>h2+h3]:mt-3'
+            // A heading straight under another (the Terms' "Last Revised"
+            // under its subtitle) sits with it rather than a section away. The
+            // NFT rules split their title over two `#` lines; the negative
+            // margin collapses with the first one's 40px to leave a line gap.
+            '[&>h2+h3]:mt-3 [&>h1+h1]:-mt-8'
           )}
         >
           {/*
