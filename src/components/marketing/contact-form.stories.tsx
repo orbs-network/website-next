@@ -40,6 +40,28 @@ const args = { labels: LABELS, locale: 'en' } as const
 
 export const Default: Story = { args }
 
+/**
+ * Every field keeps a visible label once it has a value (design QA, 16 Dec
+ * 2026). The social field's name used to live only in its placeholder, so it
+ * vanished as the reader typed.
+ */
+export const LabelsStayVisibleWhileTyping: Story = {
+  args,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const social = canvas.getByLabelText(LABELS.social)
+
+    await userEvent.type(social, '@ada on Telegram')
+
+    for (const name of [LABELS.firstName, LABELS.lastName, LABELS.email, LABELS.social, LABELS.contactType]) {
+      const label = canvas.getByText(name, { selector: 'label' })
+      await expect(label).toBeVisible()
+      await expect(canvas.getByLabelText(name)).not.toHaveAttribute('aria-label')
+    }
+    await expect(canvas.getByText(LABELS.message, { selector: 'label' })).toBeVisible()
+  },
+}
+
 export const SelectedCategoryTravelsWithTheEnquiry: Story = {
   args,
   play: async ({ canvasElement }) => {

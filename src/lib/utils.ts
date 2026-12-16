@@ -12,7 +12,15 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      'font-size': [{ text: ['h1', 'h2', 'h3', 'h4', 'h5', 'p', 'detail', 'field'] }],
+      'font-size': [
+        {
+          text: [
+            ...['h1', 'h2', 'h3', 'h4', 'h5', 'p', 'detail', 'field'],
+            // The rebuild's scale (`RB_FONT_SIZE`), the same hazard beside `text-rb-fg`.
+            ...['rb-h1', 'rb-h1-inner', 'rb-h2', 'rb-h3', 'rb-h4', 'rb-lead', 'rb-eyebrow'],
+          ],
+        },
+      ],
     },
   },
 })

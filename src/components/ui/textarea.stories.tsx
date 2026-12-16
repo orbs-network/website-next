@@ -13,7 +13,7 @@ const meta = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Accessible name, and the default placeholder',
+      description: 'Visible label above the field, tied to it with `for`',
     },
     error: {
       control: 'text',

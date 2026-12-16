@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
-import { H1, H3, H4 } from '@/app/components/typography'
 import { ContactForm, type ContactFormLabels } from '@/components/marketing/contact-form'
+import { PageIntro, RB_WRAP } from '@/components/marketing/rb-page'
 import { contactChannelsForLocale, CONTACT_EMAIL } from '@/content/pages/contact'
 import { localeHref } from '@/i18n/availability'
 import type { Locale } from '@/i18n/locales'
 import { textLang } from '@/i18n/script'
+import { cn } from '@/lib/utils'
 
 /**
  * The contact page.
@@ -58,24 +59,32 @@ export async function ContactPage({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section className="container pt-16 pb-24">
-      <div className="mx-auto max-w-3xl text-center">
-        {/*
-          `text-balance` because `text-h1` is a fixed size with no responsive
-          step, so a short heading still wraps on a phone and the browser's
-          greedy default leaves an orphan. Japanese showed it plainly:
-          問い合わせ broke 4/1 at 390px. Balanced it is 3/2.
-        */}
-        <H1 className="text-balance" lang={textLang(t('hero.title'), locale)}>
-          {t('hero.title')}
-        </H1>
-        <p className="mt-5 text-body text-fg-muted" lang={textLang(t('hero.subtitle'), locale)}>
-          {t('hero.subtitle')}
-        </p>
-      </div>
+    // The rebuilt pages' ground, so this page matches them in dark mode too.
+    <div className="bg-rb-bg text-rb-fg">
+      {/*
+        The rebuilt inner-page hero, on the rebuilt column like FAQ and Media
+        (design QA, 16 Dec 2026). The title balances (`RB_TITLE`): Japanese
+        問い合わせ broke 4/1 at 390px without it.
+      */}
+      <PageIntro
+        title={t('hero.title')}
+        titleLang={textLang(t('hero.title'), locale)}
+        lead={t('hero.subtitle')}
+        leadLang={textLang(t('hero.subtitle'), locale)}
+      />
 
-      <div className="mt-16 grid gap-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div>
+      {/*
+        The form leads: the wider column, on a card, first in reading order.
+        The channel directory is the narrow column beside it at a smaller
+        scale, and below it on a phone.
+      */}
+      <section
+        className={cn(
+          RB_WRAP,
+          'grid gap-14 pb-rb-section pt-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-20'
+        )}
+      >
+        <div className="min-w-0 self-start border border-rb-line-2 bg-rb-surface p-6 sm:p-10">
           {/*
             The form's own strings are translated, so the whole block takes the
             document language and only the exceptions are marked. The reverse —
@@ -104,10 +113,13 @@ export async function ContactPage({ locale }: { locale: Locale }) {
             which `textLang` reads as Latin script and marks `lang="en"` on a
             Japanese sentence. Checked in the rendered HTML.
           */}
-          <p className="mt-8 text-detail text-fg-muted">
+          <p className="mt-8 text-[14px] text-rb-muted">
             {form.rich('orEmail', {
               address: () => (
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium transition-colors hover:text-link">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-medium text-rb-fg transition-colors hover:text-rb-accent"
+                >
                   {CONTACT_EMAIL}
                 </a>
               ),
@@ -115,29 +127,36 @@ export async function ContactPage({ locale }: { locale: Locale }) {
           </p>
         </div>
 
-        <aside>
+        <aside className="min-w-0">
           {/*
-            An `h2` — it is the sibling of the form under the page's `h1` — but
-            at `h3` size, because `text-h2` is a fixed 56px and this is a
-            sidebar. `asChild` keeps the element and the scale independent
-            rather than stacking two conflicting `text-*` utilities and hoping
-            the merge resolves them the way round we want.
+            An `h2`, the form's sibling under the page's `h1`, set as a rebuilt
+            section eyebrow (11.5px, 0.16em, uppercase): this column is the
+            secondary one, and a display-size heading here competed with the
+            form for attention (design QA, 16 Dec 2026).
           */}
-          <H3 asChild>
-            <h2 lang={textLang(channels('title'), locale)}>{channels('title')}</h2>
-          </H3>
+          <h2
+            className="text-[11.5px] font-medium uppercase leading-[1.6] tracking-[.16em] text-[color:var(--rb-eyebrow)]"
+            lang={textLang(channels('title'), locale)}
+          >
+            {channels('title')}
+          </h2>
 
-          <div className="mt-8 flex flex-col gap-8">
+          <div className="mt-6 flex flex-col gap-7">
             {contactChannelsForLocale(locale).map((group) => (
-              <section key={group.key}>
-                <H4 lang={textLang(channels(`groups.${group.key}`), locale)}>{channels(`groups.${group.key}`)}</H4>
+              <section key={group.key} className="border-t border-rb-line-2 pt-5">
+                <h3
+                  className="text-[1.05rem] font-medium leading-[1.12] tracking-[-0.01em] text-rb-fg"
+                  lang={textLang(channels(`groups.${group.key}`), locale)}
+                >
+                  {channels(`groups.${group.key}`)}
+                </h3>
 
-                <ul className="mt-3 flex flex-col gap-2">
+                <ul className="mt-3 flex flex-col gap-1.5">
                   {group.links.map((link) => {
                     const language = channels(`languages.${link.language}`)
 
                     return (
-                      <li key={link.url} className="text-detail">
+                      <li key={link.url} className="text-[14px] leading-[1.6]">
                         {/*
                           The language name and the handle are separate
                           elements, not one interpolated string. The name is
@@ -146,11 +165,14 @@ export async function ContactPage({ locale }: { locale: Locale }) {
                           them is what lets `textLang` tell the truth about each
                           — and it keeps `@orbs_network` out of three catalogs.
                         */}
-                        <span className="text-fg-muted" lang={textLang(language, locale)}>
+                        <span className="text-rb-muted" lang={textLang(language, locale)}>
                           {language}
                         </span>{' '}
                         {link.url.startsWith('/') ? (
-                          <Link href={localeHref(link.url, locale)} className="transition-colors hover:text-link">
+                          <Link
+                            href={localeHref(link.url, locale)}
+                            className="text-rb-fg transition-colors hover:text-rb-accent"
+                          >
                             {link.label}
                           </Link>
                         ) : (
@@ -158,7 +180,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="transition-colors hover:text-link"
+                            className="text-rb-fg transition-colors hover:text-rb-accent"
                           >
                             {link.label}
                           </a>
@@ -171,7 +193,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
             ))}
           </div>
         </aside>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

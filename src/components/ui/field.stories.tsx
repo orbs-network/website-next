@@ -14,7 +14,7 @@ const meta = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Placeholder/label text rendered inside the input',
+      description: 'Visible label above the input, tied to it with `for`',
     },
     error: {
       control: 'text',
