@@ -136,19 +136,16 @@ html.dark .rb-venues .dots {
 .rb-venues .btn:hover svg {
   transform: translateX(3px);
 }
+/* The shared button tokens, so a change to them (the dark hover's contrast, say) reaches this page too. */
 .rb-venues .btn-primary {
-  background: #5161dc;
-  border-color: #5161dc;
-  color: #fff;
+  background: var(--rb-btn);
+  border-color: var(--rb-btn);
+  color: var(--rb-on-btn);
 }
 .rb-venues .btn-primary:hover {
-  background: #3346f2;
-  border-color: #3346f2;
-  color: #fff;
-}
-html.dark .rb-venues .btn-primary:hover {
-  background: #6f7ff0;
-  border-color: #6f7ff0;
+  background: var(--rb-btn-hover);
+  border-color: var(--rb-btn-hover);
+  color: var(--rb-on-btn);
 }
 .rb-venues .btn-ghost:hover {
   border-color: var(--rb-accent);
