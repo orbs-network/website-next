@@ -164,18 +164,21 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
                   <span className="n">{i + 1}</span>
                   <div>
                     <span className="k" {...s(step.kicker)} />
-                    <h4 {...s(`flow.${step.id}.title`)} />
+                    {/* The status sits on the title's line, not at the far edge of the card. */}
+                    <div className="xt">
+                      <h4 {...s(`flow.${step.id}.title`)} />
+                      {step.done ? (
+                        <span className="s" {...s('flow.done')} />
+                      ) : (
+                        <FlowStatus
+                          initial={s('flow.executing')}
+                          executing={commonText('script.executing')}
+                          complete={commonText('script.complete')}
+                        />
+                      )}
+                    </div>
                     <p {...s(`flow.${step.id}.body`)} />
                   </div>
-                  {step.done ? (
-                    <span className="s" {...s('flow.done')} />
-                  ) : (
-                    <FlowStatus
-                      initial={s('flow.executing')}
-                      executing={commonText('script.executing')}
-                      complete={commonText('script.complete')}
-                    />
-                  )}
                 </li>
               ))}
             </ol>

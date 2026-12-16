@@ -134,11 +134,18 @@ function flow(start: number) {
           <ol className="xs">
             <li className="now">
               <span className="n">3</span>
-              <FlowStatus
-                initial={{ children: en.institutional.flow.executing }}
-                executing={{ text: script.executing }}
-                complete={{ text: script.complete }}
-              />
+              <div>
+                <span className="k">{en.institutional.flow.executed.kicker}</span>
+                <div className="xt">
+                  <h4>{en.institutional.flow.executed.title}</h4>
+                  <FlowStatus
+                    initial={{ children: en.institutional.flow.executing }}
+                    executing={{ text: script.executing }}
+                    complete={{ text: script.complete }}
+                  />
+                </div>
+                <p>{en.institutional.flow.executed.body}</p>
+              </div>
             </li>
           </ol>
           <div className="prog">
@@ -167,6 +174,23 @@ export const FlowFillsSliceBySlice: Story = {
     })
     await expect(flowBar(canvasElement).style.width).toBe('25%')
     await expect(flowStatus(canvasElement)).toHaveTextContent('Executing')
+  },
+}
+
+/**
+ * A step's status sits on its title's line, just after the title, not at the card's far
+ * edge (design QA, 16 Dec); the step is two columns, number and text, at every width.
+ */
+export const FlowStatusBesideItsStep: Story = {
+  render: flow(FLOW_FILLED),
+  play: async ({ canvasElement }) => {
+    const title = (canvasElement.querySelector('.xs h4') as HTMLElement).getBoundingClientRect()
+    const status = flowStatus(canvasElement).getBoundingClientRect()
+    await expect(status.left - title.right).toBeGreaterThanOrEqual(0)
+    await expect(status.left - title.right).toBeLessThanOrEqual(16)
+    await expect(status.top).toBeLessThan(title.bottom)
+    const li = canvasElement.querySelector('.xs > li') as HTMLElement
+    await expect(getComputedStyle(li).gridTemplateColumns.split(' ')).toHaveLength(2)
   },
 }
 
