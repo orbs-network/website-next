@@ -455,12 +455,46 @@ html:not(.dark) .rb-faq :is(section.section.band-dark, .proof-band, .closing) {
   html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav {
     scroll-padding-inline: 24px;
     padding-top: 6px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
   }
   html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav a {
     border-radius: 0;
     min-height: 44px;
+  }
+  /*
+   * Design QA (16 Dec): a clearer swipe cue. `faq-nav.tsx` sets `data-fade` to the edges with more pills
+   * past them, so the fade is wider (64px) and appears on the left once the row has scrolled, and the last
+   * pill stops fading once there is nothing left to swipe to. Without the attribute (before hydration) the
+   * right-edge fade above stands, which is the row's state before anyone swipes.
+   */
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav[data-fade] {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent
+    );
+  }
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav:is([data-fade='start'], [data-fade='both']) {
+    --fade-l: 64px;
+  }
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav:is([data-fade='end'], [data-fade='both']) {
+    --fade-r: 64px;
+  }
+  html:not(#r24-faq-nav) body .rb-faq .faq-grid .ip-faq-nav[data-fade='none'] {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 html:not(.dark)

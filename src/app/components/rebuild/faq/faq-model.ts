@@ -41,3 +41,18 @@ export function currentSection<T extends string>(sections: readonly { id: T; top
   for (const { id, top } of sections) if (top < CURRENT_LINE_PX) current = id
   return current
 }
+
+/** Which edges of the mobile pill row have more pills past them, and so fade. */
+export type PillRowFade = 'none' | 'start' | 'end' | 'both'
+
+/**
+ * The pill row's fade from its scroll position: an edge fades only while
+ * there is more row beyond it, so the fade says "swipe this way" and stops
+ * when there is nothing left. A pixel of slack absorbs fractional scroll
+ * offsets at either end.
+ */
+export function pillRowFade(scrollLeft: number, scrollWidth: number, clientWidth: number): PillRowFade {
+  const before = scrollLeft > 1
+  const after = scrollLeft < scrollWidth - clientWidth - 1
+  return before && after ? 'both' : before ? 'start' : after ? 'end' : 'none'
+}
