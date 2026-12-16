@@ -1385,6 +1385,15 @@ html.dark .rb-dperps .r9-vw .r11-mkt {
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+  /*
+    The marks are grey paint, not alpha: white shows, black cuts out (an eye, a
+    letter). The reference made the cut-outs with an SVG feColorMatrix instead,
+    which a browser may rasterise at the file's own 30-40px and then scale, so
+    every mark but TrebleSwap (the one with no filter) came out soft. A browser
+    without luminance masks still draws each mark, as a solid silhouette.
+  */
+  -webkit-mask-source-type: luminance;
+  mask-mode: luminance;
 }
 .rb-dperps .r11-mk.r11-thena {
   width: 32px;
@@ -1988,6 +1997,29 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
     text-align: left;
   }
 }
+/*
+  On phones the venue cards put the mark above the name; this one follows them:
+  the plus, then the heading, then the CTA, in one left-aligned column.
+*/
+@media (max-width: 37.5em) {
+  html:not(#r24) body .rb-dperps .venue-wall .vw-c.vw-you {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: start;
+    align-content: start;
+    row-gap: 0;
+  }
+  html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-plus {
+    grid-row: auto;
+    margin-bottom: 10px;
+  }
+  html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-yt {
+    font-size: 1.02rem;
+  }
+  html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
+    margin-top: 6px;
+  }
+}
 @media (max-width: 47.4375em) {
   html:not(#r24) body main .rb-dperps > section:not(:first-of-type) :is(.cta-row, .net-links, .links, .rvb-links) {
     justify-content: center;
@@ -2072,7 +2104,8 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   --ln: #242833;
   --fg: #e7e9ee;
   --mu: #8b909c;
-  --di: #5f6471;
+  /* Column headings and the like. Was #5f6471, 3.0:1 on the panels; this is 4.8:1. */
+  --di: #80848f;
   position: relative;
   isolation: isolate;
   transition:
@@ -2182,7 +2215,7 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   flex: 1;
 }
 .rb-dperps .ppx .ul {
-  text-decoration: underline dotted #5f6471;
+  text-decoration: underline dotted var(--di);
   text-underline-offset: 3px;
 }
 .rb-dperps .ppx .sk {
@@ -2241,7 +2274,7 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   stroke-width: 2;
 }
 .rb-dperps .ppx-bar .url em {
-  color: #6a6f7b;
+  color: var(--di);
 }
 .rb-dperps .ppx-bar .live {
   margin-left: auto;
@@ -2650,10 +2683,10 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   transition: background-color 0.3s;
 }
 .rb-dperps .ppx-tag.u {
-  background: #1f9e6e;
+  background: #17875c;
 }
 .rb-dperps .ppx-tag.d {
-  background: #d94f5c;
+  background: #c94452;
 }
 .rb-dperps .ppx-chart .tx {
   display: flex;
@@ -3066,8 +3099,16 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   font-size: 10px;
   text-align: center;
 }
+/* The figures are made up, and the label saying so should be read, not found. */
 .rb-dperps .ppx-st em {
-  color: var(--di);
+  padding: 2px 7px;
+  border: 1px solid #3a3f4c;
+  border-radius: 4px;
+  background: #1b1f27;
+  color: #e7e9ee;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .rb-dperps .ppx-pos .ph,
 .rb-dperps .ppx-pos .pr {
