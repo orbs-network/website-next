@@ -26,7 +26,7 @@ export const PERPS_VENUES: readonly PerpsVenue[] = [
   { name: 'SpookySwap', id: 'spookyswap', src: `${V}/spookyswap.svg` },
   { name: 'TrebleSwap', id: 'trebleswap', src: `${V}/trebleswap.svg` },
   { name: 'Gryps', id: 'gryps', src: `${V}/gryps.svg` },
-  { name: 'Atlantis', id: 'atlantis', src: `${V}/atlantis.svg` },
+  { name: 'Atlantis', id: 'atlantis', src: `${V}/atlantis.png` },
   { name: 'Carbon', id: 'carbon', src: `${V}/carbon.svg` },
 ]
 
