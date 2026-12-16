@@ -403,7 +403,8 @@ html body .rb-governance .rvc-oips .top .dt {
 .rb-governance .r7-ctl button {
   font: 500 12.5px var(--rb-sans);
   padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  /* 5:1 on the reel (was 2:1): the controls read as buttons, not as faint outlines (16 Dec design QA). */
+  border: 1px solid var(--rb-step-off);
   background: transparent;
   color: #f2f2f6;
   cursor: pointer;
@@ -415,6 +416,11 @@ html body .rb-governance .rvc-oips .top .dt {
 }
 .rb-governance .r7-ctl [data-oip-pause] {
   min-width: 64px;
+}
+.rb-governance .r7-ctl [aria-pressed='true'] {
+  border-color: #9fb0ff;
+  background: rgba(159, 176, 255, 0.12);
+  color: #fff;
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-governance .r7-ctl {
@@ -603,10 +609,13 @@ html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .st.no {
   background: #fdf1f3;
 }
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .prog i {
-  background: rgba(18, 18, 20, 0.12);
+  background: rgba(18, 18, 20, 0.5);
 }
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .prog button:hover i {
-  background: rgba(18, 18, 20, 0.24);
+  background: rgba(18, 18, 20, 0.7);
+}
+html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .prog button[aria-current='true'] i {
+  background: color-mix(in srgb, var(--rb-accent) 70%, transparent);
 }
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .prog button:focus-visible {
   outline-color: var(--rb-accent);
@@ -614,7 +623,7 @@ html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .prog button:focus-visibl
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .r7-ctl button {
   color: var(--rb-fg);
   background: var(--rb-surface);
-  border-color: var(--rb-line-2);
+  border-color: var(--rb-step-off);
 }
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .r7-ctl button:hover,
 html:not(.dark) .rb-governance .rvc-gov-hero .rvc-oips .r7-ctl button:focus-visible {
@@ -1056,10 +1065,12 @@ html.dark:not(#r21) body main .rb-governance a.btn.x-link:not(.btn-ghost):hover 
   border: 0;
   cursor: pointer;
 }
+/* Bars (16 Dec design QA): upcoming tracks at 3.5:1 on the reel (were 1.5:1 dark, 1.3:1 light), and the
+   current proposal's bar twice as tall in an accent tint, so it reads before its fill has started. */
 .rb-governance .rvc-oips .prog i {
   display: block;
   height: 3px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.38);
   position: relative;
   overflow: hidden;
 }
@@ -1089,7 +1100,11 @@ html.dark:not(#r21) body main .rb-governance a.btn.x-link:not(.btn-ghost):hover 
   }
 }
 .rb-governance .rvc-oips .prog button:hover i {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.6);
+}
+.rb-governance .rvc-oips .prog button[aria-current='true'] i {
+  height: 6px;
+  background: color-mix(in srgb, var(--rb-peri-300) 50%, transparent);
 }
 .rb-governance .rvc-oips .prog button:focus-visible {
   outline: 2px solid var(--rb-peri-300);
