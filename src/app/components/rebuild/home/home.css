@@ -1015,21 +1015,6 @@ html.dark .rb-home .proof-band::before {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-.rb-home .nl-meta {
-  margin: 18px 0 0;
-  font-size: 13px;
-  color: #a9a9b4;
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.rb-home .nl-meta a {
-  color: var(--rb-peri-300);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 @media (max-width: 47.5em) {
   .rb-home .closing .nl {
     grid-template-columns: minmax(0, 1fr);
@@ -1045,14 +1030,6 @@ html.dark .rb-home .proof-band::before {
   /* In a column, `flex: 1` sizes the height from zero: the field fell to 21px. */
   .rb-home .nl-input {
     flex: none;
-  }
-}
-/* Tap targets (44px) on touch layouts; desktop keeps the reference's sizes. */
-@media (max-width: 47.5em) {
-  .rb-home .nl-meta a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 }
 .rb-home .nowrap {
@@ -2116,12 +2093,17 @@ html.dark .rb-home .proof-band::before {
 .rb-home .closing .cta-row {
   margin-top: 32px;
 }
+/* Once the buttons wrap, the FAQ link takes a line of its own rather than
+   pairing with whichever button is left over. */
+@media (max-width: 47.5em) {
+  .rb-home .closing .cta-row .link-arrow {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
 .rb-home .closing .nl {
   margin-top: 48px;
   padding-top: 32px;
-}
-.rb-home .closing .nl-meta {
-  margin-top: 14px;
 }
 @media (max-width: 47.5em) {
   .rb-home .closing .nl {
@@ -2392,6 +2374,42 @@ html.dark .rb-home .dots {
 html.dark .rb-home .hero.dots::after {
   background: linear-gradient(180deg, rgba(17, 17, 20, 0) 55%, var(--rb-bg));
 }
+/*
+  The hero's dot grid sat at full strength behind the headline (design QA,
+  16 Dec). Lighter in both themes (a dot was 1.6:1 against the page in light,
+  now 1.3:1; 1.23:1 in dark, now 1.13:1), and where the text has a column of
+  its own the grid fades out behind it, leaving the dots around the screen.
+*/
+.rb-home .hero.dots {
+  --rb-hero-dot: rgba(18, 18, 20, 0.12);
+  background-image: radial-gradient(circle, var(--rb-hero-dot) 1px, transparent 1.3px);
+}
+html.dark .rb-home .hero.dots {
+  --rb-hero-dot: rgba(255, 255, 255, 0.055);
+}
+@media (min-width: 60.0625em) {
+  .rb-home .hero.dots {
+    background-image:
+      radial-gradient(ellipse 30% 58% at 23% 46%, var(--rb-bg) 45%, transparent 100%),
+      radial-gradient(circle, var(--rb-hero-dot) 1px, transparent 1.3px);
+    background-size:
+      100% 100%,
+      28px 28px;
+  }
+}
+/*
+  The Orbs gradient on "Venue" and "No code. No exchange team.": the brand
+  stops measured 2.3:1 (pink) and 1.7:1 (sky) on the light page, under the 3:1
+  large text needs. Light takes deeper stops of the same three hues, each at
+  least 4.5:1 on #f6f6f6; dark keeps pink and sky and lifts the blue middle,
+  the weakest stop there, from 4.7:1 to 5.9:1.
+*/
+html:not(.dark) .rb-home .gradient-text {
+  background-image: linear-gradient(120deg, #a153a6 0%, #5161dc 48%, #2673a3 100%);
+}
+html.dark .rb-home .gradient-text {
+  background-image: linear-gradient(120deg, #da88de 0%, #7a89e9 48%, #80c6eb 100%);
+}
 html.dark .rb-home .hero.band-dark.dots::after {
   background: linear-gradient(180deg, rgba(9, 9, 11, 0) 55%, var(--rb-ink));
 }
@@ -2496,7 +2514,8 @@ html.dark .rb-home .sw {
   --hx-line: #1e2128;
   --hx-fg: #e4e6eb;
   --hx-mut: #8b8f9a;
-  --hx-dim: #5f636e;
+  /* Column headings, axis, stat labels. Was #5f636e, 3.1:1 on the panel; this is 4.7:1. */
+  --hx-dim: #7c808b;
   --hx-ctl: #181a20;
   --hx-ctl-line: #282b34;
   position: relative;
@@ -2883,7 +2902,7 @@ html.dark .rb-home .sw {
   position: absolute;
   left: 6px;
   transform: translateY(-50%);
-  font: 500 9px/1 var(--rb-sans);
+  font: 500 10px/1 var(--rb-sans);
   color: var(--hx-dim);
   white-space: nowrap;
 }
@@ -2919,7 +2938,7 @@ html.dark .rb-home .sw {
 .rb-home .hx-bh {
   padding-bottom: 6px;
   color: var(--hx-dim);
-  font-size: 9.5px;
+  font-size: 10px;
   white-space: nowrap;
 }
 .rb-home .hx-asks,
@@ -2974,7 +2993,7 @@ html.dark .rb-home .sw {
   color: #eceef2;
 }
 .rb-home .hx-mid span {
-  font-size: 9.5px;
+  font-size: 10px;
   color: var(--hx-dim);
   white-space: nowrap;
 }
@@ -3181,12 +3200,17 @@ html.dark .rb-home .sw {
   color: #c9ccd5;
   font-size: 9.5px;
 }
+/* The figures are made up, and the label saying so should be read, not found. */
 .rb-home .hx-ex {
   margin-left: auto;
-  font: 500 9.5px/1 var(--rb-sans);
+  padding: 3px 7px;
+  border: 1px solid #3a3f4c;
+  border-radius: 4px;
+  background: #1b1e25;
+  font: 500 10px/1.1 var(--rb-sans);
   font-style: normal;
   letter-spacing: 0.04em;
-  color: var(--hx-dim);
+  color: #e4e6eb;
 }
 .rb-home .hx-prow {
   display: grid;
@@ -3207,7 +3231,7 @@ html.dark .rb-home .sw {
 .rb-home .hx-phead {
   height: 24px;
   color: var(--hx-dim);
-  font-size: 9.5px;
+  font-size: 10px;
 }
 .rb-home .hx-prow b {
   color: #eceef2;
@@ -3563,7 +3587,7 @@ html.dark .rb-home .hxa .halo {
   position: absolute;
   left: 8px;
   top: 77%;
-  font: 500 9px/1 var(--rb-sans);
+  font: 500 10px/1 var(--rb-sans);
   letter-spacing: 0.04em;
   color: var(--hx-dim);
   pointer-events: none;
@@ -3758,9 +3782,6 @@ html:not(.dark)
     :is(.terminal, .code, .ppx-win, .rvc-oips, .hx, .ip-win, .ip-term, .rvb-signwin) *
   ) {
   border-color: var(--rb-line);
-}
-html:not(.dark) .rb-home .nl-meta a {
-  color: var(--rb-accent);
 }
 html:not(.dark) .rb-home .pb-chain {
   color: var(--rb-fg-2);
@@ -3996,6 +4017,27 @@ html.dark .rb-home .r16-swipe-cue .bar i {
 @media (max-width: 37.5em) {
   html body .rb-home .why-grid {
     grid-auto-columns: minmax(260px, 80%);
+  }
+}
+/*
+  The gradient line over the Why Orbs cards. On desktop it is absolute, across
+  the grid. In the phone carousel that box is only the visible strip, so the
+  line stopped part way through the second card and slid away with it. Here it
+  is a grid item in a row of its own over all four columns (gaps included), so
+  it scrolls with the cards and runs unbroken across them.
+*/
+@media (max-width: 37.5em) {
+  html body .rb-home .why-grid {
+    row-gap: 0;
+  }
+  html body .rb-home .why-grid::before {
+    position: static;
+    grid-row: 1;
+    grid-column: 1 / span 4;
+    height: 3px;
+  }
+  html body .rb-home .why-grid > * {
+    grid-row: 2;
   }
 }
 html body .rb-home .hxa,

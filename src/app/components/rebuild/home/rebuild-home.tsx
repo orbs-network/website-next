@@ -409,10 +409,14 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
             <span className="eyebrow" {...s('spot.eyebrow')} />
             <h2 {...s('spot.title')} />
             <p className="lead spot-lead" {...s('spot.lead')} />
+            {/* A section's own CTAs, as on the dSPOT page: a ghost button for the main
+                one, an arrow link beside it. The quiet link is the hero's, under a primary. */}
             <div className="cta-row" style={{ marginTop: '28px' }}>
-              <Link className="link-arrow" href={route(HOME_ROUTES.dspot)} {...s('spot.explore')} />
+              <Link className="btn btn-ghost" href={route(HOME_ROUTES.dspot)} lang={lang('spot.explore')}>
+                {rich('spot.explore')} <Arrow />
+              </Link>
               <a
-                className="x-link link-quiet"
+                className="x-link link-arrow"
                 href={docsUrl(HOME_DOCS.spotQuickstart)}
                 {...EXTERNAL}
                 {...s('spot.quickstart')}
@@ -477,11 +481,10 @@ export async function RebuildHome({ locale }: { locale: Locale }) {
               {cta} <Arrow />
             </a>
             <Link className="btn btn-ghost" href={route(HOME_ROUTES.contact)} {...s('closing.talk')} />
+            {/* With the section's other ways forward, not stranded under the sign-up form. */}
+            <Link className="link-arrow" href={route(HOME_ROUTES.faq)} {...s('closing.faq')} />
           </div>
           <NewsletterSignup copy={newsletter} locale={locale} />
-          <p className="nl-meta">
-            <Link href={route(HOME_ROUTES.faq)} {...s('closing.faq')} />
-          </p>
         </div>
       </section>
     </div>
