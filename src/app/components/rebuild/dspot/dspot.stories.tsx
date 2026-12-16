@@ -3,8 +3,8 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
 import { SwipeRow } from '../swipe-row'
 import { WrapNote } from '../wrap-note'
-import { SwapRoutes } from './dspot-illustrations'
 import { DspotSphere } from './dspot-sphere'
+import { ProductCard, SwapArt } from './product-cards'
 import { SignWalk } from './sign-walk'
 import './dspot.css'
 
@@ -190,24 +190,39 @@ export const SigningIgnoresScrollOnPhone: Story = {
   },
 }
 
-/** The Swap Aggregator's routes take turns as the best quote, with their labels. */
+/**
+ * The Swap Aggregator's card, in the card shared with Institutional: its
+ * routes take turns as the best quote, with their labels, and the lit route
+ * is the one drawn in the accent (it used to stay on the first).
+ */
 export const RoutesCycle: Story = {
   render: () => (
-    <div className="rvb-mods">
-      <div className="rvb-mod">
-        <div className="rvb-ill">
-          <SwapRoutes solverQuote={{ children: en.dspot.modules.swap.solverQuote }} />
-        </div>
-      </div>
+    <div className="pc-row">
+      <ProductCard
+        href="#swap"
+        art={<SwapArt solverQuote={{ children: en.dspot.modules.swap.solverQuote }} live />}
+        kicker={{ children: en.dspot.modules.swap.kicker }}
+        name={{ children: 'Swap Aggregator' }}
+        body={{ children: en.dspot.modules.swap.body }}
+        link={{ children: 'Swap Aggregator' }}
+      />
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const routes = () => [...canvasElement.querySelectorAll('.route')].map((r) => r.classList.contains('on'))
+    const card = canvasElement.querySelector('.pc-card') as HTMLElement
+    await expect(getComputedStyle(card).padding).toBe('28px')
+    await expect((canvasElement.querySelector('.pc-ill') as HTMLElement).offsetHeight).toBe(150)
+
+    const all = () => [...canvasElement.querySelectorAll('.rt')]
+    const routes = () => all().map((r) => r.classList.contains('on'))
     const labels = () => [...canvasElement.querySelectorAll('[data-q]')].map((r) => r.classList.contains('best'))
+    const widths = () => all().map((r) => getComputedStyle(r).strokeWidth)
     await waitFor(() => expect(routes()).toEqual([true, false, false]))
     await expect(labels()).toEqual([true, false, false])
     await waitFor(() => expect(routes()).toEqual([false, true, false]), { timeout: 3000 })
     await expect(labels()).toEqual([false, true, false])
+    // The stroke eases over 0.4s; the lit route is the second now.
+    await waitFor(() => expect(widths()).toEqual(['1.3px', '2.2px', '1.3px']), { timeout: 1500 })
   },
 }
 

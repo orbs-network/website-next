@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, waitFor } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
+import { ProductCard } from '../dspot/product-cards'
 import { SwipeRow } from '../swipe-row'
 import { FLOW_TICK_MS, FlowBar, FlowCount, FlowStatus, FlowTicker } from './flow-ticker'
 import { HubPause } from './hub-pause'
@@ -98,12 +99,17 @@ export const ProductsSwipe: Story = {
   },
   globals: { viewport: { value: 'phone390' } },
   render: () => (
-    <SwipeRow kind="r16b" className="grid g4 r13-prod r15-row" swipeLabel={en.common.script.swipe}>
+    <SwipeRow kind="r16b" className="grid g4 pc-row" swipeLabel={en.common.script.swipe}>
       {(['twap', 'limit', 'sltp', 'swap'] as const).map((id) => (
-        <a key={id} className="x-link card" href={`#${id}`}>
-          <h3>{id}</h3>
-          <p>{en.institutional.products[id].body}</p>
-        </a>
+        <ProductCard
+          key={id}
+          href={`#${id}`}
+          art={null}
+          kicker={{ children: id }}
+          name={{ children: id }}
+          body={{ children: en.institutional.products[id].body }}
+          link={{ children: id }}
+        />
       ))}
     </SwipeRow>
   ),

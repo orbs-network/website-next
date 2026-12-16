@@ -9,10 +9,11 @@ import { richTags, textTags } from '@/i18n/rebuild/rich'
 import { textLang } from '@/i18n/script'
 import { Icon, type IconName } from '../line-icons'
 import type { StringProps } from '../string-props'
+import { LimitArt, ProductCard, SltpArt, SwapArt, TwapArt } from '../dspot/product-cards'
 import { SwipeRow } from '../swipe-row'
 import { FlowBar, FlowCount, FlowStatus, FlowTicker } from './flow-ticker'
 import { HubPause } from './hub-pause'
-import { HubArt, LimitArt, SltpArt, SwapArt, TwapArt } from './institutional-illustrations'
+import { HubArt } from './institutional-illustrations'
 import {
   FLOW_FILLED,
   FLOW_SLICES,
@@ -103,15 +104,14 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
 
   /** A product card: its picture, kicker, name, line and the guide's link words. */
   const product = (docs: keyof typeof INSTITUTIONAL_DOCS, art: ReactNode, kicker: StringProps, name: string) => (
-    <a className="x-link card" href={docsUrl(INSTITUTIONAL_DOCS[docs])} {...EXTERNAL}>
-      <div className="r15-ill" aria-hidden="true">
-        {art}
-      </div>
-      <span className="r13-k" {...kicker} />
-      <h3 {...literal(name)} />
-      <p {...s(`products.${docs}.body`)} />
-      <span className="link-arrow" {...(docs === 'swap' ? literal(name) : kicker)} />
-    </a>
+    <ProductCard
+      href={docsUrl(INSTITUTIONAL_DOCS[docs])}
+      art={art}
+      kicker={kicker}
+      name={literal(name)}
+      body={s(`products.${docs}.body`)}
+      link={docs === 'swap' ? literal(name) : kicker}
+    />
   )
 
   const chips = (keys: readonly string[], group: string) => (
@@ -257,7 +257,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
             <h2 {...s('products.title')} />
             <p className="lead" {...s('products.lead')} />
           </div>
-          <SwipeRow kind="r16b" className="grid g4 r13-prod r15-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow kind="r16b" className="grid g4 pc-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             {product(
               'twap',
               <TwapArt slices={[1, 2, 3, 4].map((n) => s(`products.twap.slice${n}`))} />,

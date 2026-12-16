@@ -1057,26 +1057,6 @@ html:not(.dark) .rb-institutional .closing .btn:not(.btn-primary) {
   font-size: clamp(1.5rem, 1.05rem + 1.3vw, 2.2rem);
   line-height: 1.1;
 }
-.rb-institutional .r13-prod a.card {
-  color: inherit;
-  text-decoration: none;
-}
-.rb-institutional .r13-prod .r13-k {
-  font: 500 10.5px var(--rb-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rb-muted);
-  margin-bottom: 6px;
-}
-.rb-institutional .r13-prod .card p {
-  font-size: 14.5px;
-  margin: 0;
-}
-.rb-institutional .r13-prod .link-arrow {
-  margin-top: auto;
-  padding-top: 18px;
-  font-size: 13px;
-}
 @media (min-width: 60.0625em) {
   .rb-institutional .r7-ihero .hero-grid.r13-ihero {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -1124,135 +1104,6 @@ html:not(.dark) .rb-institutional .closing .btn:not(.btn-primary) {
 @media (max-width: 37.5em) {
   .rb-institutional .r13-arch svg {
     max-width: 210px;
-  }
-}
-.rb-institutional .r15-ill {
-  position: relative;
-  height: 168px;
-  border: 1px solid var(--rb-line);
-  background: var(--rb-bg);
-  margin: 0 0 22px;
-  overflow: hidden;
-}
-.rb-institutional .r15-ill svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.rb-institutional .r15-ill .ax {
-  stroke: var(--rb-line);
-  stroke-width: 1;
-  fill: none;
-}
-.rb-institutional .r15-ill .ln {
-  fill: none;
-  stroke: var(--rb-fg-2);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.rb-institutional .r15-ill .rt {
-  fill: none;
-  stroke: var(--rb-line-2);
-  stroke-width: 1.3;
-}
-.rb-institutional .r15-ill .hi,
-.rb-institutional .r15-ill .rt.hi {
-  fill: none;
-  stroke: var(--rb-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.rb-institutional .r15-ill .dash {
-  fill: none;
-  stroke: var(--rb-accent);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-.rb-institutional .r15-ill .area {
-  fill: var(--rb-accent-soft);
-  opacity: 0.55;
-}
-.rb-institutional .r15-ill .tok {
-  fill: var(--rb-surface);
-  stroke: var(--rb-line-2);
-}
-.rb-institutional .r15-ill .toklab {
-  font: 600 9.5px var(--rb-sans);
-  fill: var(--rb-fg);
-  text-anchor: middle;
-  letter-spacing: 0.04em;
-}
-.rb-institutional .r15-ill .lab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: var(--rb-muted);
-}
-.rb-institutional .r15-ill .q {
-  font: 500 8.5px var(--rb-mono);
-  fill: var(--rb-muted);
-}
-.rb-institutional .r15-ill .lab.ac,
-.rb-institutional .r15-ill .q.ac {
-  fill: var(--rb-accent);
-}
-.rb-institutional .r15-ill .dot {
-  fill: var(--rb-accent);
-}
-.rb-institutional .r15-ill .slot {
-  fill: none;
-  stroke: var(--rb-line-2);
-  stroke-width: 1.5;
-}
-.rb-institutional .r15-ill .slot.on {
-  stroke: var(--rb-accent);
-}
-.rb-institutional .r15-ill .trk {
-  stroke: var(--rb-line);
-  stroke-width: 5;
-}
-.rb-institutional .r15-ill .fill {
-  stroke: var(--rb-accent);
-  stroke-width: 5;
-}
-.rb-institutional .r15-ill .tp {
-  stroke: var(--rb-ok);
-  stroke-dasharray: 4 4;
-}
-.rb-institutional .r15-ill .sl {
-  stroke: #d0566a;
-  stroke-dasharray: 4 4;
-}
-.rb-institutional .r15-ill .tplab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: var(--rb-ok);
-}
-.rb-institutional .r15-ill .sllab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: #d0566a;
-}
-.rb-institutional .r15-ill .bob {
-  fill: var(--rb-fg);
-}
-html.dark .rb-institutional .r15-ill .sl {
-  stroke: #ff8d9c;
-}
-html.dark .rb-institutional .r15-ill .sllab {
-  fill: #ff8d9c;
-}
-.rb-institutional .feature-grid.r15-row > div {
-  display: flex;
-  flex-direction: column;
-}
-.rb-institutional .r13-prod.r15-row .r15-ill {
-  margin-bottom: 20px;
-}
-@media (max-width: 37.5em) {
-  .rb-institutional .r15-ill {
-    height: 150px;
   }
 }
 @media (max-width: 37.5em) {
@@ -1481,7 +1332,7 @@ html:not(#r21)
   body
   main
   .rb-institutional
-  :is(a.card, a.guide-card, a.rvb-mod, a.rvb-report, .ip-tools > a):focus-visible {
+  :is(a.card, a.guide-card, a.pc-card, a.rvb-report, .ip-tools > a):focus-visible {
   outline: 2px solid var(--rb-accent);
   outline-offset: 2px;
 }
