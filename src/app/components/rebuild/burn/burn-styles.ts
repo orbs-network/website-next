@@ -1412,4 +1412,130 @@ code {
     right: 16px;
   }
 }
+/*
+  Loading and unavailable states (16 Dec design QA), from the root's
+  data-chain and data-price (burn-markup.ts). A figure keeps its line height
+  in every state, so a card is as tall loading or unavailable as with data.
+*/
+.stat .val {
+  min-height: calc(clamp(1.5rem, 1rem + 1.2vw, 2.1rem) * 1.15);
+}
+.stat-main .val {
+  min-height: calc(clamp(1.8rem, 1rem + 2vw, 2.8rem) * 1.15);
+}
+.bt-root[data-chain=loading] .stat .val,
+.bt-root[data-price=loading] .kv b {
+  color: transparent;
+}
+.bt-root[data-chain=loading] .stat .val small,
+.bt-root[data-chain=loading] #burned {
+  visibility: hidden;
+}
+.bt-root[data-chain=loading] .stat .val::after,
+.bt-root[data-price=loading] .kv b::after,
+.bt-root[data-price=loading] #chart::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: .62em;
+  width: 3.6em;
+  margin-top: -.31em;
+  background: var(--ln2);
+  opacity: .7;
+}
+.bt-root[data-chain=loading] .stat-main .val::after {
+  width: 4.6em;
+}
+.bt-root[data-chain=loading] #count::after {
+  width: 1.2em;
+}
+.bt-root[data-price=loading] .kv b {
+  position: relative;
+  min-width: 4.5em;
+}
+.bt-root[data-price=loading] .kv b::after {
+  left: auto;
+  right: 0;
+  height: .8em;
+  margin-top: -.4em;
+  width: 4.5em;
+}
+.bt-root[data-price=loading] #chart::after {
+  inset: 8px 8px 22px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: var(--ln);
+  opacity: .6;
+}
+@keyframes bt-wait {
+  50% {
+    opacity: .4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bt-root[data-chain=loading] .stat .val::after,
+  .bt-root[data-price=loading] .kv b::after {
+    animation: bt-wait 1.6s ease-in-out 8;
+  }
+}
+.bt-root[data-chain=error] .stat .val {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mu);
+}
+.bt-root[data-chain=error] .stat .val::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c2410c;
+}
+.bt-root[data-chain=error] .stat .val small,
+.bt-root[data-chain=error] .stat .tipbox {
+  display: none;
+}
+.bt-root[data-chain=error] #burned {
+  background: none;
+  padding-bottom: 0;
+}
+.cna {
+  display: none;
+}
+.bt-root:is([data-price=none], [data-price=error]) .price-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bt-root:is([data-price=none], [data-price=error]) .chart {
+  padding: 14px 22px;
+}
+.bt-root:is([data-price=none], [data-price=error]) #chart,
+.bt-root:is([data-price=none], [data-price=error]) figcaption {
+  display: none;
+}
+.bt-root:is([data-price=none], [data-price=error]) .cna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--fg2);
+}
+.cna svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mu);
+}
+.bt-root[data-price=error] .kv:not(:first-child) {
+  display: none;
+}
+.bt-root[data-price=error] .kv:first-child {
+  padding-top: 0;
+}
 `

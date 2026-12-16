@@ -383,6 +383,40 @@ export const RescansTheServerHistorysUnfinalisedBlocks: Story = {
   },
 }
 
+/** Each metric card's height, rounded to the pixel. */
+const cardHeights = (root: ShadowRoot) =>
+  [...root.querySelectorAll('.stat')].map((s) => Math.round(s.getBoundingClientRect().height))
+
+/**
+ * While loading, the metric cards hold skeleton bars; when the API cannot be
+ * reached they say so, at the same heights, and the pricing week's empty chart
+ * becomes a one-line "Price chart unavailable" (design QA, 16 Dec).
+ */
+export const KeepsItsShapeWhenDataIsUnavailable: Story = {
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(shadow(canvasElement).bt.hasAttribute('lang')).toBe(true))
+    const { root, bt } = shadow(canvasElement)
+    expect(bt.getAttribute('data-chain')).toBe('loading')
+    const val = root.querySelector<HTMLElement>('#pool')
+    const card = val?.closest<HTMLElement>('.val')
+    if (!val || !card) throw new Error('no pool value')
+    // The placeholder text is hidden behind a skeleton bar.
+    expect(getComputedStyle(card).color).toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(card, '::after').content).not.toBe('none')
+    const loading = cardHeights(root)
+    await waitFor(() => expect(bt.getAttribute('data-price')).toBe('error'), { timeout: 5000 })
+    // The chain reads retry with backoff before they give up.
+    await waitFor(() => expect(bt.getAttribute('data-chain')).toBe('error'), { timeout: 15000 })
+    expect(val.textContent).toBe(BURN_DICT.en.unavail)
+    expect(cardHeights(root)).toEqual(loading)
+    const strip = root.querySelector<HTMLElement>('#chartna')
+    expect(strip && getComputedStyle(strip).display).toBe('flex')
+    expect(strip?.textContent).toBe(BURN_DICT.en.chartNa)
+    expect(getComputedStyle(root.querySelector('#chart') as Element).display).toBe('none')
+    expect(root.querySelector('figure.chart')?.getBoundingClientRect().height).toBeLessThan(80)
+  },
+}
+
 /** Removes `AbortSignal.any` for a story, as in Safari before 17.4; returns the restore. */
 function withoutAny() {
   const any = Object.getOwnPropertyDescriptor(AbortSignal, 'any')

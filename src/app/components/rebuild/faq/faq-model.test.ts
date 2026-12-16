@@ -12,7 +12,7 @@ import ja from '@/i18n/messages/rebuild/ja.json'
 import ko from '@/i18n/messages/rebuild/ko.json'
 import keys from '@/i18n/rebuild/keys.json'
 import { faqMetadata } from './faq-metadata'
-import { CURRENT_LINE_PX, currentSection, FAQ_ROUTES, FAQ_SECTIONS } from './faq-model'
+import { CURRENT_LINE_PX, currentSection, FAQ_ROUTES, FAQ_SECTIONS, pillRowFade } from './faq-model'
 import { RebuildFaqPage } from './rebuild-faq-page'
 import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
@@ -114,6 +114,18 @@ describe('rebuilt FAQ page', () => {
     expect(at(-50, CURRENT_LINE_PX - 1, 700, 1200)).toBe('trading')
     expect(at(-900, -400, CURRENT_LINE_PX, 900)).toBe('trading')
     expect(at(-1500, -1000, -500, 100)).toBe('start')
+  })
+
+  it('fades only the pill row edges that have more pills past them', () => {
+    // 874px of pills in a 390px row, as at 390 wide.
+    expect(pillRowFade(0, 874, 390)).toBe('end')
+    expect(pillRowFade(200, 874, 390)).toBe('both')
+    expect(pillRowFade(484, 874, 390)).toBe('start')
+    // Fractional offsets at either end count as the end.
+    expect(pillRowFade(0.5, 874, 390)).toBe('end')
+    expect(pillRowFade(483.4, 874, 390)).toBe('start')
+    // A row that fits (the vertical nav above 900px) fades nowhere.
+    expect(pillRowFade(0, 300, 300)).toBe('none')
   })
 
   it('links the answers where the reference does: site pages in the reader locale, docs through `docsUrl`', async () => {

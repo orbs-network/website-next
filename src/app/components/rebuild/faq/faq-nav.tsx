@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import { currentSection } from './faq-model'
+import { currentSection, pillRowFade } from './faq-model'
 
 /**
  * The section nav beside the questions, marking the section the reader is in
@@ -14,6 +14,10 @@ import { currentSection } from './faq-model'
  * The attribute is set on the DOM directly rather than through state: a scroll
  * handler that re-rendered would cost a React pass per frame for one
  * attribute. Reads are batched into one animation frame per scroll burst.
+ *
+ * The pill row's `data-fade` (`pillRowFade`) says which of its edges have more
+ * pills past them; `faq.css` fades only those. Until it is set the CSS fades
+ * the right edge, which is the row's state before anyone swipes.
  */
 export function FaqNav({ label, lang, children }: { label: string; lang?: string; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
@@ -45,13 +49,30 @@ export function FaqNav({ label, lang, children }: { label: string; lang?: string
       if (a && links.includes(a as HTMLAnchorElement)) set(idOf(a as HTMLAnchorElement))
     }
 
+    // Below 900px the row scrolls sideways; its edges fade only where there is more to swipe to.
+    let fadeFrame = 0
+    const fade = () => {
+      fadeFrame = 0
+      nav.dataset.fade = pillRowFade(nav.scrollLeft, nav.scrollWidth, nav.clientWidth)
+    }
+    const onRowScroll = () => {
+      if (!fadeFrame) fadeFrame = requestAnimationFrame(fade)
+    }
+    const resize = new ResizeObserver(onRowScroll)
+
     update()
+    fade()
     window.addEventListener('scroll', onScroll, { passive: true })
+    nav.addEventListener('scroll', onRowScroll, { passive: true })
     nav.addEventListener('click', onClick)
+    resize.observe(nav)
     return () => {
       window.removeEventListener('scroll', onScroll)
+      nav.removeEventListener('scroll', onRowScroll)
       nav.removeEventListener('click', onClick)
+      resize.disconnect()
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(fadeFrame)
     }
   }, [])
 
