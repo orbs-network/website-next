@@ -606,14 +606,15 @@ html.dark .rb-bk :focus-visible {
   color: var(--mute);
   font-weight: 500;
 }
+/* The minimum sizes (16 Dec design QA: 90, 56 and 28px). The rule spans exactly the logo's width, and its
+   label sits under it: inside the rule, "28 px" was wider than a 28px mark and hid the rule's ends. */
 .rb-bk .panel .dim {
   position: relative;
-  height: 18px;
+  box-sizing: border-box;
+  height: 11px;
+  margin-bottom: 22px;
   border-left: 1px solid var(--fg);
   border-right: 1px solid var(--fg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -628,9 +629,12 @@ html.dark .rb-bk :focus-visible {
   background: var(--fg);
 }
 .rb-bk .panel .dim span {
-  position: relative;
-  background: #fff;
-  padding: 0 8px;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  line-height: 1;
 }
 .rb-bk .panel img {
   max-width: 100%;
