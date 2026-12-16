@@ -1264,29 +1264,6 @@ html.dark .rb-dperps .r9-vw .vw-mk {
   }
 }
 @media (max-width: 37.5em) {
-  html body .rb-dperps :is(.why-grid, .grid.g4, .flow-strip, .ip-tools, .ip-flow) {
-    display: grid !important;
-    grid-template-columns: none !important;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 12px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding: 2px 24px 14px;
-    scroll-padding-left: 24px;
-    border: 0 !important;
-    background: none !important;
-    scrollbar-width: thin;
-  }
-  html body .rb-dperps :is(.why-grid, .grid.g4, .flow-strip, .ip-tools, .ip-flow) > * {
-    scroll-snap-align: start;
-    min-width: 0;
-    margin: 0 !important;
-  }
   html body .rb-dperps :is(.flow-strip, .ip-tools, .ip-flow) > * {
     border: 1px solid var(--rb-line-2) !important;
     background: var(--rb-surface);
@@ -1522,82 +1499,12 @@ html body .rb-dperps .pph .pph-top .eyebrow {
     margin-top: 22px !important;
   }
 }
-.rb-dperps .r16-swipe-cue {
-  display: none;
+/* The swipe cues take the product's pink (carousel.css). */
+.rb-dperps {
+  --rb-carousel-accent: var(--rb-pink-ink);
 }
-.rb-dperps .r16-swipe-cue.on {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  font: 500 11px var(--rb-sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rb-fg-2);
-}
-.rb-dperps .r16-swipe-cue .t {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.rb-dperps .r16-swipe-cue .t b {
-  font-weight: 500;
-  color: var(--rb-accent);
-  display: inline-block;
-  animation: rbd-r16Nudge 1.6s ease-in-out infinite;
-}
-.rb-dperps .r16-swipe-cue .bar {
-  flex: 1 1 auto;
-  height: 2px;
-  background: var(--rb-line-2);
-  position: relative;
-  overflow: hidden;
-  min-width: 40px;
-}
-.rb-dperps .r16-swipe-cue .bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: var(--rb-accent);
-  transition: transform 0.15s linear;
-}
-.rb-dperps .r16-swipe-cue .n {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--rb-muted);
-  letter-spacing: 0.08em;
-}
-html.dark .rb-dperps .r16-swipe-cue .t b,
-html.dark .rb-dperps .r16-swipe-cue .bar i {
-  color: var(--rb-peri-300);
-  background-color: transparent;
-}
-html.dark .rb-dperps .r16-swipe-cue .bar i {
-  background: var(--rb-peri-300);
-}
-.rb-dperps .r16-swipe-cue .t b {
-  color: var(--rb-pink-ink);
-}
-.rb-dperps .r16-swipe-cue .bar i {
-  background: var(--rb-pink-ink);
-}
-html.dark .rb-dperps .r16-swipe-cue .t b {
-  color: var(--rb-pink);
-}
-html.dark .rb-dperps .r16-swipe-cue .bar i {
-  background: var(--rb-pink);
-}
-@media (prefers-reduced-motion: reduce) {
-  .rb-dperps .r16-swipe-cue .t b {
-    animation: none;
-  }
-}
-@media (max-width: 37.5em) {
-  html body .rb-dperps :is(.why-grid, .grid.g4, .r16-swipe) {
-    grid-auto-columns: minmax(260px, 80%);
-  }
+html.dark .rb-dperps {
+  --rb-carousel-accent: var(--rb-pink);
 }
 @media (max-width: 47.5em) {
   html body .rb-dperps .pph .pph-top {
@@ -2006,15 +1913,6 @@ html:not(#r24) body .rb-dperps .venue-wall .vw-you .vw-go {
   }
   html:not(#r24) body main .rb-dperps > section:not(:first-of-type) .rb-wrap > h3 {
     text-align: center;
-  }
-}
-@keyframes rbd-r16Nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(5px);
   }
 }
 

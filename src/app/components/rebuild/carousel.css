@@ -1,0 +1,156 @@
+/*
+  The rebuilt pages' carousels: one style for every swipeable row, imported by
+  `SwipeRow` (swipe-row.tsx), so a page that uses the component gets all of it
+  and its own stylesheet needs no carousel rules.
+
+    .rb-carousel        any swipe container (card row or wide table): the
+                        native scrollbar is hidden, the scrolling is not.
+    .rb-carousel-row    a card row that becomes a full-bleed swipe strip at
+                        600px and below: 82% cards, 12px apart, snapping.
+    .rb-carousel-fade   wraps a wide table; fades its cut-off edge while
+                        there is more to the right (`.more`).
+    .rb-swipe-cue       the cue under the row: "Swipe ->", a progress bar and
+                        "2 / 4" (`.on` while the row overflows, `.moved` once
+                        it has been swiped, `.is-table` with no count).
+
+  Two custom properties are the only knobs, so a page tints or sizes its
+  carousel without restating it:
+    --rb-carousel-accent  the arrow and the bar (default --rb-accent; dPERPS
+                          sets its pink);
+    --rb-carousel-card    the card width in the strip (default 82%, which
+                          leaves the next card peeking in at 320px too).
+
+  The strip's declarations are `!important` because the rows are the pages'
+  desktop grids (`.grid.g4`, `.why-grid`, ...), whose own rules are more
+  specific than one shared class can be. A page that stacks a row on phones
+  instead (dPERPS' steps) still wins with a more specific `!important` rule.
+*/
+
+/*
+  The scrollbar is a layout bug to the eye on a row of cards (DQA 16 Dec), and
+  the cue already says the row scrolls and how far along it is. Touch, wheel,
+  trackpad and keyboard all still move it: a row with nothing focusable in it
+  is given `tabIndex=0` by SwipeRow while it overflows, so arrow keys reach it,
+  and it shows the same 2px ring as every other control while focused.
+*/
+.rb-carousel {
+  scrollbar-width: none;
+}
+.rb-carousel::-webkit-scrollbar {
+  display: none;
+}
+.rb-carousel:focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 37.5em) {
+  html body .rb .rb-carousel-row {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: var(--rb-carousel-card, 82%) !important;
+    gap: 12px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    /* Full bleed: out to the screen edges over the 24px page gutters. */
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    padding: 2px 24px 4px !important;
+    scroll-padding-left: 24px;
+    border: 0 !important;
+    background: none !important;
+  }
+  html body .rb .rb-carousel-row > * {
+    scroll-snap-align: start;
+    min-width: 0;
+    margin: 0 !important;
+  }
+}
+
+.rb-carousel-fade {
+  position: relative;
+}
+.rb-carousel-fade::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 36px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--rb-surface));
+}
+.rb-carousel-fade.more::after {
+  opacity: 1;
+}
+
+.rb-swipe-cue {
+  display: none;
+}
+.rb-swipe-cue.on {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font: 500 11px var(--rb-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rb-fg-2);
+}
+.rb-swipe-cue .t {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rb-swipe-cue .arrow {
+  font-weight: 500;
+  color: var(--rb-carousel-accent, var(--rb-accent));
+  display: inline-block;
+  animation: rb-carousel-nudge 1.6s ease-in-out infinite;
+}
+/* The arrow invites the first swipe; once the reader has swiped it is still. */
+.rb-swipe-cue.moved .arrow {
+  animation: none;
+}
+.rb-swipe-cue .bar {
+  flex: 1 1 auto;
+  height: 2px;
+  background: var(--rb-line-2);
+  position: relative;
+  overflow: hidden;
+  min-width: 40px;
+}
+.rb-swipe-cue .bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--rb-carousel-accent, var(--rb-accent));
+  transition: transform 0.15s linear;
+}
+.rb-swipe-cue .n {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--rb-muted);
+  letter-spacing: 0.08em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-swipe-cue .arrow {
+    animation: none;
+  }
+}
+@keyframes rb-carousel-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}

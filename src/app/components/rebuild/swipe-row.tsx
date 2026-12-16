@@ -1,46 +1,65 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import './carousel.css'
 
 /**
- * Which of the reference's two swipe cues a row takes.
- * - `r16` (`r16a.js`): the cue under card rows on most pages.
- * - `r16b` (`r16b.js`): the dSPOT-family cue under card rows.
- * - `r16b-table`: the same for a comparison table: the row is wrapped in
- *   `.r16b-sx` (which fades the cut-off edge while more is to the right), the
- *   cue reads "Swipe to compare" and has no "2 / 4" count.
+ * What the row holds.
+ * - `cards`: a row of cards, a swipe strip at 600px and below (`.rb-carousel-row`).
+ * - `table`: a wide table, which scrolls whenever it does not fit. Its cut-off
+ *   edge fades while there is more to the right, and the cue has no "2 / 4".
  */
-export type SwipeKind = 'r16' | 'r16b' | 'r16b-table'
+export type SwipeKind = 'cards' | 'table'
 
 interface SwipeState {
   on: boolean
-  /** Scrolled away from the start (the arrow stops nudging). */
+  /** Swiped at least once (the arrow stops nudging). */
   moved: boolean
-  /** More to the right (`r16b-more`). */
+  /** More to the right (the table's fade). */
   more: boolean
+  /** Nothing inside takes focus, so the row itself must, for the keyboard. */
+  focusable: boolean
   width: number
   shift: number
   index: number
   count: number
 }
 
-const OFF: SwipeState = { on: false, moved: false, more: false, width: 0, shift: 0, index: 0, count: 0 }
+const OFF: SwipeState = {
+  on: false,
+  moved: false,
+  more: false,
+  focusable: false,
+  width: 0,
+  shift: 0,
+  index: 0,
+  count: 0,
+}
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'
 
 /**
- * A row of cards (or a wide table) that becomes a horizontal swipe strip on
- * narrow screens (the page's CSS), with the reference's cue under it: "Swipe →",
- * a progress bar and "2 / 4". The cue shows only while the row actually
- * overflows, so on wide screens it is absent.
+ * A row of cards (or a wide table) that scrolls sideways on narrow screens,
+ * with the cue under it: "Swipe →", a progress bar and "2 / 4". The cue shows
+ * only while the row actually overflows, so on wide screens it is absent.
  *
- * The cue is decoration (`aria-hidden`): the cards are all in the reading
- * order whatever the scroll position.
+ * Every carousel on the rebuilt pages is one of these, styled once in
+ * `carousel.css` (class names there). A page passes its own grid class and
+ * needs no carousel CSS of its own.
+ *
+ * The arrow is a span, not the reference's `<b>`: pages recolour every `b` in
+ * some bands, which turned one cue's arrow black.
+ *
+ * The native scrollbar is hidden; the cue stands in for it. The cue is
+ * decoration (`aria-hidden`): the cards are all in the reading order whatever
+ * the scroll position. A row with nothing focusable inside joins the Tab order
+ * while it overflows, so a keyboard can still scroll it.
  */
 export function SwipeRow({
   className,
   style,
   swipeLabel,
   swipeLang,
-  kind = 'r16',
+  kind = 'cards',
   children,
 }: {
   className: string
@@ -53,7 +72,6 @@ export function SwipeRow({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<SwipeState>(OFF)
-  const r16b = kind !== 'r16'
 
   useEffect(() => {
     const el = ref.current
@@ -65,9 +83,8 @@ export function SwipeRow({
       const vis = el.clientWidth / el.scrollWidth
       const p = Math.min(1, Math.max(0, el.scrollLeft / max))
       const kids = Array.from(el.children)
-      const cs = getComputedStyle(el)
-      // r16a measures from the scroll padding, r16b from the padding.
-      const left = el.getBoundingClientRect().left + (parseFloat(r16b ? cs.paddingLeft : cs.scrollPaddingLeft) || 0)
+      // The card nearest the row's start (its padding: the strip's gutter) is the current one.
+      const left = el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0)
       let index = 0
       let best = Infinity
       kids.forEach((kid, i) => {
@@ -77,13 +94,13 @@ export function SwipeRow({
           index = i
         }
       })
-      if (r16b ? el.scrollLeft >= max - 4 : p > 0.98) index = kids.length - 1
-      const scrolled = el.scrollLeft > 8
+      // The last card cannot reach the start; at the end of the row it is the current one.
+      if (el.scrollLeft >= max - 4) index = kids.length - 1
       setState((s) => ({
         on,
-        // r16a keeps the arrow still once the reader has swiped; r16b follows the position.
-        moved: r16b ? scrolled : s.moved || scrolled,
+        moved: s.moved || el.scrollLeft > 8,
         more: el.scrollLeft < max - 4,
+        focusable: !el.querySelector(FOCUSABLE),
         width: vis * 100,
         shift: p * (1 / vis - 1) * 100,
         index,
@@ -99,23 +116,28 @@ export function SwipeRow({
       el.removeEventListener('scroll', measure)
       ro.disconnect()
     }
-  }, [r16b])
+  }, [])
 
-  const table = kind === 'r16b-table'
-  const cueClass = [r16b ? 'r16b-cue' : 'r16-swipe-cue', table && 'is-table', state.on && 'on', state.moved && 'moved']
+  const table = kind === 'table'
+  const cueClass = ['rb-swipe-cue', table && 'is-table', state.on && 'on', state.moved && 'moved']
     .filter(Boolean)
     .join(' ')
   const row = (
-    <div ref={ref} className={className} style={style}>
+    <div
+      ref={ref}
+      className={`${className} rb-carousel${table ? '' : ' rb-carousel-row'}`}
+      style={style}
+      tabIndex={state.on && state.focusable ? 0 : undefined}
+    >
       {children}
     </div>
   )
   return (
     <>
-      {table ? <div className={state.on && state.more ? 'r16b-sx r16b-more' : 'r16b-sx'}>{row}</div> : row}
+      {table ? <div className={state.on && state.more ? 'rb-carousel-fade more' : 'rb-carousel-fade'}>{row}</div> : row}
       <div className={cueClass} aria-hidden="true">
         <span className="t" lang={swipeLang}>
-          {swipeLabel} <b>&rarr;</b>
+          {swipeLabel} <span className="arrow">&rarr;</span>
         </span>
         <span className="bar">
           <i style={{ width: `${state.width}%`, transform: `translateX(${state.shift}%)` }} />

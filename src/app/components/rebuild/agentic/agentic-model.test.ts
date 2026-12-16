@@ -290,9 +290,9 @@ describe('rebuilt Agentic page', () => {
     const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([^]*?)\n\}/g)]
       .map(([, body]) => body)
       .join('\n')
-    // The diagram's spin and comets, and the swipe cue. The session's blinks only run under `.cc-run`,
-    // which the script never adds under reduced motion.
-    for (const sel of ['.rb-agentic .sg *', '.rb-agentic .r16b-cue .t b']) expect(reduced).toContain(sel)
+    // The diagram's spin and comets (the swipe cue's nudge is stilled in the shared carousel.css). The
+    // session's blinks only run under `.cc-run`, which the script never adds under reduced motion.
+    expect(reduced).toContain('.rb-agentic .sg *')
     for (const [, rule] of css.matchAll(/\n([^\n{}]+)\{[^}]*animation: rba-cc-blink/g)) {
       expect(rule).toContain('.cc-run')
     }

@@ -373,7 +373,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <p className="lead" {...s('compare.lead')} />
           </div>
           <SwipeRow
-            kind="r16b-table"
+            kind="table"
             className="compare-wrap r7-key"
             swipeLabel={swipeToCompare.text}
             swipeLang={swipeToCompare.lang}
@@ -394,7 +394,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
           <details className="r7-full">
             <summary {...s('compare.showFull')} />
             <SwipeRow
-              kind="r16b-table"
+              kind="table"
               className="compare-wrap"
               swipeLabel={swipeToCompare.text}
               swipeLang={swipeToCompare.lang}
@@ -426,7 +426,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             })}
           </div>
           <h3 style={{ margin: '64px 0 24px' }} {...s('guides.title')} />
-          <SwipeRow kind="r16b" className="grid g4" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow className="grid g4" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             {GUIDES.map((g) => (
               <a key={g.id} className="x-link guide-card" href={docsUrl(g.docs)} {...EXTERNAL}>
                 <span className="k" {...s(`guides.${g.id}.kicker`)} />

@@ -241,7 +241,7 @@ export async function RebuildAgentic({ locale }: { locale: Locale }) {
             <p className="lead" {...s('bottleneck.lead')} />
             <p className="ip-kicker r7-kick" {...s('bottleneck.kicker')} />
           </div>
-          <SwipeRow kind="r16b" className="grid g3 r10-hexrows" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow className="grid g3 r10-hexrows" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             {BOTTLENECK.map((card, i) => (
               <div key={card.id} className="card">
                 <span className="r10-hx" aria-hidden="true">
@@ -270,7 +270,7 @@ export async function RebuildAgentic({ locale }: { locale: Locale }) {
               <p className="lead" {...s('tools.lead')} />
             </div>
           </div>
-          <SwipeRow kind="r16b" className="ip-tools r15-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow className="ip-tools r15-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             <div>
               <div className="r15-ill" aria-hidden="true">
                 <AutoSwapArt route={s('tools.autoSwap.route')} guard={s('tools.autoSwap.guard')} />
