@@ -32,6 +32,18 @@ export function floatsAt(
   return !slot || slot.top < HEADER || slot.bottom > viewport
 }
 
+/**
+ * Where a step jump on a narrow screen scrolls to (page coordinates): the
+ * picture's top just under the header. With `barBottom` (a step bar that does
+ * not float, below the picture), far enough that the bar's foot clears the
+ * screen's foot by `FLOAT_INSET` too, when the two do not fit together.
+ */
+export function jumpTarget(visualTop: number, barBottom: number | null, viewport: number): number {
+  const underHeader = visualTop - HEADER
+  const barShown = barBottom === null ? -Infinity : barBottom + FLOAT_INSET - viewport
+  return Math.max(0, underHeader, barShown)
+}
+
 const noSubscription = () => () => {}
 
 /**
@@ -83,12 +95,18 @@ export function walkIndex(tops: readonly number[], box: { top: number; height: n
  * screen: there it starts at the first step and moves only when the reader
  * picks a step or uses the bar. For a picture that sits below its steps, which
  * the scroll would otherwise walk to the last step before it is on screen.
+ *
+ * `floats: false` keeps the step bar in its place on a narrow screen, for a
+ * walk whose section has text all the way down, which a floating bar would
+ * cover (dSPOT's signing, design QA 16 Dec). A jump there scrolls so the bar
+ * stays on screen with the picture: the picture's top under the header if
+ * both fit, else as much of the picture as fits above the bar.
  */
 export function useStepWalk<L extends HTMLElement>(
   list: RefObject<L | null>,
   count: number,
   visual?: RefObject<HTMLElement | null>,
-  { narrowFollowsScroll = true }: { narrowFollowsScroll?: boolean } = {}
+  { narrowFollowsScroll = true, floats = true }: { narrowFollowsScroll?: boolean; floats?: boolean } = {}
 ) {
   const [k, setK] = useState(-1)
   const live = useHydrated()
@@ -112,8 +130,10 @@ export function useStepWalk<L extends HTMLElement>(
     const zone = box.closest('section') ?? box.parentElement ?? box
     const walk = () => {
       raf = 0
-      const place = slot.current?.getBoundingClientRect() ?? null
-      setFloat(floatsAt(zone.getBoundingClientRect(), place, window.innerHeight, window.innerWidth))
+      if (floats) {
+        const place = slot.current?.getBoundingClientRect() ?? null
+        setFloat(floatsAt(zone.getBoundingClientRect(), place, window.innerHeight, window.innerWidth))
+      }
       // A jump's smooth scroll passes the other steps on the way; they must not take over.
       if (jumping.current) return
       if (!narrowFollowsScroll && window.innerWidth < NARROW_BELOW) {
@@ -159,7 +179,7 @@ export function useStepWalk<L extends HTMLElement>(
       cancelAnimationFrame(raf)
       jumping.current?.()
     }
-  }, [list, narrowFollowsScroll])
+  }, [list, narrowFollowsScroll, floats])
 
   const go = (target: number) => {
     const index = Math.max(0, Math.min(count - 1, target))
@@ -168,7 +188,13 @@ export function useStepWalk<L extends HTMLElement>(
     if (window.innerWidth < NARROW_BELOW) {
       const el = visual?.current ?? (list.current?.children[index] as HTMLElement | undefined)
       if (!el) return
-      const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - HEADER)
+      // A bar that stays in place must stay on screen: it is what the reader taps next.
+      const bar = floats ? null : slot.current?.getBoundingClientRect()
+      const y = jumpTarget(
+        el.getBoundingClientRect().top + window.scrollY,
+        bar ? bar.bottom + window.scrollY : null,
+        window.innerHeight
+      )
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       // Unlike the reference, hold the step through the scroll and pin it where the scroll
       // ends: pinning the destination up front let the first frames of a long smooth scroll

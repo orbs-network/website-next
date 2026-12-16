@@ -1,0 +1,191 @@
+/*
+ * The product cards shared by dSPOT (#modules) and Institutional (#products),
+ * `product-cards.tsx`. One card on both pages (design QA, 16 Dec), on
+ * Institutional's values. `.rb` keeps these above each page's own `h3`, `p`
+ * and `.link-arrow` rules. Institutional's row is a `SwipeRow` (the shared carousel,
+ * carousel.css), a swipe strip on a phone; dSPOT's is a plain div and stacks.
+ */
+.rb .pc-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 61.25em) {
+  .rb .pc-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40em) {
+  .rb .pc-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rb a.pc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--rb-surface);
+  border: 1px solid var(--rb-line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.rb a.pc-card:hover {
+  border-color: var(--rb-accent);
+}
+.rb .pc-card .pc-k {
+  font: 500 10.5px var(--rb-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+  margin-bottom: 6px;
+}
+.rb .pc-card h3 {
+  margin: 0 0 10px;
+  padding: 0;
+}
+.rb .pc-card p {
+  color: var(--rb-muted);
+  font-size: 14.5px;
+  margin: 0;
+  padding: 0;
+}
+.rb .pc-card .link-arrow {
+  margin-top: auto;
+  padding: 18px 0 0;
+  font-size: 13px;
+}
+
+/* The picture. */
+.rb .pc-ill {
+  position: relative;
+  height: 168px;
+  margin: 0 0 20px;
+  border: 1px solid var(--rb-line);
+  background: var(--rb-bg);
+  overflow: hidden;
+}
+@media (max-width: 37.5em) {
+  .rb .pc-ill {
+    height: 150px;
+  }
+}
+.rb .pc-ill svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rb .pc-ill .ax {
+  stroke: var(--rb-line);
+  stroke-width: 1;
+  fill: none;
+}
+.rb .pc-ill .ln {
+  fill: none;
+  stroke: var(--rb-fg-2);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rb .pc-ill .rt {
+  fill: none;
+  stroke: var(--rb-line-2);
+  stroke-width: 1.3;
+}
+.rb .pc-ill .hi,
+.rb .pc-ill .rt.on {
+  fill: none;
+  stroke: var(--rb-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rb .pc-ill .dash {
+  fill: none;
+  stroke: var(--rb-accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.rb .pc-ill .area {
+  fill: var(--rb-accent-soft);
+  opacity: 0.55;
+}
+.rb .pc-ill .tok {
+  fill: var(--rb-surface);
+  stroke: var(--rb-line-2);
+}
+.rb .pc-ill .toklab {
+  font: 600 9.5px var(--rb-sans);
+  fill: var(--rb-fg);
+  text-anchor: middle;
+  letter-spacing: 0.04em;
+}
+.rb .pc-ill .lab {
+  font: 500 9.5px var(--rb-sans);
+  letter-spacing: 0.08em;
+  fill: var(--rb-muted);
+}
+.rb .pc-ill .q {
+  font: 500 8.5px var(--rb-mono);
+  fill: var(--rb-muted);
+}
+.rb .pc-ill .lab.ac,
+.rb .pc-ill .q.best {
+  fill: var(--rb-accent);
+}
+.rb .pc-ill .dot {
+  fill: var(--rb-accent);
+}
+.rb .pc-ill .slot {
+  fill: none;
+  stroke: var(--rb-line-2);
+  stroke-width: 1.5;
+}
+.rb .pc-ill .slot.on {
+  stroke: var(--rb-accent);
+}
+.rb .pc-ill .trk {
+  stroke: var(--rb-line);
+  stroke-width: 5;
+}
+/* A slice's fill, scaled from its left end: `half` and `none` are the still frame's third and fourth. */
+.rb .pc-ill .fill {
+  stroke: var(--rb-accent);
+  stroke-width: 5;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.rb .pc-ill .fill.half {
+  transform: scaleX(0.5);
+}
+.rb .pc-ill .fill.none {
+  transform: scaleX(0);
+}
+.rb .pc-ill .tp {
+  stroke: var(--rb-ok);
+  stroke-dasharray: 4 4;
+}
+.rb .pc-ill .sl {
+  stroke: #d0566a;
+  stroke-dasharray: 4 4;
+}
+.rb .pc-ill .tplab {
+  font: 500 9.5px var(--rb-sans);
+  letter-spacing: 0.08em;
+  fill: var(--rb-ok);
+}
+.rb .pc-ill .sllab {
+  font: 500 9.5px var(--rb-sans);
+  letter-spacing: 0.08em;
+  fill: #d0566a;
+}
+.rb .pc-ill .bob {
+  fill: var(--rb-fg);
+}
+html.dark .rb .pc-ill .sl {
+  stroke: #ff8d9c;
+}
+html.dark .rb .pc-ill .sllab {
+  fill: #ff8d9c;
+}

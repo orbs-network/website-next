@@ -745,7 +745,8 @@ html:not(.dark) .rb-dspot .closing .btn:not(.btn-primary) {
   }
 }
 @media (max-width: 37.5em) {
-  html body .rb-dspot .feature-grid {
+  /* Not "Built for best execution": that row is SwipeRow's strip (carousel.css), which this would tie and beat. */
+  html body .rb-dspot .feature-grid:not(.rvb-best) {
     grid-template-columns: 1fr 1fr !important;
   }
   html body .rb-dspot .feature-grid > div {
@@ -1158,7 +1159,7 @@ html:not(#r21) body .rb-dspot ol.rvb-steps > li.on {
 html:not(#r21) body .rb-dspot ol.rvb-steps:not(.r16-steps-on) > li::before {
   color: var(--r21-num) !important;
 }
-html:not(#r21) body main .rb-dspot :is(a.card, a.guide-card, a.rvb-mod, a.rvb-report, .ip-tools > a):focus-visible {
+html:not(#r21) body main .rb-dspot :is(a.card, a.guide-card, a.pc-card, a.rvb-report, .ip-tools > a):focus-visible {
   outline: 2px solid var(--rb-accent);
   outline-offset: 2px;
 }
@@ -1257,25 +1258,6 @@ html.dark .rb-dspot .r23-stepnav button {
 }
 .rb-dspot .r23-col {
   min-width: 0;
-}
-@media (max-width: 47.4375em) {
-  .rb-dspot .r23-stepnav.r23-float {
-    position: fixed;
-    left: 50%;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 40;
-    margin: 0;
-    padding: 6px 8px;
-    gap: 10px;
-    background: var(--rb-surface, #fff);
-    border: 1px solid var(--rb-line-2);
-    box-shadow: 0 12px 30px -12px rgba(20, 20, 40, 0.35);
-  }
-  html.dark .rb-dspot .r23-stepnav.r23-float {
-    background: #18181f;
-    border-color: #34343f;
-  }
 }
 .rb-dspot .r23-stepnav button {
   white-space: nowrap;
@@ -1480,248 +1462,50 @@ html.dark .rb-dspot .r23-stepnav button {
 .rb-dspot .rvb-drop {
   animation: rbs-rvbDrop 6.8s linear infinite;
 }
-.rb-dspot .rvb-mods {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.rb-dspot .rvb-mod {
-  background: var(--rb-surface);
-  border: 1px solid var(--rb-line);
-  padding: 16px 16px 24px;
-  display: flex;
-  flex-direction: column;
-  transition:
-    border-color 0.2s,
-    transform 0.2s;
-}
-.rb-dspot .rvb-mod:hover {
-  border-color: var(--rb-accent);
-}
-.rb-dspot .rvb-ill {
-  height: 168px;
-  border: 1px solid var(--rb-line);
-  background: var(--rb-bg);
-  margin-bottom: 22px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.rb-dspot .rvb-ill svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.rb-dspot .rvb-mod .rvb-k {
-  font: 500 10.5px var(--rb-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rb-muted);
-  padding: 0 8px;
-}
-.rb-dspot .rvb-mod h3 {
-  margin: 6px 0 8px;
-  padding: 0 8px;
-  font-size: 1.6rem;
-}
-.rb-dspot .rvb-mod p {
-  color: var(--rb-muted);
-  font-size: 14.5px;
-  padding: 0 8px;
-  margin: 0 0 14px;
-}
-.rb-dspot .rvb-mod .link-arrow {
-  margin-top: auto;
-  padding: 0 8px;
-  font-size: 13px;
-}
-.rb-dspot .rvb-ill .ax {
-  stroke: var(--rb-line);
-  stroke-width: 1;
-}
-.rb-dspot .rvb-ill .tgt {
-  stroke: var(--rb-accent);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-.rb-dspot .rvb-ill .tlab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: var(--rb-accent);
-}
-.rb-dspot .rvb-ill .px {
-  fill: none;
-  stroke: var(--rb-fg-2);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.rb-dspot .rvb-ill .area {
-  fill: var(--rb-accent-soft);
-  opacity: 0.55;
-}
-.rb-dspot .rvb-ill .draw {
+/*
+ * The module cards (`product-cards.tsx`, shared with Institutional, which
+ * draws them still): dSPOT animates their pictures, as the reference does.
+ * Each loop moves only transform or opacity, bar the dLIMIT price line's
+ * dash (SPEC RB-27's named exception, rbs-rvbDraw).
+ */
+.rb-dspot .pc-ill .ln.draw {
   stroke-dasharray: 420;
   stroke-dashoffset: 420;
   animation: rbs-rvbDraw 6s ease-in-out infinite;
 }
-.rb-dspot .rvb-ill .pop {
-  fill: var(--rb-accent);
+.rb-dspot .pc-ill .pop {
   transform-box: fill-box;
   transform-origin: center;
   animation: rbs-rvbPop 6s ease-in-out infinite;
 }
-.rb-dspot .rvb-ill .poplab {
+.rb-dspot .pc-ill .poplab {
   animation: rbs-rvbFade 6s ease-in-out infinite;
 }
-.rb-dspot .rvb-slices {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 66px;
-  align-items: center;
-  padding: 18px;
-  gap: 14px;
-}
-.rb-dspot .rvb-slices .rows {
-  display: grid;
-  gap: 9px;
-}
-.rb-dspot .rvb-slices .r {
-  display: grid;
-  grid-template-columns: 12px 1fr 52px;
-  gap: 9px;
-  align-items: center;
-  font: 500 10px var(--rb-mono);
-  color: var(--rb-muted);
-}
-.rb-dspot .rvb-slices .r i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid var(--rb-line-2);
-  display: inline-block;
-}
-.rb-dspot .rvb-slices .r s {
-  height: 5px;
-  background: var(--rb-line);
-  position: relative;
-  text-decoration: none;
-  display: block;
-}
-.rb-dspot .rvb-slices .r s::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  /* Filled by scaleX rather than width, so the loop stays on the compositor (SPEC RB-27). */
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--rb-accent);
+.rb-dspot .pc-ill .fill {
   animation: rbs-rvbFill 7.2s ease-in-out infinite;
-  animation-delay: inherit;
 }
-.rb-dspot .rvb-slices .r:nth-child(2) {
+.rb-dspot .pc-ill .fill:nth-of-type(4) {
   animation-delay: 1.2s;
 }
-.rb-dspot .rvb-slices .r:nth-child(3) {
+.rb-dspot .pc-ill .fill:nth-of-type(6) {
   animation-delay: 2.4s;
 }
-.rb-dspot .rvb-slices .r:nth-child(4) {
+.rb-dspot .pc-ill .fill:nth-of-type(8) {
   animation-delay: 3.6s;
 }
-.rb-dspot .rvb-slices .r:nth-child(2) s::after {
-  animation-delay: 1.2s;
-}
-.rb-dspot .rvb-slices .r:nth-child(3) s::after {
-  animation-delay: 2.4s;
-}
-.rb-dspot .rvb-slices .r:nth-child(4) s::after {
-  animation-delay: 3.6s;
-}
-.rb-dspot .rvb-clock {
-  width: 62px;
-  height: 62px;
-  border: 1px solid var(--rb-line-2);
-  border-radius: 50%;
-  position: relative;
-  background: var(--rb-surface);
-}
-.rb-dspot .rvb-clock::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1.5px;
-  height: 22px;
-  background: var(--rb-accent);
-  transform-origin: 50% 0;
+/* The clock's hand turns about the clock's centre (222, 84). */
+.rb-dspot .pc-ill .hi {
+  transform-box: view-box;
+  transform-origin: 222px 84px;
   animation: rbs-rvbSpin 7.2s linear infinite;
-  transform: rotate(180deg);
 }
-.rb-dspot .rvb-clock::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--rb-accent);
-}
-.rb-dspot .rvb-ill .tp {
-  stroke: var(--rb-ok);
-  stroke-dasharray: 4 4;
-}
-.rb-dspot .rvb-ill .sl {
-  stroke: #d0566a;
-  stroke-dasharray: 4 4;
-}
-.rb-dspot .rvb-ill .tplab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: var(--rb-ok);
-}
-.rb-dspot .rvb-ill .sllab {
-  font: 500 9.5px var(--rb-sans);
-  letter-spacing: 0.08em;
-  fill: #d0566a;
-}
-.rb-dspot .rvb-ill .bob {
-  fill: var(--rb-fg);
+.rb-dspot .pc-ill .bob {
   animation: rbs-rvbBob 6s ease-in-out infinite;
 }
-.rb-dspot .rvb-ill .route {
-  fill: none;
-  stroke: var(--rb-line-2);
-  stroke-width: 1.3;
+.rb-dspot .pc-ill .rt {
   transition:
     stroke 0.4s,
     stroke-width 0.4s;
-}
-.rb-dspot .rvb-ill .route.best {
-  stroke: var(--rb-accent);
-  stroke-width: 2.2;
-}
-.rb-dspot .rvb-ill .tok {
-  fill: var(--rb-surface);
-  stroke: var(--rb-line-2);
-}
-.rb-dspot .rvb-ill .toklab {
-  font: 600 9.5px var(--rb-sans);
-  fill: var(--rb-fg);
-  text-anchor: middle;
-  letter-spacing: 0.04em;
-}
-.rb-dspot .rvb-ill .q {
-  font: 500 8.5px var(--rb-mono);
-  fill: var(--rb-muted);
-}
-.rb-dspot .rvb-ill .q.best {
-  fill: var(--rb-accent);
 }
 .rb-dspot .rvb-logos {
   margin-top: clamp(48px, 6vw, 80px);
@@ -2013,11 +1797,6 @@ html.dark .rb-dspot .r23-stepnav button {
 .rb-dspot .rvb-sec.q {
   padding: clamp(48px, 6vw, 84px) 0;
 }
-@media (max-width: 68.75em) {
-  .rb-dspot .rvb-mods {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 60em) {
   .rb-dspot .rvb-2col,
   .rb-dspot .rvb-hero-grid,
@@ -2036,9 +1815,6 @@ html.dark .rb-dspot .r23-stepnav button {
   }
 }
 @media (max-width: 37.5em) {
-  .rb-dspot .rvb-mods {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .rb-dspot .rvb-steps li {
     padding-left: 64px;
   }
@@ -2052,25 +1828,13 @@ html.dark .rb-dspot .r23-stepnav button {
 @media (prefers-reduced-motion: reduce) {
   .rb-dspot .rvb-drop,
   .rb-dspot .rvb-marq ul,
-  .rb-dspot .rvb-ill .draw,
-  .rb-dspot .rvb-ill .pop,
-  .rb-dspot .rvb-ill .poplab,
-  .rb-dspot .rvb-slices .r s::after,
-  .rb-dspot .rvb-clock::before,
-  .rb-dspot .rvb-ill .bob {
+  .rb-dspot .pc-ill :is(.draw, .pop, .poplab, .fill, .hi, .bob) {
     animation: none !important;
   }
-  .rb-dspot .rvb-ill .draw {
+  /* The still frame Institutional shows: the line drawn, the slices as far as they got. */
+  .rb-dspot .pc-ill .ln.draw {
+    stroke-dasharray: none;
     stroke-dashoffset: 0;
-  }
-  .rb-dspot .rvb-ill .pop {
-    transform: scale(1);
-  }
-  .rb-dspot .rvb-ill .poplab {
-    opacity: 1;
-  }
-  .rb-dspot .rvb-slices .r s::after {
-    transform: scaleX(1);
   }
   .rb-dspot .rvb-drop {
     display: none;
@@ -2083,14 +1847,6 @@ html.dark .rb-dspot .r23-stepnav button {
 html.dark .rb-dspot .rvb-marq img {
   filter: brightness(0) invert(1);
   opacity: 0.55;
-}
-html.dark .rb-dspot .rvb-ill .sl,
-html.dark .rb-dspot .rvb-ill .sllab {
-  stroke: #ff8d9c;
-}
-html.dark .rb-dspot .rvb-ill .sllab {
-  fill: #ff8d9c;
-  stroke: none;
 }
 html.dark .rb-dspot .rvb-steps li.on::before {
   color: #0b0b10;
@@ -2236,23 +1992,19 @@ html:lang(ja) .rb-dspot .closing h2 {
   `html body` mobile rules; the two grids also need `!important` to beat theirs.
 */
 @media (max-width: 37.5em) {
-  /* "Built for best execution": one diagram per row, so its labels are readable. */
-  html:not(#r25) body .rb-dspot .feature-grid.r13-fg3 {
-    grid-template-columns: minmax(0, 1fr) !important;
+  /*
+    "Built for best execution" swipes on a phone (design QA, 16 Dec; it replaces
+    the 14 Dec one-per-row stack). The strip and its cue are SwipeRow's shared
+    carousel (carousel.css); here only each diagram's card border.
+  */
+  html:not(#r25) body .rb-dspot .feature-grid.rvb-best > div {
+    border: 1px solid var(--rb-line-2);
   }
 }
 @media (max-width: 47.4375em) {
   /* "Show the full comparison": a 44px tap target. */
   html:not(#r25) body .rb-dspot .r7-full summary {
     min-height: 44px;
-  }
-  /*
-    The step bar keeps its place while it floats (its 44px buttons and 18px
-    margin), so nothing moves as it lifts off or docks: moving the section's
-    end moved the point where it docks, and the bar flickered there.
-  */
-  html:not(#r25) body .rb-dspot .r23-slot.r23-held {
-    height: 62px;
   }
   /*
     Inline links reach 44px to the touch without moving the line they sit on:
@@ -2292,6 +2044,8 @@ html:lang(ja) .rb-dspot .closing h2 {
   /*
     In one column the step bar follows the signed order rather than the steps,
     so a jump, which scrolls the order into view, leaves the bar just under it.
+    It stays there rather than floating (design QA, 16 Dec): a floating bar
+    covered the steps, the order and the line under it.
   */
   html:not(#r25) body .rb-dspot .rvb-sign > .r23-col {
     display: contents;
@@ -2312,8 +2066,8 @@ html:lang(ja) .rb-dspot .closing h2 {
   }
 }
 @media (max-width: 22.4375em) {
-  /* "For builders": one column, as two of 130px broke every title. */
-  html:not(#r25) body .rb-dspot .feature-grid {
+  /* "For builders": one column, as two of 130px broke every title. Not "Built for best execution": it swipes. */
+  html:not(#r25) body .rb-dspot .feature-grid:not(.rvb-best) {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }

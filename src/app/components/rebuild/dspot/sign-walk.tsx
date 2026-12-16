@@ -27,7 +27,8 @@ export function signWindowClass(k: number): string {
  * step, Enter or Space on it, or the Previous / Next bar under the list jumps
  * to it and holds it until the reader scrolls on. On a phone, where the window
  * sits under the steps, the scroll does not drive it: it starts at the first
- * step, and a pick or the bar moves it and scrolls the window into view. The
+ * step, and a pick or the bar moves it and scrolls the window into view, with
+ * the bar, which stays in place under the window rather than floating. The
  * window shows the order, then the execution line, then the contract's check,
  * as the step advances.
  *
@@ -55,8 +56,11 @@ export function SignWalk({
   const windowRef = useRef<HTMLDivElement>(null)
   // On a phone the order sits below the steps, so the scroll would walk to the last step before
   // it is on screen: there the walk starts at the first step and moves when the reader asks.
-  const { k, live, float, go, stepProps, slot } = useStepWalk(listRef, steps.length, windowRef, {
+  // The bar stays under the order rather than floating: the section has text all the way down,
+  // and a floating bar covered it (design QA, 16 Dec).
+  const { k, live, go, stepProps, slot } = useStepWalk(listRef, steps.length, windowRef, {
     narrowFollowsScroll: false,
+    floats: false,
   })
 
   // Before the script runs, the first step is lit and every stage is shown (the reference markup).
@@ -90,8 +94,8 @@ export function SignWalk({
           ))}
         </ol>
         {live ? (
-          <div ref={slot} className={float ? 'r23-slot r23-held' : 'r23-slot'}>
-            <StepNav at={at} count={steps.length} float={float} prev={prev} next={next} go={go} />
+          <div ref={slot} className="r23-slot">
+            <StepNav at={at} count={steps.length} float={false} prev={prev} next={next} go={go} />
           </div>
         ) : null}
       </div>

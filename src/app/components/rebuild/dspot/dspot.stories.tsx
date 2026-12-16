@@ -3,8 +3,8 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
 import { SwipeRow } from '../swipe-row'
 import { WrapNote } from '../wrap-note'
-import { SwapRoutes } from './dspot-illustrations'
 import { DspotSphere } from './dspot-sphere'
+import { ProductCard, SwapArt } from './product-cards'
 import { SignWalk } from './sign-walk'
 import './dspot.css'
 
@@ -144,7 +144,9 @@ export const SigningJumpHoldsOnPhone: Story = {
 /**
  * On a phone the signed order sits below its steps, so the scroll does not
  * drive the walk (it would reach step 3 before the order is on screen): it
- * holds at step 1 however far the reader scrolls, and Next moves it.
+ * holds at step 1 however far the reader scrolls, and Next moves it. The bar
+ * never floats over the text (design QA, 16 Dec): it stays in its place, and
+ * a jump leaves it on screen.
  */
 export const SigningIgnoresScrollOnPhone: Story = {
   render: () => (
@@ -173,11 +175,13 @@ export const SigningIgnoresScrollOnPhone: Story = {
     for (const li of lis) {
       li.scrollIntoView({ block: 'start' })
       await new Promise((r) => setTimeout(r, 200))
+      await expect(canvasElement.querySelector('.r23-float')).toBeNull()
     }
     signWindow(canvasElement).scrollIntoView({ block: 'center' })
     await new Promise((r) => setTimeout(r, 300))
     await expect(signWindow(canvasElement).className).toBe('rvb-signwin play')
     await expect(canvasElement.querySelector('.r23-at')).toHaveTextContent('1 / 3')
+    await expect(canvasElement.querySelector('.r23-float')).toBeNull()
 
     const next = within(canvasElement).getByRole('button', { name: new RegExp(en.common.script.nextStep) })
     await userEvent.click(next)
@@ -187,27 +191,46 @@ export const SigningIgnoresScrollOnPhone: Story = {
     const box = signWindow(canvasElement).getBoundingClientRect()
     await expect(box.top).toBeGreaterThanOrEqual(0)
     await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight)
+    const bar = (canvasElement.querySelector('.r23-stepnav') as HTMLElement).getBoundingClientRect()
+    await expect(bar.top).toBeGreaterThanOrEqual(box.bottom)
+    await expect(bar.bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(canvasElement.querySelector('.r23-float')).toBeNull()
   },
 }
 
-/** The Swap Aggregator's routes take turns as the best quote, with their labels. */
+/**
+ * The Swap Aggregator's card, in the card shared with Institutional: its
+ * routes take turns as the best quote, with their labels, and the lit route
+ * is the one drawn in the accent (it used to stay on the first).
+ */
 export const RoutesCycle: Story = {
   render: () => (
-    <div className="rvb-mods">
-      <div className="rvb-mod">
-        <div className="rvb-ill">
-          <SwapRoutes solverQuote={{ children: en.dspot.modules.swap.solverQuote }} />
-        </div>
-      </div>
+    <div className="pc-row">
+      <ProductCard
+        href="#swap"
+        art={<SwapArt solverQuote={{ children: en.dspot.modules.swap.solverQuote }} live />}
+        kicker={{ children: en.dspot.modules.swap.kicker }}
+        name={{ children: 'Swap Aggregator' }}
+        body={{ children: en.dspot.modules.swap.body }}
+        link={{ children: 'Swap Aggregator' }}
+      />
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const routes = () => [...canvasElement.querySelectorAll('.route')].map((r) => r.classList.contains('on'))
+    const card = canvasElement.querySelector('.pc-card') as HTMLElement
+    await expect(getComputedStyle(card).padding).toBe('28px')
+    await expect((canvasElement.querySelector('.pc-ill') as HTMLElement).offsetHeight).toBe(150)
+
+    const all = () => [...canvasElement.querySelectorAll('.rt')]
+    const routes = () => all().map((r) => r.classList.contains('on'))
     const labels = () => [...canvasElement.querySelectorAll('[data-q]')].map((r) => r.classList.contains('best'))
+    const widths = () => all().map((r) => getComputedStyle(r).strokeWidth)
     await waitFor(() => expect(routes()).toEqual([true, false, false]))
     await expect(labels()).toEqual([true, false, false])
     await waitFor(() => expect(routes()).toEqual([false, true, false]), { timeout: 3000 })
     await expect(labels()).toEqual([false, true, false])
+    // The stroke eases over 0.4s; the lit route is the second now.
+    await waitFor(() => expect(widths()).toEqual(['1.3px', '2.2px', '1.3px']), { timeout: 1500 })
   },
 }
 
@@ -316,6 +339,39 @@ export const GuidesSwipe: Story = {
     await waitFor(() => expect(cue).toHaveClass('on'))
     await expect(cue).not.toHaveClass('is-table')
     await expect(cue.querySelector('.n')).toHaveTextContent('1 / 4')
+  },
+}
+
+/**
+ * "Built for best execution" on a phone: the shared carousel (SwipeRow, carousel.css)
+ * (design QA, 16 Dec), with no scrollbar of its own; the count follows a swipe.
+ */
+export const BestExecutionSwipe: Story = {
+  render: () => (
+    <SwipeRow className="feature-grid r13-fg3 r15-row rvb-best" swipeLabel={en.common.script.swipe}>
+      {(['pricing', 'custody', 'settlement'] as const).map((id) => (
+        <div key={id}>
+          <div className="r15-ill" />
+          <h4>{en.dspot.best[id].title}</h4>
+          <p>{en.dspot.best[id].body}</p>
+        </div>
+      ))}
+    </SwipeRow>
+  ),
+  play: async ({ canvasElement }) => {
+    const row = canvasElement.querySelector('.rvb-best') as HTMLElement
+    const cue = canvasElement.querySelector('.rb-swipe-cue') as HTMLElement
+    await expect(row).toHaveClass('rb-carousel-row')
+    // One card width: the page's two-column `.feature-grid` rule ties the strip's and must not apply.
+    const widths = Array.from(row.children, (c) => Math.round(c.getBoundingClientRect().width))
+    await expect(new Set(widths).size).toBe(1)
+    await waitFor(() => expect(cue).toHaveClass('on'))
+    await expect(cue.querySelector('.n')).toHaveTextContent('1 / 3')
+    await expect(getComputedStyle(row).scrollbarWidth).toBe('none')
+    // No room taken by a scrollbar under the cards.
+    await expect(row.offsetHeight - row.clientHeight).toBe(0)
+    row.scrollLeft = row.scrollWidth
+    await waitFor(() => expect(cue.querySelector('.n')).toHaveTextContent('3 / 3'))
   },
 }
 

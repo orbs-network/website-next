@@ -11,16 +11,7 @@ import { Icon, SpotMark, type IconName } from '../line-icons'
 import type { StringProps } from '../string-props'
 import { SwipeRow } from '../swipe-row'
 import { WrapNote } from '../wrap-note'
-import {
-  CustodyChart,
-  HeroArt,
-  LimitChart,
-  PricingChart,
-  SettlementChart,
-  SltpChart,
-  SwapRoutes,
-  TwapSlices,
-} from './dspot-illustrations'
+import { CustodyChart, HeroArt, PricingChart, SettlementChart } from './dspot-illustrations'
 import {
   COMPETITORS,
   DSPOT_DOCS,
@@ -35,6 +26,7 @@ import {
   type Label,
 } from './dspot-model'
 import { DspotSphere } from './dspot-sphere'
+import { LimitArt, ProductCard, SltpArt, SwapArt, TwapArt } from './product-cards'
 import { SignWalk } from './sign-walk'
 import './dspot.css'
 
@@ -70,8 +62,9 @@ const FAQ = ['liquidityHub', 'wallet', 'minimum', 'trigger', 'apiKey'] as const
  *
  * A server component. The moving parts are client islands: the hero's layers
  * and the Swap Aggregator's routes (`CycleSvg`), the signing steps
- * (`SignWalk`), the sphere (`DspotSphere`), the swipe cues under the guides
- * and tables (`SwipeRow`) and the hero note that stacks when it wraps
+ * (`SignWalk`), the sphere (`DspotSphere`), the swipe cues under the
+ * best-execution diagrams, guides and tables (`SwipeRow`) and the hero note
+ * that stacks when it wraps
  * (`WrapNote`).
  *
  * Layout is dspot.css, transcribed from the reference. It relies on this
@@ -193,43 +186,39 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <h2 {...s('modules.title')} />
             <p className="lead" {...s('modules.lead')} />
           </div>
-          <div className="rvb-mods">
-            <a className="x-link rvb-mod" href={docsUrl(DSPOT_DOCS.twap)} {...EXTERNAL}>
-              <div className="rvb-ill">
-                <TwapSlices slices={[1, 2, 3, 4].map((n) => s(`modules.twap.slice${n}`))} />
-              </div>
-              <span className="rvb-k" {...s('modules.twap.kicker')} />
-              <h3 {...literal('dTWAP')} />
-              <p {...s('modules.twap.body')} />
-              <span className="link-arrow" {...literal('TWAP')} />
-            </a>
-            <a className="x-link rvb-mod" href={docsUrl(DSPOT_DOCS.limit)} {...EXTERNAL}>
-              <div className="rvb-ill">
-                <LimitChart target={s('modules.limit.target')} filled={s('modules.limit.filled')} />
-              </div>
-              <span className="rvb-k" {...s('modules.limit.kicker')} />
-              <h3 {...literal('dLIMIT')} />
-              <p {...s('modules.limit.body')} />
-              <span className="link-arrow" {...s('modules.limit.kicker')} />
-            </a>
-            <a className="x-link rvb-mod" href={docsUrl(DSPOT_DOCS.sltp)} {...EXTERNAL}>
-              <div className="rvb-ill">
-                <SltpChart takeProfit={s('modules.sltp.takeProfit')} stopLoss={s('modules.sltp.stopLoss')} />
-              </div>
-              <span className="rvb-k" {...s('modules.sltp.kicker')} />
-              <h3 {...literal('dSLTP')} />
-              <p {...s('modules.sltp.body')} />
-              <span className="link-arrow" {...s('modules.sltp.kicker')} />
-            </a>
-            <a className="x-link rvb-mod" href={docsUrl(DSPOT_DOCS.swap)} {...EXTERNAL}>
-              <div className="rvb-ill">
-                <SwapRoutes solverQuote={s('modules.swap.solverQuote')} />
-              </div>
-              <span className="rvb-k" {...s('modules.swap.kicker')} />
-              <h3 {...literal('Swap Aggregator')} />
-              <p {...s('modules.swap.body')} />
-              <span className="link-arrow" {...literal('Swap Aggregator')} />
-            </a>
+          <div className="pc-row">
+            <ProductCard
+              href={docsUrl(DSPOT_DOCS.twap)}
+              art={<TwapArt slices={[1, 2, 3, 4].map((n) => s(`modules.twap.slice${n}`))} />}
+              kicker={s('modules.twap.kicker')}
+              name={literal('dTWAP')}
+              body={s('modules.twap.body')}
+              link={literal('TWAP')}
+            />
+            <ProductCard
+              href={docsUrl(DSPOT_DOCS.limit)}
+              art={<LimitArt target={s('modules.limit.target')} filled={s('modules.limit.filled')} />}
+              kicker={s('modules.limit.kicker')}
+              name={literal('dLIMIT')}
+              body={s('modules.limit.body')}
+              link={s('modules.limit.kicker')}
+            />
+            <ProductCard
+              href={docsUrl(DSPOT_DOCS.sltp)}
+              art={<SltpArt takeProfit={s('modules.sltp.takeProfit')} stopLoss={s('modules.sltp.stopLoss')} />}
+              kicker={s('modules.sltp.kicker')}
+              name={literal('dSLTP')}
+              body={s('modules.sltp.body')}
+              link={s('modules.sltp.kicker')}
+            />
+            <ProductCard
+              href={docsUrl(DSPOT_DOCS.swap)}
+              art={<SwapArt solverQuote={s('modules.swap.solverQuote')} live />}
+              kicker={s('modules.swap.kicker')}
+              name={literal('Swap Aggregator')}
+              body={s('modules.swap.body')}
+              link={literal('Swap Aggregator')}
+            />
           </div>
           <div className="rvb-logos">
             <span className="rvb-cap" {...s('modules.solvers')} />
@@ -259,7 +248,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
             <h2 {...s('best.title')} />
             <p className="lead" {...s('best.lead')} />
           </div>
-          <div className="feature-grid r13-fg3 r15-row">
+          <SwipeRow className="feature-grid r13-fg3 r15-row rvb-best" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             <div>
               <div className="r15-ill" aria-hidden="true">
                 <PricingChart
@@ -289,7 +278,7 @@ export async function RebuildDspot({ locale }: { locale: Locale }) {
               <h4 {...s('best.settlement.title')} />
               <p {...s('best.settlement.body')} />
             </div>
-          </div>
+          </SwipeRow>
         </div>
       </section>
 
