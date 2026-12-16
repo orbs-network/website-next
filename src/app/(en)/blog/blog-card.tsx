@@ -42,7 +42,7 @@ export function BlogCard({ post }: { post: BlogPostFields }) {
           {post.title}
         </h2>
 
-        <div className="mt-auto flex min-h-7 items-center gap-2 text-[13px] leading-none text-rb-muted">
+        <div className="mt-auto flex min-h-7 items-center gap-2 text-[13px] leading-snug text-rb-muted">
           {author?.profilePictureUrl ? (
             <Image
               src={author.profilePictureUrl}
@@ -52,19 +52,25 @@ export function BlogCard({ post }: { post: BlogPostFields }) {
               className="size-7 shrink-0 rounded-full object-cover object-top"
             />
           ) : null}
-          {author ? (
-            <>
-              <span className="truncate font-medium text-rb-fg-2">{author.name}</span>
-              <span aria-hidden="true">·</span>
-            </>
-          ) : null}
-          <time dateTime={post.date} className="shrink-0">
-            {new Date(post.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </time>
+          {/*
+            One run of text rather than three flex items, so a narrow card
+            wraps the date under the name instead of clipping the name.
+          */}
+          <p className="min-w-0">
+            {author ? (
+              <>
+                <span className="font-medium text-rb-fg-2">{author.name}</span>
+                <span aria-hidden="true"> · </span>
+              </>
+            ) : null}
+            <time dateTime={post.date} className="whitespace-nowrap">
+              {new Date(post.date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+          </p>
         </div>
       </div>
     </Link>

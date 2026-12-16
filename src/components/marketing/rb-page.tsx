@@ -33,12 +33,21 @@ export const RB_BTN_PRIMARY = cn(
 )
 
 /**
+ * Where a Japanese title may wrap. At the rebuilt sizes プライバシーポリシー
+ * no longer fits a phone and broke as プライバシ / ーポリシー, with the long
+ * vowel mark opening the line. `line-break: strict` forbids that everywhere;
+ * `auto-phrase` breaks between phrases (プライバシー / ポリシー) where the
+ * browser supports it, and is plain `normal` for Latin text.
+ */
+const TITLE_BREAKS = '[line-break:strict]'
+
+/**
  * A page title at the rebuilt `h1` sizes: `text-rb-h1` is FAQ's and Media's
  * (78px at 1440, 42px at 390), `text-rb-h1-inner` Institutional's (66px and
  * 38px), which the long-form documents take.
  */
-export const RB_TITLE = 'text-rb-h1 text-balance text-rb-fg'
-export const RB_TITLE_INNER = 'text-rb-h1-inner text-balance text-rb-fg'
+export const RB_TITLE = cn('text-rb-h1 text-balance text-rb-fg', TITLE_BREAKS)
+export const RB_TITLE_INNER = cn('text-rb-h1-inner text-balance text-rb-fg', TITLE_BREAKS)
 
 /** `.hero .lead`. */
 export const RB_LEAD = 'text-rb-lead max-w-[560px] text-pretty text-rb-fg-2'
