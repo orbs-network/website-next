@@ -806,9 +806,33 @@ html:lang(ko) main .uppercase {
   .dark .rb-header .dd-tag {
     border-color: var(--rb-line-2);
   }
+  /*
+    The external-link mark is drawn, not set in type: a ↗ glyph falls back to
+    an emoji-style arrow on some phones (design QA, 16 Dec). The same mark,
+    drawn like the bar's call-to-action arrow, on desktop and in the mobile
+    panel, whether `MenuLink` adds it or the copy carries it
+    (`nav.networkStatus`). The glyph stays in the markup, at size 0, for a
+    reader without CSS.
+  */
   .rb-header .ext {
-    font-size: 12.6px;
+    display: inline-block;
+    flex: none;
+    width: 11px;
+    height: 11px;
+    font-size: 0;
+    background-color: currentColor;
     opacity: 0.6;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  /* Forced colours repaint backgrounds, which would erase a masked mark. */
+  @media (forced-colors: active) {
+    .rb-header .ext {
+      forced-color-adjust: none;
+      background-color: LinkText;
+    }
   }
   /*
     The rebuilt pages' breadcrumbs ("Home / Page"), shared here rather than in

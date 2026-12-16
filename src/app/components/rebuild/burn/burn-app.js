@@ -34,6 +34,10 @@
  *    Ethereum for a page that is gone. While mounted they behave exactly as
  *    the browser's own. The host and its shadow root are removed, and the
  *    globals the app publishes deleted.
+ *  - States. The app marks the root `data-chain` and `data-price` (`ready`,
+ *    `none` for prices that draw no chart, or `error`), where the reference
+ *    left an ellipsis or "Unavailable" at full figure size; the stylesheet
+ *    draws loading and unavailable from them (see `burn-markup.ts`).
  */
 import { BURN_CSS } from './burn-styles'
 import { BURN_MARKUP } from './burn-markup'
@@ -758,6 +762,7 @@ export function mountBurnTracker(container, signal, labels) {
         head = ST.head,
         sum = sumOf(logs)
       delete SLOTS.chainerr
+      BT.setAttribute('data-chain', 'ready')
       slot('pool', function () {
         big('pool', bal)
         exact('pool', bal)
@@ -857,6 +862,7 @@ export function mountBurnTracker(container, signal, labels) {
       $('netdot').className = 'dot ok'
     }
     function chainFail() {
+      BT.setAttribute('data-chain', 'error')
       $('netdot').className = 'dot bad'
       slot('rows', function () {
         emptyRow(t('histErr'))
@@ -1076,6 +1082,7 @@ export function mountBurnTracker(container, signal, labels) {
         $('gap').textContent = t('hours', { h: (res.gap / 36e5).toFixed(1) })
       })
       if (!res.ok && res.tail && e - res.cur <= MAXGAP && Date.now() - e < LAG) {
+        BT.setAttribute('data-price', 'none')
         slot('pstate', function () {
           $('twap').textContent = t('notYet')
           $('cov').textContent = t('waitFinal')
@@ -1084,6 +1091,7 @@ export function mountBurnTracker(container, signal, labels) {
         return
       }
       if (!res.ok) {
+        BT.setAttribute('data-price', 'none')
         slot('pstate', function () {
           $('twap').textContent = t('na')
           $('cov').textContent = t('incomplete')
@@ -1099,6 +1107,7 @@ export function mountBurnTracker(container, signal, labels) {
       slot('chart', function () {
         chart(res, s, e)
       })
+      BT.setAttribute('data-price', 'ready')
     }
     refresh()
     setInterval(function () {
@@ -1113,6 +1122,7 @@ export function mountBurnTracker(container, signal, labels) {
     )
     pricing().catch(function (e) {
       console.warn('pricing', e)
+      BT.setAttribute('data-price', 'error')
       delete SLOTS.gap
       delete SLOTS.chart
       slot('pstate', function () {

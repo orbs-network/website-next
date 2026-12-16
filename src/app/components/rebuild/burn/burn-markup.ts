@@ -7,13 +7,19 @@ import { BURN_DICT, type BurnLang } from './burn-dict'
  * `div.bt-main`: the page's `<main id="main">` already contains it, and two
  * main landmarks is one too many. No rule in the stylesheet targets `main`.
  *
+ * Two additions for the loading and unavailable states (16 Dec design QA):
+ * `data-chain` and `data-price` on the root, `loading` until the app sets
+ * `ready`, `none` (prices, no chart) or `error`, which the stylesheet draws
+ * from; and `#chartna`, the compact line that stands in for the chart when
+ * there is none to draw.
+ *
  * The English text here is what the app's dictionary (`burn-dict.js`, from the
  * reference's `i18n.js`) replaces on mount, through each element's `data-i18n`
  * key; `burnMarkup` makes the same replacement on the server. A constant, never
  * catalog or remote text.
  */
 export const BURN_MARKUP = `
-<div class="bt-root"><div class="bt-main">
+<div class="bt-root" data-chain="loading" data-price="loading"><div class="bt-main">
 <section class="hero" id="hero"><canvas id="embers" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div><div class="hline" aria-hidden="true"></div><div class="wrap">
 <p class="eyebrow accent">[ Burn · OIP-10 ]</p>
 <h1 data-i18n="title">ORBS Burn Tracker</h1>
@@ -42,7 +48,7 @@ export const BURN_MARKUP = `
 <div class="kv"><span data-i18n="covK">Coverage check</span><b id="cov">…</b></div>
 <p class="fine" id="pricestatus" data-i18n="srcFine">Source: CoinGecko ORBS/USD hourly observations.</p>
 </div>
-<figure class="chart"><div id="chart" role="img" data-i18n-aria="chartAria" aria-label="Hourly ORBS/USD price over the pricing week with the time weighted average"></div><figcaption><span class="lg line"></span><span data-i18n="legHourly">Hourly price</span> <span class="lg avg"></span><span data-i18n="legAvg">Time weighted average</span></figcaption></figure>
+<figure class="chart"><div id="chart" role="img" data-i18n-aria="chartAria" aria-label="Hourly ORBS/USD price over the pricing week with the time weighted average"></div><p class="cna" id="chartna"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5h12M3 10.5l3-3.5 2.5 2 2-2.5M12 4l2-2M14 4l-2-2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chartNa">Price chart unavailable</span></p><figcaption><span class="lg line"></span><span data-i18n="legHourly">Hourly price</span> <span class="lg avg"></span><span data-i18n="legAvg">Time weighted average</span></figcaption></figure>
 </div>
 </div></section>
 
@@ -116,7 +122,7 @@ export function burnMarkup(lang: BurnLang): string {
     (BURN_DICT[lang][key] ?? BURN_DICT.en[key] ?? key).replace(/\{(\w+)\}/g, (m, k: string) =>
       k in params ? String(params[k]) : m
     )
-  return BURN_MARKUP.replace('<div class="bt-root">', `<div class="bt-root" lang="${lang}">`)
+  return BURN_MARKUP.replace('<div class="bt-root" ', `<div class="bt-root" lang="${lang}" `)
     .replace(/(data-i18n="(\w+)"[^>]*>)[^<]*</g, (_, open: string, key: string) => `${open}${escapeText(t(key))}<`)
     .replace(
       /data-i18n-aria="(\w+)" aria-label="[^"]*"/g,

@@ -286,9 +286,9 @@ export async function RebuildBrandAssets({ locale }: { locale: Locale }) {
                 <div className="panel">
                   {(
                     [
-                      ['clearspace.minHorizontal', 'orbs-logo-horizontal-black.svg', 180],
-                      ['clearspace.minStacked', 'orbs-logo-stacked-black.svg', 111],
-                      ['clearspace.minMark', 'orbs-mark-black.svg', 56],
+                      ['clearspace.minHorizontal', 'orbs-logo-horizontal-black.svg', 90],
+                      ['clearspace.minStacked', 'orbs-logo-stacked-black.svg', 56],
+                      ['clearspace.minMark', 'orbs-mark-black.svg', 28],
                     ] as const
                   ).map(([cap, file, width]) => (
                     <div key={cap}>

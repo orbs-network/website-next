@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
+import { RebuildVenues } from '@/app/components/rebuild/venues/rebuild-venues'
 import { marketingMetadata } from '@/app/marketing/metadata'
-import { VenuesPage } from '@/app/marketing/venues'
 
 const PATH = '/venues'
 
-/** English only — see `AVAILABILITY`. */
+/** Same helper as the Korean route. No Japanese page: see `AVAILABILITY`. */
 export async function generateMetadata(): Promise<Metadata> {
   return marketingMetadata(PATH, 'en')
 }
 
 export default function Page() {
-  return <VenuesPage locale="en" />
+  return <RebuildVenues locale="en" />
 }

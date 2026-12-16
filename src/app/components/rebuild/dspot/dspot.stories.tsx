@@ -287,44 +287,44 @@ const table = (rows: number) => (
 export const CompareSwipe: Story = {
   render: () => (
     <>
-      <SwipeRow kind="r16b-table" className="compare-wrap r7-key" swipeLabel={en.common.script.swipeToCompare}>
+      <SwipeRow kind="table" className="compare-wrap r7-key" swipeLabel={en.common.script.swipeToCompare}>
         {table(2)}
       </SwipeRow>
       <details className="r7-full">
         <summary>{en.dspot.compare.showFull}</summary>
-        <SwipeRow kind="r16b-table" className="compare-wrap" swipeLabel={en.common.script.swipeToCompare}>
+        <SwipeRow kind="table" className="compare-wrap" swipeLabel={en.common.script.swipeToCompare}>
           {table(4)}
         </SwipeRow>
       </details>
     </>
   ),
   play: async ({ canvasElement }) => {
-    const [keyBox, fullBox] = [...canvasElement.querySelectorAll<HTMLElement>('.r16b-sx')]
-    const [keyCue, fullCue] = [...canvasElement.querySelectorAll<HTMLElement>('.r16b-cue')]
+    const [keyBox, fullBox] = [...canvasElement.querySelectorAll<HTMLElement>('.rb-carousel-fade')]
+    const [keyCue, fullCue] = [...canvasElement.querySelectorAll<HTMLElement>('.rb-swipe-cue')]
     await waitFor(() => expect(keyCue).toHaveClass('on'))
     await expect(keyCue).toHaveClass('is-table')
     await expect(keyCue).toHaveTextContent(en.common.script.swipeToCompare)
     await expect(keyCue.querySelector('.n')).toBeNull()
-    await expect(keyBox).toHaveClass('r16b-more')
+    await expect(keyBox).toHaveClass('more')
     await expect(fullCue).not.toBeVisible()
 
     const row = keyBox.querySelector('.compare-wrap') as HTMLElement
     row.scrollLeft = row.scrollWidth
     fireEvent.scroll(row)
-    await waitFor(() => expect(keyBox).not.toHaveClass('r16b-more'))
+    await waitFor(() => expect(keyBox).not.toHaveClass('more'))
     await expect(keyCue).toHaveClass('moved')
 
     await userEvent.click(within(canvasElement).getByText(en.dspot.compare.showFull))
     await waitFor(() => expect(fullCue).toBeVisible())
     await expect(fullCue).toHaveClass('on')
-    await expect(fullBox).toHaveClass('r16b-more')
+    await expect(fullBox).toHaveClass('more')
   },
 }
 
 /** The guide cards' cue counts the cards ("1 / 4"). */
 export const GuidesSwipe: Story = {
   render: () => (
-    <SwipeRow kind="r16b" className="grid g4" swipeLabel={en.common.script.swipe}>
+    <SwipeRow className="grid g4" swipeLabel={en.common.script.swipe}>
       {(['react', 'wallets', 'typescript', 'agents'] as const).map((id) => (
         <a key={id} className="x-link guide-card" href="#guide">
           <span className="k">{en.dspot.guides[id].kicker}</span>
@@ -335,7 +335,7 @@ export const GuidesSwipe: Story = {
     </SwipeRow>
   ),
   play: async ({ canvasElement }) => {
-    const cue = canvasElement.querySelector('.r16b-cue') as HTMLElement
+    const cue = canvasElement.querySelector('.rb-swipe-cue') as HTMLElement
     await waitFor(() => expect(cue).toHaveClass('on'))
     await expect(cue).not.toHaveClass('is-table')
     await expect(cue.querySelector('.n')).toHaveTextContent('1 / 4')
@@ -343,7 +343,7 @@ export const GuidesSwipe: Story = {
 }
 
 /**
- * "Built for best execution" on a phone: a swipe row with the home page's cue
+ * "Built for best execution" on a phone: the shared carousel (SwipeRow, carousel.css)
  * (design QA, 16 Dec), with no scrollbar of its own; the count follows a swipe.
  */
 export const BestExecutionSwipe: Story = {
@@ -360,7 +360,11 @@ export const BestExecutionSwipe: Story = {
   ),
   play: async ({ canvasElement }) => {
     const row = canvasElement.querySelector('.rvb-best') as HTMLElement
-    const cue = canvasElement.querySelector('.r16-swipe-cue') as HTMLElement
+    const cue = canvasElement.querySelector('.rb-swipe-cue') as HTMLElement
+    await expect(row).toHaveClass('rb-carousel-row')
+    // One card width: the page's two-column `.feature-grid` rule ties the strip's and must not apply.
+    const widths = Array.from(row.children, (c) => Math.round(c.getBoundingClientRect().width))
+    await expect(new Set(widths).size).toBe(1)
     await waitFor(() => expect(cue).toHaveClass('on'))
     await expect(cue.querySelector('.n')).toHaveTextContent('1 / 3')
     await expect(getComputedStyle(row).scrollbarWidth).toBe('none')

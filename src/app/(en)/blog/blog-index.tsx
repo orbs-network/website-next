@@ -1,18 +1,27 @@
 import { notFound } from 'next/navigation'
-import { H1 } from '@/app/components/typography'
 import { getPosts, POSTS_PER_PAGE } from '@/app/lib/api'
 import { blogPagePath } from '@/app/lib/routes'
 import { BlogCard } from './blog-card'
 import { Pagination } from '@/app/components/pagination'
+import { PageIntro, RB_WRAP } from '@/components/marketing/rb-page'
+import { cn } from '@/lib/utils'
 
+/**
+ * The rebuilt inner-page hero, as on Media and FAQ (design QA, 16 Dec 2026):
+ * title and lead on the column's left edge, 50px above the first row of cards
+ * rather than the 128px of padding plus 40px of gap that stood there before.
+ */
 function Heading() {
   return (
-    <div className="flex flex-col items-center justify-center pt-10 pb-32">
-      <H1 className="inline-block text-center mx-auto">The Orbs Project Blog</H1>
-      <p className="text-fg-muted">Thoughts about the Orbs project, open source, blockchain and engineering.</p>
-    </div>
+    <PageIntro
+      title="The Orbs Project Blog"
+      lead="Thoughts about the Orbs project, open source, blockchain and engineering."
+    />
   )
 }
+
+/** The column the cards and pager sit in: the intro's, 10px below it as Media's first section is. */
+const BODY = cn(RB_WRAP, 'pb-rb-section pt-2.5')
 
 /**
  * Shared body for `/blog` and `/blog/page/[n]` so the two routes cannot drift.
@@ -33,22 +42,26 @@ export async function BlogIndex({ currentPage }: { currentPage: number }) {
 
   if (items.length === 0) {
     return (
-      <div className="container py-10">
+      <div className="bg-rb-bg text-rb-fg">
         <Heading />
-        <p className="text-fg-muted">No posts found. Check back soon!</p>
+        <div className={BODY}>
+          <p className="text-rb-fg-2">No posts found. Check back soon!</p>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="container py-10">
+    <div className="bg-rb-bg text-rb-fg">
       <Heading />
-      <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((post) => (
-          <BlogCard key={post.slug} post={post} />
-        ))}
+      <div className={BODY}>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </div>
+        <Pagination currentPage={currentPage} totalPages={totalPages} pathFor={blogPagePath} label="Blog pagination" />
       </div>
-      <Pagination currentPage={currentPage} totalPages={totalPages} pathFor={blogPagePath} label="Blog pagination" />
     </div>
   )
 }

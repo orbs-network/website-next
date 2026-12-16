@@ -15,7 +15,6 @@ import { DsltpPage } from './dsltp'
 import { LiquidityHubPage } from './liquidity-hub'
 import { SpotOrdersPage } from './spot-orders'
 import { DtwapPage } from './dtwap'
-import { VenuesPage } from './venues'
 import { TetraArchivePage } from './tetra-archive'
 
 /**
@@ -145,7 +144,6 @@ const MARKETING_PAGES: Record<CatchAllPagePath, { render: MarketingPageRenderer 
   '/ton-vote': {
     render: (locale) => <TonVotePage locale={locale} />,
   },
-  '/venues': { render: (locale) => <VenuesPage locale={locale} /> },
 }
 
 /** The paths the catch-alls render. */

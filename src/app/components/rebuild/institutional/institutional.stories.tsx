@@ -99,7 +99,7 @@ export const ProductsSwipe: Story = {
   },
   globals: { viewport: { value: 'phone390' } },
   render: () => (
-    <SwipeRow kind="r16b" className="grid g4 pc-row" swipeLabel={en.common.script.swipe}>
+    <SwipeRow className="grid g4 pc-row" swipeLabel={en.common.script.swipe}>
       {(['twap', 'limit', 'sltp', 'swap'] as const).map((id) => (
         <ProductCard
           key={id}
@@ -114,7 +114,7 @@ export const ProductsSwipe: Story = {
     </SwipeRow>
   ),
   play: async ({ canvasElement }) => {
-    const cue = canvasElement.querySelector('.r16b-cue') as HTMLElement
+    const cue = canvasElement.querySelector('.rb-swipe-cue') as HTMLElement
     await waitFor(() => expect(cue).toHaveClass('on'))
     await expect(cue.querySelector('.n')).toHaveTextContent('1 / 4')
   },

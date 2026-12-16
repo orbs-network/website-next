@@ -2,8 +2,8 @@
  * The product cards shared by dSPOT (#modules) and Institutional (#products),
  * `product-cards.tsx`. One card on both pages (design QA, 16 Dec), on
  * Institutional's values. `.rb` keeps these above each page's own `h3`, `p`
- * and `.link-arrow` rules. Institutional's row also carries `grid g4`, which
- * turns it into a swipe row on a phone; dSPOT's stacks.
+ * and `.link-arrow` rules. Institutional's row is a `SwipeRow` (the shared carousel,
+ * carousel.css), a swipe strip on a phone; dSPOT's is a plain div and stacks.
  */
 .rb .pc-row {
   display: grid;

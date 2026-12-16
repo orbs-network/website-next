@@ -260,7 +260,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
             <h2 {...s('products.title')} />
             <p className="lead" {...s('products.lead')} />
           </div>
-          <SwipeRow kind="r16b" className="grid g4 pc-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow className="grid g4 pc-row" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             {product(
               'twap',
               <TwapArt slices={[1, 2, 3, 4].map((n) => s(`products.twap.slice${n}`))} />,
@@ -341,7 +341,7 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
             <span className="eyebrow pink" {...s('paths.eyebrow')} />
             <h2 {...s('paths.title')} />
           </div>
-          <SwipeRow kind="r16b" className="grid g2" swipeLabel={swipe.text} swipeLang={swipe.lang}>
+          <SwipeRow className="grid g2" swipeLabel={swipe.text} swipeLang={swipe.lang}>
             <div className="card">
               <span className="icon-box pink">
                 <Icon name="bank" />

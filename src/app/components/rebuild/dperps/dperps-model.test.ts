@@ -153,10 +153,9 @@ describe('rebuilt dPERPS page', () => {
 
   it('labels the Perps API sample an example', () => {
     expect(lookup(en.dperps, 'api.example')).toBe('Example request')
-    for (const lines of Object.values(CODE_SAMPLES))
-      expect(sampleText(lines).split('\n')[0]).toBe('# Illustrative example')
+    for (const lines of Object.values(CODE_SAMPLES)) expect(sampleText(lines).split('\n')[0]).toBe('# Example request')
     expect(sampleText(CODE_SAMPLES.rest)).toBe(
-      '# Illustrative example\nGET  /markets\nPOST /orders   {\n  "market": "BTC-PERP",\n  "side": "long",\n' +
+      '# Example request\nGET  /markets\nPOST /orders   {\n  "market": "BTC-PERP",\n  "side": "long",\n' +
         '  "size": "2000",\n  "leverage": 10\n}\nGET  /positions'
     )
   })

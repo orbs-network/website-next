@@ -116,7 +116,7 @@ export const CopiesTheShownSample: Story = {
     await userEvent.click(button)
     await waitFor(() => expect(written).toHaveLength(2))
     await expect(written).toEqual([sampleText(CODE_SAMPLES.rest), sampleText(CODE_SAMPLES.ws)])
-    await expect(written[1]).toMatch(/^# Illustrative example\n/)
+    await expect(written[1]).toMatch(/^# Example request\n/)
 
     await waitFor(() => expect(button).toHaveTextContent(en.dperps.api.copy), { timeout: 3000 })
     await expect(live).toBeEmptyDOMElement()

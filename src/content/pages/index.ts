@@ -84,8 +84,8 @@ export const MARKETING_PAGE_PATHS = [
   '/ton-access',
   // The TON.Vote DAO governance tool.
   '/ton-vote',
-  // 3.4 pages, composed from the section library. English only: the copy is
-  // new with the redesign and exists in no other language.
+  // For Exchanges & Wallets (rebuilt on the Institutional page's system, design
+  // QA 16 Dec 2026). English and Korean: there is no Japanese copy.
   '/venues',
   '/dspot',
 ] as const
@@ -115,6 +115,7 @@ export const REBUILT_PAGE_PATHS = [
   '/ecosystem',
   '/brand-assets',
   '/oip10-burn',
+  '/venues',
 ] as const satisfies readonly MarketingPagePath[]
 
 export type RebuiltPagePath = (typeof REBUILT_PAGE_PATHS)[number]

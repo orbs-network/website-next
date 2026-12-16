@@ -745,30 +745,8 @@ html:not(.dark) .rb-dspot .closing .btn:not(.btn-primary) {
   }
 }
 @media (max-width: 37.5em) {
-  html body .rb-dspot :is(.why-grid, .grid.g4, .flow-strip, .ip-tools, .ip-flow) {
-    display: grid !important;
-    grid-template-columns: none !important;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 12px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding: 2px 24px 14px;
-    scroll-padding-left: 24px;
-    border: 0 !important;
-    background: none !important;
-    scrollbar-width: thin;
-  }
-  html body .rb-dspot :is(.why-grid, .grid.g4, .flow-strip, .ip-tools, .ip-flow) > * {
-    scroll-snap-align: start;
-    min-width: 0;
-    margin: 0 !important;
-  }
-  html body .rb-dspot .feature-grid {
+  /* Not "Built for best execution": that row is SwipeRow's strip (carousel.css), which this would tie and beat. */
+  html body .rb-dspot .feature-grid:not(.rvb-best) {
     grid-template-columns: 1fr 1fr !important;
   }
   html body .rb-dspot .feature-grid > div {
@@ -1046,83 +1024,10 @@ html.dark .rb-dspot .r15-ill .sllab {
     opacity 0.35s ease,
     border-color 0.35s ease;
 }
-.rb-dspot .r16b-cue {
-  display: none;
-}
-.rb-dspot .r16b-cue.on {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-  font: 500 11px var(--rb-sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rb-fg-2);
-}
-.rb-dspot .r16b-cue .t {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.rb-dspot .r16b-cue .t b {
-  font-weight: 500;
-  color: var(--rb-accent);
-  display: inline-block;
-  animation: rbs-r16bNudge 1.6s ease-in-out infinite;
-}
-.rb-dspot .r16b-cue.moved .t b {
-  animation: none;
-}
-.rb-dspot .r16b-cue .bar {
-  flex: 1 1 auto;
-  height: 2px;
-  background: var(--rb-line-2);
-  position: relative;
-  overflow: hidden;
-  min-width: 40px;
-}
-.rb-dspot .r16b-cue .bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: var(--rb-accent);
-  transition: transform 0.15s linear;
-}
-.rb-dspot .r16b-cue .n {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--rb-muted);
-  letter-spacing: 0.08em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rb-dspot .r16b-cue .t b {
-    animation: none;
-  }
-}
-.rb-dspot .r16b-sx {
-  position: relative;
-}
-.rb-dspot .r16b-sx::after {
-  content: '';
-  position: absolute;
-  top: 1px;
-  right: 1px;
-  bottom: 1px;
-  width: 36px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--rb-surface));
-}
-.rb-dspot .r16b-sx.r16b-more::after {
-  opacity: 1;
-}
-.rb-dspot .r7-full .r16b-sx {
+.rb-dspot .r7-full .rb-carousel-fade {
   margin-top: 14px;
 }
-.rb-dspot .r7-full .r16b-sx .compare-wrap {
+.rb-dspot .r7-full .rb-carousel-fade .compare-wrap {
   margin-top: 0;
 }
 @media (max-width: 47.5em) {
@@ -1961,15 +1866,6 @@ html.dark .rb-dspot .rvb-steps li.on::before {
 .rb-dspot .rvb-hero-grid {
   align-items: start;
 }
-@keyframes rbs-r16bNudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-}
 @keyframes rbs-rvbDrop {
   0% {
     transform: translateY(0);
@@ -2070,12 +1966,6 @@ html.dark .rb-dspot .rvb-steps li.on::before {
   }
 }
 
-/* The guides' swipe cue sits closer once it shows (reference r16b.css; its
-   :is() list is too broad for the extraction to have matched it). */
-html body .rb-dspot .grid.g4 + .r16b-cue.on {
-  margin-top: 2px;
-}
-
 /* Japanese (reference r25ja.css, the rules specific to this page). */
 @media (min-width: 60.0625em) {
   html:lang(ja) .rb-dspot .hero h1 {
@@ -2103,94 +1993,12 @@ html:lang(ja) .rb-dspot .closing h2 {
 */
 @media (max-width: 37.5em) {
   /*
-    "Built for best execution": a swipe row like the home page's "Why Orbs"
-    (design QA, 16 Dec; it replaces the 14 Dec one-per-row stack), on the
-    home row's values, each diagram in its own bordered card, and without a
-    scrollbar: the cue under it shows the position.
+    "Built for best execution" swipes on a phone (design QA, 16 Dec; it replaces
+    the 14 Dec one-per-row stack). The strip and its cue are SwipeRow's shared
+    carousel (carousel.css); here only each diagram's card border.
   */
-  html:not(#r25) body .rb-dspot .feature-grid.rvb-best {
-    display: grid;
-    grid-template-columns: none !important;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(260px, 80%);
-    gap: 12px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding: 2px 24px 14px;
-    scroll-padding-left: 24px;
-    border: 0;
-    scrollbar-width: none;
-  }
-  html:not(#r25) body .rb-dspot .feature-grid.rvb-best::-webkit-scrollbar {
-    display: none;
-  }
   html:not(#r25) body .rb-dspot .feature-grid.rvb-best > div {
-    scroll-snap-align: start;
-    min-width: 0;
     border: 1px solid var(--rb-line-2);
-  }
-}
-/* The home page's swipe cue (`.r16-swipe-cue`, home.css), on its values. */
-.rb-dspot .r16-swipe-cue {
-  display: none;
-}
-.rb-dspot .r16-swipe-cue.on {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  font: 500 11px var(--rb-sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rb-fg-2);
-}
-.rb-dspot .r16-swipe-cue .t {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.rb-dspot .r16-swipe-cue .t b {
-  font-weight: 500;
-  color: var(--rb-accent);
-  display: inline-block;
-  animation: rbs-r16bNudge 1.6s ease-in-out infinite;
-}
-.rb-dspot .r16-swipe-cue .bar {
-  flex: 1 1 auto;
-  height: 2px;
-  background: var(--rb-line-2);
-  position: relative;
-  overflow: hidden;
-  min-width: 40px;
-}
-.rb-dspot .r16-swipe-cue .bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: var(--rb-accent);
-  transition: transform 0.15s linear;
-}
-.rb-dspot .r16-swipe-cue .n {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--rb-muted);
-  letter-spacing: 0.08em;
-}
-html.dark .rb-dspot .r16-swipe-cue .t b {
-  color: var(--rb-peri-300);
-}
-html.dark .rb-dspot .r16-swipe-cue .bar i {
-  background: var(--rb-peri-300);
-}
-@media (prefers-reduced-motion: reduce) {
-  .rb-dspot .r16-swipe-cue .t b {
-    animation: none;
   }
 }
 @media (max-width: 47.4375em) {
@@ -2258,8 +2066,8 @@ html.dark .rb-dspot .r16-swipe-cue .bar i {
   }
 }
 @media (max-width: 22.4375em) {
-  /* "For builders": one column, as two of 130px broke every title. */
-  html:not(#r25) body .rb-dspot .feature-grid {
+  /* "For builders": one column, as two of 130px broke every title. Not "Built for best execution": it swipes. */
+  html:not(#r25) body .rb-dspot .feature-grid:not(.rvb-best) {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }

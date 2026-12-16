@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { cn } from '@/lib/utils'
+import { FIELD_CONTROL, FIELD_LABEL, fieldBorder } from './field'
 
 /**
  * The multi-line counterpart to `Field`, matching it line for line.
@@ -11,10 +12,7 @@ import { cn } from '@/lib/utils'
  * component with a union ref.
  */
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  /**
-   * The accessible name. Also the default placeholder, so a field with nothing
-   * else set still says what it is — pass `placeholder` to separate them.
-   */
+  /** The field's name, shown above it at all times and tied to it with `for`. */
   label?: string
   error?: string
 }
@@ -26,29 +24,24 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const errorId = error ? `${textareaId}-error` : undefined
 
     return (
-      <div className={cn('flex w-full flex-col', className)}>
+      <div className={cn('flex w-full min-w-0 flex-col gap-2', className)}>
+        {label ? (
+          <label htmlFor={textareaId} className={FIELD_LABEL}>
+            {label}
+          </label>
+        ) : null}
         <textarea
           ref={ref}
           id={textareaId}
           rows={rows}
-          placeholder={label}
           disabled={disabled}
-          aria-label={label}
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
-          className={cn(
-            'w-full resize-y border-0 border-b bg-transparent px-0 py-3 text-field text-fg outline-none transition-colors',
-            'placeholder:text-fg-muted',
-            'focus:outline-none focus-visible:outline-none',
-            error
-              ? 'border-b-[var(--destructive)] focus:border-b-[var(--destructive)]'
-              : 'border-border focus:border-accent-primary',
-            disabled && 'cursor-not-allowed text-fg-muted placeholder:text-fg-muted'
-          )}
+          className={cn(FIELD_CONTROL, 'resize-y py-3', fieldBorder(Boolean(error)))}
           {...props}
         />
         {error ? (
-          <p id={errorId} className="mt-2 text-detail text-coral-500">
+          <p id={errorId} className="text-detail text-coral-500">
             {error}
           </p>
         ) : null}
