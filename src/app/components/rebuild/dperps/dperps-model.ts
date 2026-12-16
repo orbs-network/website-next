@@ -68,7 +68,7 @@ export type CodeRun = [cls: '' | 'tk-c' | 'tk-s' | 'tk-n', text: string]
 
 export const CODE_SAMPLES: Record<'rest' | 'ws', readonly CodeRun[][]> = {
   rest: [
-    [['tk-c', '# Illustrative example']],
+    [['tk-c', '# Example request']],
     [['', 'GET  /markets']],
     [['', 'POST /orders   {']],
     [
@@ -102,7 +102,7 @@ export const CODE_SAMPLES: Record<'rest' | 'ws', readonly CodeRun[][]> = {
     [['', 'GET  /positions']],
   ],
   ws: [
-    [['tk-c', '# Illustrative example']],
+    [['tk-c', '# Example request']],
     [['', 'subscribe  positions']],
     [['', 'subscribe  fills']],
     [['', 'subscribe  funding']],

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, waitFor } from 'storybook/test'
 import { GuardianDots } from './guardian-dots'
-import { GUARD_DOTS, GUARD_LIT, GUARD_TICK_MS } from './overview-model'
+import { GUARD_DOTS, GUARD_LIT, GUARD_STEP, GUARD_TICK_MS } from './overview-model'
 import './overview.css'
 
 /**
@@ -59,7 +59,9 @@ export const DotsBlink: Story = {
     await expect(pattern(canvasElement)).toBe(initial)
     await expect(canvasElement.querySelectorAll('.gd i')).toHaveLength(GUARD_DOTS)
     await waitFor(() => expect(pattern(canvasElement)[0]).toBe('0'), { timeout: GUARD_TICK_MS * 3 })
-    await waitFor(() => expect(pattern(canvasElement)[7]).toBe('1'), { timeout: GUARD_TICK_MS * 3 })
+    await waitFor(() => expect(pattern(canvasElement)[GUARD_STEP]).toBe(GUARD_LIT(GUARD_STEP) ? '0' : '1'), {
+      timeout: GUARD_TICK_MS * 3,
+    })
   },
 }
 

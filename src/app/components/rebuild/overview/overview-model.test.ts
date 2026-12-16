@@ -13,6 +13,7 @@ import { overviewMetadata } from './overview-metadata'
 import {
   GUARD_DOTS,
   GUARD_LIT,
+  GUARD_STEP,
   NETWORK_STATUS,
   OVERVIEW_CHAINS,
   OVERVIEW_DOCS_START,
@@ -108,11 +109,17 @@ describe('rebuilt Network overview page', () => {
     )
   })
 
-  it('draws the 22 stake bars at the reference heights', async () => {
+  it('draws one stake bar per elected Guardian, at the reference heights', async () => {
     const html = await render('en')
     const heights = [...html.matchAll(/<i style="--h:(\d+)%"><\/i>/g)].map(([, h]) => Number(h))
     expect(heights).toEqual([...STAKE_BARS])
-    expect(STAKE_BARS).toHaveLength(22)
+    expect(STAKE_BARS).toHaveLength(21)
+    expect(GUARD_DOTS).toBe(21)
+  })
+
+  it('walks the Guardian strip through every dot', () => {
+    const seen = new Set(Array.from({ length: GUARD_DOTS }, (_, n) => (n * GUARD_STEP) % GUARD_DOTS))
+    expect(seen.size).toBe(GUARD_DOTS)
   })
 
   it('shows the staking fallbacks until the live figures load, in each language', async () => {
