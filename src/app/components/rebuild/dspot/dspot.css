@@ -1354,25 +1354,6 @@ html.dark .rb-dspot .r23-stepnav button {
 .rb-dspot .r23-col {
   min-width: 0;
 }
-@media (max-width: 47.4375em) {
-  .rb-dspot .r23-stepnav.r23-float {
-    position: fixed;
-    left: 50%;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 40;
-    margin: 0;
-    padding: 6px 8px;
-    gap: 10px;
-    background: var(--rb-surface, #fff);
-    border: 1px solid var(--rb-line-2);
-    box-shadow: 0 12px 30px -12px rgba(20, 20, 40, 0.35);
-  }
-  html.dark .rb-dspot .r23-stepnav.r23-float {
-    background: #18181f;
-    border-color: #34343f;
-  }
-}
 .rb-dspot .r23-stepnav button {
   white-space: nowrap;
 }
@@ -2218,14 +2199,6 @@ html.dark .rb-dspot .r16-swipe-cue .bar i {
     min-height: 44px;
   }
   /*
-    The step bar keeps its place while it floats (its 44px buttons and 18px
-    margin), so nothing moves as it lifts off or docks: moving the section's
-    end moved the point where it docks, and the bar flickered there.
-  */
-  html:not(#r25) body .rb-dspot .r23-slot.r23-held {
-    height: 62px;
-  }
-  /*
     Inline links reach 44px to the touch without moving the line they sit on:
     the padding grows the target and the negative margin gives the space back.
   */
@@ -2263,6 +2236,8 @@ html.dark .rb-dspot .r16-swipe-cue .bar i {
   /*
     In one column the step bar follows the signed order rather than the steps,
     so a jump, which scrolls the order into view, leaves the bar just under it.
+    It stays there rather than floating (design QA, 16 Dec): a floating bar
+    covered the steps, the order and the line under it.
   */
   html:not(#r25) body .rb-dspot .rvb-sign > .r23-col {
     display: contents;

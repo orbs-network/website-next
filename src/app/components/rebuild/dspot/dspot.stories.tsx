@@ -144,7 +144,9 @@ export const SigningJumpHoldsOnPhone: Story = {
 /**
  * On a phone the signed order sits below its steps, so the scroll does not
  * drive the walk (it would reach step 3 before the order is on screen): it
- * holds at step 1 however far the reader scrolls, and Next moves it.
+ * holds at step 1 however far the reader scrolls, and Next moves it. The bar
+ * never floats over the text (design QA, 16 Dec): it stays in its place, and
+ * a jump leaves it on screen.
  */
 export const SigningIgnoresScrollOnPhone: Story = {
   render: () => (
@@ -173,11 +175,13 @@ export const SigningIgnoresScrollOnPhone: Story = {
     for (const li of lis) {
       li.scrollIntoView({ block: 'start' })
       await new Promise((r) => setTimeout(r, 200))
+      await expect(canvasElement.querySelector('.r23-float')).toBeNull()
     }
     signWindow(canvasElement).scrollIntoView({ block: 'center' })
     await new Promise((r) => setTimeout(r, 300))
     await expect(signWindow(canvasElement).className).toBe('rvb-signwin play')
     await expect(canvasElement.querySelector('.r23-at')).toHaveTextContent('1 / 3')
+    await expect(canvasElement.querySelector('.r23-float')).toBeNull()
 
     const next = within(canvasElement).getByRole('button', { name: new RegExp(en.common.script.nextStep) })
     await userEvent.click(next)
@@ -187,6 +191,10 @@ export const SigningIgnoresScrollOnPhone: Story = {
     const box = signWindow(canvasElement).getBoundingClientRect()
     await expect(box.top).toBeGreaterThanOrEqual(0)
     await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight)
+    const bar = (canvasElement.querySelector('.r23-stepnav') as HTMLElement).getBoundingClientRect()
+    await expect(bar.top).toBeGreaterThanOrEqual(box.bottom)
+    await expect(bar.bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(canvasElement.querySelector('.r23-float')).toBeNull()
   },
 }
 

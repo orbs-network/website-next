@@ -15,7 +15,7 @@ import { DSPOT_DOCS, DSPOT_ROUTES, FULL_ROWS, KEY_ROWS, MARQUEE, SOLVERS } from 
 import { wavePaths } from './hero-waves'
 import { RebuildDspot } from './rebuild-dspot'
 import { signWindowClass, walkIndex } from './sign-walk'
-import { FLOAT_INSET, floatsAt } from '../use-step-walk'
+import { FLOAT_INSET, floatsAt, jumpTarget } from '../use-step-walk'
 import { SPHERE_EDGE_COUNT, SPHERE_POINT_COUNT, SPHERE_START_ANGLE, sphereFrame } from '../sphere-geometry'
 import { rebuildTabTitle } from '@/app/lib/rebuild-share'
 
@@ -197,7 +197,7 @@ describe('rebuilt dSPOT page', () => {
     const away = { top: 1200, bottom: 1262 }
     // Narrow, section filling the screen, bar's place off screen: it floats.
     expect(floatsAt({ top: -200, bottom: 1500 }, away, vh, 390)).toBe(true)
-    // Its place on screen: it sits there instead (after a jump on dSPOT, under the panel).
+    // Its place on screen: it sits there instead (after a jump, under the panel).
     expect(floatsAt({ top: -200, bottom: 1500 }, { top: 588, bottom: 650 }, vh, 390)).toBe(false)
     // The section's foot has risen above the bar: floating would cover what follows.
     expect(floatsAt({ top: -900, bottom: vh - FLOAT_INSET }, away, vh, 390)).toBe(false)
@@ -205,5 +205,16 @@ describe('rebuilt dSPOT page', () => {
     // Section not yet far enough up, or a wide screen: never.
     expect(floatsAt({ top: vh * 0.65, bottom: 2000 }, away, vh, 390)).toBe(false)
     expect(floatsAt({ top: -200, bottom: 1500 }, away, 900, 1440)).toBe(false)
+  })
+
+  it('jumps so that a step bar which stays in place stays on screen', () => {
+    // No bar to keep: the picture's top just under the 76px header.
+    expect(jumpTarget(3000, null, 844)).toBe(3000 - 76)
+    // dSPOT at 390: the order (466px) and its bar (28px under it, 62px tall) fit under the header.
+    expect(jumpTarget(3000, 3000 + 466 + 28 + 62, 844)).toBe(3000 - 76)
+    // A short screen: the bar's foot sits FLOAT_INSET above the screen's foot instead.
+    expect(jumpTarget(3000, 3000 + 512 + 28 + 62, 568)).toBe(3000 + 512 + 28 + 62 + FLOAT_INSET - 568)
+    // Never above the top of the page.
+    expect(jumpTarget(20, null, 844)).toBe(0)
   })
 })
