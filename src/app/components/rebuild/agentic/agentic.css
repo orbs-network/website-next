@@ -1435,29 +1435,6 @@ html.dark .rb-agentic .terminal.cc {
   }
 }
 @media (max-width: 37.5em) {
-  html body .rb-agentic :is(.why-grid, .grid.g3, .flow-strip, .ip-tools, .ip-flow) {
-    display: grid !important;
-    grid-template-columns: none !important;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 12px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding: 2px 24px 14px;
-    scroll-padding-left: 24px;
-    border: 0 !important;
-    background: none !important;
-    scrollbar-width: thin;
-  }
-  html body .rb-agentic :is(.why-grid, .grid.g3, .flow-strip, .ip-tools, .ip-flow) > * {
-    scroll-snap-align: start;
-    min-width: 0;
-    margin: 0 !important;
-  }
   html body .rb-agentic :is(.flow-strip, .ip-tools, .ip-flow) > * {
     border: 1px solid var(--rb-line-2) !important;
     background: var(--rb-surface);
@@ -1959,61 +1936,6 @@ html:not(.dark) .rb-agentic .r10-vf .sg-st .tp {
     background 0.35s ease,
     opacity 0.35s ease,
     border-color 0.35s ease;
-}
-.rb-agentic .r16b-cue {
-  display: none;
-}
-.rb-agentic .r16b-cue.on {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-  font: 500 11px var(--rb-sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rb-fg-2);
-}
-.rb-agentic .r16b-cue .t {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.rb-agentic .r16b-cue .t b {
-  font-weight: 500;
-  color: var(--rb-accent);
-  display: inline-block;
-  animation: rba-r16bNudge 1.6s ease-in-out infinite;
-}
-.rb-agentic .r16b-cue.moved .t b {
-  animation: none;
-}
-.rb-agentic .r16b-cue .bar {
-  flex: 1 1 auto;
-  height: 2px;
-  background: var(--rb-line-2);
-  position: relative;
-  overflow: hidden;
-  min-width: 40px;
-}
-.rb-agentic .r16b-cue .bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: var(--rb-accent);
-  transition: transform 0.15s linear;
-}
-.rb-agentic .r16b-cue .n {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--rb-muted);
-  letter-spacing: 0.08em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rb-agentic .r16b-cue .t b {
-    animation: none;
-  }
 }
 @media (max-width: 37.5em) {
   html body .rb-agentic .ip-hero .lead {
@@ -2527,21 +2449,6 @@ html.dark .rb-agentic .r23-stepnav button {
   to {
     stroke-dashoffset: 0;
   }
-}
-@keyframes rba-r16bNudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-}
-
-/* The swipe cue sits closer under the card rows (reference r16b.css; its
-   :is() list is too broad for the extraction to have matched it). */
-html body .rb-agentic :is(.ip-tools, .grid.g3) + .r16b-cue.on {
-  margin-top: 2px;
 }
 
 /* Japanese (reference r25ja.css, the rules specific to this page). */

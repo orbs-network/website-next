@@ -298,12 +298,8 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
             <h2 {...s('steps.title')} />
             <p className="lead" {...s('steps.lead')} />
           </div>
-          <SwipeRow
-            className="flow-strip"
-            style={{ gridTemplateColumns: 'repeat(4,1fr)' }}
-            swipeLabel={swipe.text}
-            swipeLang={swipe.lang}
-          >
+          {/* Not a carousel: a stacked list on phones, so it has no swipe cue (it never overflowed). */}
+          <div className="flow-strip" style={{ gridTemplateColumns: 'repeat(4,1fr)' }}>
             {STEPS.map(([title, body], i) => (
               <div key={title}>
                 <span className="n">{String(i + 1).padStart(2, '0')}</span>
@@ -311,7 +307,7 @@ export async function RebuildDperps({ locale }: { locale: Locale }) {
                 <p {...s(body)} />
               </div>
             ))}
-          </SwipeRow>
+          </div>
           <p className="r13-cta-c" style={{ marginTop: '28px' }}>
             {setUp()}
           </p>
