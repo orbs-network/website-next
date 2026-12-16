@@ -130,6 +130,24 @@ export const SessionPausedAtRestStaysFinished: Story = {
   },
 }
 
+/**
+ * The terminal is drawn as the home page's Build with AI one (design QA, 16 Dec):
+ * square, the site's mono stack at 12.8px/1.7, a 43px title bar with 9px dots.
+ */
+export const TerminalMatchesHome: Story = {
+  render: () => session,
+  play: async ({ canvasElement }) => {
+    const cc = terminal(canvasElement)
+    const style = getComputedStyle(cc)
+    await expect(style.borderRadius).toBe('0px')
+    // The family is not asserted: Storybook's preview head forces Montserrat on every div.
+    await expect([style.fontSize, style.lineHeight]).toEqual(['12.8px', `${12.8 * 1.7}px`])
+    await expect((cc.querySelector('.cc-tb') as HTMLElement).getBoundingClientRect().height).toBe(43)
+    await expect(getComputedStyle(cc.querySelector('.cc-tb i') as HTMLElement).width).toBe('9px')
+    for (const box of cc.querySelectorAll('.cc-u, .cc-in')) await expect(getComputedStyle(box).borderRadius).toBe('0px')
+  },
+}
+
 /** Under reduced motion the session never plays: the finished one stays, and never says paused. */
 export const SessionStillUnderReducedMotion: Story = {
   beforeEach: preferReducedMotion,

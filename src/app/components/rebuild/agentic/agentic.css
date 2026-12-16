@@ -1194,17 +1194,13 @@ html:not(.dark) .rb-agentic .closing .btn:not(.btn-primary) {
   --cc-or: #d97757;
   --cc-line: #2e2d2b;
   background: var(--cc-bg);
+  /* Frame, title bar and code type are the home page's Build with AI terminal (home.css `.terminal`):
+     square, its mono stack at 12.8px/1.7, a 43px bar with 9px dots. The warm colours stay: this one is Claude Code. */
   border: 1px solid var(--cc-line);
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   color: var(--cc-fg);
-  font:
-    400 12.4px/1.58 ui-monospace,
-    'SF Mono',
-    'JetBrains Mono',
-    Menlo,
-    Consolas,
-    monospace;
+  font: 400 12.8px/1.7 var(--rb-mono);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: 0 40px 90px -46px rgba(10, 10, 20, 0.55);
@@ -1213,24 +1209,26 @@ html:not(.dark) body .rb-agentic .terminal.cc {
   background: var(--cc-bg);
 }
 html.dark .rb-agentic .terminal.cc {
-  background: #0f0f0e;
-  border-color: #34332f;
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+  background: #060608;
+  border-color: var(--rb-line);
+  box-shadow: none;
 }
 .rb-agentic .terminal.cc .cc-tb {
   display: flex;
   align-items: center;
   gap: 6px;
+  box-sizing: border-box;
+  min-height: 43px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--cc-line);
   color: var(--cc-dim);
   font-size: 11.5px;
 }
 .rb-agentic .terminal.cc .cc-tb i {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #3b3a37;
+  background: #3a3a40;
 }
 .rb-agentic .terminal.cc .cc-tb span {
   margin-left: 8px;
@@ -1265,7 +1263,6 @@ html.dark .rb-agentic .terminal.cc {
   padding: 8px 12px;
   margin: 0 -4px 2px;
   background: #2a2926;
-  border-radius: 6px;
   color: #f4f2ee;
 }
 .rb-agentic .cc-p {
@@ -1324,7 +1321,6 @@ html.dark .rb-agentic .terminal.cc {
   margin-top: 7px;
   padding: 7px 10px;
   border: 1px dashed #4a4844;
-  border-radius: 6px;
 }
 .rb-agentic .cc-wl {
   color: var(--cc-dim);
@@ -1346,7 +1342,6 @@ html.dark .rb-agentic .terminal.cc {
   margin-top: 4px;
   padding: 8px 12px;
   border: 1px solid #3b3a37;
-  border-radius: 6px;
   color: var(--cc-dim);
 }
 .rb-agentic .cc-caret {
@@ -1405,17 +1400,17 @@ html.dark .rb-agentic .terminal.cc {
   }
 }
 @media (max-width: 37.5em) {
-  .rb-agentic .terminal.cc {
-    font-size: 13px;
-    line-height: 1.55;
-    border-radius: 8px;
-  }
   .rb-agentic .terminal.cc .cc-opt {
     display: none;
   }
   .rb-agentic .terminal.cc .cc-tb span {
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* One line, so the bar keeps its 43px: the path gives way, not the label. */
+  .rb-agentic .terminal.cc .cc-tb em {
+    flex: none;
     white-space: nowrap;
   }
   .rb-agentic .cc-body {
@@ -1790,7 +1785,7 @@ html:not(.dark) .rb-agentic .r10-vf .sg-st .tp {
     max-width: 640px;
     margin-left: auto;
     font-size: clamp(11px, calc(0.42vw + 0.62vh), 12.8px);
-    line-height: 1.55;
+    line-height: 1.7;
     max-height: min(640px, calc(100vh - 190px));
   }
   body .rb-agentic .ip-hero .terminal.cc .cc-tb {
@@ -1811,6 +1806,12 @@ html:not(.dark) .rb-agentic .r10-vf .sg-st .tp {
 @media (min-width: 60.0625em) and (max-height: 73.75em) {
   body .rb-agentic .ip-hero .terminal.cc .cc-opt {
     display: none;
+  }
+}
+/* A short screen holds the session at 11px only with the lines closer: at home's 1.7 its foot is cut off. */
+@media (min-width: 60.0625em) and (max-height: 53.75em) {
+  body .rb-agentic .ip-hero .terminal.cc {
+    line-height: 1.55;
   }
 }
 .rb-agentic a.x-link::after {
@@ -2036,8 +2037,6 @@ html:not(.dark) .rb-agentic .r10-vf .sg-st .tp {
   }
   html body .rb-agentic .ip-hero .terminal.cc {
     margin-top: 18px;
-    font-size: 13px;
-    line-height: 1.55;
   }
   html body .rb-agentic .ip-hero .cc-body {
     padding: 12px 12px 10px;
@@ -2117,8 +2116,11 @@ html:not(.dark) body .rb-agentic .terminal.cc {
     0 30px 70px -40px rgba(30, 30, 60, 0.28),
     0 1px 0 rgba(0, 0, 0, 0.02);
 }
+html:not(.dark) body .rb-agentic .terminal.cc .cc-tb {
+  color: var(--r18-dim);
+}
 html:not(.dark) body .rb-agentic .terminal.cc .cc-tb i {
-  background: #dcd9d3;
+  background: var(--r18-line-2);
 }
 html:not(.dark) body .rb-agentic .terminal.cc .cc-u {
   background: #efede8;
