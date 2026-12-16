@@ -321,13 +321,15 @@ function navLinkClass(active: boolean) {
 }
 
 function MenuLink({ link, current, onNavigate }: { link: HeaderLink; current: boolean; onNavigate: () => void }) {
+  // One state on desktop and in the mobile panel (design QA, 16 Dec): blue text for the page
+  // being read and for the link under the pointer or focus, and no background or edge line.
+  // Focus also keeps the header's 2px ring.
   const className = cn(
-    'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-[background,color] [transition-duration:120ms]',
-    'hover:bg-rb-bg hover:text-rb-accent focus-visible:bg-rb-bg focus-visible:text-rb-accent dark:hover:bg-[#22222a] dark:focus-visible:bg-[#22222a]',
+    'flex items-center gap-[6px] rounded px-3 py-[7px] text-[14px] font-medium leading-[1.35] text-rb-fg transition-colors [transition-duration:120ms]',
+    'hover:text-rb-accent focus-visible:text-rb-accent',
     // py-3: 44px rows, a full tap target, in the mobile panel.
     '[@media(max-width:75em)]:py-3 [@media(max-width:75em)]:text-[15px]',
-    current &&
-      '[@media(max-width:75em)]:rounded-none [@media(max-width:75em)]:bg-rb-accent-soft [@media(max-width:75em)]:font-semibold [@media(max-width:75em)]:text-rb-accent [@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-accent)] dark:[@media(max-width:75em)]:bg-[rgba(149,161,237,.12)] dark:[@media(max-width:75em)]:text-rb-peri-300 dark:[@media(max-width:75em)]:shadow-[inset_3px_0_0_var(--rb-peri-300)]'
+    current && 'text-rb-accent'
   )
   if (!link.external) {
     return (

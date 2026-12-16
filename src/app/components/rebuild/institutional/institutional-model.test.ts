@@ -255,14 +255,13 @@ describe('rebuilt Institutional page', () => {
     expect(undefinedVars).toEqual([])
   })
 
-  it('stills the hero mesh and the swipe cue under reduced motion, and stops the mesh off screen', () => {
+  // The swipe cue's nudge is stilled in the shared carousel.css (carousel.test.ts).
+  it('stills the hero mesh under reduced motion, and stops the mesh off screen', () => {
     const css = readFileSync(join(dir, 'institutional.css'), 'utf8')
     const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([^]*?)\n\}/g)]
       .map(([, body]) => body)
       .join('\n')
-    for (const sel of ['.rb-institutional .r21-ihub .ih-pk', '.rb-institutional .r16b-cue .t b']) {
-      expect(reduced).toContain(sel)
-    }
+    expect(reduced).toContain('.rb-institutional .r21-ihub .ih-pk')
     expect(css).toMatch(
       /\.rb-institutional \.r13-arch\.r13-off \*,\n\.rb-institutional \.r13-arch\.r13-off \{\n {2}animation-play-state: paused/
     )

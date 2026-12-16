@@ -20,6 +20,7 @@ import {
   RING_GUARDIANS,
   RING_LIT,
   RING_SPOKES,
+  RING_STEP,
   STAKING_APP,
 } from './pos-model'
 import { RebuildPos } from './rebuild-pos'
@@ -107,26 +108,47 @@ describe('rebuilt Proof of Stake page', () => {
     expect(html.match(/<polygon class="g on"/g)).toHaveLength(
       Array.from({ length: RING_GUARDIAN_COUNT }, (_, i) => i).filter(RING_LIT).length
     )
-    expect(html.match(/<line class="ln"/g)).toHaveLength(66)
-    expect(html.match(/<circle class="d"/g)).toHaveLength(66)
-    expect(html.match(/<line class="r21-spoke"/g)).toHaveLength(22)
+    expect(html.match(/<line class="ln"/g)).toHaveLength(3 * RING_GUARDIAN_COUNT)
+    expect(html.match(/<circle class="d"/g)).toHaveLength(3 * RING_GUARDIAN_COUNT)
+    expect(html.match(/<line class="r21-spoke"/g)).toHaveLength(RING_GUARDIAN_COUNT)
     // The CSS paints the ring with these two gradients.
     expect(html).toContain('id="r21dPosG"')
     expect(html).toContain('id="r21dPosS"')
     expect(html).toContain('<g class="r21-geo" data-r21-geo="220,208,40,2">')
   })
 
-  it('places the ring where the reference does', () => {
-    expect(RING_DELEGATORS).toHaveLength(66)
-    // Spot values from the reference's markup: the first and last Guardian's fans.
+  it('pulses every Guardian on the ring in turn', () => {
+    const seen = new Set(Array.from({ length: RING_GUARDIAN_COUNT }, (_, n) => (n * RING_STEP) % RING_GUARDIAN_COUNT))
+    expect(seen.size).toBe(RING_GUARDIAN_COUNT)
+  })
+
+  it('draws one Guardian per elected seat, 21, at the reference geometry', () => {
+    expect(RING_GUARDIAN_COUNT).toBe(21)
+    expect(RING_DELEGATORS).toHaveLength(3 * RING_GUARDIAN_COUNT)
+    expect(RING_SPOKES).toHaveLength(RING_GUARDIAN_COUNT)
+    expect(RING_GUARDIANS).toHaveLength(RING_GUARDIAN_COUNT)
+    // The top Guardian is where the reference puts it.
     expect(RING_DELEGATORS[0]).toEqual({ x1: '220.0', y1: '70.0', x2: '203.4', y2: '24.7' })
     expect(RING_DELEGATORS[1]).toEqual({ x1: '220.0', y1: '70.0', x2: '220.0', y2: '14.0' })
-    expect(RING_DELEGATORS[3]).toEqual({ x1: '262.3', y1: '76.1', x2: '259.1', y2: '27.9' })
-    expect(RING_DELEGATORS[11]).toEqual({ x1: '333.4', y1: '121.8', x2: '378.5', y2: '104.7' })
-    expect(RING_SPOKES).toHaveLength(22)
     expect(RING_SPOKES[0]).toBe('220.0 140.0 220.0 81.0')
-    expect(RING_GUARDIANS).toHaveLength(22)
-    expect(RING_GUARDIANS[21]).toBe('180.7,86.2 167.5,73.6 184.9,68.5')
+    expect(RING_GUARDIANS[0]).toBe('220.0,80.5 210.9,64.8 229.1,64.8')
+    // Every spoke runs out from the core at r 80 to r 139, and every triangle's tip sits at r 139.5,
+    // evenly spaced round the ring: the reference's radii, with 21 seats instead of its 22.
+    const r = (x: string, y: string) => Math.hypot(Number(x) - 220, Number(y) - 220)
+    const angle = (x: string, y: string) => Math.atan2(Number(y) - 220, Number(x) - 220)
+    RING_SPOKES.forEach((spoke, i) => {
+      const [x1, y1, x2, y2] = spoke.split(' ')
+      expect(r(x1, y1)).toBeCloseTo(80, 0)
+      expect(r(x2, y2)).toBeCloseTo(139, 0)
+      const want = -Math.PI / 2 + (2 * Math.PI * i) / RING_GUARDIAN_COUNT
+      expect(Math.cos(angle(x2, y2) - want)).toBeCloseTo(1, 4)
+    })
+    RING_GUARDIANS.forEach((points, i) => {
+      const [x, y] = points.split(' ')[0].split(',')
+      expect(r(x, y)).toBeCloseTo(139.5, 0)
+      const want = -Math.PI / 2 + (2 * Math.PI * i) / RING_GUARDIAN_COUNT
+      expect(Math.cos(angle(x, y) - want)).toBeCloseTo(1, 4)
+    })
   })
 
   it('shows the staking fallbacks until the live figures load, in each language', async () => {

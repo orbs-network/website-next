@@ -585,8 +585,10 @@ html.dark .rb-pos .band-dark :focus-visible {
   border: 1px solid var(--rb-line-2);
   background: var(--rb-surface);
 }
+/* Figures and labels use the homepage network card's values (home.css .net-card .net-stats), per the 16 Dec design QA. */
 .rb-pos .ip-stats > div {
-  padding: 30px 22px 26px;
+  padding: 38px 24px;
+  text-align: center;
   border-right: 1px solid var(--rb-line);
   min-width: 0;
 }
@@ -595,15 +597,16 @@ html.dark .rb-pos .band-dark :focus-visible {
 }
 .rb-pos .ip-stats .fig {
   display: block;
-  font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.8rem);
+  font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem);
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--rb-fg);
   font-variant-numeric: tabular-nums;
 }
 .rb-pos .ip-stats .lbl {
-  margin-top: 14px;
-  font: 500 11px var(--rb-sans);
+  margin-top: 16px;
+  font: 500 12px var(--rb-sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--rb-muted);
@@ -616,10 +619,10 @@ html.dark .rb-pos .band-dark .ip-stats > div {
   border-color: var(--rb-ink-line);
 }
 html.dark .rb-pos .band-dark .ip-stats .fig {
-  color: #fff;
+  color: var(--rb-fg);
 }
 html.dark .rb-pos .band-dark .ip-stats .lbl {
-  color: #9a9aa5;
+  color: var(--rb-muted);
 }
 @media (max-width: 47.5em) {
   .rb-pos .ip-stats {
@@ -633,6 +636,21 @@ html.dark .rb-pos .band-dark .ip-stats .lbl {
   }
   .rb-pos .ip-stats[style*='--n:3'] > div:nth-child(3) {
     grid-column: 1 / -1;
+  }
+}
+/* The homepage network card's phone values (home.css, max-width 35em). */
+@media (max-width: 35em) {
+  .rb-pos .ip-stats > div {
+    padding: 22px 12px;
+  }
+  .rb-pos .ip-stats .fig {
+    font-size: 2rem;
+  }
+  .rb-pos .ip-stats .lbl {
+    margin-top: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
   }
   html.dark .rb-pos .band-dark .ip-stats > div {
     border-color: var(--rb-ink-line);
@@ -922,13 +940,12 @@ html.dark .rb-pos .band-dark .ip-links .k svg {
 }
 .rb-pos .ip-win .ip-stats > div {
   border-color: var(--rb-ink-line);
-  padding: 22px 20px 20px;
 }
 .rb-pos .ip-win .ip-stats .fig {
-  color: #fff;
+  color: var(--rb-fg);
 }
 .rb-pos .ip-win .ip-stats .lbl {
-  color: #9a9aa5;
+  color: var(--rb-muted);
 }
 .rb-pos .ip-ring {
   max-width: 400px;
@@ -1120,12 +1137,6 @@ html:not(.dark) .rb-pos .hero .ip-win .ip-stats {
 }
 html:not(.dark) .rb-pos .hero .ip-win .ip-stats > div {
   border-color: var(--rb-line);
-}
-html:not(.dark) .rb-pos .hero .ip-win .ip-stats .fig {
-  color: var(--rb-fg);
-}
-html:not(.dark) .rb-pos .hero .ip-win .ip-stats .lbl {
-  color: var(--rb-muted);
 }
 .rb-pos a.x-link::after {
   content: '\2197';
@@ -1566,9 +1577,6 @@ html.dark .rb-pos .ip-links .go {
   }
   .rb-pos .ip-stats:not(.ip-win .ip-stats) .fig {
     white-space: nowrap;
-  }
-  .rb-pos .ip-stats:not(.ip-win .ip-stats) .lbl {
-    margin-top: 10px;
   }
   .rb-pos .ip-bar .t {
     letter-spacing: 0.04em;

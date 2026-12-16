@@ -4,6 +4,7 @@ import Markdown from 'react-markdown'
 import { H1, H2, H3 } from '@/app/components/typography'
 import type { Locale } from '@/i18n/locales'
 import { textLang } from '@/i18n/script'
+import { RB_TITLE_INNER } from './rb-page'
 
 /**
  * Renders repo-authored markdown as React elements.
@@ -85,8 +86,18 @@ const COMPONENTS = {
   ul: ({ children }: { children?: React.ReactNode }) => (
     <ul className="list-disc space-y-2 ps-6 text-fg-muted">{children}</ul>
   ),
-  ol: ({ children }: { children?: React.ReactNode }) => (
-    <ol className="list-decimal space-y-2 ps-6 text-fg-muted">{children}</ol>
+  /*
+   * `start` passed through, and the numbering depends on it. A numbered list
+   * interrupted by unindented text ends there, and markdown resumes the count
+   * in the next list's `start`: the Terms of Use number each section as its own
+   * one-item list (`2.`, `3.`, ...), and the Privacy Policy's sections split
+   * into three lists. Dropping the attribute restarted every one of them at
+   * "1." (design QA, 16 Dec 2026).
+   */
+  ol: ({ children, start }: { children?: React.ReactNode; start?: number }) => (
+    <ol start={start} className="list-decimal space-y-2 ps-6 text-fg-muted">
+      {children}
+    </ol>
   ),
   li: ({ children }: { children?: React.ReactNode }) => <li className={`leading-relaxed ${WRAP}`}>{children}</li>,
   strong: ({ children }: { children?: React.ReactNode }) => (
@@ -227,10 +238,89 @@ function languageAware(locale: Locale) {
   }
 }
 
-export function MarkdownProse({ children, locale }: { children: string; locale?: Locale }) {
+/**
+ * Heading sizes for a whole document: the legal pages and the other long-form
+ * pages `LegalDocument` renders (design QA, 16 Dec 2026).
+ *
+ * The page scale above suits a snippet inside a page, but a document's own
+ * headings were display-sized there: the Terms' "Orbs Website Terms of Use"
+ * (`##`) at 50px stood level with the page title, and "Last Revised" (`###`)
+ * at 32px. Here only the title is display-sized, at the rebuilt inner-page
+ * `h1`; everything below it is the rebuilt `h3` and `h4` and body size, so each
+ * level sits clearly under the one above, and all four legal pages share it.
+ */
+const DOCUMENT_HEADINGS = {
+  h1: `${RB_TITLE_INNER} mb-10`,
+  h2: 'text-rb-h3 text-rb-fg',
+  h3: 'text-[1.05rem] font-medium leading-snug tracking-[-0.01em] text-rb-fg',
+  h4: 'text-[1.05rem] font-medium leading-snug tracking-[-0.01em] text-rb-fg',
+  h5: 'text-base font-semibold text-rb-fg',
+  h6: 'text-base font-semibold text-rb-fg',
+} as const
+
+type HeadingTag = keyof typeof DOCUMENT_HEADINGS
+
+/** The page components with a document's headings, body colours and the rebuilt tokens. */
+function documentComponents(locale?: Locale) {
+  const langOf = (children: React.ReactNode) => {
+    if (locale === undefined) return undefined
+    const text = nodeText(children)
+    return text === undefined ? undefined : textLang(text, locale)
+  }
+  const heading = (Tag: HeadingTag) =>
+    function DocumentHeading({ children }: { children?: React.ReactNode }) {
+      return (
+        <Tag className={DOCUMENT_HEADINGS[Tag]} lang={langOf(children)}>
+          {children}
+        </Tag>
+      )
+    }
+
+  return {
+    ...(locale === undefined ? COMPONENTS : languageAware(locale)),
+    h1: heading('h1'),
+    h2: heading('h2'),
+    h3: heading('h3'),
+    h4: heading('h4'),
+    h5: heading('h5'),
+    h6: heading('h6'),
+    p: ({ children }: { children?: React.ReactNode }) => (
+      <p className={`leading-relaxed text-rb-fg-2 ${WRAP}`} lang={langOf(children)}>
+        {children}
+      </p>
+    ),
+    ul: ({ children }: { children?: React.ReactNode }) => (
+      <ul className="list-disc space-y-2 ps-6 text-rb-fg-2 marker:text-rb-muted">{children}</ul>
+    ),
+    ol: ({ children, start }: { children?: React.ReactNode; start?: number }) => (
+      <ol start={start} className="list-decimal space-y-2 ps-6 text-rb-fg-2 marker:text-rb-muted">
+        {children}
+      </ol>
+    ),
+    strong: ({ children }: { children?: React.ReactNode }) => (
+      <strong className="font-semibold text-rb-fg">{children}</strong>
+    ),
+  }
+}
+
+export function MarkdownProse({
+  children,
+  locale,
+  scale = 'page',
+}: {
+  children: string
+  locale?: Locale
+  /**
+   * `page` for markdown inside a page (FAQ answers, abstracts, notes), whose
+   * headings use the page's own type scale. `document` when the markdown IS
+   * the page: see `DOCUMENT_HEADINGS`.
+   */
+  scale?: 'page' | 'document'
+}) {
   // Only build a components object when the caller asked for language-aware
-  // output; otherwise reuse the module-level one.
-  const components = locale === undefined ? COMPONENTS : languageAware(locale)
+  // output or a document; otherwise reuse the module-level one.
+  const components =
+    scale === 'document' ? documentComponents(locale) : locale === undefined ? COMPONENTS : languageAware(locale)
 
   return <Markdown components={components}>{children}</Markdown>
 }
