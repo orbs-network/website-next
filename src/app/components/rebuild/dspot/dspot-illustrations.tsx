@@ -4,8 +4,8 @@ import { wavePaths } from './hero-waves'
 
 /**
  * The dSPOT page's drawings, transcribed from the reference markup: the hero's
- * stack of order types, the four module cards' pictures and the three
- * best-execution pictures. All decoration (`aria-hidden`); the words in them
+ * stack of order types and the three best-execution pictures (the module
+ * cards' pictures are shared with Institutional, in `product-cards.tsx`). All decoration (`aria-hidden`); the words in them
  * come from the catalog like the rest of the page's copy, except product names
  * and tickers, which are the same in every language.
  *
@@ -50,80 +50,6 @@ export function HeroArt() {
         [70, 390].map((cx) => <circle key={`${name}${cx}`} className="rvb-node" cx={cx} cy={110 + i * 100} r="3" />)
       )}
       <circle className="rvb-drop" cx="230" cy="62" r="3.5" />
-    </CycleSvg>
-  )
-}
-
-/** dTWAP: an order cut into four slices filled over time. */
-export function TwapSlices({ slices }: { slices: readonly StringProps[] }) {
-  return (
-    <div className="rvb-slices" aria-hidden="true">
-      <div className="rows">
-        {slices.map((slice, i) => (
-          <div key={i} className="r">
-            <i />
-            <s />
-            <span {...slice} />
-          </div>
-        ))}
-      </div>
-      <div className="rvb-clock" />
-    </div>
-  )
-}
-
-/** dLIMIT: the price climbing to the target line and filling there. */
-export function LimitChart({ target, filled }: { target: StringProps; filled: StringProps }) {
-  const curve = 'M14,128 C40,120 52,96 74,104 S110,132 130,112 S160,74 182,70 S204,62 214,58 L246,42'
-  return (
-    <svg viewBox="0 0 260 168" aria-hidden="true">
-      {[40, 90, 140, 190, 240].map((x) => (
-        <line key={x} className="ax" x1={x} y1="14" x2={x} y2="154" />
-      ))}
-      <path className="area" d={`${curve} L246,154 L14,154 Z`} opacity=".5" />
-      <line className="tgt" x1="14" y1="58" x2="246" y2="58" />
-      <text className="tlab" x="16" y="49" {...target} />
-      <path className="px draw" d={curve} />
-      <circle className="pop" cx="214" cy="58" r="5" />
-      <text className="tlab poplab" x="168" y="84" {...filled} />
-    </svg>
-  )
-}
-
-/** dSLTP: the price between its take-profit and stop-loss lines. */
-export function SltpChart({ takeProfit, stopLoss }: { takeProfit: StringProps; stopLoss: StringProps }) {
-  return (
-    <svg viewBox="0 0 260 168" aria-hidden="true">
-      <line className="tp" x1="14" y1="40" x2="246" y2="40" />
-      <text className="tplab" x="16" y="31" {...takeProfit} />
-      <line className="sl" x1="14" y1="128" x2="246" y2="128" />
-      <text className="sllab" x="16" y="148" {...stopLoss} />
-      <path className="px" d="M14,92 C40,80 60,100 84,88 S120,70 140,86 S180,98 200,84 L214,84" />
-      <circle className="bob" cx="214" cy="84" r="4.5" />
-    </svg>
-  )
-}
-
-/** Swap Aggregator: three routes from ETH to USDC, the best quote changing hands. */
-export function SwapRoutes({ solverQuote }: { solverQuote: StringProps }) {
-  return (
-    <CycleSvg items=".route" ms={1600} viewBox="0 0 260 168" hidden>
-      <path className="route best" d="M60,84 C105,22 155,22 200,84" />
-      <path className="route" d="M60,84 L200,84" />
-      <path className="route" d="M60,84 C105,146 155,146 200,84" />
-      <text className="q best" data-q="" x="104" y="34" {...solverQuote} />
-      <text className="q" data-q="" x="118" y="78">
-        AMM
-      </text>
-      <text className="q" data-q="" x="104" y="144" {...solverQuote} />
-      <circle className="tok" cx="40" cy="84" r="21" />
-      <text className="toklab" x="40" y="87.5">
-        ETH
-      </text>
-      <circle className="tok" cx="220" cy="84" r="21" />
-      <text className="toklab" x="220" y="87.5">
-        USDC
-      </text>
     </CycleSvg>
   )
 }

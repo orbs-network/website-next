@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, waitFor } from 'storybook/test'
 import en from '@/i18n/messages/rebuild/en.json'
+import { ProductCard } from '../dspot/product-cards'
 import { SwipeRow } from '../swipe-row'
 import { FLOW_TICK_MS, FlowBar, FlowCount, FlowStatus, FlowTicker } from './flow-ticker'
 import { HubPause } from './hub-pause'
@@ -98,12 +99,17 @@ export const ProductsSwipe: Story = {
   },
   globals: { viewport: { value: 'phone390' } },
   render: () => (
-    <SwipeRow className="grid g4 r13-prod r15-row" swipeLabel={en.common.script.swipe}>
+    <SwipeRow className="grid g4 pc-row" swipeLabel={en.common.script.swipe}>
       {(['twap', 'limit', 'sltp', 'swap'] as const).map((id) => (
-        <a key={id} className="x-link card" href={`#${id}`}>
-          <h3>{id}</h3>
-          <p>{en.institutional.products[id].body}</p>
-        </a>
+        <ProductCard
+          key={id}
+          href={`#${id}`}
+          art={null}
+          kicker={{ children: id }}
+          name={{ children: id }}
+          body={{ children: en.institutional.products[id].body }}
+          link={{ children: id }}
+        />
       ))}
     </SwipeRow>
   ),
@@ -128,11 +134,18 @@ function flow(start: number) {
           <ol className="xs">
             <li className="now">
               <span className="n">3</span>
-              <FlowStatus
-                initial={{ children: en.institutional.flow.executing }}
-                executing={{ text: script.executing }}
-                complete={{ text: script.complete }}
-              />
+              <div>
+                <span className="k">{en.institutional.flow.executed.kicker}</span>
+                <div className="xt">
+                  <h4>{en.institutional.flow.executed.title}</h4>
+                  <FlowStatus
+                    initial={{ children: en.institutional.flow.executing }}
+                    executing={{ text: script.executing }}
+                    complete={{ text: script.complete }}
+                  />
+                </div>
+                <p>{en.institutional.flow.executed.body}</p>
+              </div>
             </li>
           </ol>
           <div className="prog">
@@ -161,6 +174,23 @@ export const FlowFillsSliceBySlice: Story = {
     })
     await expect(flowBar(canvasElement).style.width).toBe('25%')
     await expect(flowStatus(canvasElement)).toHaveTextContent('Executing')
+  },
+}
+
+/**
+ * A step's status sits on its title's line, just after the title, not at the card's far
+ * edge (design QA, 16 Dec); the step is two columns, number and text, at every width.
+ */
+export const FlowStatusBesideItsStep: Story = {
+  render: flow(FLOW_FILLED),
+  play: async ({ canvasElement }) => {
+    const title = (canvasElement.querySelector('.xs h4') as HTMLElement).getBoundingClientRect()
+    const status = flowStatus(canvasElement).getBoundingClientRect()
+    await expect(status.left - title.right).toBeGreaterThanOrEqual(0)
+    await expect(status.left - title.right).toBeLessThanOrEqual(16)
+    await expect(status.top).toBeLessThan(title.bottom)
+    const li = canvasElement.querySelector('.xs > li') as HTMLElement
+    await expect(getComputedStyle(li).gridTemplateColumns.split(' ')).toHaveLength(2)
   },
 }
 

@@ -456,6 +456,7 @@ html:not(.dark) .rb-es .closing .btn:not(.btn-primary) {
     color: var(--rb-fg-2);
     letter-spacing: 0.1em;
   }
+  html body .rb-es .rvb-tile b,
   html body .rb-es .rvb-box > span:first-child,
   html body .rb-es .rvb-docker b {
     font-weight: 600;
@@ -778,9 +779,14 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+/*
+  The Lambda tiles and the VM boxes share one inner panel (design QA, 16 Dec):
+  12px 14px padding, an 8px gap under the label, and a 500 14px value line
+  ("Onchain event", "Libraries", "Docker container").
+*/
 .rb-es .rvb-tile {
   border: 1px solid var(--rb-line);
-  padding: 10px 13px;
+  padding: 12px 14px;
   transition:
     border-color 0.35s,
     background 0.35s;
@@ -792,7 +798,7 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--rb-muted);
-  margin-bottom: 3px;
+  margin-bottom: 8px;
 }
 .rb-es .rvb-tile b {
   font-weight: 500;
@@ -885,7 +891,7 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
 }
 .rb-es .rvb-box {
   border: 1px solid var(--rb-line);
-  padding: 11px 13px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -904,8 +910,14 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
 .rb-es .rvb-box.col {
   display: block;
 }
+.rb-es .rvb-box > span:first-child {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--rb-fg);
+}
+/* The same size as the language chips beside it. */
 .rb-es .rvb-add {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--rb-accent);
   background: var(--rb-accent-soft);
   padding: 5px 11px;
@@ -925,6 +937,7 @@ html:not(#r22) body .rb-es .eyebrow.pm-label .pmark.pm-es {
 }
 .rb-es .rvb-docker b {
   font-weight: 500;
+  font-size: 14px;
   color: var(--rb-fg);
   display: block;
 }
