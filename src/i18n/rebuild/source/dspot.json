@@ -1,13 +1,13 @@
 {
  "segments": {
   "911df78c87": {
-   "en": "dSPOT by Orbs: one API for swaps, limit orders, TWAP and stop loss",
+   "en": "dSPOT by Orbs: one API for swaps, limit orders, TWAP and stop-loss",
    "ko": "Orbs dSPOT: 스왑, 지정가 주문, TWAP, 손절을 하나의 API로",
    "ja": "dSPOT by Orbs：スワップ、指値注文、TWAP、ストップロスを1つのAPIで",
    "where": "title"
   },
   "51b9ecce6f": {
-   "en": "Spot trading tools from Orbs, the team behind dPERPS: best price swaps, limit orders, TWAP, and stop loss and take profit through one integration.",
+   "en": "Spot trading tools from Orbs, the team behind dPERPS: best price swaps, limit orders, TWAP, and stop-loss and take-profit through one integration.",
    "ko": "dPERPS를 만든 Orbs 팀의 현물 거래 도구. 최적 가격 스왑, 지정가 주문, TWAP, 손절·익절을 한 번의 연동으로 제공합니다.",
    "ja": "dPERPSを手がけるOrbsの現物取引ツール。最良価格スワップ、指値注文、TWAP、ストップロスとテイクプロフィットを1つの統合で提供します。",
    "where": "desc"
@@ -31,7 +31,7 @@
    "where": "h1"
   },
   "3374f6cdee": {
-   "en": "Best price swaps, limit orders, TWAP, and stop loss and take profit in one execution stack powered by Orbs L3. One integration for your app, and funds stay in the user's wallet until a trade fills.",
+   "en": "Best price swaps, limit orders, TWAP, and stop-loss and take-profit in one execution stack powered by Orbs L3. One integration for your app, and funds stay in the user's wallet until a trade fills.",
    "ko": "최적 가격 스왑, 지정가 주문, TWAP, 손절·익절을 Orbs L3 기반의 하나의 실행 스택으로 제공합니다. 앱에는 한 번의 연동이면 충분하며, 자금은 거래가 체결될 때까지 사용자 지갑에 남아 있습니다.",
    "ja": "最良価格スワップ、指値注文、TWAP、ストップロスとテイクプロフィットを、Orbs L3が支える1つの執行スタックで。アプリへの統合は1回だけ。資金は取引が約定するまでユーザーのウォレットにとどまります。",
    "where": "p"
@@ -133,25 +133,25 @@
    "where": "p"
   },
   "cb7e8ead66": {
-   "en": "TAKE PROFIT 4,400",
+   "en": "TAKE-PROFIT 4,400",
    "ko": "익절 4,400",
    "ja": "テイクプロフィット 4,400",
    "where": "text"
   },
   "226ab60725": {
-   "en": "STOP LOSS 2,900",
+   "en": "STOP-LOSS 2,900",
    "ko": "손절 2,900",
    "ja": "ストップロス 2,900",
    "where": "text"
   },
   "4a04f797eb": {
-   "en": "Stop loss and take profit",
+   "en": "Stop-loss and take-profit",
    "ko": "손절·익절",
    "ja": "損切り・利確注文",
    "where": "span"
   },
   "4d735578d6": {
-   "en": "Automate stop loss and take profit orders on spot markets.",
+   "en": "Automate stop-loss and take-profit orders on spot markets.",
    "ko": "현물 시장의 손절·익절 주문을 자동화하세요.",
    "ja": "現物市場でストップロスとテイクプロフィットの注文を自動化。",
    "where": "p"
@@ -295,7 +295,7 @@
    "where": "h2"
   },
   "4adec89516": {
-   "en": "Every limit, TWAP slice and stop loss carries a signed minimum. Orbs L3 decides when to execute. The contract decides whether the fill is good enough.",
+   "en": "Every limit, TWAP slice and stop-loss carries a signed minimum. Orbs L3 decides when to execute. The contract decides whether the fill is good enough.",
    "ko": "모든 지정가 주문, TWAP 분할 주문, 손절 주문에는 서명된 최소 수령액이 포함됩니다. 실행 시점은 Orbs L3가 결정하고, 체결 조건 충족 여부는 컨트랙트가 판단합니다.",
    "ja": "すべての指値注文、TWAPの各分割注文、ストップロスには、署名済みの最低受取額が含まれます。いつ執行するかはOrbs L3が判断し、約定が条件を満たすかはコントラクトが判断します。",
    "where": "p"
@@ -511,7 +511,7 @@
    "where": "th"
   },
   "9fbc834e05": {
-   "en": "Stop loss from a regular wallet",
+   "en": "Stop-loss from a regular wallet",
    "ko": "일반 지갑에서 손절 주문",
    "ja": "通常のウォレットからのストップロス",
    "where": "th"
@@ -793,7 +793,7 @@
    "where": "span"
   },
   "3556652576": {
-   "en": "Add stop loss to a wallet",
+   "en": "Add stop-loss to a wallet",
    "ko": "지갑에 손절 주문 추가하기",
    "ja": "ウォレットにストップロスを追加",
    "where": "h4"
@@ -817,7 +817,7 @@
    "where": "span"
   },
   "ac3b942763": {
-   "en": "Let an AI agent place limit and stop loss orders",
+   "en": "Let an AI agent place limit and stop-loss orders",
    "ko": "AI 에이전트가 지정가 및 손절 주문을 넣도록 하기",
    "ja": "AIエージェントに指値注文とストップロス注文を任せる",
    "where": "h4"
@@ -865,7 +865,7 @@
    "where": "summary"
   },
   "053fc1c498": {
-   "en": "Yes. Liquidity Hub is now the Swap Aggregator inside dSPOT, next to limit orders, TWAP, and stop loss and take profit.",
+   "en": "Yes. Liquidity Hub is now the Swap Aggregator inside dSPOT, next to limit orders, TWAP, and stop-loss and take-profit.",
    "ko": "네. Liquidity Hub는 이제 dSPOT 내 Swap Aggregator로, 지정가 주문, TWAP, 손절·익절과 함께 제공됩니다.",
    "ja": "はい。Liquidity Hubは現在、dSPOT内のSwap Aggregatorとして、指値注文、TWAP、ストップロスとテイクプロフィットと並んで提供されています。",
    "where": "p"
@@ -925,7 +925,7 @@
    "where": "h2"
   },
   "03036abcaa": {
-   "en": "Start with limit orders or swaps. Add TWAP and stop loss with the same client when your users ask.",
+   "en": "Start with limit orders or swaps. Add TWAP and stop-loss with the same client when your users ask.",
    "ko": "지정가 주문이나 스왑부터 시작하세요. 사용자가 원할 때 같은 클라이언트로 TWAP과 손절을 추가할 수 있습니다.",
    "ja": "まずは指値注文かスワップから。ユーザーの要望に応じて、同じクライアントでTWAPやストップロスを追加できます。",
    "where": "p"

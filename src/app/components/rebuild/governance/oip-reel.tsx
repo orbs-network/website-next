@@ -17,12 +17,12 @@ const FILL = 'rbg-fill'
 
 /**
  * The hero's proposal reel (reference `rv-c.js`, `[data-rvc-oips]`): OIP-1 to
- * OIP-10, one at a time, each for `OIP_DWELL_MS` while its bar fills, then the
- * next, round again after the tenth. The bars choose a proposal; Prev, Next
+ * OIP-11, one at a time, each for `OIP_DWELL_MS` while its bar fills, then the
+ * next, round again after the eleventh. The bars choose a proposal; Prev, Next
  * and Pause sit under them.
  *
  * It holds, as the reference does, while the pointer is over the bars or
- * keyboard focus is inside it (the counter then reads "Paused · 3 / 10"),
+ * keyboard focus is inside it (the counter then reads "Paused · 3 / 11"),
  * while it is off screen, while the tab is hidden, and after Pause. The fill
  * is a CSS animation on a transform, so the compositor runs it at full frame
  * rate and holding is `animation-play-state`; the main thread only works when
@@ -31,7 +31,7 @@ const FILL = 'rbg-fill'
  * The server renders the live layout with OIP-1 showing; governance.css gates
  * that layout on `prefers-reduced-motion: no-preference`, so it is there from
  * first paint with no shift. Under reduced motion the CSS shows the reference's
- * static list of all ten instead, and this stands still, following the
+ * static list of all eleven instead, and this stands still, following the
  * preference if it changes while the page is open. Changes are announced
  * only once the reader has moved the reel themselves.
  */

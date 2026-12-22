@@ -55,9 +55,9 @@
    "where": "a"
   },
   "ae1a9927bd": {
-   "en": "Orbs Improvement Proposals, OIP-1 to OIP-10",
-   "ko": "Orbs 개선 제안, OIP-1부터 OIP-10까지",
-   "ja": "Orbs Improvement Proposals（OIP-1〜OIP-10）",
+   "en": "Orbs Improvement Proposals, OIP-1 to OIP-11",
+   "ko": "Orbs 개선 제안, OIP-1부터 OIP-11까지",
+   "ja": "Orbs Improvement Proposals（OIP-1〜OIP-11）",
    "where": "attr:aria-label"
   },
   "1a72a6f05d": {
@@ -234,6 +234,12 @@
    "ja": "2026年11月",
    "where": "span"
   },
+  "3307e1528c": {
+   "en": "Dec 2026",
+   "ko": "2026년 12월",
+   "ja": "2026年12月",
+   "where": "span"
+  },
   "f8ceb2bf4f": {
    "en": "Season 1 of Tokenomics, Token Burn",
    "ko": "토크노믹스 시즌 1, 토큰 소각",
@@ -244,6 +250,18 @@
    "en": "Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches.",
    "ko": "장기 준비금 풀에서 약 507.5M ORBS를 매주 나누어 소각합니다.",
    "ja": "長期準備プールから約5億750万ORBSを毎週分割でバーンします。",
+   "where": "p"
+  },
+  "cb75bae2dd": {
+   "en": "Approval of LFG Orbs as a Certified Guardian",
+   "ko": "LFG Orbs 인증 가디언 승인",
+   "ja": "LFG Orbsの認定ガーディアン承認",
+   "where": "h3"
+  },
+  "1a6a5816e9": {
+   "en": "The first Guardian certification vote under the Orbs DAO. Passed on December 4 with 121.7M staked ORBS in favor and none against.",
+   "ko": "Orbs DAO에서 진행된 첫 가디언 인증 투표입니다. 12월 4일 찬성 121.7M 스테이킹 ORBS, 반대 없음으로 가결되었습니다.",
+   "ja": "Orbs DAOにおける初のガーディアン認定投票。12月4日、1億2,170万のステーク済みORBSが賛成、反対ゼロで可決されました。",
    "where": "p"
   },
   "e0665102ae": {
@@ -310,6 +328,12 @@
    "en": "Show OIP-10",
    "ko": "OIP-10 보기",
    "ja": "OIP-10を表示",
+   "where": "attr:aria-label"
+  },
+  "27afaddef0": {
+   "en": "Show OIP-11",
+   "ko": "OIP-11 보기",
+   "ja": "OIP-11を表示",
    "where": "attr:aria-label"
   },
   "90abfab623": {
@@ -442,6 +466,12 @@
    "en": "Season 1 of Tokenomics, Token Burn<span class=\"sub\">Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches. Burn tracker live.</span>",
    "ko": "토크노믹스 시즌 1, 토큰 소각<span class=\"sub\">장기 준비금 풀에서 약 507.5M ORBS를 매주 나누어 소각합니다. 소각 현황 트래커 운영 중.</span>",
    "ja": "トークノミクス Season 1：トークンバーン<span class=\"sub\">長期準備プールから約5億750万ORBSを毎週分割でバーンします。バーントラッカー公開中。</span>",
+   "where": "span"
+  },
+  "371afb56eb": {
+   "en": "Approval of LFG Orbs as a Certified Guardian<span class=\"sub\">The first Guardian certification vote under the Orbs DAO. Passed on December 4 with 121.7M staked ORBS in favor and none against.</span>",
+   "ko": "LFG Orbs 인증 가디언 승인<span class=\"sub\">Orbs DAO에서 진행된 첫 가디언 인증 투표입니다. 12월 4일 찬성 121.7M 스테이킹 ORBS, 반대 없음으로 가결되었습니다.</span>",
+   "ja": "LFG Orbsの認定ガーディアン承認<span class=\"sub\">Orbs DAOにおける初のガーディアン認定投票。12月4日、1億2,170万のステーク済みORBSが賛成、反対ゼロで可決されました。</span>",
    "where": "span"
   },
   "619906f5fb": {

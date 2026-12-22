@@ -114,7 +114,6 @@ describe('derived integration counts', () => {
     ['home', 'proof.venues', 'perpsVenueCount'],
     ['home', 'proof.chainsLabel', 'perpsChainCount'],
     ['dperps', 'econ.whereNote', 'perpsChainCount'],
-    ['institutional', 'proof.line', 'venueCount'],
     ['brand-assets', 'messaging.boilerplate.text', 'venueCount'],
     ['brand-assets', 'messaging.boilerplate.text', 'chainCount'],
   ]

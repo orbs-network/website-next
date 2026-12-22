@@ -278,7 +278,7 @@
       "overview": {
         "eyebrow": "[OVERVIEW]",
         "title": "The trading tools your users expect",
-        "body": "Professional trading requires precise control over entries, exits and exposure. dPERPS supports market and limit orders, stop loss and take profit brackets, partial position closes and per-symbol leverage, bringing these controls together in one interface.",
+        "body": "Professional trading requires precise control over entries, exits and exposure. dPERPS supports market and limit orders, stop-loss and take-profit brackets, partial position closes and per-symbol leverage, bringing these controls together in one interface.",
         "markets": "Offer crypto perpetuals and tokenized equity markets through your venue, with liquidity sourced across multiple venues."
       },
       "features": {
@@ -643,7 +643,7 @@
       },
       "hero": {
         "eyebrow": "[Orbs Institutional]",
-        "headline": "Institutional grade swap infrastructure for on-chain execution",
+        "headline": "Institutional-grade swap infrastructure for on-chain execution",
         "intro": "$14B+ processed. Spot products live since 2023. 30+ venues integrated. The execution layer behind leading decentralized trading venues — now available to trading desks, wallets, custodians, and institutional platforms.",
         "cta": "Talk to the team"
       },
@@ -1379,7 +1379,7 @@
       },
       "slider": {
         "title": "Customizable themed space pages",
-        "intro": "TON.Vote is a place for the community to come together. Create your own customizable project space page with your project’s logo and colour scheme.",
+        "intro": "TON.Vote is a place for the community to come together. Create your own customizable project space page with your project’s logo and color scheme.",
         "slides": {
           "directory": "Every DAO space on TON in one searchable directory.",
           "proposal": "A proposal with its voting options, live results and the countdown to close.",
@@ -1438,7 +1438,7 @@
         "dspot": {
           "eyebrow": "Spot market",
           "title": "dSPOT",
-          "body": "Aggregated liquidity and advanced spot orders, built into your platform. Limit, TWAP, stop loss and take profit, with feature availability varying by integration."
+          "body": "Aggregated liquidity and advanced spot orders, built into your platform. Limit, TWAP, stop-loss and take-profit, with feature availability varying by integration."
         },
         "dperps": {
           "eyebrow": "Derivatives",
@@ -1736,7 +1736,7 @@
         "breadcrumbLabel": "Breadcrumb",
         "headline": "Your venue. More ways to trade.",
         "intro": "Give professional traders, institutional desks and asset managers the execution tools they expect within your platform. Orbs combines aggregated liquidity, advanced spot orders and perpetual futures, so your team can focus on its clients and trading experience rather than building the underlying stack.",
-        "cta": "Talk to us",
+        "cta": "Talk to the team",
         "secondaryCta": "Start building"
       },
       "stats": {
@@ -1759,13 +1759,13 @@
       "caseStudy": {
         "eyebrow": "[ Case study / SushiSwap ]",
         "title": "Advanced spot execution, inside SushiSwap.",
-        "body": "SushiSwap brings Orbs-powered spot execution into its trading experience, combining liquidity aggregation with advanced order types. Traders can place limit orders, spread trades over time and set automated stop loss and take profit conditions from the venue they already use.\n\nControl over price, timing and exits is central to professional execution. Within SushiSwap, dSPOT lets traders set a target price, split larger orders over time to help reduce price impact, and automate exit conditions without moving to a separate application.",
-        "rollout": "SushiSwap’s stop loss and take profit rollout covered {chains}.",
+        "body": "SushiSwap brings Orbs-powered spot execution into its trading experience, combining liquidity aggregation with advanced order types. Traders can place limit orders, spread trades over time and set automated stop-loss and take-profit conditions from the venue they already use.\n\nControl over price, timing and exits is central to professional execution. Within SushiSwap, dSPOT lets traders set a target price, split larger orders over time to help reduce price impact, and automate exit conditions without moving to a separate application.",
+        "rollout": "SushiSwap’s stop-loss and take-profit rollout covered {chains}.",
         "calloutsLabel": "SushiSwap case-study highlights",
         "callouts": {
           "execution": "Aggregated liquidity and advanced spot orders.",
-          "orders": "Limit, TWAP, stop loss and take profit.",
-          "chains": "Stop loss and take profit rollout across four chains."
+          "orders": "Limit, TWAP, stop-loss and take-profit.",
+          "chains": "Stop-loss and take-profit rollout across four chains."
         },
         "cta": "Bring dSPOT to your venue"
       },

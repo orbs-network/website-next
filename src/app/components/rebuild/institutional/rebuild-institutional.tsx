@@ -198,7 +198,6 @@ export async function RebuildInstitutional({ locale }: { locale: Locale }) {
 
       <section className="section tight" style={{ paddingTop: 0 }}>
         <div className="rb-wrap">
-          <p className="r7-proof" {...s('proof.line')} />
           <div className="ip-stats r13-even" style={{ '--n': 3 } as CSSProperties}>
             <div>
               <span className="fig" {...literal(locale === 'ja' ? VOLUME_FIGURE.ja : VOLUME_FIGURE.en)} />

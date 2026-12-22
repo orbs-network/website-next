@@ -295,6 +295,13 @@
           "className": "sub"
         }
       },
+      "ledger.oip11": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
       "ledger.oip9": {
         "t0": {
           "kind": "el",
@@ -795,6 +802,13 @@
           "className": "sub"
         }
       },
+      "ledger.oip11": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
       "ledger.oip9": {
         "t0": {
           "kind": "el",
@@ -1289,6 +1303,13 @@
         }
       },
       "ledger.oip10": {
+        "t0": {
+          "kind": "el",
+          "el": "span",
+          "className": "sub"
+        }
+      },
+      "ledger.oip11": {
         "t0": {
           "kind": "el",
           "el": "span",

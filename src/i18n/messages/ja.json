@@ -628,7 +628,7 @@
       },
       "lambdaProduct": {
         "title": "Orbs Lambda - Decentralized Serverless Cloud Function",
-        "body": "**Event driven, serverless and decentralized computing solution, similar in concept to AWS Lambda - but decentralized.**\n\nWrite your cloud function in regular JavaScript, without any blockchain specific knowledge. Code can utilize familiar node.js libraries such as node-fetch. Select a trigger for execution, like running on a new L1/L2 block or on a new L1/L2 on-chain event, and deploy. Your function will be executed on dozens of independent decentralized validator nodes."
+        "body": "**Event-driven, serverless and decentralized computing solution, similar in concept to AWS Lambda - but decentralized.**\n\nWrite your cloud function in regular JavaScript, without any blockchain specific knowledge. Code can utilize familiar node.js libraries such as node-fetch. Select a trigger for execution, like running on a new L1/L2 block or on a new L1/L2 on-chain event, and deploy. Your function will be executed on dozens of independent decentralized validator nodes."
       }
     },
     "pos": {
@@ -932,7 +932,7 @@
       },
       "slider": {
         "title": "Customizable themed space pages",
-        "intro": "TON.Vote is a place for the community to come together. Create your own customizable project space page with your project’s logo and colour scheme.",
+        "intro": "TON.Vote is a place for the community to come together. Create your own customizable project space page with your project’s logo and color scheme.",
         "slides": {
           "directory": "Every DAO space on TON in one searchable directory.",
           "proposal": "A proposal with its voting options, live results and the countdown to close.",

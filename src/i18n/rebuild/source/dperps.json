@@ -49,7 +49,7 @@
    "where": "p"
   },
   "0bf4932964": {
-   "en": "Animation: a full perps exchange screen running live, with a price chart, order book, trades, an order panel, positions and account balances. The exchange name, logo, web address and colour change every few seconds while the same engine keeps trading underneath. Example values.",
+   "en": "Animation: a full perps exchange screen running live, with a price chart, order book, trades, an order panel, positions and account balances. The exchange name, logo, web address and color change every few seconds while the same engine keeps trading underneath. Example values.",
    "ko": "애니메이션: 가격 차트, 호가창, 체결 내역, 주문 패널, 포지션, 계좌 잔고를 갖춘 무기한 선물 거래소 화면이 실시간으로 작동합니다. 거래소 이름, 로고, 웹 주소, 색상은 몇 초마다 바뀌지만, 그 아래에서는 동일한 엔진이 계속 거래를 처리합니다. 예시 값입니다.",
    "ja": "アニメーション：稼働中の無期限先物取引所の画面全体。価格チャート、オーダーブック、取引履歴、注文パネル、ポジション、口座残高が表示されています。取引所の名称、ロゴ、URL、カラーは数秒ごとに切り替わりますが、その下では同じエンジンが取引を続けています。表示値は例です。",
    "where": "attr:aria-label"
@@ -265,7 +265,7 @@
    "where": "span"
   },
   "86bdb0e4f9": {
-   "en": "Take Profit / Stop Loss",
+   "en": "Take-Profit / Stop-Loss",
    "ko": "익절 / 손절",
    "ja": "テイクプロフィット / ストップロス",
    "where": "span"
@@ -823,7 +823,7 @@
    "where": "summary"
   },
   "0f008ce2e1": {
-   "en": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop loss and take profit through one API. <a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
+   "en": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop-loss and take-profit through one API. <a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
    "ko": "네. dSPOT은 하나의 API로 스왑, 지정가 주문, TWAP, 손절·익절을 추가합니다. <a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
    "ja": "はい。dSPOTを利用すれば、スワップ、指値注文、TWAP、損切り・利確注文を1つのAPIで追加できます。<a class=\"link-arrow\" href=\"dspot.html\">dSPOT</a>",
    "where": "p"

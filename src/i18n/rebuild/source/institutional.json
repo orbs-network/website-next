@@ -7,7 +7,7 @@
    "where": "title"
   },
   "fddc65cfdf": {
-   "en": "Institutional grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop loss and take profit, signed from your own custody stack. API access or white label.",
+   "en": "Institutional-grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop-loss and take-profit, signed from your own custody stack. API access or white label.",
    "ko": "온체인 실행을 위한 기관급 스왑 인프라: 통합 유동성, 지정가, TWAP, 손절·익절 주문을 기존 수탁 체계에서 직접 서명합니다. API 접근 또는 화이트라벨 방식으로 제공합니다.",
    "ja": "オンチェーン執行のための機関投資家グレードのスワップインフラ。集約された流動性、指値、TWAP、損切り・利確注文を、自社のカストディ環境から署名。API連携またはホワイトラベルで提供します。",
    "where": "desc"
@@ -67,9 +67,9 @@
    "where": "span"
   },
   "6f0d65a7ac": {
-   "en": "Example TWAP order, example values",
-   "ko": "TWAP 주문 예시, 예시 값",
-   "ja": "TWAP注文の例（表示値は例です）",
+   "en": "Example TWAP order",
+   "ko": "TWAP 주문 예시",
+   "ja": "TWAP注文の例",
    "where": "span"
   },
   "1d75774c0f": {
@@ -192,12 +192,6 @@
    "ja": "決済はオンチェーン。カストディは変わりません。",
    "where": "div"
   },
-  "09d9a88409": {
-   "en": "$14B+ processed. Spot products live since 2023. {venueCount} venues across Orbs products.",
-   "ko": "누적 처리액 $14B 이상. 2023년부터 운영된 현물 제품. Orbs 제품 전반에 걸쳐 {venueCount}개 거래 플랫폼.",
-   "ja": "累計処理額140億ドル以上。現物プロダクトは2023年から稼働。Orbsの全プロダクトで{venueCount}の取引所に導入。",
-   "where": "p"
-  },
   "7a4af5f1b5": {
    "en": "Cumulative volume",
    "ko": "누적 거래량",
@@ -211,9 +205,9 @@
    "where": "span"
   },
   "373aaafd68": {
-   "en": "Chains live",
+   "en": "Supported chains",
    "ko": "지원 중인 체인",
-   "ja": "稼働チェーン数",
+   "ja": "対応チェーン",
    "where": "div"
   },
   "2cf9f036e3": {
@@ -331,19 +325,19 @@
    "where": "p"
   },
   "cb7e8ead66": {
-   "en": "TAKE PROFIT 4,400",
+   "en": "TAKE-PROFIT 4,400",
    "ko": "익절 4,400",
    "ja": "テイクプロフィット 4,400",
    "where": "text"
   },
   "226ab60725": {
-   "en": "STOP LOSS 2,900",
+   "en": "STOP-LOSS 2,900",
    "ko": "손절 2,900",
    "ja": "ストップロス 2,900",
    "where": "text"
   },
   "4a04f797eb": {
-   "en": "Stop loss and take profit",
+   "en": "Stop-loss and take-profit",
    "ko": "손절·익절",
    "ja": "損切り・利確注文",
    "where": "span"
@@ -415,7 +409,7 @@
    "where": "span"
   },
   "8c956449b1": {
-   "en": "Any major custody provider, in house MPC or an EIP-712 compatible signer",
+   "en": "Any major custody provider, in-house MPC or an EIP-712-compatible signer",
    "ko": "주요 수탁 서비스, 자체 MPC 또는 EIP-712 호환 서명 도구",
    "ja": "主要なカストディプロバイダー、自社運用のMPC、またはEIP-712対応の署名者",
    "where": "b"
@@ -517,7 +511,7 @@
    "where": "h3"
   },
   "7018938f37": {
-   "en": "Embed Orbs execution inside the platform your client already uses, with co branded or fully white labeled options.",
+   "en": "Embed Orbs execution inside the platform your client already uses, with co-branded or fully white-labeled options.",
    "ko": "고객이 이미 사용 중인 플랫폼에 Orbs 실행 기능을 통합하세요. 공동 브랜딩 또는 완전한 화이트라벨 방식을 선택할 수 있습니다.",
    "ja": "クライアントがすでに利用しているプラットフォームにOrbsの執行機能を組み込めます。共同ブランドと完全ホワイトラベルから選べます。",
    "where": "p"
@@ -553,13 +547,13 @@
    "where": "span"
   },
   "d82c3d7aeb": {
-   "en": "Institutional grade, by default.",
+   "en": "Institutional-grade, by default.",
    "ko": "기관급 성능을 기본으로.",
    "ja": "標準で、機関投資家グレード。",
    "where": "h2"
   },
   "1295d78c82": {
-   "en": "Non custodial by design",
+   "en": "Non-custodial by design",
    "ko": "설계부터 비수탁 구조",
    "ja": "ノンカストディアル設計",
    "where": "h4"
@@ -601,9 +595,9 @@
    "where": "h4"
   },
   "cf212a16a6": {
-   "en": "Open SDKs, public smart contracts, audited docs.",
-   "ko": "공개 SDK, 퍼블릭 스마트 컨트랙트, 검토된 개발 문서.",
-   "ja": "オープンなSDK、公開されたスマートコントラクト、監査済みのドキュメント。",
+   "en": "Open SDKs and audited, public smart contracts.",
+   "ko": "공개 SDK와 보안 감사를 거친 퍼블릭 스마트 컨트랙트.",
+   "ja": "オープンなSDKと、監査済みの公開スマートコントラクト。",
    "where": "p"
   },
   "12bde15113": {
@@ -619,7 +613,7 @@
    "where": "p"
   },
   "999b79c0ef": {
-   "en": "White label ready",
+   "en": "White-label ready",
    "ko": "화이트라벨 지원",
    "ja": "ホワイトラベル対応",
    "where": "h4"

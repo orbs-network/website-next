@@ -21,7 +21,7 @@
  * is allowed; here the server renders `.live` and every rule that depends on
  * it sits in `@media (prefers-reduced-motion: no-preference)`, so the live
  * layout is there from first paint and reduced motion gets the reference's
- * static list of all ten. The reference fills the running bar by writing
+ * static list of all eleven. The reference fills the running bar by writing
  * `--p` every frame; here it is a CSS animation of the same transform, run by
  * the compositor, held with `animation-play-state` (see `oip-reel.tsx`).
  */
@@ -1054,7 +1054,7 @@ html.dark:not(#r21) body main .rb-governance a.btn.x-link:not(.btn-ghost):hover 
   }
   .rb-governance .rvc-oips.live .prog {
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
+    grid-template-columns: repeat(11, 1fr);
     gap: 4px;
     padding: 0 28px 18px;
   }
@@ -1393,7 +1393,7 @@ html:lang(ja) .rb-governance :is(h1, h2, h3) {
 .rb-governance :is(.r16b-nw, .oipn, .rvc-ledger .id) {
   white-space: nowrap;
 }
-/* The reel counter wrapped to "1 / / 10" at 320, worse with the paused prefix in front of it. */
+/* The reel counter wrapped to "1 / / 11" at 320, worse with the paused prefix in front of it. */
 .rb-governance .rvc-oips .hd .ct {
   flex: none;
   white-space: nowrap;
