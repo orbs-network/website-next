@@ -271,7 +271,7 @@
    "where": "span"
   },
   "97830b0520": {
-   "en": "Event driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
+   "en": "Event-driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
    "ko": "Orbs Lambda의 이벤트 기반 함수와 Orbs VM의 컨테이너 기반 상시 실행 서비스.",
    "ja": "Orbs LambdaによるイベントドリブンなJavaScript関数と、Orbs VMによるコンテナ型の常駐サービス。",
    "where": "span"

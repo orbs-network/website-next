@@ -23,7 +23,7 @@
     "footer": {
       "accessibility": "Accessibility Declaration",
       "audits": "Audits",
-      "blog": "Blog",
+      "blog": "Newsroom",
       "blurb": "Orbs provides trading infrastructure for onchain finance. Its decentralized Layer 3 network powers dPERPS, dSPOT and Execution Services. Across all Orbs products, {venueCount} venues operate on {chainCount} chains. The network is secured by <t0>1.1B</t0> ORBS staked. Project live since 2017. Mainnet live since 2019.",
       "brandAssets": "Brand Assets",
       "burnTracker": "Burn Tracker",
@@ -376,7 +376,7 @@
         "title": "Who it’s for"
       },
       "boilerplate": {
-        "text": "Orbs builds white label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop loss and take profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on {venueCount} venues across {chainCount} chains. Mainnet since 2019.",
+        "text": "Orbs builds white-label trading infrastructure for onchain finance. With dPERPS, anyone can launch a perps exchange under their own brand. dSPOT adds aggregated liquidity and advanced orders (limit, TWAP, stop-loss and take-profit) to any DEX, wallet or app. The same stack serves AI agents through Orbs Agentic and institutions through Orbs Institutional. Orbs runs on its own decentralized L3 network, secured by staked ORBS, and is live on {venueCount} venues across {chainCount} chains. Mainnet since 2019.",
         "title": "Boilerplate"
       },
       "copy": "Copy",
@@ -388,14 +388,14 @@
       "products": {
         "execution": "Run the logic beyond your smart contracts: event-driven functions and persistent services on the Orbs network.",
         "perps": "Launch a perps exchange under your own brand. Orbs runs pricing, execution, hedging, liquidations and settlement.",
-        "spot": "Add TWAP, limit, stop loss and take profit orders plus the Swap Aggregator to your DEX, wallet or app."
+        "spot": "Add TWAP, limit, stop-loss and take-profit orders plus the Swap Aggregator to your DEX, wallet or app."
       },
       "slogan": {
-        "text": "White label trading infrastructure for onchain finance.",
+        "text": "White-label trading infrastructure for onchain finance.",
         "title": "Slogan"
       },
       "supporting": {
-        "text": "Launch a perps exchange under your own brand, or add limit, TWAP, stop loss and take profit orders to the DEX you already run. No code, or the full API. Orbs runs the engine behind it.",
+        "text": "Launch a perps exchange under your own brand, or add limit, TWAP, stop-loss and take-profit orders to the DEX you already run. No code, or the full API. Orbs runs the engine behind it.",
         "title": "Supporting line"
       },
       "title": "How Orbs talks",
@@ -526,7 +526,7 @@
     },
     "visual": {
       "direction": {
-        "caption": "<b>dSPOT</b>: limit, TWAP, stop loss and liquidity, drawn together and pointing in",
+        "caption": "<b>dSPOT</b>: limit, TWAP, stop-loss and liquidity, drawn together and pointing in",
         "name": "Direction"
       },
       "label": "[ Visual language ]",
@@ -601,7 +601,7 @@
         "q": "What leverage is available?"
       },
       "spot": {
-        "a": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop loss and take profit through one API. <t0>dSPOT</t0>",
+        "a": "Yes. dSPOT adds swaps, limit orders, TWAP, and stop-loss and take-profit through one API. <t0>dSPOT</t0>",
         "q": "Can I add spot trading too?"
       },
       "title": "dPERPS questions"
@@ -646,7 +646,7 @@
       "chart": {
         "volume": "Volume <t0>1.24 K</t0>"
       },
-      "label": "Animation: a full perps exchange screen running live, with a price chart, order book, trades, an order panel, positions and account balances. The exchange name, logo, web address and colour change every few seconds while the same engine keeps trading underneath. Example values.",
+      "label": "Animation: a full perps exchange screen running live, with a price chart, order book, trades, an order panel, positions and account balances. The exchange name, logo, web address and color change every few seconds while the same engine keeps trading underneath. Example values.",
       "live": "Live",
       "nav": {
         "farm": "Farm",
@@ -671,7 +671,7 @@
         "reduceOnly": "Reduce Only",
         "sellShort": "Sell / Short",
         "size": "Size",
-        "tpsl": "Take Profit / Stop Loss",
+        "tpsl": "Take-Profit / Stop-Loss",
         "value": "Order Value"
       },
       "positions": {
@@ -781,7 +781,7 @@
       "walletsBody": "Works with MetaMask and other standard wallets. No smart contract wallet needed."
     },
     "closing": {
-      "lead": "Start with limit orders or swaps. Add TWAP and stop loss with the same client when your users ask.",
+      "lead": "Start with limit orders or swaps. Add TWAP and stop-loss with the same client when your users ask.",
       "perps": "Or launch your own perps exchange",
       "talk": "Talk to the team",
       "title": "Add dSPOT this week"
@@ -822,7 +822,7 @@
         "contractChecked": "Pending orders checked by contract",
         "minimumOutput": "Minimum output in the user''s signature",
         "perps": "Perps from the same vendor",
-        "regularWallet": "Stop loss from a regular wallet",
+        "regularWallet": "Stop-loss from a regular wallet",
         "robinhood": "Advanced orders on Robinhood Chain"
       },
       "showFull": "Show the full comparison",
@@ -835,7 +835,7 @@
       },
       "eyebrow": "[ Quick answers ]",
       "liquidityHub": {
-        "a": "Yes. Liquidity Hub is now the Swap Aggregator inside dSPOT, next to limit orders, TWAP, and stop loss and take profit.",
+        "a": "Yes. Liquidity Hub is now the Swap Aggregator inside dSPOT, next to limit orders, TWAP, and stop-loss and take-profit.",
         "q": "Is Liquidity Hub part of dSPOT?"
       },
       "minimum": {
@@ -855,7 +855,7 @@
     "guides": {
       "agents": {
         "kicker": "Guide · Agents",
-        "title": "Let an AI agent place limit and stop loss orders"
+        "title": "Let an AI agent place limit and stop-loss orders"
       },
       "react": {
         "kicker": "Guide · React",
@@ -869,21 +869,21 @@
       },
       "wallets": {
         "kicker": "Guide · Wallets",
-        "title": "Add stop loss to a wallet"
+        "title": "Add stop-loss to a wallet"
       }
     },
     "hero": {
       "breadcrumbHome": "Home",
       "breadcrumbLabel": "Breadcrumb",
       "discover": "Discover order types",
-      "lead": "Best price swaps, limit orders, TWAP, and stop loss and take profit in one execution stack powered by Orbs L3. One integration for your app, and funds stay in the user''s wallet until a trade fills.",
+      "lead": "Best price swaps, limit orders, TWAP, and stop-loss and take-profit in one execution stack powered by Orbs L3. One integration for your app, and funds stay in the user''s wallet until a trade fills.",
       "liveDemo": "Try the live demo",
       "runningPerps": "Running perps? <t0>dPERPS</t0>",
       "title": "Advanced spot trading. Unified execution."
     },
     "meta": {
-      "description": "Spot trading tools from Orbs, the team behind dPERPS: best price swaps, limit orders, TWAP, and stop loss and take profit through one integration.",
-      "title": "dSPOT by Orbs: one API for swaps, limit orders, TWAP and stop loss"
+      "description": "Spot trading tools from Orbs, the team behind dPERPS: best price swaps, limit orders, TWAP, and stop-loss and take-profit through one integration.",
+      "title": "dSPOT by Orbs: one API for swaps, limit orders, TWAP and stop-loss"
     },
     "modules": {
       "eyebrow": "[ dSPOT modules ]",
@@ -895,10 +895,10 @@
         "target": "TARGET 4,000"
       },
       "sltp": {
-        "body": "Automate stop loss and take profit orders on spot markets.",
-        "kicker": "Stop loss and take profit",
-        "stopLoss": "STOP LOSS 2,900",
-        "takeProfit": "TAKE PROFIT 4,400"
+        "body": "Automate stop-loss and take-profit orders on spot markets.",
+        "kicker": "Stop-loss and take-profit",
+        "stopLoss": "STOP-LOSS 2,900",
+        "takeProfit": "TAKE-PROFIT 4,400"
       },
       "solvers": "Solvers competing for Swap Aggregator quotes",
       "swap": {
@@ -934,7 +934,7 @@
         "title": "When the condition is met"
       },
       "eyebrow": "[ How signing works ]",
-      "lead": "Every limit, TWAP slice and stop loss carries a signed minimum. Orbs L3 decides when to execute. The contract decides whether the fill is good enough.",
+      "lead": "Every limit, TWAP slice and stop-loss carries a signed minimum. Orbs L3 decides when to execute. The contract decides whether the fill is good enough.",
       "signs": {
         "body": "One wallet signature, no gas to place. The order carries the smallest amount the user agreed to receive and an expiry.",
         "kicker": "The user signs",
@@ -1007,7 +1007,7 @@
       "breadcrumbHome": "Home",
       "breadcrumbLabel": "Breadcrumb",
       "eyebrow": "[ Network / Compute ]",
-      "lead": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event driven automation and persistent services, using familiar development tools.",
+      "lead": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event-driven automation and persistent services, using familiar development tools.",
       "title": "Run the logic beyond your smart contracts"
     },
     "lambda": {
@@ -1027,11 +1027,11 @@
         "triggers": "Onchain triggers"
       },
       "desc": "Write a JavaScript function that tells your application what to do when an onchain event occurs. Deploy it to Orbs and it runs automatically, using familiar Node.js libraries and external data.",
-      "eyebrow": "[ Event driven functions ]",
+      "eyebrow": "[ Event-driven functions ]",
       "sub": "Functions that respond to onchain events."
     },
     "meta": {
-      "description": "Run the logic beyond your smart contracts. Orbs Lambda runs event driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
+      "description": "Run the logic beyond your smart contracts. Orbs Lambda runs event-driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
       "title": "Execution Services: Orbs Lambda and Orbs VM | Orbs"
     },
     "network": {
@@ -1042,7 +1042,7 @@
     },
     "vm": {
       "app": {
-        "alwaysOnService": "Always on service",
+        "alwaysOnService": "Always-on service",
         "docker": "Docker container",
         "label": "Example Orbs VM service: pick a language, add your libraries, run it in a Docker container that stays on",
         "libraries": "Libraries",
@@ -1051,7 +1051,7 @@
         "yourLibraries": "+ Your libraries"
       },
       "chips": {
-        "alwaysOn": "Always on",
+        "alwaysOn": "Always-on",
         "anyLanguage": "Any language",
         "docker": "Docker containers"
       },
@@ -1083,7 +1083,7 @@
         "q": "Which chains and venues are supported?"
       },
       "custody": {
-        "a": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self custodial smart contract trading model with collateral handled by the relevant contracts. The funding flow differs by product, so check the <t0>documentation</t0> for your integration.",
+        "a": "dSPOT orders are signed from your wallet, and funds remain there until execution. dPERPS uses a self-custodial smart contract trading model with collateral handled by the relevant contracts. The funding flow differs by product, so check the <t0>documentation</t0> for your integration.",
         "q": "Does Orbs take custody of my assets?"
       },
       "dperps": {
@@ -1091,11 +1091,11 @@
         "q": "What is dPERPS?"
       },
       "dspot": {
-        "a": "dSPOT combines aggregated liquidity with advanced spot order types: limit, TWAP, stop loss and take profit. Features available to users depend on the venue and integration.",
+        "a": "dSPOT combines aggregated liquidity with advanced spot order types: limit, TWAP, stop-loss and take-profit. Features available to users depend on the venue and integration.",
         "q": "What does dSPOT include?"
       },
       "execution": {
-        "a": "Lambda runs event driven JavaScript functions. VM runs persistent services packaged as Docker containers. Both let developers extend onchain applications with decentralized execution on Orbs. <t0>Execution Services</t0>",
+        "a": "Lambda runs event-driven JavaScript functions. VM runs persistent services packaged as Docker containers. Both let developers extend onchain applications with decentralized execution on Orbs. <t0>Execution Services</t0>",
         "q": "What are Orbs Lambda and Orbs VM?"
       },
       "guardians": {
@@ -1166,6 +1166,7 @@
       "aug2022": "Aug 2022",
       "aug2026": "Aug 2026",
       "dec2022": "Dec 2022",
+      "dec2026": "Dec 2026",
       "may2023": "May 2023",
       "nov2023": "Nov 2023",
       "nov2026": "Nov 2026",
@@ -1211,6 +1212,7 @@
       "oip0": "Orbs Improvement Proposal guidelines<t0>How an OIP is written, discussed and voted on.</t0>",
       "oip1": "Reinstate minimum self delegation<t0>The first Orbs governance vote on Snapshot. Guardians again hold a minimum stake of their own.</t0>",
       "oip10": "Season 1 of Tokenomics, Token Burn<t0>Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches. Burn tracker live.</t0>",
+      "oip11": "Approval of LFG Orbs as a Certified Guardian<t0>The first Guardian certification vote under the Orbs DAO. Passed on December 4 with 121.7M staked ORBS in favor and none against.</t0>",
       "oip2": "Proposal to set minimum self delegation<t0>A Snapshot vote set how large the Guardian self stake must be.</t0>",
       "oip3": "Introducing Orbs Improvement Proposals<t0>A public process for anyone to suggest network changes and put them to a vote.</t0>",
       "oip4": "Allocate 6.3M ORBS to compensate FTX users<t0>Proposed ORBS from the long term reserve pool for holders who lost tokens on FTX.</t0>",
@@ -1228,7 +1230,7 @@
     },
     "reel": {
       "choose": "Choose a proposal",
-      "label": "Orbs Improvement Proposals, OIP-1 to OIP-10",
+      "label": "Orbs Improvement Proposals, OIP-1 to OIP-11",
       "next": "Next ›",
       "nextLabel": "Next proposal",
       "oip1": {
@@ -1238,6 +1240,10 @@
       "oip10": {
         "body": "Burns about 507.5M ORBS from the Long Term Reserves Pool in weekly batches.",
         "title": "Season 1 of Tokenomics, Token Burn"
+      },
+      "oip11": {
+        "body": "The first Guardian certification vote under the Orbs DAO. Passed on December 4 with 121.7M staked ORBS in favor and none against.",
+        "title": "Approval of LFG Orbs as a Certified Guardian"
       },
       "oip2": {
         "body": "A second Snapshot vote chose how large that Guardian self stake must be, from three options.",
@@ -1275,6 +1281,7 @@
       "previousLabel": "Previous proposal",
       "show1": "Show OIP-1",
       "show10": "Show OIP-10",
+      "show11": "Show OIP-11",
       "show2": "Show OIP-2",
       "show3": "Show OIP-3",
       "show4": "Show OIP-4",
@@ -1347,7 +1354,7 @@
         "example": "Example values",
         "filled": "Order filled.",
         "filledDetail": "Long 20x, 0.150 BTC",
-        "label": "Animation: a live perps trading screen that changes brand every few seconds: name, logo, web address and colour. Between swaps a sample order is placed: the size slider moves, Buy / Long is pressed, the order fills and a new position appears. The chart, order book and positions keep running on the same Orbs engine. Example values.",
+        "label": "Animation: a live perps trading screen that changes brand every few seconds: name, logo, web address and color. Between swaps a sample order is placed: the size slider moves, Buy / Long is pressed, the order fills and a new position appears. The chart, order book and positions keep running on the same Orbs engine. Example values.",
         "leverage": "Leverage",
         "limit": "Limit",
         "liquidation": "Est. Liquidation Price",
@@ -1416,21 +1423,21 @@
       "widget": {
         "bestRoute": "Best route found.",
         "capLimit": "<b>Limit orders.</b> Buy or sell at the user''s price.",
-        "capSltp": "<b>Stop loss and take profit.</b> Sell at a floor or a target.",
+        "capSltp": "<b>Stop-loss and take-profit.</b> Sell at a floor or a target.",
         "capSwap": "<b>Swap Aggregator.</b> Best price for an instant swap.",
         "capTwap": "<b>TWAP.</b> Split a big trade over time.",
         "formerly": "Formerly Liquidity Hub",
-        "label": "Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop loss and take profit close a position at a floor or a target. Example values.",
+        "label": "Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop-loss and take-profit close a position at a floor or a target. Example values.",
         "limitFilled": "Filled at your price.",
         "limitLevel": "Limit 3,700.00",
         "limitSell": "Sell 1.50 ETH at",
         "rate": "Rate",
         "sltpEntry": "Entry 3,420",
-        "sltpHit": "Take profit hit.",
+        "sltpHit": "Take-profit hit.",
         "sltpPosition": "Long position",
-        "sltpStopLoss": "Stop loss 3,150",
-        "sltpTakeProfit": "Take profit 3,900",
-        "tabSltp": "Stop loss and take profit",
+        "sltpStopLoss": "Stop-loss 3,150",
+        "sltpTakeProfit": "Take-profit 3,900",
+        "tabSltp": "Stop-loss and take-profit",
         "twapFilled": "8 of 8 trades filled.",
         "twapInterval": "One every 15 min",
         "twapSell": "Sell over 2 hours",
@@ -1448,7 +1455,7 @@
         "market": "ETH perp",
         "short": "Short",
         "tag": "Brand",
-        "title": "Fully white labeled"
+        "title": "Fully white-labeled"
       },
       "engine": {
         "body": "Orbs runs pricing to settlement.",
@@ -1506,7 +1513,7 @@
         },
         "signer": {
           "kicker": "Your signer",
-          "title": "Any major custody provider, in house MPC or an EIP-712 compatible signer"
+          "title": "Any major custody provider, in-house MPC or an EIP-712-compatible signer"
         }
       },
       "title": "Built for the institutional stack"
@@ -1531,26 +1538,26 @@
       },
       "nonCustodial": {
         "body": "dSPOT orders are signed from your wallet, and funds remain there until execution.",
-        "title": "Non custodial by design"
+        "title": "Non-custodial by design"
       },
       "permissionless": {
-        "body": "Open SDKs, public smart contracts, audited docs.",
+        "body": "Open SDKs and audited, public smart contracts.",
         "title": "Permissionless integration"
       },
       "robust": {
         "body": "Spot products live since 2023.",
         "title": "Robust infrastructure"
       },
-      "title": "Institutional grade, by default.",
+      "title": "Institutional-grade, by default.",
       "whiteLabel": {
         "body": "Embed Orbs execution under your own brand.",
-        "title": "White label ready"
+        "title": "White-label ready"
       }
     },
     "flow": {
       "count": "5 of 24",
       "done": "Done",
-      "example": "Example TWAP order, example values",
+      "example": "Example TWAP order",
       "executed": {
         "body": "Each slice fills onchain at or above the signed minimum. Funds stay in your wallet until each fill.",
         "kicker": "Orbs L3, onchain",
@@ -1605,13 +1612,13 @@
       "yourStack": "Your stack"
     },
     "meta": {
-      "description": "Institutional grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop loss and take profit, signed from your own custody stack. API access or white label.",
+      "description": "Institutional-grade swap infrastructure for onchain execution: aggregated liquidity, limit, TWAP, stop-loss and take-profit, signed from your own custody stack. API access or white label.",
       "title": "Orbs Institutional: onchain execution for trading desks and platforms | Orbs"
     },
     "paths": {
       "eyebrow": "[ Integration ]",
       "partners": {
-        "body": "Embed Orbs execution inside the platform your client already uses, with co branded or fully white labeled options.",
+        "body": "Embed Orbs execution inside the platform your client already uses, with co-branded or fully white-labeled options.",
         "custodians": "Custodians",
         "exchanges": "Exchanges",
         "primeBrokers": "Prime brokers",
@@ -1641,9 +1648,9 @@
       },
       "sltp": {
         "body": "Automated position protection with onchain triggers.",
-        "kicker": "Stop loss and take profit",
-        "stopLoss": "STOP LOSS 2,900",
-        "takeProfit": "TAKE PROFIT 4,400"
+        "kicker": "Stop-loss and take-profit",
+        "stopLoss": "STOP-LOSS 2,900",
+        "takeProfit": "TAKE-PROFIT 4,400"
       },
       "swap": {
         "body": "Competing quotes from solvers and market makers for the best onchain price.",
@@ -1661,8 +1668,7 @@
     },
     "proof": {
       "chains": "Any EVM chain",
-      "chainsLabel": "Chains live",
-      "line": "$14B+ processed. Spot products live since 2023. {venueCount} venues across Orbs products.",
+      "chainsLabel": "Supported chains",
       "venues": "Venue integrations across Orbs products",
       "volume": "Cumulative volume"
     }
@@ -1684,7 +1690,7 @@
       "title": "Orbs in the news | Orbs"
     },
     "press": {
-      "body": "<b>Press and media requests.</b> Logos and colours are on the brand assets page; for interviews and comment, contact the team."
+      "body": "<b>Press and media requests.</b> Logos and colors are on the brand assets page; for interviews and comment, contact the team."
     },
     "sample": {
       "dates": {
@@ -1780,7 +1786,7 @@
         "go": "Discover dSPOT"
       },
       "executionServices": {
-        "body": "Event driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
+        "body": "Event-driven functions with Orbs Lambda, and persistent containerized services with Orbs VM.",
         "go": "Discover Execution Services"
       },
       "eyebrow": "[ Products ]",
@@ -2009,7 +2015,7 @@
       "breadcrumbLabel": "Breadcrumb",
       "eyebrow": "[ Security and audits ]",
       "jumpLabel": "On this page",
-      "lead": "Institutional adoption depends on understanding how assets are authorized, how orders are constrained and which components have been reviewed. Orbs combines decentralized infrastructure with product specific execution controls, published smart contract audits and source code to support that due diligence.",
+      "lead": "Institutional adoption depends on understanding how assets are authorized, how orders are constrained and which components have been reviewed. Orbs combines decentralized infrastructure with product-specific execution controls, published smart contract audits and source code to support that due diligence.",
       "scope": "Each audit applies to the code and version described in its report."
     },
     "meta": {

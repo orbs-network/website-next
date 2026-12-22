@@ -7,7 +7,7 @@
    "where": "title"
   },
   "f3fb91e710": {
-   "en": "Run the logic beyond your smart contracts. Orbs Lambda runs event driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
+   "en": "Run the logic beyond your smart contracts. Orbs Lambda runs event-driven JavaScript functions; Orbs VM runs persistent services in Docker containers, on the decentralized Orbs network.",
    "ko": "스마트 컨트랙트 너머의 로직을 실행하세요. Orbs Lambda는 이벤트 기반 JavaScript 함수를, Orbs VM은 Docker 컨테이너 기반 상시 실행 서비스를 탈중앙화된 Orbs 네트워크에서 실행합니다.",
    "ja": "スマートコントラクトの外側でロジックを実行。Orbs LambdaはイベントドリブンなJavaScript関数を、Orbs VMはDockerコンテナで常駐サービスを、分散型のOrbsネットワーク上で実行します。",
    "where": "desc"
@@ -37,7 +37,7 @@
    "where": "h1"
   },
   "c607f51df1": {
-   "en": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event driven automation and persistent services, using familiar development tools.",
+   "en": "Institutional trading applications need execution logic that keeps working beyond individual transactions. Orbs Lambda and Orbs VM provide the decentralized compute behind event-driven automation and persistent services, using familiar development tools.",
    "ko": "기관 거래 애플리케이션에는 개별 트랜잭션을 넘어 지속적으로 작동하는 실행 로직이 필요합니다. Orbs Lambda와 Orbs VM은 익숙한 개발 도구를 활용해 이벤트 기반 자동화와 상시 실행 서비스를 위한 탈중앙화 컴퓨팅을 제공합니다.",
    "ja": "機関投資家向けのトレーディングアプリケーションには、個々のトランザクションを超えて動き続ける実行ロジックが必要です。Orbs LambdaとOrbs VMは、使い慣れた開発ツールで、イベントドリブンな自動化と常駐サービスを支える分散型コンピュートを提供します。",
    "where": "p"
@@ -49,7 +49,7 @@
    "where": "a"
   },
   "5158b884cf": {
-   "en": "[ Event driven functions ]",
+   "en": "[ Event-driven functions ]",
    "ko": "[ 이벤트 기반 함수 ]",
    "ja": "[ イベントドリブン関数 ]",
    "where": "span"
@@ -163,7 +163,7 @@
    "where": "span"
   },
   "531e456560": {
-   "en": "Always on",
+   "en": "Always-on",
    "ko": "상시 실행",
    "ja": "常時稼働",
    "where": "span"
@@ -205,7 +205,7 @@
    "where": "b"
   },
   "dfcd2c791e": {
-   "en": "Always on service",
+   "en": "Always-on service",
    "ko": "상시 실행 서비스",
    "ja": "常時稼働サービス",
    "where": "span"

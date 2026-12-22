@@ -623,11 +623,6 @@ html body .rb-institutional .ip-hero.wide.r7-ihero h1 {
 .rb-institutional .r7-flow {
   margin-top: clamp(32px, 4vw, 56px);
 }
-.rb-institutional .r7-proof {
-  font-size: 15px;
-  color: var(--rb-fg-2);
-  margin: 0 0 18px;
-}
 html body .rb-institutional .feature-grid.r7-fg {
   grid-template-columns: repeat(2, 1fr);
 }

@@ -8,8 +8,8 @@ const c = (node: string) => ({ node })
 
 const COPY: SpotWidgetCopy = {
   label:
-    'Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop loss and take profit close a position at a floor or a target. Example values.',
-  tabs: { twap: c('TWAP'), limit: c('Limit'), sltp: c('Stop loss and take profit'), swap: c('Swap') },
+    'Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop-loss and take-profit close a position at a floor or a target. Example values.',
+  tabs: { twap: c('TWAP'), limit: c('Limit'), sltp: c('Stop-loss and take-profit'), swap: c('Swap') },
   caps: {
     swap: {
       node: (
@@ -35,7 +35,7 @@ const COPY: SpotWidgetCopy = {
     sltp: {
       node: (
         <>
-          <b>Stop loss and take profit.</b> Sell at a floor or a target.
+          <b>Stop-loss and take-profit.</b> Sell at a floor or a target.
         </>
       ),
     },
@@ -53,10 +53,10 @@ const COPY: SpotWidgetCopy = {
   twapTrades: c('8 trades of 5 ETH'),
   twapInterval: c('One every 15 min'),
   sltpPosition: c('Long position'),
-  sltpTakeProfit: c('Take profit 3,900'),
+  sltpTakeProfit: c('Take-profit 3,900'),
   sltpEntry: c('Entry 3,420'),
-  sltpStopLoss: c('Stop loss 3,150'),
-  sltpHit: c('Take profit hit.'),
+  sltpStopLoss: c('Stop-loss 3,150'),
+  sltpHit: c('Take-profit hit.'),
 }
 
 const meta = {
@@ -102,9 +102,9 @@ export const CyclesThroughTheProducts: Story = {
 export const ChoosingATabStopsTheCycle: Story = {
   play: async ({ canvasElement }) => {
     const widget = canvasElement.querySelector<HTMLElement>('.sw')!
-    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Stop loss and take profit' }))
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Stop-loss and take-profit' }))
     await expect(widget).toHaveAttribute('data-k', 'sltp')
-    await expect(pressed(canvasElement)).toEqual(['Stop loss and take profit'])
+    await expect(pressed(canvasElement)).toEqual(['Stop-loss and take-profit'])
     // Leave the widget, so only the "user chose" rule can be holding it.
     await userEvent.unhover(widget)
     ;(document.activeElement as HTMLElement | null)?.blur()

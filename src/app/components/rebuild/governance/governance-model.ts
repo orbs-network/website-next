@@ -31,7 +31,7 @@ export interface ReelItem {
   date: string
 }
 
-/** OIP-1 to OIP-10, oldest first, as the reference reel shows them. */
+/** OIP-1 to OIP-11, oldest first, as the reference reel shows them. */
 export const REEL: readonly ReelItem[] = [
   { n: 1, status: 'accepted', date: 'aug2022' },
   { n: 2, status: 'accepted', date: 'sep2022' },
@@ -43,6 +43,7 @@ export const REEL: readonly ReelItem[] = [
   { n: 8, status: 'accepted', date: 'nov2023' },
   { n: 9, status: 'accepted', date: 'aug2026' },
   { n: 10, status: 'accepted', date: 'nov2026' },
+  { n: 11, status: 'accepted', date: 'dec2026' },
 ]
 
 /**
@@ -64,6 +65,13 @@ export const LEDGER: readonly { year: number; rows: readonly LedgerRow[] }[] = [
   {
     year: 2026,
     rows: [
+      {
+        key: 'oip11',
+        id: 11,
+        status: 'accepted',
+        date: 'dec2026',
+        post: 'oip-11-approval-of-lfg-orbs-as-a-certified-guardian',
+      },
       { key: 'oip10', id: 10, status: 'accepted', date: 'nov2026', post: 'oip-10-season-1-tokenomics-token-burn' },
       {
         key: 'oip9',

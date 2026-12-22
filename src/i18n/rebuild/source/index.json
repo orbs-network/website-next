@@ -37,7 +37,7 @@
    "where": "a"
   },
   "6d00d233a1": {
-   "en": "Animation: a live perps trading screen that changes brand every few seconds: name, logo, web address and colour. Between swaps a sample order is placed: the size slider moves, Buy / Long is pressed, the order fills and a new position appears. The chart, order book and positions keep running on the same Orbs engine. Example values.",
+   "en": "Animation: a live perps trading screen that changes brand every few seconds: name, logo, web address and color. Between swaps a sample order is placed: the size slider moves, Buy / Long is pressed, the order fills and a new position appears. The chart, order book and positions keep running on the same Orbs engine. Example values.",
    "ko": "애니메이션: 몇 초마다 브랜드(이름, 로고, 웹 주소, 색상)가 바뀌는 실시간 무기한 선물 거래 화면입니다. 브랜드가 바뀌는 사이에 샘플 주문이 진행됩니다. 수량 슬라이더가 움직이고 매수 / 롱 버튼이 눌리면 주문이 체결되고 새 포지션이 나타납니다. 차트, 호가창, 포지션은 동일한 Orbs 엔진에서 계속 실행됩니다. 예시 값입니다.",
    "ja": "アニメーション：稼働中の無期限先物取引画面。数秒ごとにブランド（名称、ロゴ、URL、カラー）が切り替わります。切り替えの合間にサンプル注文が出されます。サイズのスライダーが動き、「買い / ロング」が押され、注文が約定して新しいポジションが表示されます。チャート、オーダーブック、ポジションは同じOrbsのエンジン上で動き続けます。表示値は例です。",
    "where": "attr:aria-label"
@@ -433,7 +433,7 @@
    "where": "span"
   },
   "59ec41210a": {
-   "en": "Fully white labeled",
+   "en": "Fully white-labeled",
    "ko": "완전한 화이트라벨 지원",
    "ja": "完全ホワイトラベル対応",
    "where": "h3"
@@ -535,13 +535,13 @@
    "where": "a"
   },
   "26bc9ad960": {
-   "en": "Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop loss and take profit close a position at a floor or a target. Example values.",
+   "en": "Animation: the four dSPOT products in one trading widget. Swap finds the best route, a limit order fills at the set price, TWAP splits a big trade into timed chunks, stop-loss and take-profit close a position at a floor or a target. Example values.",
    "ko": "애니메이션: 하나의 거래 위젯에 담긴 네 가지 dSPOT 제품입니다. 스왑은 최적 경로를 찾고, 지정가 주문은 설정한 가격에 체결되며, TWAP은 대규모 거래를 일정 간격으로 분할하고, 손절·익절은 하한 가격 또는 목표 가격에서 포지션을 종료합니다. 예시 값입니다.",
    "ja": "アニメーション：4つのdSPOTプロダクトをひとつの取引ウィジェットで紹介します。スワップは最適なルートを見つけ、指値注文は設定価格で約定し、TWAPは大口取引を時間を区切った小口に分割し、損切り・利確注文は下限価格または目標価格でポジションを決済します。表示値は例です。",
    "where": "attr:aria-label"
   },
   "4a04f797eb": {
-   "en": "Stop loss and take profit",
+   "en": "Stop-loss and take-profit",
    "ko": "손절·익절",
    "ja": "損切り・利確注文",
    "where": "button"
@@ -625,7 +625,7 @@
    "where": "span"
   },
   "1cc28647eb": {
-   "en": "Take profit 3,900",
+   "en": "Take-profit 3,900",
    "ko": "익절 3,900",
    "ja": "利確 3,900",
    "where": "span"
@@ -637,13 +637,13 @@
    "where": "span"
   },
   "f4e612a646": {
-   "en": "Stop loss 3,150",
+   "en": "Stop-loss 3,150",
    "ko": "손절 3,150",
    "ja": "損切り 3,150",
    "where": "span"
   },
   "720bc0df65": {
-   "en": "Take profit hit.",
+   "en": "Take-profit hit.",
    "ko": "익절 가격 도달.",
    "ja": "利確価格に到達しました。",
    "where": "span"
@@ -667,7 +667,7 @@
    "where": "span"
   },
   "33a5a4b67c": {
-   "en": "<b>Stop loss and take profit.</b> Sell at a floor or a target.",
+   "en": "<b>Stop-loss and take-profit.</b> Sell at a floor or a target.",
    "ko": "<b>손절·익절.</b> 설정한 손절가 또는 익절가에 도달하면 매도 주문 실행",
    "ja": "<b>損切り・利確注文</b> 下限価格または目標価格で売却。",
    "where": "span"

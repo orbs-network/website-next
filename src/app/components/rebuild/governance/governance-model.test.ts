@@ -120,7 +120,7 @@ describe('rebuilt Governance page', () => {
     expect(html).toContain('<li data-n="1" class="on">')
     expect(html.match(/class="on"/g)).toHaveLength(1)
     expect(html.match(/<button type="button" aria-label="Show OIP-\d+"/g)).toHaveLength(REEL.length)
-    expect(html).toContain('<b>1</b> / 10')
+    expect(html).toContain('<b>1</b> / 11')
     expect(html).toContain('aria-pressed="false"')
     // Nothing is hidden from assistive technology before the script knows motion is allowed.
     expect(html).not.toContain('aria-hidden="true">OIP')
@@ -147,7 +147,7 @@ describe('rebuilt Governance page', () => {
     const reduced = [...source.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([^]*?)\n\}/g)]
       .map(([, body]) => body)
       .join('\n')
-    // The counter and the controls go; the list of all ten stays.
+    // The counter and the controls go; the list of all eleven stays.
     expect(reduced).toContain('.rb-governance .rvc-oips .ct')
     expect(reduced).toContain('.rb-governance .r7-ctl')
     // The fill animates a transform only, so the compositor can run it alone.
@@ -188,11 +188,12 @@ describe('rebuilt Governance page', () => {
     }
   )
 
-  it('links every post the retired governance index listed, and OIP-9 and OIP-10', () => {
+  it('links every post the retired governance index listed, and OIP-9 to OIP-11', () => {
     for (const slug of GOVERNANCE_POST_SLUGS) expect(ledgerPosts).toContain(slug)
     expect(ledgerPosts).toContain('OIP-9-Passes-Over-350M-ORBS-Vote-to-Establish-the-Orbs-DAO')
     expect(ledgerPosts).toContain('oip-10-season-1-tokenomics-token-burn')
-    expect(ledgerPosts).toHaveLength(GOVERNANCE_POST_SLUGS.length + 2)
+    expect(ledgerPosts).toContain('oip-11-approval-of-lfg-orbs-as-a-certified-guardian')
+    expect(ledgerPosts).toHaveLength(GOVERNANCE_POST_SLUGS.length + 3)
   })
 
   it('links only posts that exist, spelled as Contentful spells them', () => {
@@ -232,13 +233,13 @@ describe('rebuilt Governance page', () => {
   it('keeps names and figures the same in every language', async () => {
     for (const locale of ['en', 'ko', 'ja'] as const) {
       const html = await render(locale)
-      for (const name of ['GitHub', 'Snapshot', 'Orbs DAO', 'orbs-network.eth', 'OIP-10', 'OIP-0', '2026']) {
+      for (const name of ['GitHub', 'Snapshot', 'Orbs DAO', 'orbs-network.eth', 'OIP-11', 'OIP-0', '2026']) {
         expect(html, `${name} in ${locale}`).toMatch(new RegExp(`>${name.replace(/\./g, '\\.')}<`))
       }
     }
     // Latin text in a Korean or Japanese page says it is English (#103).
     expect(await render('ko')).toContain('<span class="who" lang="en">GitHub</span>')
-    expect(await render('ja')).toContain('<span class="id" lang="en">OIP-10</span>')
+    expect(await render('ja')).toContain('<span class="id" lang="en">OIP-11</span>')
   })
 
   it('links no preview hosts directly', () => {

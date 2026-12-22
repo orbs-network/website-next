@@ -14,7 +14,7 @@ import { absoluteUrl, docsUrl, PORTAL_URL } from './site'
 export function llmsTxt(): string {
   return `# Orbs
 
-> Orbs is trading infrastructure for onchain finance. With dPERPS, anyone can launch their own perps exchange under their own brand: set it up with no code in the partner portal, or build on the full Perps API. Orbs runs pricing, execution, positions, hedging, liquidations and settlement. dSPOT adds spot trading tools through one API: best price swaps, limit orders, TWAP, and stop loss and take profit. Both run on Orbs L3, a decentralized network run by proof of stake validators (Guardians).
+> Orbs is trading infrastructure for onchain finance. With dPERPS, anyone can launch their own perps exchange under their own brand: set it up with no code in the partner portal, or build on the full Perps API. Orbs runs pricing, execution, positions, hedging, liquidations and settlement. dSPOT adds spot trading tools through one API: best price swaps, limit orders, TWAP, and stop-loss and take-profit. Both run on Orbs L3, a decentralized network run by proof of stake validators (Guardians).
 
 dPERPS is for KOLs, trading groups, DEXs, wallets and apps. The exchange owner sets a fee on top of the protocol fee and picks the wallet that receives it. Seven venues run perps on Orbs today across 8+ chains: QuickSwap, THENA, SpookySwap, TrebleSwap, Gryps, Atlantis and Carbon. A new exchange can run on any EVM chain.
 
@@ -26,7 +26,7 @@ For dSPOT, placing an order is gasless; wallets pay normal gas to wrap, approve 
 - [Perps API](${docsUrl('/dperps/api')}): REST and WebSocket for wallets, apps and pros who bring their own front end.
 
 ## Spot (dSPOT)
-- [dSPOT](${absoluteUrl('/dspot/')}): one API for spot trading. Swap aggregation at the best price (formerly Liquidity Hub), limit orders (dLIMIT), TWAP (dTWAP), stop loss and take profit (dSLTP).
+- [dSPOT](${absoluteUrl('/dspot/')}): one API for spot trading. Swap aggregation at the best price (formerly Liquidity Hub), limit orders (dLIMIT), TWAP (dTWAP), stop-loss and take-profit (dSLTP).
 - [Playground](https://swap.orbs.network/dev): try the spot order types live.
 
 ## Network
@@ -39,7 +39,7 @@ For dSPOT, placing an order is gasless; wallets pay normal gas to wrap, approve 
 - [Supported chains for dSPOT](https://orbs-network.github.io/spot/config.json): contract config by chain ID.
 
 ## AI agent skill
-- [Advanced swap orders skill](${absoluteUrl('/ai/skills/spot-advanced-swap-orders/')}): install in Claude Code, Cursor or Codex for limit, stop loss, take profit and TWAP orders.
+- [Advanced swap orders skill](${absoluteUrl('/ai/skills/spot-advanced-swap-orders/')}): install in Claude Code, Cursor or Codex for limit, stop-loss, take-profit and TWAP orders.
 - [SKILL.md](https://orbs-network.github.io/spot/skill/SKILL.md): the raw skill file.
 
 ## Trust

@@ -8,7 +8,7 @@ import './governance.css'
 
 /**
  * The Governance page's client part, in the page's own markup and CSS: the
- * proposal reel in the hero, OIP-1 to OIP-10 one at a time, with the bars,
+ * proposal reel in the hero, OIP-1 to OIP-11 one at a time, with the bars,
  * Prev, Pause and Next under it.
  */
 const meta = {
@@ -63,7 +63,7 @@ const reel = (
 )
 
 const box = (root: HTMLElement) => root.querySelector('.rvc-oips') as HTMLElement
-/** The number the counter shows, 1 to 10. */
+/** The number the counter shows, 1 to 11. */
 const counter = (root: HTMLElement) => root.querySelector('.ct b')?.textContent
 const showing = (root: HTMLElement) => root.querySelector('.reel li.on')?.getAttribute('data-n')
 const runBar = (root: HTMLElement) => root.querySelector('.prog i.run') as HTMLElement | null
@@ -131,13 +131,13 @@ export const KeyboardControlsAndHolds: Story = {
     await expect(getComputedStyle(canvasElement.querySelector('.ct') as Element, '::before').content).toBe(
       `"${en.common.css.pausedPrefix}"`
     )
-    // Back past Pause to Prev, which wraps from OIP-1 to OIP-10.
+    // Back past Pause to Prev, which wraps from OIP-1 to OIP-11.
     await userEvent.keyboard('{Shift>}{Tab}{Tab}{/Shift}')
     await expect(button(canvasElement, 'data-oip-prev')).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect(counter(canvasElement)).toBe('1')
     await userEvent.keyboard('{Enter}')
-    await expect(counter(canvasElement)).toBe('10')
+    await expect(counter(canvasElement)).toBe('11')
     await expect(fillState(canvasElement)).toBe('paused')
     ;(document.activeElement as HTMLElement).blur()
     await waitFor(() => expect(fillState(canvasElement)).toBe('running'))
@@ -145,14 +145,14 @@ export const KeyboardControlsAndHolds: Story = {
   },
 }
 
-/** Prev wraps from OIP-1 to OIP-10; a bar jumps straight to its proposal. */
+/** Prev wraps from OIP-1 to OIP-11; a bar jumps straight to its proposal. */
 export const PrevWrapsAndBarsChoose: Story = {
   render: () => reel,
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(fillState(canvasElement)).toBe('running'))
     await userEvent.click(button(canvasElement, 'data-oip-prev'))
-    await expect(counter(canvasElement)).toBe('10')
-    await expect(showing(canvasElement)).toBe('10')
+    await expect(counter(canvasElement)).toBe('11')
+    await expect(showing(canvasElement)).toBe('11')
     await userEvent.click(canvasElement.querySelectorAll('.prog button')[4])
     await expect(counter(canvasElement)).toBe('5')
     await expect(canvasElement.querySelectorAll('.prog button')[4]).toHaveAttribute('aria-current', 'true')
@@ -237,7 +237,7 @@ export const HoldsInHiddenTab: Story = {
 /**
  * Under reduced motion the reel never starts: no bar fills, nothing is hidden
  * from assistive technology and every proposal stays in the list (the CSS
- * shows the reference's static list of all ten).
+ * shows the reference's static list of all eleven).
  */
 export const StaticUnderReducedMotion: Story = {
   beforeEach: preferReducedMotion,
