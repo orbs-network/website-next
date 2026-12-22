@@ -345,9 +345,13 @@ html.dark .rb-eco .ip-eco .lg {
   border-color: transparent;
 }
 html:not(.dark) body .rb-eco .ip-filter button[aria-pressed='true'] {
-  background: var(--rb-ink);
-  border-color: var(--rb-ink);
-  color: #f6f6f4;
+  background: var(--rb-accent-soft);
+  border-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+html:not(.dark) body .rb-eco .ip-filter button[aria-pressed='true'] span {
+  color: var(--rb-accent);
+  opacity: 1;
 }
 .rb-eco .ip-callout-row {
   grid-template-columns: minmax(0, 1fr) auto;
