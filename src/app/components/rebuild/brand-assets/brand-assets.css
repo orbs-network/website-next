@@ -484,6 +484,13 @@ html.dark .rb-bk :focus-visible {
   color: var(--fg);
   background: #f2f2f2;
 }
+/* Light mode's selected style is Governance's Pause button: accent text and edge on the soft accent.
+   The edge is an inset shadow because the group shares one border. */
+:root:not(.dark) .rb-bk .seg button.on {
+  color: var(--rb-accent);
+  background: var(--rb-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--rb-accent);
+}
 .rb-bk .dls {
   display: flex;
   gap: 8px;
